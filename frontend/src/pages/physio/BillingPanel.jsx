@@ -24,6 +24,7 @@ export default function BillingPanel({ account, reload }) {
   const [busy, setBusy] = useState('')
   const [method, setMethod] = useState('whish')
   const [reference, setReference] = useState('')
+  const [formKey, setFormKey] = useState(0) // fresh form after sending: the emptied box isn't shown as an error
   const [error, setError] = useState('')
   const date = (d) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(d))
   const paidActive = billing.paidUntil && new Date(billing.paidUntil) > new Date()
@@ -51,6 +52,7 @@ export default function BillingPanel({ account, reload }) {
     run('pay', async () => {
       await api('/physio/billing/payment', { method: 'POST', body: { method, reference } })
       setReference('')
+      setFormKey((k) => k + 1)
       toast.success(t.paymentSent)
     })
   }
@@ -132,7 +134,7 @@ export default function BillingPanel({ account, reload }) {
                 <li>{t.payStep3}</li>
               </ol>
               {/* invalid fields show the translated hint below instead of the browser's popup */}
-              <form onSubmit={pay} onInvalidCapture={(e) => { e.preventDefault(); e.currentTarget.querySelector(':invalid')?.focus() }} className="flex flex-col gap-3">
+              <form key={formKey} onSubmit={pay} onInvalidCapture={(e) => { e.preventDefault(); e.currentTarget.querySelector(':invalid')?.focus() }} className="flex flex-col gap-3">
                 <fieldset>
                   <legend className="mb-2 text-sm font-semibold text-muted">{t.payMethod}</legend>
                   <div className="segmented max-w-xs">

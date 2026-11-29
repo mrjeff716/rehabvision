@@ -4,10 +4,11 @@
 // page: /admin.) The chosen tab is in the URL (?tab=...), so links and Back work.
 // =============================================================================
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { BadgeCheck, CreditCard, Dumbbell, HandHeart, IdCard, MessagesSquare, ShieldAlert, UsersRound } from 'lucide-react'
 import FeedbackPanel from '../components/FeedbackPanel'
+import Tabs from '../components/Tabs'
 import PhysioHome from './PhysioHome'
 import VerificationPanel from './physio/VerificationPanel'
 import BillingPanel from './physio/BillingPanel'
@@ -25,8 +26,6 @@ export default function PhysioDashboard() {
   const [params, setParams] = useSearchParams()
   const [account, setAccount] = useState(null)
   const [error, setError] = useState('')
-  const listRef = useRef(null)
-  const [indicator, setIndicator] = useState(null)
 
   const reload = useCallback(async () => {
     try {
@@ -51,47 +50,12 @@ export default function PhysioDashboard() {
   const tab = tabs.some(([k]) => k === params.get('tab')) ? params.get('tab') : 'patients'
   const go = (key) => setParams(key === 'patients' ? {} : { tab: key })
 
-  // The dark pill slides to the selected tab. Measured, so it fits any language,
-  // and measured again whenever a tab changes size (web font loading, resizing).
-  useLayoutEffect(() => {
-    const list = listRef.current
-    if (!list) return
-    const measure = () => {
-      const el = list.querySelector('[aria-selected="true"]')
-      if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth, top: el.offsetTop, height: el.offsetHeight })
-    }
-    measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(list) // a tab can move to another row when the page narrows
-    list.querySelectorAll('[role="tab"]').forEach((el) => ro.observe(el))
-    return () => ro.disconnect()
-  }, [tab, t])
-
-  // Arrow keys move between tabs (ARIA tabs pattern)
-  const onKey = (e) => {
-    const i = tabs.findIndex(([k]) => k === tab)
-    const rtl = document.documentElement.dir === 'rtl'
-    const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key]
-    if (!step) return
-    const next = tabs[(i + step + tabs.length) % tabs.length][0]
-    go(next)
-    requestAnimationFrame(() => listRef.current?.querySelector(`#tab-${next}`)?.focus())
-  }
-
   const notVerified = account && !account.verification.verified
 
   return (
     <div className="flex flex-col gap-8">
-      <div ref={listRef} role="tablist" aria-label={t.dashboardNav} className="tabs" onKeyDown={onKey}>
-        {indicator && <span aria-hidden className="tab-indicator" style={indicator} />}
-        {tabs.map(([key, label, Icon]) => (
-          <button key={key} id={`tab-${key}`} role="tab" type="button" className="tab" aria-selected={tab === key}
-            aria-controls="tab-panel" tabIndex={tab === key ? 0 : -1} onClick={() => go(key)}>
-            <Icon aria-hidden /> {label}
-            {key === 'verification' && notVerified && <span className="tab-badge" aria-hidden>!</span>}
-          </button>
-        ))}
-      </div>
+      <Tabs label={t.dashboardNav} value={tab} onChange={go} prevLabel={t.tabsPrev} nextLabel={t.tabsNext}
+        tabs={tabs.map(([key, label, Icon]) => [key, label, Icon, key === 'verification' && notVerified ? '!' : 0])} />
 
       {error && <p role="alert" className="alert-error">{tr(error)}</p>}
 

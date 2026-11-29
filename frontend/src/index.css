@@ -536,10 +536,24 @@
   }
 
   /* ---------- Dashboard tabs: a white pill slides to the chosen tab ---------- */
-  .tabs {
-    /* wraps onto more rows instead of running past the rounded outline */
-    @apply relative flex flex-wrap gap-1 rounded-[1.75rem] bg-white p-1.5 shadow-soft ring-1 ring-ink/5;
+  /* One row inside a white pill; scrolls sideways when the tabs don't fit */
+  .tabs-wrap {
+    @apply relative overflow-hidden rounded-full bg-white p-1.5 shadow-soft ring-1 ring-ink/5;
   }
+  .tabs {
+    @apply relative flex gap-1 overflow-x-auto overscroll-x-contain rounded-full;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs-more {
+    @apply pointer-events-none absolute inset-y-0 z-20 flex w-16 items-center px-1.5;
+  }
+  .tabs-more-start { @apply start-0 justify-start ltr:bg-gradient-to-r rtl:bg-gradient-to-l from-white from-40% to-transparent; }
+  .tabs-more-end { @apply end-0 justify-end ltr:bg-gradient-to-l rtl:bg-gradient-to-r from-white from-40% to-transparent; }
+  .tabs-more button {
+    @apply pointer-events-auto grid h-9 w-9 place-items-center rounded-full bg-white text-ink shadow-soft ring-1 ring-ink/10 transition hover:bg-paper;
+  }
+  .tabs-more svg { @apply h-4 w-4; }
   .tab {
     @apply relative z-10 inline-flex min-h-[2.5rem] shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold text-muted transition-colors duration-300 hover:text-ink;
   }
@@ -550,7 +564,7 @@
     @apply text-white;
   }
   .tab-indicator {
-    @apply pointer-events-none absolute rounded-full bg-ink transition-all duration-500 ease-spring;
+    @apply pointer-events-none absolute inset-y-0 rounded-full bg-ink transition-all duration-500 ease-spring;
   }
   .tab-badge {
     @apply grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-amber px-1 text-xs font-bold text-ink;

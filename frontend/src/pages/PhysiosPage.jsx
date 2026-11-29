@@ -9,7 +9,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { MapPin, Megaphone, Search, SearchX } from 'lucide-react'
+import { MapPin, Search, SearchX } from 'lucide-react'
 import PhysioCard from '../components/physios/PhysioCard'
 import { api } from '../api'
 import { useAuth } from '../auth/authContext'
@@ -27,7 +27,7 @@ const savedRegion = () => {
 
 export default function PhysiosPage() {
   const { t, tr } = useLang()
-  const { logout } = useAuth()
+  const { logout, user } = useAuth()
   const [params, setParams] = useSearchParams()
   const [list, setList] = useState(null)
   const [error, setError] = useState('')
@@ -35,7 +35,7 @@ export default function PhysiosPage() {
   const [typed, setTyped] = useState(params.get('q') ?? '')
 
   // First visit: start from the region chosen last time on this device
-  const region = params.has('region') ? params.get('region') : savedRegion()
+  const region = params.has('region') ? params.get('region') : savedRegion() || (Object.hasOwn(REGIONS, user?.region ?? '') ? user.region : '')
   const filters = useMemo(() => ({
     region,
     lang: params.get('lang') ?? '',
@@ -85,7 +85,6 @@ export default function PhysiosPage() {
     try { localStorage.setItem(REGION_KEY, '') } catch { /* ignore */ }
     setParams({ region: '' }, { replace: true })
   }
-  const featuredCount = list?.filter((p) => p.featured).length ?? 0
 
   const select = (key, label, options, anyLabel) => (
     <label className="field-label">
@@ -151,9 +150,6 @@ export default function PhysiosPage() {
         ) : (
           <>
             <p className="text-sm font-semibold text-muted">{t.dirResults(list.length)}</p>
-            {featuredCount > 0 && filters.region && (
-              <p className="notice bg-amber-tint text-sm text-amber-ink"><Megaphone aria-hidden className="rtl:-scale-x-100" /> {t.dirFeaturedNote(t.regions[filters.region])}</p>
-            )}
             <ul className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {list.slice(0, shown).map((p) => <li key={p.publicId}><PhysioCard p={p} /></li>)}
             </ul>
