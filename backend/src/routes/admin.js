@@ -23,6 +23,7 @@ import { authLimiter } from '../middleware/rateLimiter.js'
 import { regionalDiscount, MAX_TOTAL, PLANS, REGIONS } from '../data/pricing.js'
 import { addMonths, currentQuote, isPaused, isVerified, maxPatients } from '../data/physioStatus.js'
 import CustomExercise from '../models/CustomExercise.js'
+import Feedback, { FEEDBACK_KINDS } from '../models/Feedback.js'
 import { catalogBrief, toCatalogEntry } from '../data/customExercises.js'
 import Session from '../models/Session.js'
 
@@ -43,14 +44,15 @@ router.use(requireAdmin)
 
 router.get('/summary', async (req, res, next) => {
   try {
-    const [verifications, aid, payments, freeMonths, catalog] = await Promise.all([
+    const [verifications, aid, payments, freeMonths, catalog, feedback] = await Promise.all([
       User.countDocuments({ role: 'physio', 'verification.status': 'pending' }),
       User.countDocuments({ role: 'physio', 'aid.status': 'pending' }),
       User.countDocuments({ role: 'physio', 'billing.pending.reference': { $exists: true } }),
       User.countDocuments({ role: 'physio', 'billing.freeMonths': { $gt: 0 } }),
       CustomExercise.countDocuments({ 'catalogRequest.status': 'pending' }),
+      Feedback.countDocuments({ status: 'new' }),
     ])
-    res.json({ name: req.admin.name, waiting: { verifications, aid, payments, freeMonths, catalog } })
+    res.json({ name: req.admin.name, waiting: { verifications, aid, payments, freeMonths, catalog, feedback } })
   } catch (e) {
     next(e)
   }
@@ -384,5 +386,44 @@ router.post('/custom-requests/:id', async (req, res, next) => {
   }
 })
 
+
+// ---- Feedback from patients and physios ----------------------------------------
+//   GET  /api/admin/feedback?status=new|done&kind=   -> messages, newest first, with who sent them
+//   POST /api/admin/feedback/:id  { status: 'new'|'done', reply }
+
+router.get('/feedback', async (req, res, next) => {
+  try {
+    const filter = {}
+    if (['new', 'done'].includes(req.query.status)) filter.status = req.query.status
+    if (FEEDBACK_KINDS.includes(req.query.kind)) filter.kind = req.query.kind
+    const feedback = await Feedback.find(filter).sort({ createdAt: -1 }).limit(200).populate('user', 'name email publicId role')
+    res.json({ feedback })
+  } catch (e) {
+    next(e)
+  }
+})
+
+router.post('/feedback/:id', async (req, res, next) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) return res.status(404).json({ error: 'Not found' })
+    const fb = await Feedback.findById(req.params.id)
+    if (!fb) return res.status(404).json({ error: 'Not found' })
+    const { status, reply } = req.body ?? {}
+    if (status !== undefined) {
+      if (!['new', 'done'].includes(status)) return res.status(400).json({ error: 'Invalid decision' })
+      fb.status = status
+    }
+    if (reply !== undefined) {
+      if (typeof reply !== 'string' || reply.length > 2000) return res.status(400).json({ error: 'Invalid decision' })
+      fb.reply = reply.trim()
+      fb.repliedAt = new Date()
+    }
+    fb.handledBy = req.admin.id
+    await fb.save()
+    res.json({ feedback: fb })
+  } catch (e) {
+    next(e)
+  }
+})
 
 export default router

@@ -1,0 +1,91 @@
+// =============================================================================
+// FeedbackPanel.jsx — "Feedback" for patients and physios: report an issue,
+// give feedback, suggest an improvement or ask for help. Messages go to the
+// admin page's Feedback tab; the team's replies show here.
+// Server: backend/src/routes/feedback.js.
+// =============================================================================
+
+import { useEffect, useState } from 'react'
+import { toast } from 'react-hot-toast'
+import { Bug, HelpCircle, Lightbulb, LoaderCircle, MessageSquareHeart, Send } from 'lucide-react'
+import { api } from '../api'
+import { useLang } from '../i18n/AppLanguage'
+
+export const KINDS = [['issue', Bug], ['feedback', MessageSquareHeart], ['idea', Lightbulb], ['help', HelpCircle]]
+
+export default function FeedbackPanel() {
+  const { t, tr, locale } = useLang()
+  const [kind, setKind] = useState('feedback')
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [sent, setSent] = useState(null)
+  const date = (d) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(d))
+
+  const load = () => api('/feedback/mine').then((d) => setSent(d.feedback)).catch(() => setSent([]))
+  useEffect(() => { load() }, [])
+
+  const send = async (e) => {
+    e.preventDefault()
+    setError('')
+    setBusy(true)
+    try {
+      await api('/feedback', { method: 'POST', body: { kind, message } })
+      setMessage('')
+      toast.success(t.fbSent)
+      load()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="panel flex flex-col gap-4">
+      <div>
+        <h2 className="text-xl font-semibold">{t.fbTitle}</h2>
+        <p className="text-sm text-muted">{t.fbIntro}</p>
+      </div>
+      <form onSubmit={send} className="flex flex-col gap-3">
+        <div role="radiogroup" aria-label={t.fbKindLabel} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {KINDS.map(([k, Icon]) => (
+            <label key={k} className={`flex cursor-pointer items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-sm font-semibold transition ${kind === k ? 'border-accent bg-accent-tint text-accent-hover' : 'border-transparent bg-paper text-ink hover:bg-accent/10'}`}>
+              <input type="radio" className="sr-only" name="fb-kind" checked={kind === k} onChange={() => setKind(k)} />
+              <Icon aria-hidden className="h-4 w-4 shrink-0" /> {t.fbKinds[k]}
+            </label>
+          ))}
+        </div>
+        <label className="field-label">
+          {t.fbMessage}
+          <textarea className="field min-h-[7rem]" required minLength={5} maxLength={2000} value={message} placeholder={t.fbPh[kind]}
+            onChange={(e) => setMessage(e.target.value)} dir="auto" />
+          <span className="text-xs font-normal">{message.length}/2000</span>
+        </label>
+        {error && <p role="alert" className="alert-error">{tr(error)}</p>}
+        <button className="btn-primary self-start" disabled={busy || message.trim().length < 5}>
+          {busy ? <LoaderCircle aria-hidden className="animate-spin" /> : <Send aria-hidden className="rtl:-scale-x-100" />} {t.fbSend}
+        </button>
+      </form>
+
+      {sent?.length > 0 && (
+        <details className="text-sm">
+          <summary className="cursor-pointer font-semibold">{t.fbMine(sent.length)}</summary>
+          <ul className="mt-3 flex flex-col gap-2">
+            {sent.map((f) => (
+              <li key={f._id} className="flex flex-col gap-1.5 rounded-2xl bg-paper p-3">
+                <span className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="chip">{t.fbKinds[f.kind]}</span>
+                  <span className={f.status === 'done' ? 'pill-ok' : 'pill-quiet'}>{t.fbStatus[f.status]}</span>
+                  <span className="text-muted">{date(f.createdAt)}</span>
+                </span>
+                <p className="whitespace-pre-line" dir="auto">{f.message}</p>
+                {f.reply && <p className="whitespace-pre-line rounded-xl border-s-4 border-accent bg-white px-3 py-2" dir="auto"><b>{t.fbReply}</b> {f.reply}</p>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  )
+}

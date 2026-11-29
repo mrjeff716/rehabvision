@@ -15,6 +15,7 @@ import { api } from '../../api'
 import { useLang } from '../../i18n/AppLanguage'
 import { AID_TRACKS, MAX_TOTAL } from '../../billing/pricing'
 import PhysioTracker from './PhysioTracker'
+import FeedbackInbox from './FeedbackInbox'
 
 function Decision({ title, children }) {
   return (
@@ -283,6 +284,7 @@ export default function ReviewPanel({ tab = 'verification', onChanged }) {
   }
 
   if (tab === 'catalog') return <CatalogRequests onDone={onChanged} />
+  if (tab === 'feedback') return <FeedbackInbox onDone={onChanged} />
   if (!data) return <div className="skeleton h-48" aria-busy="true" aria-label={t.loading} />
   if (tab === 'physios') return <PhysioTracker physios={data.physios} onChanged={load} />
 

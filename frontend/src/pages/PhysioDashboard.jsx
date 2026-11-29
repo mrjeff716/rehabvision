@@ -6,7 +6,8 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { BadgeCheck, CreditCard, Dumbbell, HandHeart, ShieldAlert, UsersRound } from 'lucide-react'
+import { BadgeCheck, CreditCard, Dumbbell, HandHeart, MessagesSquare, ShieldAlert, UsersRound } from 'lucide-react'
+import FeedbackPanel from '../components/FeedbackPanel'
 import PhysioHome from './PhysioHome'
 import VerificationPanel from './physio/VerificationPanel'
 import BillingPanel from './physio/BillingPanel'
@@ -43,6 +44,7 @@ export default function PhysioDashboard() {
     ['verification', t.tabVerification, BadgeCheck],
     ['billing', t.tabBilling, CreditCard],
     ['aid', t.tabAid, HandHeart],
+    ['feedback', t.fbTitle, MessagesSquare],
   ]
   const tab = tabs.some(([k]) => k === params.get('tab')) ? params.get('tab') : 'patients'
   const go = (key) => setParams(key === 'patients' ? {} : { tab: key })
@@ -111,6 +113,7 @@ export default function PhysioDashboard() {
           </>
         )}
         {tab === 'custom' && <CustomExercisesPanel />}
+        {tab === 'feedback' && <FeedbackPanel />}
         {['verification', 'billing', 'aid'].includes(tab) && (account
           ? tab === 'verification' ? <VerificationPanel account={account} reload={reload} />
             : tab === 'billing' ? <BillingPanel account={account} reload={reload} />

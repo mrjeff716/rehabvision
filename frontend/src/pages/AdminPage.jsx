@@ -9,7 +9,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { BadgeCheck, ClipboardList, CreditCard, Dumbbell, Gift, HandHeart, LoaderCircle, LogOut, ShieldCheck, UsersRound } from 'lucide-react'
+import { BadgeCheck, ClipboardList, CreditCard, Dumbbell, Gift, HandHeart, LoaderCircle, LogOut, MessagesSquare, ShieldCheck, UsersRound } from 'lucide-react'
 import AuthLayout from '../components/AuthLayout'
 import PasswordField from '../components/PasswordField'
 import ReviewPanel from './physio/ReviewPanel'
@@ -73,6 +73,7 @@ const TABS = [
   ['payments', 'payments', CreditCard, 'sumPayments'],
   ['free', 'freeMonths', Gift, 'reviewCredits'],
   ['catalog', 'catalog', Dumbbell, 'sumCatalog'],
+  ['feedback', 'feedback', MessagesSquare, 'fbTitle'],
   ['physios', null, UsersRound, 'allPhysios'],
 ]
 

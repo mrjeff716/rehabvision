@@ -31,6 +31,7 @@ import docsRoutes from './routes/docs.js'
 import { fileStoreEnabled } from './storage/fileStore.js'
 import adminRoutes from './routes/admin.js'
 import videoRoutes from './routes/videos.js'
+import feedbackRoutes from './routes/feedback.js'
 
 export const app = express()
 const PORT = process.env.PORT || 5001
@@ -83,6 +84,7 @@ app.use('/api/physio', physioRoutes)      // physio: patients, exercises, flags
 app.use('/api/sessions', sessionsRoutes)  // patient: save/list sessions
 app.use('/api/physio', physioAccountRoutes) // physio: profile, verification, aid, billing
 app.use('/api/docs', docsRoutes)          // physio: verification and aid documents
+app.use('/api/feedback', feedbackRoutes)  // patients and physios write to the team
 app.use('/api/videos', videoRoutes)      // physio: model videos for exercises
 app.use('/api/admin', adminRoutes)        // review team: verification, aid, payments
 

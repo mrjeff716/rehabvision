@@ -20,6 +20,7 @@ import { VideoPlayer } from '../components/ExerciseVideo'
 import { loadCatalog } from '../pose/catalog'
 import PainReport from '../components/PainReport'
 import PhysioDirectory from '../components/PhysioDirectory'
+import FeedbackPanel from '../components/FeedbackPanel'
 import { LANGUAGES, getStrings, loadLang, saveLang } from '../i18n/messages'
 import { useLang } from '../i18n/AppLanguage'
 
@@ -270,6 +271,7 @@ const PatientHome = () => {
         )}
       </section>
 
+      <FeedbackPanel />
       {confirmDialog}
       {catalog?.safety_note && <p className="text-sm leading-relaxed text-muted">{t.safetyNote}</p>}
     </div>
