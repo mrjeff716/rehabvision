@@ -55,6 +55,16 @@ export default {
           <li><b>Logged-in patients</b> see the name, region, clinic, languages and verified badge of physiotherapists who choose to be listed in the directory.</li>
         </ul>
 
+        <h2>Physiotherapists page, ratings and featuring</h2>
+        <ul>
+          <li><b>Public profiles.</b> A verified physiotherapist who agrees to be listed shows logged-in patients their name, photo, title, region and area (never a street address), clinic and optional clinic address and map link, years of experience, specialties, languages, short bio, home visits and online follow-up, average rating and the patients&rsquo; notes they choose to feature. Their phone number is shown only as a WhatsApp button, and only if they switch it on. They can change or hide all of this at any time.</li>
+          <li><b>Profile photos</b> are cropped and made smaller on the physiotherapist&rsquo;s device, then kept in our private storage. They are shown through a link that changes with every new photo, and deleted when replaced or removed. Our review team can remove a photo that breaks our rules.</li>
+          <li><b>Ratings and notes.</b> A patient can rate a physiotherapist after a completed session with them. The stars count in that physiotherapist&rsquo;s public average (shown from {P.minRatings} ratings). A note is shown to logged-in patients with the patient&rsquo;s first name and initial, or as &ldquo;Anonymous&rdquo;, as the patient chooses, and is featured on the profile only if the patient agreed. We never show or send a patient&rsquo;s email address. A rating stays if the patient later removes that physiotherapist; the patient can edit or delete it at any time.</li>
+          <li><b>Rating emails.</b> The physiotherapist gets an email for each new or changed rating with the stars, the note and the patient&rsquo;s display choice, in the app language they use. We store that language with each account so emails reach people in their language.</li>
+          <li><b>Reports.</b> When someone reports a note, our review team sees the note, the reason and who reported it, only to decide whether to keep it, hide it or remove the rating.</li>
+          <li><b>Featuring payments.</b> For a featured listing we keep the region, the number of days, the amount, the Whish or OMT transfer reference and the dates, like plan payments.</li>
+        </ul>
+
         <h2>Why we use it (legal basis)</h2>
         <ul>
           <li>Account and billing details: to provide the service you signed up for.</li>
@@ -126,6 +136,14 @@ export default {
           <li><b>Financial aid</b> is decided by our team. False documents mean the aid is removed and you cannot apply again for 12 months.</li>
         </ul>
 
+        <h2>Ratings, notes and featured listings</h2>
+        <ul>
+          <li>Ratings must be honest and about your own care. Do not write insults, threats or discrimination, other people&rsquo;s health details, personal contact details or advertising.</li>
+          <li>Physiotherapists must not offer patients anything (discounts, gifts, free sessions) in exchange for a rating, must not rate themselves, and must not pressure a patient to change a rating.</li>
+          <li>Our review team may hide a note, remove a rating that is abusive or fake, and remove a profile photo that is not a clear, professional photo of the physiotherapist.</li>
+          <li>&ldquo;Featured&rdquo; is a paid placement, or one granted by our team. Featured physiotherapists appear first in their region, in random order, and are always labelled &ldquo;Featured&rdquo;. It is not a recommendation by {B.name}, and it does not change ratings or verification.</li>
+        </ul>
+
         <h2>Price</h2>
         <p>{B.name} is free for patients. Physiotherapists pay a monthly plan, by Whish Money or OMT transfer, which we confirm. Plans, discounts, aid and refunds are explained in the <Link to="/pricing">Pricing, cancellation and refund policy</Link>.</p>
 
@@ -179,6 +197,14 @@ export default {
           <li>Pay 12 months ahead for the price of 10.</li>
           <li>Pilot physiotherapists get their first month free, then half price for 12 months.</li>
           <li>Refer another physiotherapist with your public ID: you both get one free month once they are verified.</li>
+        </ul>
+
+        <h2>Featured listing</h2>
+        <ul>
+          <li>A verified physiotherapist with a complete public profile can be featured at the top of the Physiotherapists page in their own practice region for {P.featureDays} days.</li>
+          <li>The price is the number of days × the price per day shown in the app before you pay, minus your regional discount (the same discount as the plans; financial aid does not apply).</li>
+          <li>You pay by Whish Money or OMT transfer. Featuring starts when we confirm the payment, or on the first date a place is free: only a few physiotherapists (currently {P.featureSlots}) are featured per region at the same time. The app shows that date before you pay.</li>
+          <li><b>Refunds:</b> a featured listing is not refunded once it has started. Before it starts you can ask for a full refund. If we cannot find your payment, the listing does not start and we tell you. If we cancel a running listing without you breaking the <Link to="/terms">Terms</Link>, we refund the days not used.</li>
         </ul>
 
         <h2>Billing</h2>

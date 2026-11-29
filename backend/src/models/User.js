@@ -33,6 +33,9 @@ const userSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true }, // never the real password
     role: { type: String, enum: ['patient', 'physio'], required: true },
+    // App language (en, fr, ar, hyw, es, de, it, tr): emails are sent in it.
+    // Set at registration / login and whenever the person switches language.
+    lang: { type: String, default: undefined },
 
     // Forgot password: only a SHA-256 hash of the emailed reset token is
     // stored, so a database leak can't be used to reset anyone's password.
@@ -52,6 +55,28 @@ const userSchema = new mongoose.Schema(
     clinic: { type: String, default: null, maxlength: 120 },
     languages: { type: [String], default: undefined }, // e.g. ['ar', 'en', 'fr']
     listed: { type: Boolean, default: false },     // shown in the patient directory
+    // Public profile on the patients' "Physiotherapists" page (data/directory.js).
+    // Visible only when verified + listed + region and years filled in.
+    profile: {
+      photoKey: { type: String, default: undefined },  // Photo.key (served by GET /api/photos/:key)
+      title: { type: String, maxlength: 60 },          // e.g. "Physiotherapist, MSc"
+      area: { type: String, maxlength: 60 },           // town / area only, never a street address
+      clinicAddress: { type: String, maxlength: 120 },
+      mapUrl: { type: String, maxlength: 300 },
+      years: { type: Number, min: 0, max: 60 },
+      specialties: { type: [String], default: undefined },
+      bio: { type: String, maxlength: 400 },
+      bioLang: { type: String, maxlength: 5 },         // app language when written (lang="" on the page)
+      homeVisits: Boolean,
+      online: Boolean,
+      whatsapp: Boolean,                               // opt-in: WhatsApp button with their phone number
+      featuredNoteIds: { type: [mongoose.Schema.Types.ObjectId], default: undefined }, // up to 3 Rating ids
+    },
+    // Denormalised from the Rating collection, recomputed on every change
+    rating: {
+      avg: { type: Number, default: undefined },
+      count: { type: Number, default: undefined },
+    },
     referredBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
     verification: {
       status: { type: String, enum: ['none', 'pending', 'approved', 'rejected'], default: undefined },

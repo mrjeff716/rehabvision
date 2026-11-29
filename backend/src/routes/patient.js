@@ -3,7 +3,7 @@
 //   GET    /api/patient/lookup/:publicId  -> find a physio by public ID (shows their name)
 //   PUT    /api/patient/physio  { publicId } -> link to that physio
 //   DELETE /api/patient/physio             -> unlink from current physio
-//   GET    /api/patient/physios?region=&lang= -> verified physios who chose to be listed
+// Finding physios (search, filters, profiles, ratings): routes/directory.js
 // Only verified physios can be found or linked (business plan slide 9).
 // The patient's assigned exercises come with GET /api/auth/me.
 // =============================================================================
@@ -12,7 +12,6 @@ import { Router } from 'express'
 import User from '../models/User.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { publicUser } from './auth.js'
-import { REGIONS } from '../data/pricing.js'
 import { isVerified, maxPatients } from '../data/physioStatus.js'
 
 const router = Router()
@@ -77,28 +76,6 @@ router.delete('/physio', async (req, res, next) => {
     patient.exercises = [] // the plan belonged to that physio
     await patient.save()
     res.json({ user: await publicUser(patient) })
-  } catch (e) {
-    next(e)
-  }
-})
-
-// Patients find verified physios by region and language (roadmap phase 4)
-router.get('/physios', async (req, res, next) => {
-  try {
-    const { region, lang } = req.query
-    const filter = { role: 'physio', listed: true, 'verification.status': { $in: ['approved', 'pending'] } }
-    if (typeof region === 'string' && REGIONS[region]) filter.region = region
-    if (typeof lang === 'string' && /^[a-z]{2}$/.test(lang)) filter.languages = lang
-    const physios = await User.find(filter)
-      .select('name publicId region clinic languages verification')
-      .sort({ name: 1 })
-      .limit(100)
-    res.json({
-      physios: physios.filter((p) => isVerified(p)).map((p) => ({
-        name: p.name, publicId: p.publicId, region: p.region, clinic: p.clinic,
-        languages: p.languages ?? [], specialist: !!p.verification?.specialist,
-      })),
-    })
   } catch (e) {
     next(e)
   }

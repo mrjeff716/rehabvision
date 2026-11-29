@@ -7,8 +7,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, getToken, setToken } from "../api";
 import { AuthContext } from "./authContext";
+import { useLang } from "../i18n/AppLanguage";
 
 export default function AuthProvider({ children }) {
+  // The app language goes with login/registration, so emails use it (e.g. rating emails)
+  const { lang } = useLang();
   const [user, setUser] = useState(null);
   // Only "loading" if there's a saved token to check
   const [loading, setLoading] = useState(() => Boolean(getToken()));
@@ -29,18 +32,18 @@ export default function AuthProvider({ children }) {
   }, []);
 
   const login = useCallback(async (email, password) => {
-    const data = await api("/auth/login", { method: "POST", body: { email, password } });
+    const data = await api("/auth/login", { method: "POST", body: { email, password, lang } });
     setToken(data.token);
     setUser(data.user);
     return data.user;
-  }, []);
+  }, [lang]);
 
   const register = useCallback(async ({ name, email, password, role, referralId }) => {
-    const data = await api("/auth/register", { method: "POST", body: { name, email, password, role, referralId: referralId || undefined } });
+    const data = await api("/auth/register", { method: "POST", body: { name, email, password, role, referralId: referralId || undefined, lang } });
     setToken(data.token);
     setUser(data.user);
     return data.user;
-  }, []);
+  }, [lang]);
 
   // Forgot password: set a new password with the emailed link's token, and log in
   const resetPassword = useCallback(async (token, password) => {

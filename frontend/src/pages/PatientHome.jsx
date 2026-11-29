@@ -11,14 +11,15 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'react-hot-toast'
-import { LoaderCircle, Play, TriangleAlert } from 'lucide-react'
+import { Link } from 'react-router'
+import { ArrowRight, LoaderCircle, Play, TriangleAlert, UsersRound } from 'lucide-react'
 import useConfirm from '../components/useConfirm'
 import { useAuth } from '../auth/authContext'
 import { api, addSessionReport, saveSession, flushPendingSessions } from '../api'
 import ExerciseCoach from '../pose/ExerciseCoach'
 import { loadCatalog } from '../pose/catalog'
 import PainReport from '../components/PainReport'
-import PhysioDirectory from '../components/PhysioDirectory'
+import RateCard from '../components/physios/RateCard'
 import { LANGUAGES, getStrings, loadLang, saveLang } from '../i18n/messages'
 import { useLang } from '../i18n/AppLanguage'
 
@@ -34,6 +35,7 @@ const PatientHome = () => {
   const [found, setFound] = useState(null)     // physio found by public ID, not yet linked
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [sessionsDone, setSessionsDone] = useState(0) // refreshes the rating card after each session
   const [confirm, confirmDialog] = useConfirm()
   const coach = getStrings(coachLang)                 // coach language (save message)
   const { exercises: exerciseNames, howTo, ui: pageUi } = getStrings(appLang) // page language
@@ -132,6 +134,7 @@ const PatientHome = () => {
       toast.error(t.couldNotSave(tr(err.message)))
     }
     setFinished(null)
+    setSessionsDone((n) => n + 1)
   }
 
   // Doing an exercise: show only the coach
@@ -199,7 +202,17 @@ const PatientHome = () => {
         )}
       </section>
 
-      {!user.physio && <PhysioDirectory onPick={(p) => { setFound(p); window.scrollTo({ top: 0, behavior: 'smooth' }) }} />}
+      {/* The Physiotherapists page (search, profiles, ratings) replaces the old directory box */}
+      {!user.physio && (
+        <Link to="/physios" className="card card-hover flex items-center gap-4 p-5 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent-tint text-accent"><UsersRound aria-hidden className="h-6 w-6" /></span>
+          <span className="flex-1">
+            <span className="block text-lg font-semibold">{t.browsePhysios}</span>
+            <span className="block text-sm text-muted">{t.browsePhysiosHelp}</span>
+          </span>
+          <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-accent rtl:-scale-x-100" />
+        </Link>
+      )}
 
       {/* --- Exercises --- */}
       <section>
@@ -260,6 +273,8 @@ const PatientHome = () => {
           </>
         )}
       </section>
+
+      <RateCard refreshKey={sessionsDone} />
 
       {confirmDialog}
       {catalog?.safety_note && <p className="text-sm leading-relaxed text-muted">{t.safetyNote}</p>}

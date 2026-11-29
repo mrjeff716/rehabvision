@@ -29,6 +29,9 @@ import physioAccountRoutes from './routes/physioAccount.js'
 import docsRoutes from './routes/docs.js'
 import { fileStoreEnabled } from './storage/fileStore.js'
 import adminRoutes from './routes/admin.js'
+import directoryRoutes from './routes/directory.js'
+import physioProfileRoutes from './routes/physioProfile.js'
+import photosRoutes from './routes/photos.js'
 
 export const app = express()
 const PORT = process.env.PORT || 5001
@@ -80,6 +83,9 @@ app.use('/api/patient', patientRoutes)    // patient: find/link physio
 app.use('/api/physio', physioRoutes)      // physio: patients, exercises, flags
 app.use('/api/sessions', sessionsRoutes)  // patient: save/list sessions
 app.use('/api/physio', physioAccountRoutes) // physio: profile, verification, aid, billing
+app.use('/api/physio', physioProfileRoutes) // physio: public profile, photo, notes, featuring
+app.use('/api/directory', directoryRoutes) // patient: Physiotherapists page, ratings
+app.use('/api/photos', photosRoutes)      // physio profile photos (random keys, cached)
 app.use('/api/docs', docsRoutes)          // physio: verification and aid documents
 app.use('/api/admin', adminRoutes)        // review team: verification, aid, payments
 

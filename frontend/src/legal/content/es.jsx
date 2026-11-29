@@ -53,6 +53,16 @@ export default {
           <li><b>Los pacientes con sesión iniciada</b> ven el nombre, la región, la consulta, los idiomas y la insignia de verificado de los fisioterapeutas que eligen aparecer en el directorio.</li>
         </ul>
 
+        <h2>Página de Fisioterapeutas, valoraciones y destacados</h2>
+        <ul>
+          <li><b>Perfiles públicos.</b> Un fisioterapeuta verificado que acepta aparecer muestra a los pacientes con sesión iniciada su nombre, foto, título, región y zona (nunca una dirección exacta), su clínica y, si quiere, la dirección de la clínica y un enlace al mapa, sus años de experiencia, especialidades, idiomas, una breve presentación, las visitas a domicilio y el seguimiento en línea, su valoración media y los comentarios de pacientes que decide destacar. Su teléfono solo aparece como botón de WhatsApp, y solo si lo activa. Puede cambiar u ocultar todo esto en cualquier momento.</li>
+          <li><b>Las fotos de perfil</b> se recortan y reducen en el dispositivo del fisioterapeuta y se guardan en nuestro almacenamiento privado. Se muestran mediante un enlace que cambia con cada foto nueva y se eliminan al sustituirlas o quitarlas. Nuestro equipo de revisión puede quitar una foto que incumpla nuestras normas.</li>
+          <li><b>Valoraciones y comentarios.</b> Un paciente puede valorar a un fisioterapeuta tras una sesión completada con él. Las estrellas cuentan en la valoración media pública de ese fisioterapeuta (visible a partir de {P.minRatings} valoraciones). Un comentario se muestra a los pacientes con sesión iniciada con el nombre y la inicial del apellido del paciente, o como «Anónimo», según elija, y solo se destaca en el perfil si el paciente lo aceptó. Nunca mostramos ni enviamos la dirección de correo de un paciente. La valoración se mantiene si el paciente quita después a ese fisioterapeuta; el paciente puede editarla o eliminarla cuando quiera.</li>
+          <li><b>Correos de valoraciones.</b> El fisioterapeuta recibe un correo por cada valoración nueva o modificada con las estrellas, el comentario y la opción de visualización del paciente, en el idioma de la aplicación que usa. Guardamos ese idioma con cada cuenta para escribir a cada persona en su idioma.</li>
+          <li><b>Denuncias.</b> Cuando alguien denuncia un comentario, nuestro equipo de revisión ve el comentario, el motivo y quién lo denunció, solo para decidir si mantenerlo, ocultarlo o eliminar la valoración.</li>
+          <li><b>Pagos de destacado.</b> Para un destacado guardamos la región, el número de días, el importe, la referencia de la transferencia de Whish u OMT y las fechas, como en los pagos de los planes.</li>
+        </ul>
+
         <h2>Por qué los usamos (base jurídica)</h2>
         <ul>
           <li>Datos de cuenta y facturación: para prestar el servicio que contrataste.</li>
@@ -124,6 +134,14 @@ export default {
           <li><b>La ayuda económica</b> la decide nuestro equipo. Los documentos falsos suponen la retirada de la ayuda y la imposibilidad de volver a solicitarla durante 12 meses.</li>
         </ul>
 
+        <h2>Valoraciones, comentarios y destacados</h2>
+        <ul>
+          <li>Las valoraciones deben ser sinceras y sobre tu propio tratamiento. No escribas insultos, amenazas ni discriminación, datos de salud de otras personas, datos de contacto personales ni publicidad.</li>
+          <li>Los fisioterapeutas no deben ofrecer nada a los pacientes (descuentos, regalos, sesiones gratis) a cambio de una valoración, no deben valorarse a sí mismos y no deben presionar a un paciente para que cambie su valoración.</li>
+          <li>Nuestro equipo de revisión puede ocultar un comentario, eliminar una valoración abusiva o falsa y quitar una foto de perfil que no sea una foto clara y profesional del fisioterapeuta.</li>
+          <li>«Destacado» es una posición de pago, o concedida por nuestro equipo. Los fisioterapeutas destacados aparecen primero en su región, en orden aleatorio y siempre con la etiqueta «Destacado». No es una recomendación de {B.name} y no cambia las valoraciones ni la verificación.</li>
+        </ul>
+
         <h2>Precio</h2>
         <p>{B.name} es gratis para los pacientes. Los fisioterapeutas pagan un plan mensual, por transferencia de Whish Money u OMT, que nosotros confirmamos. Los planes, descuentos, ayudas y reembolsos se explican en la <Link to="/pricing">Política de precios, cancelación y reembolsos</Link>.</p>
 
@@ -177,6 +195,14 @@ export default {
           <li>Paga 12 meses por adelantado al precio de 10.</li>
           <li>Los fisioterapeutas del piloto tienen el primer mes gratis y después mitad de precio durante 12 meses.</li>
           <li>Recomienda a otro fisioterapeuta con tu ID público: los dos recibís un mes gratis cuando esté verificado.</li>
+        </ul>
+
+        <h2>Destacado</h2>
+        <ul>
+          <li>Un fisioterapeuta verificado con el perfil público completo puede aparecer destacado al principio de la página de Fisioterapeutas, en su propia región de trabajo, durante {P.featureDays} días.</li>
+          <li>El precio es el número de días × el precio por día que muestra la aplicación antes de pagar, menos tu descuento regional (el mismo que en los planes; la ayuda económica no se aplica).</li>
+          <li>Pagas por transferencia de Whish Money u OMT. El destacado empieza cuando confirmamos el pago, o en la primera fecha en que quede un hueco libre: solo unos pocos fisioterapeutas (ahora {P.featureSlots}) están destacados por región a la vez. La aplicación muestra esa fecha antes de pagar.</li>
+          <li><b>Reembolsos:</b> un destacado no se reembolsa una vez que ha empezado. Antes de que empiece puedes pedir el reembolso completo. Si no encontramos tu pago, el destacado no empieza y te avisamos. Si cancelamos un destacado en curso sin que hayas incumplido las <Link to="/terms">Condiciones</Link>, te devolvemos los días no usados.</li>
         </ul>
 
         <h2>Facturación</h2>

@@ -141,6 +141,10 @@ async function doFlush(userId) {
   return sent;
 }
 
+// A physio's profile photo (served without a login token: <img> can't send one;
+// the key is random and changes with every new photo)
+export const photoUrl = (key) => (key ? `${API_BASE}/api/photos/${encodeURIComponent(key)}` : null);
+
 // A private file (verification/aid document) as a Blob, sent with the login token
 export async function apiBlob(path) {
   const token = authToken();

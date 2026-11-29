@@ -4,21 +4,50 @@
 // while scrolling down and comes back on scroll up.
 // =============================================================================
 
-import { Link } from 'react-router'
-import { BadgeCheck, LogOut } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink } from 'react-router'
+import { BadgeCheck, Dumbbell, LogOut, UsersRound } from 'lucide-react'
 import { useAuth } from '../auth/authContext'
 import PatientHome from './PatientHome'
 import PhysioDashboard from './PhysioDashboard'
+import PhysiosPage from './PhysiosPage'
+import PhysioProfilePage from './PhysioProfilePage'
 import SiteFooter from '../components/SiteFooter'
 import useHideOnScroll from '../components/useHideOnScroll'
+import { api } from '../api'
 import { LanguagePicker, useLang } from '../i18n/AppLanguage'
 
-const HomePage = () => {
+// Patients: "My exercises" and "Physiotherapists", side by side
+function PatientNav() {
+  const { t } = useLang()
+  const cls = ({ isActive }) => `tab ${isActive ? 'bg-ink text-white hover:text-white' : ''}`
+  return (
+    <nav aria-label={t.patientNav} className="tabs mb-6 w-fit max-w-full sm:mb-8">
+      <NavLink to="/" end className={cls}><Dumbbell aria-hidden /> {t.navExercises}</NavLink>
+      <NavLink to="/physios" className={cls}><UsersRound aria-hidden /> {t.navPhysios}</NavLink>
+    </nav>
+  )
+}
+
+// Emails (e.g. rating emails to physios) are written in the language the person uses
+function useSaveLanguage(user) {
+  const { lang } = useLang()
+  const sent = useRef(user.lang)
+  useEffect(() => {
+    if (sent.current === lang) return
+    sent.current = lang
+    api('/auth/lang', { method: 'PUT', body: { lang } }).catch(() => { sent.current = null })
+  }, [lang])
+}
+
+// section: 'home' (default), 'physios' (the list) or 'physio' (one profile) — patients only
+const HomePage = ({ section = 'home' }) => {
   const { user, logout } = useAuth()
   const { t } = useLang()
   const headerHidden = useHideOnScroll()
   const isPhysio = user.role === 'physio'
   const initials = user.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
+  useSaveLanguage(user)
 
   return (
     <>
@@ -48,8 +77,14 @@ const HomePage = () => {
         </div>
       </header>
       <main id="content" className="mx-auto max-w-5xl animate-fade-in px-4 pb-8 pt-8 sm:px-6 sm:pt-10">
-        <h1 className="sr-only">{isPhysio ? t.physioHome : t.patientHome}</h1>
-        {isPhysio ? <PhysioDashboard /> : <PatientHome />}
+        {/* a profile page has its own h1 (the physio's name) */}
+        {section !== 'physio' && <h1 className="sr-only">{isPhysio ? t.physioHome : section === 'physios' ? t.physiosTitle : t.patientHome}</h1>}
+        {isPhysio ? <PhysioDashboard /> : (
+          <>
+            <PatientNav />
+            {section === 'physios' ? <PhysiosPage /> : section === 'physio' ? <PhysioProfilePage /> : <PatientHome />}
+          </>
+        )}
       </main>
       <SiteFooter />
     </>

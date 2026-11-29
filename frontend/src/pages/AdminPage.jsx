@@ -9,10 +9,11 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { BadgeCheck, ClipboardList, CreditCard, Dumbbell, Gift, HandHeart, LoaderCircle, LogOut, ShieldCheck } from 'lucide-react'
+import { BadgeCheck, ClipboardList, CreditCard, Dumbbell, Flag, Gift, HandHeart, LoaderCircle, LogOut, Megaphone, ShieldCheck } from 'lucide-react'
 import AuthLayout from '../components/AuthLayout'
 import PasswordField from '../components/PasswordField'
 import ReviewPanel from './physio/ReviewPanel'
+import DirectoryAdmin from './admin/DirectoryAdmin'
 import { api, getAdminToken, setAdminMode, setAdminToken } from '../api'
 import { LanguagePicker, useLang } from '../i18n/AppLanguage'
 
@@ -71,6 +72,8 @@ const TILES = [
   ['payments', CreditCard, 'sumPayments'],
   ['freeMonths', Gift, 'sumFreeMonths'],
   ['catalog', Dumbbell, 'sumCatalog'],
+  ['featuring', Megaphone, 'sumFeaturing'], // Physiotherapists page: payments to confirm
+  ['reports', Flag, 'sumReports'],          // and reported patient notes
 ]
 
 export default function AdminPage() {
@@ -133,7 +136,7 @@ export default function AdminPage() {
             <div className="skeleton h-24" aria-busy="true" aria-label={t.loading} />
           ) : (
             <>
-              <ul className="stagger grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              <ul className="stagger grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
                 {TILES.map(([key, Icon, label]) => (
                   <li key={key} className={`card flex flex-col gap-1 p-4 ${summary.waiting[key] ? 'ring-2 ring-accent/40' : ''}`}>
                     <Icon aria-hidden className={`h-5 w-5 ${summary.waiting[key] ? 'text-accent' : 'text-muted'}`} />
@@ -149,6 +152,9 @@ export default function AdminPage() {
 
         {/* Every review tool, unchanged: verification, aid, payments, free months, pilot, catalog suggestions */}
         <ReviewPanel onChanged={load} />
+
+        {/* Physiotherapists page: featuring (by region), reported notes, profile photos */}
+        <DirectoryAdmin onChanged={load} />
       </main>
     </>
   )

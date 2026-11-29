@@ -8,7 +8,7 @@ export const BUSINESS = {
   country: 'Lebanon',
   email: 'rehabvisionofficial@gmail.com',
   privacyEmail: 'rehabvisionofficial@gmail.com',
-  lastUpdated: '2026-11-26', // date these policies take effect (YYYY-MM-DD)
+  lastUpdated: '2026-11-29', // date these policies take effect (YYYY-MM-DD)
 }
 
 // Monthly price per physiotherapist, by how many active patients they can have
@@ -28,6 +28,11 @@ export const POLICY = {
   latePaymentDays: 14,    // grace period before an unpaid account is limited
   priceNoticeDays: 30,    // notice before a price change
   adultAge: 18,           // under this age, patients need a supervising parent or guardian
+  // Featured listing on the Physiotherapists page (backend/src/data/directory.js;
+  // the price per day is set by the review team and shown in the app before paying)
+  featureDays: '7, 14, 30', // durations a physio can buy
+  featureSlots: 3,          // default number of featured physios per region at once
+  minRatings: 3,            // the average is shown from this many ratings
 }
 
 export const mailto = (address) => <a href={`mailto:${address}`}>{address}</a>

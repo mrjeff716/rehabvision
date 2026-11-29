@@ -53,6 +53,16 @@ export default {
           <li><b>Giriş yapmış hastalar</b>, rehberde listelenmeyi seçen fizyoterapistlerin adını, bölgesini, kliniğini, dillerini ve doğrulanmış rozetini görür.</li>
         </ul>
 
+        <h2>Fizyoterapistler sayfası, değerlendirmeler ve öne çıkarma</h2>
+        <ul>
+          <li><b>Herkese açık profiller.</b> Listelenmeyi kabul eden doğrulanmış bir fizyoterapist, giriş yapmış hastalara adını, fotoğrafını, unvanını, bölgesini ve semtini (asla sokak adresi değil), kliniğini ve isterse klinik adresi ile harita bağlantısını, deneyim yılını, uzmanlıklarını, dillerini, kısa tanıtımını, ev ziyareti ve çevrim içi takip bilgisini, ortalama puanını ve öne çıkarmayı seçtiği hasta notlarını gösterir. Telefon numarası yalnızca WhatsApp düğmesi olarak ve yalnızca kendisi açarsa görünür. Bunların hepsini istediği zaman değiştirebilir veya gizleyebilir.</li>
+          <li><b>Profil fotoğrafları</b> fizyoterapistin cihazında kırpılıp küçültülür, ardından özel depolama alanımızda saklanır. Her yeni fotoğrafla değişen bir bağlantıyla gösterilir; değiştirildiğinde veya kaldırıldığında silinir. İnceleme ekibimiz kurallarımızı ihlal eden bir fotoğrafı kaldırabilir.</li>
+          <li><b>Değerlendirmeler ve notlar.</b> Bir hasta, bir fizyoterapisti onunla tamamlanan bir seanstan sonra değerlendirebilir. Yıldızlar o fizyoterapistin herkese açık ortalamasına dahil edilir ({P.minRatings} değerlendirmeden itibaren gösterilir). Not, hastanın seçimine göre adı ve soyadının baş harfiyle ya da “Anonim” olarak giriş yapmış hastalara gösterilir ve yalnızca hasta izin verdiyse profilde öne çıkarılır. Bir hastanın e-posta adresini asla göstermez veya göndermeyiz. Hasta daha sonra o fizyoterapisti kaldırsa da değerlendirme kalır; hasta onu istediği zaman düzenleyebilir veya silebilir.</li>
+          <li><b>Değerlendirme e-postaları.</b> Fizyoterapist, her yeni veya değişen değerlendirmede yıldızları, notu ve hastanın görünüm seçimini içeren bir e-postayı kullandığı uygulama dilinde alır. Herkese kendi dilinde yazabilmek için bu dili her hesapla birlikte saklarız.</li>
+          <li><b>Bildirimler.</b> Biri bir notu bildirdiğinde, inceleme ekibimiz notu, nedeni ve bildiren kişiyi yalnızca notu bırakmaya, gizlemeye veya değerlendirmeyi kaldırmaya karar vermek için görür.</li>
+          <li><b>Öne çıkarma ödemeleri.</b> Bir öne çıkarma için, plan ödemelerinde olduğu gibi bölgeyi, gün sayısını, tutarı, Whish veya OMT havale referansını ve tarihleri saklarız.</li>
+        </ul>
+
         <h2>Neden kullanıyoruz (hukuki dayanak)</h2>
         <ul>
           <li>Hesap ve faturalama bilgileri: kaydolduğunuz hizmeti sunmak için.</li>
@@ -124,6 +134,14 @@ export default {
           <li><b>Maddi desteğe</b> ekibimiz karar verir. Sahte belgeler, desteğin kaldırılması ve 12 ay boyunca yeniden başvuru yapılamaması anlamına gelir.</li>
         </ul>
 
+        <h2>Değerlendirmeler, notlar ve öne çıkarma</h2>
+        <ul>
+          <li>Değerlendirmeler dürüst olmalı ve kendi tedavinizle ilgili olmalıdır. Hakaret, tehdit veya ayrımcılık, başkalarının sağlık bilgileri, kişisel iletişim bilgileri veya reklam yazmayın.</li>
+          <li>Fizyoterapistler bir değerlendirme karşılığında hastalara hiçbir şey (indirim, hediye, ücretsiz seans) sunmamalı, kendilerini değerlendirmemeli ve hastaya değerlendirmesini değiştirmesi için baskı yapmamalıdır.</li>
+          <li>İnceleme ekibimiz bir notu gizleyebilir, kötüye kullanım içeren veya sahte bir değerlendirmeyi kaldırabilir ve fizyoterapistin net ve profesyonel bir fotoğrafı olmayan profil fotoğrafını kaldırabilir.</li>
+          <li>“Öne çıkan” ücretli veya ekibimizin verdiği bir yerleşimdir. Öne çıkan fizyoterapistler bölgelerinde rastgele sırayla ilk sırada görünür ve her zaman “Öne çıkan” etiketiyle gösterilir. Bu, {B.name} tarafından bir tavsiye değildir; değerlendirmeleri veya doğrulamayı değiştirmez.</li>
+        </ul>
+
         <h2>Fiyat</h2>
         <p>{B.name} hastalar için ücretsizdir. Fizyoterapistler, bizim onayladığımız Whish Money veya OMT transferiyle aylık bir plan öder. Planlar, indirimler, destekler ve iadeler <Link to="/pricing">Fiyatlandırma, iptal ve iade politikasında</Link> açıklanmıştır.</p>
 
@@ -177,6 +195,14 @@ export default {
           <li>12 ayı peşin, 10 ay fiyatına ödeyin.</li>
           <li>Pilot fizyoterapistler ilk ayı ücretsiz, ardından 12 ay boyunca yarı fiyata kullanır.</li>
           <li>Herkese açık kimliğinizle başka bir fizyoterapisti önerin: o doğrulandığında ikiniz de bir ay ücretsiz kazanırsınız.</li>
+        </ul>
+
+        <h2>Öne çıkarma</h2>
+        <ul>
+          <li>Herkese açık profili tamamlanmış doğrulanmış bir fizyoterapist, kendi çalışma bölgesinde Fizyoterapistler sayfasının en üstünde {P.featureDays} gün boyunca öne çıkarılabilir.</li>
+          <li>Fiyat, gün sayısı × ödeme yapmadan önce uygulamada gösterilen günlük fiyattır; bölgesel indiriminiz düşülür (planlardaki indirimin aynısı; maddi destek uygulanmaz).</li>
+          <li>Whish Money veya OMT havalesiyle ödersiniz. Öne çıkarma, ödemeyi onayladığımızda ya da bir yerin boşaldığı ilk tarihte başlar: her bölgede aynı anda yalnızca birkaç fizyoterapist (şu anda {P.featureSlots}) öne çıkarılır. Uygulama bu tarihi ödemeden önce gösterir.</li>
+          <li><b>İadeler:</b> öne çıkarma başladıktan sonra iade edilmez. Başlamadan önce tam iade isteyebilirsiniz. Ödemenizi bulamazsak öne çıkarma başlamaz ve size haber veririz. Siz <Link to="/terms">Koşulları</Link> ihlal etmeden süren bir öne çıkarmayı iptal edersek kullanılmayan günleri iade ederiz.</li>
         </ul>
 
         <h2>Faturalama</h2>

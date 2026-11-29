@@ -53,6 +53,16 @@ export default {
           <li><b>Les patients connectés</b> voient le nom, la région, le cabinet, les langues et le badge vérifié des kinésithérapeutes qui choisissent d’apparaître dans l’annuaire.</li>
         </ul>
 
+        <h2>Page Kinésithérapeutes, notes et mise en avant</h2>
+        <ul>
+          <li><b>Profils publics.</b> Un kinésithérapeute vérifié qui accepte d’être visible montre aux patients connectés son nom, sa photo, son titre, sa région et son quartier (jamais une adresse précise), son cabinet et, s’il le souhaite, l’adresse du cabinet et un lien vers une carte, ses années d’expérience, ses spécialités, ses langues, une courte présentation, les visites à domicile et le suivi en ligne, sa note moyenne et les avis de patients qu’il choisit de mettre en avant. Son numéro de téléphone n’apparaît que sous forme de bouton WhatsApp, et seulement s’il l’active. Il peut tout modifier ou masquer à tout moment.</li>
+          <li><b>Les photos de profil</b> sont recadrées et réduites sur l’appareil du kinésithérapeute, puis conservées dans notre stockage privé. Elles sont affichées par un lien qui change à chaque nouvelle photo, et supprimées quand elles sont remplacées ou retirées. Notre équipe de vérification peut retirer une photo qui enfreint nos règles.</li>
+          <li><b>Notes et avis.</b> Un patient peut noter un kinésithérapeute après une séance terminée avec lui. Les étoiles comptent dans la note moyenne publique de ce kinésithérapeute (affichée à partir de {P.minRatings} notes). Un avis est montré aux patients connectés avec le prénom et l’initiale du patient, ou comme « Anonyme », selon son choix, et n’est mis en avant sur le profil que si le patient l’a accepté. Nous n’affichons ni n’envoyons jamais l’adresse e-mail d’un patient. Une note reste si le patient retire ensuite ce kinésithérapeute ; le patient peut la modifier ou la supprimer à tout moment.</li>
+          <li><b>E-mails de notes.</b> Le kinésithérapeute reçoit un e-mail pour chaque note nouvelle ou modifiée, avec les étoiles, l’avis et le choix d’affichage du patient, dans la langue de l’application qu’il utilise. Nous enregistrons cette langue avec chaque compte pour écrire à chacun dans sa langue.</li>
+          <li><b>Signalements.</b> Quand quelqu’un signale un avis, notre équipe de vérification voit l’avis, la raison et l’auteur du signalement, uniquement pour décider de le conserver, de le masquer ou de supprimer la note.</li>
+          <li><b>Paiements de mise en avant.</b> Pour une mise en avant, nous conservons la région, le nombre de jours, le montant, la référence du virement Whish ou OMT et les dates, comme pour les paiements d’abonnement.</li>
+        </ul>
+
         <h2>Pourquoi nous les utilisons (base légale)</h2>
         <ul>
           <li>Compte et facturation : pour fournir le service auquel vous vous êtes inscrit.</li>
@@ -124,6 +134,14 @@ export default {
           <li><b>L’aide financière</b> est décidée par notre équipe. De faux documents entraînent le retrait de l’aide et l’impossibilité de la redemander pendant 12 mois.</li>
         </ul>
 
+        <h2>Notes, avis et mises en avant</h2>
+        <ul>
+          <li>Les notes doivent être honnêtes et porter sur vos propres soins. N’écrivez ni insultes, ni menaces, ni propos discriminatoires, ni informations de santé sur d’autres personnes, ni coordonnées personnelles, ni publicité.</li>
+          <li>Les kinésithérapeutes ne doivent rien offrir aux patients (remises, cadeaux, séances gratuites) en échange d’une note, ne doivent pas se noter eux-mêmes et ne doivent pas pousser un patient à modifier sa note.</li>
+          <li>Notre équipe de vérification peut masquer un avis, supprimer une note abusive ou fausse, et retirer une photo de profil qui n’est pas une photo claire et professionnelle du kinésithérapeute.</li>
+          <li>« Mis en avant » est un placement payant, ou offert par notre équipe. Les kinésithérapeutes mis en avant apparaissent en premier dans leur région, dans un ordre aléatoire, toujours avec la mention « Mis en avant ». Ce n’est pas une recommandation de {B.name} et cela ne change ni les notes ni la vérification.</li>
+        </ul>
+
         <h2>Prix</h2>
         <p>{B.name} est gratuit pour les patients. Les kinésithérapeutes paient une formule mensuelle, par transfert Whish Money ou OMT, que nous confirmons. Formules, remises, aide et remboursements sont expliqués dans la <Link to="/pricing">politique de tarifs, résiliation et remboursement</Link>.</p>
 
@@ -177,6 +195,14 @@ export default {
           <li>Payez 12 mois d’avance pour le prix de 10.</li>
           <li>Les kinésithérapeutes du pilote ont le premier mois offert, puis la moitié du prix pendant 12 mois.</li>
           <li>Recommandez un autre kinésithérapeute avec votre identifiant public : vous recevez chacun un mois offert une fois son compte vérifié.</li>
+        </ul>
+
+        <h2>Mise en avant</h2>
+        <ul>
+          <li>Un kinésithérapeute vérifié dont le profil public est complet peut être mis en avant en haut de la page Kinésithérapeutes, dans sa propre région d’exercice, pendant {P.featureDays} jours.</li>
+          <li>Le prix est le nombre de jours × le prix par jour affiché dans l’application avant de payer, moins votre remise régionale (la même que pour les abonnements ; l’aide financière ne s’applique pas).</li>
+          <li>Vous payez par virement Whish Money ou OMT. La mise en avant commence quand nous confirmons le paiement, ou à la première date où une place est libre : seuls quelques kinésithérapeutes (actuellement {P.featureSlots}) sont mis en avant par région en même temps. L’application indique cette date avant le paiement.</li>
+          <li><b>Remboursements :</b> une mise en avant n’est pas remboursée une fois commencée. Avant son début, vous pouvez demander un remboursement complet. Si nous ne trouvons pas votre paiement, la mise en avant ne commence pas et nous vous prévenons. Si nous annulons une mise en avant en cours sans que vous ayez enfreint les <Link to="/terms">Conditions</Link>, nous remboursons les jours non utilisés.</li>
         </ul>
 
         <h2>Facturation</h2>

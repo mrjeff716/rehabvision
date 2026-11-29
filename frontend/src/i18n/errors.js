@@ -72,6 +72,32 @@ const PATTERNS = [
   [/^You can create at most (\d+) exercises$/, 'cxErrMax'],
   [/^Already sent for review$/, 'cxErrAlready'],
   [/^Invalid username or password$/, 'adminInvalid'], // admin page sign-in
+  // Physiotherapists page: profiles, ratings, featuring (backend/src/data/directory.js, routes/directory.js,
+  // routes/physioProfile.js, routes/adminDirectory.js)
+  [/^Invalid profile details$/, 'dirInvalidProfile'],
+  [/^Too long: (title|area|clinicAddress|bio) \(max (\d+) characters\)$/, 'dirTooLong'],
+  [/^The map link must start with https:\/\/$/, 'dirMapHttps'],
+  [/^Years of experience must be/, 'dirYears'],
+  [/^Unknown specialty$/, 'dirSpecialtyUnknown'],
+  [/^Choose up to 5 specialties$/, 'dirSpecialtyMax'],
+  [/^Choose 1 to 5 stars$/, 'dirStars'],
+  [/^Invalid rating$/, 'dirInvalidRating'],
+  [/^Notes can be up to 500 characters$/, 'dirNoteLong'],
+  [/^Upload a photo \(JPG, PNG or WebP\)$/, 'dirPhotoType'],
+  [/^Choose up to 3 notes$/, 'dirNotesMax'],
+  [/^This note cannot be featured$/, 'dirNotFeaturable'],
+  [/^Reasons can be up to 300 characters$/, 'dirReasonLong'],
+  [/^You already reported this note$/, 'dirAlreadyReported'],
+  [/^Complete your public profile first$/, 'dirProfileFirst'],
+  [/^Choose 7, 14 or 30 days$/, 'dirDays'],
+  [/^You already have a featuring request waiting$/, 'dirFtPending'],
+  [/^You can rate a physiotherapist after a session with them$/, 'dirRateAfter'],
+  [/^You already rated this physiotherapist$/, 'dirAlreadyRated'],
+  [/^Price per day must be/, 'adPrice'],
+  [/^Slots per region must be/, 'adSlotsRange'],
+  [/^Days must be a whole number from 1 to 90$/, 'adDaysRange'],
+  [/^This physiotherapist is not visible to patients yet$/, 'adNotPublic'],
+  [/^This placement has already ended$/, 'adEnded'],
   [/^Exercise (\d+): invalid$/, 'exInvalid'],
   [/^Exercise (\d+): unknown exercise$/, 'exUnknown'],
   [/^Exercise (\d+): side must be left or right$/, 'exSide'],
@@ -95,6 +121,7 @@ export function translateError(message, t) {
     if (typeof text !== 'function') return text
     const args = match.slice(1)
     if (key === 'exAngle') args[1] = t.err.fields[args[1]] // field name in the app language
+    if (key === 'dirTooLong') args[0] = t.err.dirFields[args[0]] ?? args[0]
     return text(...args)
   }
   return message

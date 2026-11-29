@@ -6,6 +6,8 @@
 //   /forgot-password -> ask for a password reset email
 //   /reset-password?token=... -> choose a new password (link from that email)
 //   /privacy, /terms, /pricing, /cookies, /accessibility -> policy pages (open to everyone)
+//   /physios            -> patients: the Physiotherapists page (search, filters, featured)
+//   /physios/PT-XXXXXX  -> patients: one physiotherapist's profile page
 // =============================================================================
 
 import { lazy, Suspense, useEffect } from 'react'
@@ -59,6 +61,9 @@ const App = () => {
       <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={user ? <HomePage /> : <LandingPage />} />
+        {/* Patients: the Physiotherapists page and each physio's own profile page */}
+        <Route path="/physios" element={!user ? <Navigate to="/login" replace /> : user.role === 'patient' ? <HomePage section="physios" /> : <Navigate to="/" replace />} />
+        <Route path="/physios/:publicId" element={!user ? <Navigate to="/login" replace /> : user.role === 'patient' ? <HomePage section="physio" /> : <Navigate to="/" replace />} />
         <Route path="/login" element={user ? <Navigate to="/" replace /> : <LoginPage />} />
         <Route path="/register" element={user ? <Navigate to="/" replace /> : <RegisterPage />} />
         <Route path="/forgot-password" element={user ? <Navigate to="/" replace /> : <ForgotPasswordPage />} />

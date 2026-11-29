@@ -5,6 +5,8 @@
 //   GET  /api/auth/me        (logged in)                      -> { user }
 //   POST /api/auth/forgot-password { email }                  -> { message }
 //   POST /api/auth/reset-password  { token, password }        -> { token, user }
+//   PUT  /api/auth/lang      { lang } (logged in)             -> the app language, for emails
+// register and login also take { lang }, the app language in use.
 // =============================================================================
 
 import { createHash, randomBytes, randomInt } from 'node:crypto'
@@ -17,6 +19,10 @@ import { sendPasswordResetEmail } from '../config/mailer.js'
 import { clientUrl } from '../config/deploy.js'
 
 const router = Router()
+
+// App languages (frontend/src/i18n/AppLanguage.jsx). Emails go out in the user's one.
+export const APP_LANGS = ['en', 'fr', 'ar', 'hyw', 'es', 'de', 'it', 'tr']
+const appLang = (lang) => (typeof lang === 'string' && APP_LANGS.includes(lang) ? lang : undefined)
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const BCRYPT_ROUNDS = 10
@@ -45,7 +51,7 @@ export async function publicUser(user) {
 
 router.post('/register', authLimiter, async (req, res, next) => {
   try {
-    const { name, email, password, role, referralId } = req.body ?? {}
+    const { name, email, password, role, referralId, lang } = req.body ?? {}
 
     if (typeof name !== 'string' || !name.trim() || name.trim().length > 100) {
       return res.status(400).json({ error: 'Please enter your name (max 100 characters)' })
@@ -67,7 +73,7 @@ router.post('/register', authLimiter, async (req, res, next) => {
     }
 
     const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS)
-    const base = { name: name.trim(), email: normalizedEmail, passwordHash, role }
+    const base = { name: name.trim(), email: normalizedEmail, passwordHash, role, lang: appLang(lang) }
     if (role === 'patient') base.exercises = []
     // Physio-to-physio referral: both get a free month once the new physio is verified
     if (role === 'physio' && typeof referralId === 'string' && referralId.trim()) {
@@ -111,6 +117,13 @@ router.post('/login', authLimiter, async (req, res, next) => {
     const ok = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH)
     if (!user || !ok) {
       return res.status(401).json({ error: 'Invalid email or password' })
+    }
+
+    // Remember the app language they use, for emails (e.g. rating emails to physios)
+    const lang = appLang(req.body.lang)
+    if (lang && user.lang !== lang) {
+      user.lang = lang
+      await user.save()
     }
 
     res.json({ token: signToken(user), user: await publicUser(user) })
@@ -193,6 +206,21 @@ router.post('/reset-password', authLimiter, async (req, res, next) => {
 router.get('/me', requireAuth, async (req, res, next) => {
   try {
     res.json({ user: await publicUser(req.user) })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// The person switched the app language: emails follow it
+router.put('/lang', requireAuth, async (req, res, next) => {
+  try {
+    const lang = appLang(req.body?.lang)
+    if (!lang) return res.status(400).json({ error: 'Unknown language' })
+    if (req.user.lang !== lang) {
+      req.user.lang = lang
+      await req.user.save()
+    }
+    res.json({ ok: true })
   } catch (e) {
     next(e)
   }

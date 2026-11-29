@@ -12,6 +12,42 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "backend-node",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/server.js"],
+      "cwd": "backend",
+      "port": 5001
+    },
+    {
+      "name": "frontend-node",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/vite/bin/vite.js"],
+      "cwd": "frontend",
+      "port": 5173
+    },
+    {
+      "name": "backend-dirtest",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/server.js"],
+      "cwd": "backend",
+      "port": 5002,
+      "env": {
+        "PORT": "5002",
+        "MONGO_DB_NAME": "physio-coach-dirtest",
+        "SMTP_PASS": "[disabled-for-tests]",
+        "ADMIN_EMAILS": "reviewer@rehabvision.test",
+        "CLIENT_ORIGIN": "http://localhost:5180"
+      }
+    },
+    {
+      "name": "frontend-dirtest",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/vite/bin/vite.js", "--port", "5180", "--strictPort"],
+      "cwd": "frontend",
+      "port": 5180,
+      "env": { "VITE_API_URL": "http://localhost:5002" }
     }
   ]
 }

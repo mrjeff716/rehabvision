@@ -1,17 +1,18 @@
 // =============================================================================
 // PhysioDashboard.jsx — the physio's home: tabs for Patients (PhysioHome), My exercises,
-// Verification, Plan and billing, Financial aid. (The review team has its own
+// Public profile (Physiotherapists page, notes, featuring), Verification, Plan and billing, Financial aid. (The review team has its own
 // page: /admin.) The chosen tab is in the URL (?tab=...), so links and Back work.
 // =============================================================================
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { BadgeCheck, CreditCard, Dumbbell, HandHeart, ShieldAlert, UsersRound } from 'lucide-react'
+import { BadgeCheck, CreditCard, Dumbbell, HandHeart, IdCard, ShieldAlert, UsersRound } from 'lucide-react'
 import PhysioHome from './PhysioHome'
 import VerificationPanel from './physio/VerificationPanel'
 import BillingPanel from './physio/BillingPanel'
 import AidPanel from './physio/AidPanel'
 import CustomExercisesPanel from './physio/CustomExercisesPanel'
+import PublicProfilePanel from './physio/PublicProfilePanel'
 import { useAuth } from '../auth/authContext'
 import { api } from '../api'
 import { useLang } from '../i18n/AppLanguage'
@@ -39,6 +40,7 @@ export default function PhysioDashboard() {
   const tabs = [
     ['patients', t.tabPatients, UsersRound],
     ['custom', t.tabCustom, Dumbbell],
+    ['profile', t.tabProfile, IdCard], // what patients see on the Physiotherapists page
     ['verification', t.tabVerification, BadgeCheck],
     ['billing', t.tabBilling, CreditCard],
     ['aid', t.tabAid, HandHeart],
@@ -103,6 +105,7 @@ export default function PhysioDashboard() {
           </>
         )}
         {tab === 'custom' && <CustomExercisesPanel />}
+        {tab === 'profile' && <PublicProfilePanel reload={reload} />}
         {['verification', 'billing', 'aid'].includes(tab) && (account
           ? tab === 'verification' ? <VerificationPanel account={account} reload={reload} />
             : tab === 'billing' ? <BillingPanel account={account} reload={reload} />

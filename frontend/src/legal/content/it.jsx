@@ -53,6 +53,16 @@ export default {
           <li><b>I pazienti connessi</b> vedono nome, regione, studio, lingue e badge di verifica dei fisioterapisti che scelgono di comparire nell’elenco.</li>
         </ul>
 
+        <h2>Pagina Fisioterapisti, valutazioni e messa in evidenza</h2>
+        <ul>
+          <li><b>Profili pubblici.</b> Un fisioterapista verificato che accetta di comparire mostra ai pazienti che hanno effettuato l’accesso il suo nome, la foto, il titolo, la regione e la zona (mai un indirizzo preciso), lo studio e, se vuole, l’indirizzo dello studio e un link alla mappa, gli anni di esperienza, le specialità, le lingue, una breve presentazione, le visite a domicilio e il follow-up online, la valutazione media e i commenti dei pazienti che sceglie di mettere in evidenza. Il suo numero di telefono compare solo come pulsante WhatsApp, e solo se lo attiva. Può cambiare o nascondere tutto questo in qualsiasi momento.</li>
+          <li><b>Le foto profilo</b> vengono ritagliate e ridotte sul dispositivo del fisioterapista, poi conservate nel nostro archivio privato. Sono mostrate tramite un link che cambia a ogni nuova foto e vengono eliminate quando sostituite o rimosse. Il nostro team di verifica può rimuovere una foto che viola le nostre regole.</li>
+          <li><b>Valutazioni e commenti.</b> Un paziente può valutare un fisioterapista dopo una sessione completata con lui. Le stelle contano nella valutazione media pubblica di quel fisioterapista (mostrata da {P.minRatings} valutazioni). Un commento è mostrato ai pazienti che hanno effettuato l’accesso con il nome e l’iniziale del cognome del paziente, o come «Anonimo», come sceglie il paziente, ed è messo in evidenza sul profilo solo se il paziente ha dato il consenso. Non mostriamo né inviamo mai l’indirizzo email di un paziente. La valutazione resta se il paziente in seguito rimuove quel fisioterapista; il paziente può modificarla o eliminarla in qualsiasi momento.</li>
+          <li><b>Email sulle valutazioni.</b> Il fisioterapista riceve un’email per ogni valutazione nuova o modificata con le stelle, il commento e la scelta di visualizzazione del paziente, nella lingua dell’app che usa. Salviamo questa lingua con ogni account per scrivere a ciascuno nella sua lingua.</li>
+          <li><b>Segnalazioni.</b> Quando qualcuno segnala un commento, il nostro team di verifica vede il commento, il motivo e chi l’ha segnalato, solo per decidere se mantenerlo, nasconderlo o rimuovere la valutazione.</li>
+          <li><b>Pagamenti per la messa in evidenza.</b> Per una messa in evidenza conserviamo la regione, il numero di giorni, l’importo, il riferimento del trasferimento Whish o OMT e le date, come per i pagamenti dei piani.</li>
+        </ul>
+
         <h2>Perché li usiamo (base giuridica)</h2>
         <ul>
           <li>Dati dell’account e di fatturazione: per fornire il servizio a cui ti sei iscritto.</li>
@@ -124,6 +134,14 @@ export default {
           <li><b>L’aiuto economico</b> è deciso dal nostro team. Documenti falsi comportano la revoca dell’aiuto e l’impossibilità di fare domanda per 12 mesi.</li>
         </ul>
 
+        <h2>Valutazioni, commenti e messa in evidenza</h2>
+        <ul>
+          <li>Le valutazioni devono essere sincere e riguardare le tue cure. Non scrivere insulti, minacce o discriminazioni, dati sanitari di altre persone, recapiti personali o pubblicità.</li>
+          <li>I fisioterapisti non devono offrire nulla ai pazienti (sconti, regali, sessioni gratuite) in cambio di una valutazione, non devono valutarsi da soli e non devono fare pressione su un paziente perché cambi la valutazione.</li>
+          <li>Il nostro team di verifica può nascondere un commento, rimuovere una valutazione offensiva o falsa e rimuovere una foto profilo che non sia una foto chiara e professionale del fisioterapista.</li>
+          <li>«In evidenza» è una posizione a pagamento, o concessa dal nostro team. I fisioterapisti in evidenza compaiono per primi nella loro regione, in ordine casuale, sempre con l’etichetta «In evidenza». Non è una raccomandazione di {B.name} e non cambia valutazioni né verifica.</li>
+        </ul>
+
         <h2>Prezzo</h2>
         <p>{B.name} è gratuito per i pazienti. I fisioterapisti pagano un piano mensile, tramite trasferimento Whish Money o OMT, che confermiamo noi. Piani, sconti, aiuti e rimborsi sono spiegati nella <Link to="/pricing">Politica su prezzi, disdetta e rimborsi</Link>.</p>
 
@@ -177,6 +195,14 @@ export default {
           <li>Paga 12 mesi in anticipo al prezzo di 10.</li>
           <li>I fisioterapisti del pilota hanno il primo mese gratis, poi metà prezzo per 12 mesi.</li>
           <li>Invita un altro fisioterapista con il tuo ID pubblico: ricevete entrambi un mese gratis quando sarà verificato.</li>
+        </ul>
+
+        <h2>Messa in evidenza</h2>
+        <ul>
+          <li>Un fisioterapista verificato con il profilo pubblico completo può essere messo in evidenza in cima alla pagina Fisioterapisti, nella propria regione di lavoro, per {P.featureDays} giorni.</li>
+          <li>Il prezzo è il numero di giorni × il prezzo al giorno mostrato nell’app prima di pagare, meno il tuo sconto regionale (lo stesso dei piani; l’aiuto economico non si applica).</li>
+          <li>Paghi con trasferimento Whish Money o OMT. La messa in evidenza inizia quando confermiamo il pagamento, o alla prima data in cui si libera un posto: solo pochi fisioterapisti (attualmente {P.featureSlots}) sono in evidenza per regione allo stesso tempo. L’app mostra questa data prima del pagamento.</li>
+          <li><b>Rimborsi:</b> una messa in evidenza non è rimborsata una volta iniziata. Prima dell’inizio puoi chiedere il rimborso completo. Se non troviamo il tuo pagamento, la messa in evidenza non inizia e ti avvisiamo. Se annulliamo una messa in evidenza in corso senza che tu abbia violato i <Link to="/terms">Termini</Link>, rimborsiamo i giorni non usati.</li>
         </ul>
 
         <h2>Fatturazione</h2>

@@ -53,6 +53,16 @@ export default {
           <li><b>Angemeldete Patienten</b> sehen Namen, Region, Praxis, Sprachen und Verifiziert-Abzeichen der Physiotherapeuten, die im Verzeichnis gelistet sein möchten.</li>
         </ul>
 
+        <h2>Seite „Physiotherapeuten“, Bewertungen und Hervorhebungen</h2>
+        <ul>
+          <li><b>Öffentliche Profile.</b> Ein verifizierter Physiotherapeut, der gelistet sein möchte, zeigt angemeldeten Patienten seinen Namen, sein Foto, seinen Titel, seine Region und seinen Stadtteil (niemals eine Straßenadresse), seine Praxis und auf Wunsch die Praxisadresse und einen Kartenlink, seine Berufsjahre, Fachgebiete, Sprachen, eine Kurzvorstellung, Hausbesuche und Online-Nachbetreuung, seine Durchschnittsbewertung und die Kommentare von Patienten, die er hervorheben möchte. Seine Telefonnummer erscheint nur als WhatsApp-Button und nur, wenn er ihn einschaltet. Er kann all das jederzeit ändern oder ausblenden.</li>
+          <li><b>Profilfotos</b> werden auf dem Gerät des Physiotherapeuten zugeschnitten und verkleinert und dann in unserem privaten Speicher aufbewahrt. Sie werden über einen Link angezeigt, der sich mit jedem neuen Foto ändert, und gelöscht, wenn sie ersetzt oder entfernt werden. Unser Prüfteam kann ein Foto entfernen, das gegen unsere Regeln verstößt.</li>
+          <li><b>Bewertungen und Kommentare.</b> Ein Patient kann einen Physiotherapeuten nach einer abgeschlossenen Einheit bei ihm bewerten. Die Sterne zählen in dessen öffentlicher Durchschnittsbewertung (angezeigt ab {P.minRatings} Bewertungen). Ein Kommentar wird angemeldeten Patienten mit Vornamen und Initiale des Patienten oder als „Anonym“ gezeigt, wie der Patient wählt, und nur mit seiner Zustimmung auf dem Profil hervorgehoben. Wir zeigen oder senden niemals die E-Mail-Adresse eines Patienten. Eine Bewertung bleibt bestehen, wenn der Patient den Physiotherapeuten später entfernt; der Patient kann sie jederzeit bearbeiten oder löschen.</li>
+          <li><b>Bewertungs-E-Mails.</b> Der Physiotherapeut erhält bei jeder neuen oder geänderten Bewertung eine E-Mail mit den Sternen, dem Kommentar und der Anzeigewahl des Patienten, in der App-Sprache, die er nutzt. Wir speichern diese Sprache mit jedem Konto, um alle in ihrer Sprache anzuschreiben.</li>
+          <li><b>Meldungen.</b> Wenn jemand einen Kommentar meldet, sieht unser Prüfteam den Kommentar, den Grund und wer ihn gemeldet hat, nur um zu entscheiden, ob er bleibt, ausgeblendet oder die Bewertung entfernt wird.</li>
+          <li><b>Zahlungen für Hervorhebungen.</b> Für eine Hervorhebung speichern wir die Region, die Anzahl der Tage, den Betrag, die Referenz der Whish- oder OMT-Überweisung und die Daten, wie bei Abo-Zahlungen.</li>
+        </ul>
+
         <h2>Warum wir sie nutzen (Rechtsgrundlage)</h2>
         <ul>
           <li>Konto- und Abrechnungsdaten: um den Dienst zu erbringen, für den du dich angemeldet hast.</li>
@@ -124,6 +134,14 @@ export default {
           <li><b>Finanzielle Hilfe</b> wird von unserem Team entschieden. Gefälschte Dokumente führen zum Entzug der Hilfe, und du kannst 12 Monate lang keinen neuen Antrag stellen.</li>
         </ul>
 
+        <h2>Bewertungen, Kommentare und Hervorhebungen</h2>
+        <ul>
+          <li>Bewertungen müssen ehrlich sein und Ihre eigene Behandlung betreffen. Schreiben Sie keine Beleidigungen, Drohungen oder Diskriminierung, keine Gesundheitsdaten anderer, keine persönlichen Kontaktdaten und keine Werbung.</li>
+          <li>Physiotherapeuten dürfen Patienten für eine Bewertung nichts anbieten (Rabatte, Geschenke, kostenlose Einheiten), sich nicht selbst bewerten und Patienten nicht drängen, eine Bewertung zu ändern.</li>
+          <li>Unser Prüfteam kann einen Kommentar ausblenden, eine missbräuchliche oder gefälschte Bewertung entfernen und ein Profilfoto entfernen, das kein klares, professionelles Foto des Physiotherapeuten ist.</li>
+          <li>„Hervorgehoben“ ist eine bezahlte Platzierung oder eine von unserem Team gewährte. Hervorgehobene Physiotherapeuten erscheinen in ihrer Region zuerst, in zufälliger Reihenfolge und immer mit dem Hinweis „Hervorgehoben“. Das ist keine Empfehlung von {B.name} und ändert weder Bewertungen noch Verifizierung.</li>
+        </ul>
+
         <h2>Preis</h2>
         <p>{B.name} ist für Patienten kostenlos. Physiotherapeuten zahlen einen Monatstarif per Überweisung über Whish Money oder OMT, die wir bestätigen. Tarife, Rabatte, Hilfen und Erstattungen sind in der <Link to="/pricing">Richtlinie zu Preisen, Kündigung und Erstattungen</Link> erklärt.</p>
 
@@ -177,6 +195,14 @@ export default {
           <li>Zahl 12 Monate im Voraus zum Preis von 10.</li>
           <li>Pilot-Physiotherapeuten erhalten den ersten Monat kostenlos, danach 12 Monate zum halben Preis.</li>
           <li>Empfiehl eine andere Physiotherapie mit deiner öffentlichen ID: Ihr bekommt beide einen Gratismonat, sobald sie verifiziert ist.</li>
+        </ul>
+
+        <h2>Hervorhebung</h2>
+        <ul>
+          <li>Ein verifizierter Physiotherapeut mit vollständigem öffentlichem Profil kann oben auf der Seite „Physiotherapeuten“ in seiner eigenen Praxisregion für {P.featureDays} Tage hervorgehoben werden.</li>
+          <li>Der Preis ist die Anzahl der Tage × der Tagespreis, der vor dem Bezahlen in der App angezeigt wird, abzüglich Ihres Regionalrabatts (derselbe Rabatt wie bei den Abos; finanzielle Unterstützung gilt nicht).</li>
+          <li>Sie zahlen per Whish-Money- oder OMT-Überweisung. Die Hervorhebung beginnt, wenn wir die Zahlung bestätigen, oder am ersten Tag, an dem ein Platz frei ist: Pro Region werden nur wenige Physiotherapeuten (derzeit {P.featureSlots}) gleichzeitig hervorgehoben. Die App zeigt dieses Datum vor dem Bezahlen.</li>
+          <li><b>Erstattungen:</b> Eine Hervorhebung wird nicht erstattet, sobald sie begonnen hat. Vor dem Beginn können Sie eine volle Erstattung verlangen. Finden wir Ihre Zahlung nicht, beginnt die Hervorhebung nicht und wir informieren Sie. Stornieren wir eine laufende Hervorhebung, ohne dass Sie gegen die <Link to="/terms">Nutzungsbedingungen</Link> verstoßen haben, erstatten wir die ungenutzten Tage.</li>
         </ul>
 
         <h2>Abrechnung</h2>

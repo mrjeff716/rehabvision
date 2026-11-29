@@ -10,6 +10,7 @@
 //   POST /api/admin/physio/:id/pilot         { on } -> pilot: month 1 free, then half price for 12 months
 //   GET  /api/admin/custom-requests          -> physio-made exercises suggested for the catalog
 //   POST /api/admin/custom-requests/:id      { decision: 'approve'|'reject', note }
+//   ...and the Physiotherapists page tools (featuring, reported notes, photos): routes/adminDirectory.js
 // =============================================================================
 
 import { Router } from 'express'
@@ -22,6 +23,9 @@ import { regionalDiscount, MAX_TOTAL } from '../data/pricing.js'
 import { addMonths, currentQuote, isVerified } from '../data/physioStatus.js'
 import CustomExercise from '../models/CustomExercise.js'
 import { catalogBrief, toCatalogEntry } from '../data/customExercises.js'
+import Featuring from '../models/Featuring.js'
+import Rating from '../models/Rating.js'
+import directoryAdminRoutes from './adminDirectory.js'
 
 const router = Router()
 // The admin page signs in here (shared admin account or a reviewer's own email).
@@ -40,14 +44,16 @@ router.use(requireAdmin)
 
 router.get('/summary', async (req, res, next) => {
   try {
-    const [verifications, aid, payments, freeMonths, catalog] = await Promise.all([
+    const [verifications, aid, payments, freeMonths, catalog, featuring, reports] = await Promise.all([
       User.countDocuments({ role: 'physio', 'verification.status': 'pending' }),
       User.countDocuments({ role: 'physio', 'aid.status': 'pending' }),
       User.countDocuments({ role: 'physio', 'billing.pending.reference': { $exists: true } }),
       User.countDocuments({ role: 'physio', 'billing.freeMonths': { $gt: 0 } }),
       CustomExercise.countDocuments({ 'catalogRequest.status': 'pending' }),
+      Featuring.countDocuments({ status: 'pending' }),   // featuring payments to confirm
+      Rating.countDocuments({ reportState: 'open' }),    // reported patient notes
     ])
-    res.json({ name: req.admin.name, waiting: { verifications, aid, payments, freeMonths, catalog } })
+    res.json({ name: req.admin.name, waiting: { verifications, aid, payments, freeMonths, catalog, featuring, reports } })
   } catch (e) {
     next(e)
   }
@@ -272,5 +278,8 @@ router.post('/custom-requests/:id', async (req, res, next) => {
     next(e)
   }
 })
+
+// Physiotherapists page: featuring, ratings moderation, profile photos (routes/adminDirectory.js)
+router.use(directoryAdminRoutes)
 
 export default router
