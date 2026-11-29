@@ -18,8 +18,9 @@ import { useLang, APP_LANGS } from '../../i18n/AppLanguage'
 import useConfirm from '../../components/useConfirm'
 import Mannequin from '../../components/Mannequin'
 import ExerciseCoach from '../../pose/ExerciseCoach'
+import { VideoPicker } from '../../components/ExerciseVideo'
 import { MOVEMENTS, registerCustomExercises } from '../../pose/angles'
-import { detectMovement } from '../../pose/mannequin'
+import { detectMovement, upgradeRecording } from '../../pose/mannequin'
 
 const POSITIONS = ['standing', 'sitting', 'lying_back', 'lying_front', 'lying_side']
 const DRAFT_ID = 'custom:draft' // try-out of an unsaved exercise
@@ -28,7 +29,7 @@ const emptyDraft = (lang, mode) => ({
   mode, name: '', movement: 'knee_flexion', side: 'right', position: 'standing',
   startAngle: '0', endAngle: '90', setup: '', stepsText: '', camera: '', equipment: '',
   holdSeconds: '0', defaultReps: '10', lang,
-  recording: { view: 'side', side: 'r', start: null, end: null },
+  recording: { view: 'side', side: 'r', frames: [] },
 })
 
 const fromEntry = (e) => ({
@@ -36,9 +37,7 @@ const fromEntry = (e) => ({
   startAngle: String(e.illustrative_motion_deg.start), endAngle: String(e.illustrative_motion_deg.end),
   setup: e.setup, stepsText: e.ideal_form.join('\n'), camera: e.measurement.preferred_camera_view ?? '',
   equipment: e.equipment ?? '', holdSeconds: String(e.hold_seconds ?? 0), defaultReps: String(e.default_reps ?? 10), lang: e.lang,
-  recording: e.pose
-    ? { view: e.pose.view, side: e.side === 'left' ? 'l' : 'r', start: e.pose.start, end: e.pose.end }
-    : { view: 'side', side: 'r', start: null, end: null },
+  recording: upgradeRecording(e.pose ? { side: e.side === 'left' ? 'l' : 'r', ...e.pose } : null),
 })
 
 function StatusPill({ status }) {
@@ -79,8 +78,8 @@ function Editor({ initial, onCancel, onSaved, onTry }) {
     setup: d.setup, steps: d.stepsText.split('\n').map((s) => s.trim()).filter(Boolean),
     camera: d.camera, equipment: d.equipment, holdSeconds: Math.round(Number(d.holdSeconds) || 0),
     defaultReps: Math.round(Number(d.defaultReps) || 10), lang: d.lang,
-    pose: mannequin && d.recording.start && d.recording.end
-      ? { view: d.recording.view, start: d.recording.start, end: d.recording.end } : null,
+    pose: mannequin && d.recording.frames.length >= 2
+      ? { view: d.recording.view, side: d.recording.side, frames: d.recording.frames } : null,
   })
 
   const save = async (e) => {
@@ -115,7 +114,7 @@ function Editor({ initial, onCancel, onSaved, onTry }) {
           <p className={detected ? 'alert-success text-sm' : 'well text-sm text-muted'} aria-live="polite">
             {detected
               ? t.cxDetected(movementLabel(detected.movement), detected.side === 'right' ? t.right : t.left, detected.startAngle, detected.endAngle)
-              : d.recording.start && d.recording.end ? t.cxNoMovement : t.cxRecordFirst}
+              : d.recording.frames.length >= 2 ? t.cxNoMovement : t.cxRecordFirst}
           </p>
         </section>
       )}
@@ -305,6 +304,7 @@ export default function CustomExercisesPanel() {
                   )}
                   <button className="btn-danger ms-auto" onClick={() => remove(e)}><Trash2 aria-hidden /> {t.cxDelete}</button>
                 </div>
+                <VideoPicker exerciseId={e.id} />
               </li>
             ))}
           </ul>

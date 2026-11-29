@@ -8,11 +8,12 @@
 // =============================================================================
 
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router'
-import { BadgeCheck, ClipboardList, CreditCard, Dumbbell, Gift, HandHeart, LoaderCircle, LogOut, ShieldCheck } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router'
+import { BadgeCheck, ClipboardList, CreditCard, Dumbbell, Gift, HandHeart, LoaderCircle, LogOut, ShieldCheck, UsersRound } from 'lucide-react'
 import AuthLayout from '../components/AuthLayout'
 import PasswordField from '../components/PasswordField'
 import ReviewPanel from './physio/ReviewPanel'
+import Tabs from '../components/Tabs'
 import { api, getAdminToken, setAdminMode, setAdminToken } from '../api'
 import { LanguagePicker, useLang } from '../i18n/AppLanguage'
 
@@ -65,18 +66,23 @@ function AdminLogin({ onSignedIn }) {
   )
 }
 
-const TILES = [
-  ['verifications', BadgeCheck, 'sumVerifications'],
-  ['aid', HandHeart, 'sumAid'],
-  ['payments', CreditCard, 'sumPayments'],
-  ['freeMonths', Gift, 'sumFreeMonths'],
-  ['catalog', Dumbbell, 'sumCatalog'],
+// One tab per area: [tab key, summary count key, icon, label key]
+const TABS = [
+  ['verification', 'verifications', BadgeCheck, 'sumVerifications'],
+  ['aid', 'aid', HandHeart, 'sumAid'],
+  ['payments', 'payments', CreditCard, 'sumPayments'],
+  ['free', 'freeMonths', Gift, 'reviewCredits'],
+  ['catalog', 'catalog', Dumbbell, 'sumCatalog'],
+  ['physios', null, UsersRound, 'allPhysios'],
 ]
 
 export default function AdminPage() {
   const { t, tr } = useLang()
   const [signedIn, setSignedIn] = useState(() => !!getAdminToken())
   const [summary, setSummary] = useState(null)
+  const [params, setParams] = useSearchParams()
+  const tab = TABS.some(([k]) => k === params.get('tab')) ? params.get('tab') : 'verification'
+  const go = (key) => setParams(key === 'verification' ? {} : { tab: key })
   const [error, setError] = useState('')
 
   // While this page is open, requests use the admin token (not a physio/patient login)
@@ -129,26 +135,15 @@ export default function AdminPage() {
             <ClipboardList aria-hidden className="h-8 w-8 text-accent" /> {t.adminWaitingTitle}
           </h1>
           {error && <p role="alert" className="alert-error">{tr(error)}</p>}
-          {!summary ? (
-            <div className="skeleton h-24" aria-busy="true" aria-label={t.loading} />
-          ) : (
-            <>
-              <ul className="stagger grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                {TILES.map(([key, Icon, label]) => (
-                  <li key={key} className={`card flex flex-col gap-1 p-4 ${summary.waiting[key] ? 'ring-2 ring-accent/40' : ''}`}>
-                    <Icon aria-hidden className={`h-5 w-5 ${summary.waiting[key] ? 'text-accent' : 'text-muted'}`} />
-                    <span className="text-3xl font-semibold tabular-nums">{summary.waiting[key]}</span>
-                    <span className="text-sm text-muted">{t[label]}</span>
-                  </li>
-                ))}
-              </ul>
-              {total === 0 && <p className="text-sm text-muted">{t.adminAllClear}</p>}
-            </>
-          )}
+          {/* Each area in its own tab; the badge is how many are waiting there */}
+          <Tabs label={t.adminTitle} idPrefix="admin-tab" value={tab} onChange={go}
+            tabs={TABS.map(([key, count, Icon, label]) => [key, t[label], Icon, count ? summary?.waiting[count] : 0])} />
+          {summary && total === 0 && <p className="text-sm text-muted">{t.adminAllClear}</p>}
         </section>
 
-        {/* Every review tool, unchanged: verification, aid, payments, free months, pilot, catalog suggestions */}
-        <ReviewPanel onChanged={load} />
+        <div id="admin-tab-panel" role="tabpanel" aria-labelledby={`admin-tab-${tab}`} key={tab} className="animate-fade-up">
+          <ReviewPanel tab={tab} onChanged={load} />
+        </div>
       </main>
     </>
   )

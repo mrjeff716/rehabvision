@@ -1,7 +1,7 @@
 // Run: node --test src/data/pricing.test.js
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { regionalDiscount, quote, suggestedAid } from './pricing.js'
+import { regionalDiscount, quote, suggestedAid, MAX_TOTAL } from './pricing.js'
 
 test('regional discounts match the business plan table (slide 6)', () => {
   const expected = {
@@ -38,4 +38,17 @@ test('the website uses the same pricing file', async () => {
   const here = await readFile(new URL('./pricing.js', import.meta.url), 'utf8')
   const site = await readFile(new URL('../../../frontend/src/billing/pricing.js', import.meta.url), 'utf8')
   assert.equal(site, here, 'copy backend/src/data/pricing.js to frontend/src/billing/pricing.js')
+})
+
+test('aid never pushes the discount past the cap (so never past 100%)', () => {
+  // every track at its highest: 30 + 40 + 30 + 20 = 120% before the cap
+  const all = { A: true, B: 'under250', C: 'damaged', D: true }
+  assert.equal(suggestedAid(all), MAX_TOTAL)
+  assert.equal(suggestedAid(all, 50), MAX_TOTAL - 50) // Akkar: 50% regional leaves 25% for aid
+  assert.equal(suggestedAid(all, 80), 0)
+  const q = quote({ plan: 'growth', region: 'akkar', aidPct: 75 })
+  assert.ok(q.discountPct <= MAX_TOTAL && q.regionalPct + q.aidAppliedPct === q.discountPct)
+  assert.ok(q.monthly >= 0)
+  const sponsored = quote({ plan: 'growth', region: 'akkar', aidPct: 75, sponsorPct: 100 })
+  assert.equal(sponsored.monthly, 0) // a full sponsor is exactly 100%, never more
 })

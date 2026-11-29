@@ -16,6 +16,7 @@ import useConfirm from '../components/useConfirm'
 import { useAuth } from '../auth/authContext'
 import { api, addSessionReport, saveSession, flushPendingSessions } from '../api'
 import ExerciseCoach from '../pose/ExerciseCoach'
+import { VideoPlayer } from '../components/ExerciseVideo'
 import { loadCatalog } from '../pose/catalog'
 import PainReport from '../components/PainReport'
 import PhysioDirectory from '../components/PhysioDirectory'
@@ -28,6 +29,7 @@ const PatientHome = () => {
   const [coachChoice, setCoachLang] = useState(loadLang)
   const coachLang = coachChoice ?? appLang // until the patient picks one, the coach speaks the app language
   const [catalog, setCatalog] = useState(null) // exercise instructions
+  const [videos, setVideos] = useState({}) // my physio's model videos, by exercise
   const [active, setActive] = useState(null)   // the exercise being done now
   const [finished, setFinished] = useState(null) // a finished session waiting for its pain report
   const [lookupId, setLookupId] = useState('')
@@ -47,6 +49,7 @@ const PatientHome = () => {
   // load exercise instructions, and send any sessions saved while offline.
   useEffect(() => {
     refresh().catch((e) => { if (e.status === 401) logout() })
+    api('/videos/for-me').then((d) => setVideos(Object.fromEntries(d.videos.map((v) => [v.exerciseId, v])))).catch(() => {})
     loadCatalog().then(setCatalog).catch(() => {}) // built-in + my physio's own exercises in my plan
     flushPendingSessions(user._id).then((n) => {
       if (n) toast.success(tRef.current.sentEarlier(n))
@@ -232,6 +235,12 @@ const PatientHome = () => {
                       <TriangleAlert aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>{t.stopIf} <bdi>{a.stopCriteria}</bdi></span>
                     </p>
+                    {videos[a.exerciseId] && (
+                      <details className="mt-1 rounded-2xl bg-paper px-4 py-3 text-sm text-ink [&[open]>summary]:mb-2">
+                        <summary>{t.vidWatch}</summary>
+                        <VideoPlayer video={videos[a.exerciseId]} />
+                      </details>
+                    )}
                     {how && (
                       <details className="mt-1 rounded-2xl bg-paper px-4 py-3 text-sm text-ink [&[open]>summary]:mb-2 [&>p]:leading-relaxed">
                         <summary>{t.howToDoIt} {!translated && !custom && t.instructionsInEnglish && <span className="font-normal text-muted">{t.instructionsInEnglish}</span>}</summary>

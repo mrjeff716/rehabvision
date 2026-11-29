@@ -12,7 +12,7 @@ import { Router } from 'express'
 import User from '../models/User.js'
 import Document from '../models/Document.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
-import { AID_TRACKS, PLANS, REGIONS, suggestedAid } from '../data/pricing.js'
+import { AID_TRACKS, PLANS, REGIONS, regionalDiscount, suggestedAid } from '../data/pricing.js'
 import { currentQuote, isVerified, maxPatients } from '../data/physioStatus.js'
 
 const router = Router()
@@ -140,7 +140,7 @@ router.post('/aid', async (req, res, next) => {
       ...me.toJSON().aid,
       status: 'pending',
       tracks: clean,
-      suggestedPct: suggestedAid(clean),
+      suggestedPct: suggestedAid(clean, regionalDiscount(me.region)),
       approvals: [],
       submittedAt: new Date(),
       note: undefined,

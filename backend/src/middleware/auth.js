@@ -73,18 +73,37 @@ export const isAdmin = (user) => !!user && adminEmails().includes(user.email)
 const ADMIN_TOKEN_LIFETIME = '8h'
 export const SHARED_ADMIN_ID = 'admin'
 // The token carries this, so changing the admin password ends existing admin sessions
-const adminKeyVersion = () => createHash('sha256').update(process.env.ADMIN_PASSWORD_HASH || '').digest('hex').slice(0, 16)
+const adminKeyVersion = () => createHash('sha256').update(cleanSetting(process.env.ADMIN_PASSWORD_HASH)).digest('hex').slice(0, 16)
 // Failed logins run bcrypt too, so a wrong username takes as long as a wrong password
 let dummyHash
 const dummy = () => (dummyHash ??= bcrypt.hashSync('not-a-real-password', 10))
+
+// Settings pasted into a hosting dashboard often pick up spaces or quotes:
+// "  'abc'  " -> abc
+const cleanSetting = (v) => (v ?? '').trim().replace(/^(['"])(.*)\1$/, '$2').trim()
+const BCRYPT_HASH = /^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/
+
+// Problems with the admin settings, in plain words, for the server log at startup
+export function adminSettingsProblems(env = process.env) {
+  const user = cleanSetting(env.ADMIN_USERNAME)
+  const hash = cleanSetting(env.ADMIN_PASSWORD_HASH)
+  if (!user && !hash) return ['ADMIN_USERNAME and ADMIN_PASSWORD_HASH are not set: the shared admin account is off (reviewers in ADMIN_EMAILS can still sign in).']
+  const problems = []
+  if (!user) problems.push('ADMIN_USERNAME is empty.')
+  if (!hash) problems.push('ADMIN_PASSWORD_HASH is empty.')
+  else if (!BCRYPT_HASH.test(hash)) problems.push('ADMIN_PASSWORD_HASH is not a bcrypt hash (it should start with $2a$ or $2b$ and be 60 characters). Paste the hash, not the password.')
+  return problems
+}
 
 // Returns { id, name } for valid admin-page credentials, otherwise null
 export async function checkAdminLogin(username, password) {
   if (typeof username !== 'string' || typeof password !== 'string' || username.length > 254 || password.length > 200) return null
   const u = username.trim()
-  const { ADMIN_USERNAME, ADMIN_PASSWORD_HASH } = process.env
+  const pw = password.trim() // copy-paste often adds a trailing space or newline
+  const ADMIN_USERNAME = cleanSetting(process.env.ADMIN_USERNAME)
+  const ADMIN_PASSWORD_HASH = cleanSetting(process.env.ADMIN_PASSWORD_HASH)
   if (ADMIN_USERNAME && ADMIN_PASSWORD_HASH && u === ADMIN_USERNAME) {
-    return (await bcrypt.compare(password, ADMIN_PASSWORD_HASH)) ? { id: SHARED_ADMIN_ID, name: 'Admin' } : null
+    return (await bcrypt.compare(pw, ADMIN_PASSWORD_HASH)) ? { id: SHARED_ADMIN_ID, name: 'Admin' } : null
   }
   if (adminEmails().includes(u.toLowerCase())) {
     const user = await User.findOne({ email: u.toLowerCase() })
@@ -120,7 +139,7 @@ export async function requireAdmin(req, res, next) {
   try {
     if (payload.sub === SHARED_ADMIN_ID) {
       // admin password changed or removed since this token was issued
-      if (!process.env.ADMIN_PASSWORD_HASH || payload.v !== adminKeyVersion()) {
+      if (!cleanSetting(process.env.ADMIN_PASSWORD_HASH) || payload.v !== adminKeyVersion()) {
         return res.status(401).json({ error: 'Your session has expired, please log in again' })
       }
     } else {

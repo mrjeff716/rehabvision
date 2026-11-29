@@ -167,9 +167,9 @@ export default {
 
         <h2>Maddi destek</h2>
         <ul>
-          <li>Beş yol bölgesel indirime eklenir: kariyer başlangıcı (+%30, bir kez), gelir sıkıntısı (+%10 ile +%40), savaş veya yerinden edilme (+%20 ile +%30), toplum sağlığı taahhüdü (+%20) ve sponsorlu yerler (%100’e kadar; bir STK, Halk Sağlığı Bakanlığı, OPTL veya bir üniversite tarafından ödenir).</li>
-          <li>Toplam indirim %75 ile sınırlıdır ve bir sponsor yerinizi ödemediği sürece fiyat ayda 6 $’ın altına düşmez.</li>
-          <li>5 iş günü içinde karar veririz. %50’nin üzerindeki toplamlar ikinci bir inceleyici gerektirir. Destek 6 ay sürer ve yeni belgelerle yenilenir.</li>
+          <li>Bölgesel indirime beş destek yolu eklenebilir: kariyer başlangıcı (son 24 ay içinde mezun, bir kez), gelir sıkıntısı (net mesleki gelirinize göre), savaş veya yerinden edilme (kliniğiniz, eviniz veya işiniz etkilendi), toplum sağlığı taahhüdü (sevk edilen düşük gelirli hastalara ücretsiz veya indirimli seanslar) ve sponsorlu yerler (bir STK, Halk Sağlığı Bakanlığı, OPTL veya bir üniversite tarafından ödenir).</li>
+          <li>İndirimlerin bir üst sınırı vardır ve bir sponsor yerinizi ödemediği sürece fiyat ayda 6 $’ın altına düşmez.</li>
+          <li>Belgelerinize göre 5 iş günü içinde karar veririz. Büyük indirimleri iki inceleyici kontrol eder. Destek 6 ay sürer ve yeni belgelerle yenilenir.</li>
         </ul>
 
         <h2>Yıllık ödeme, pilot ve öneriler</h2>

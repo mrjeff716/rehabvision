@@ -17,7 +17,7 @@ import { LanguagePicker, useLang } from '../i18n/AppLanguage'
 import { PLANS, REGIONS, quote } from '../billing/pricing'
 
 const FEATURE_ICONS = [UsersRound, ClipboardList, Activity, Stethoscope, Link2, Languages]
-const AID_OPTIONS = [0, 10, 20, 25, 30, 40]
+// (Financial aid is not in the calculator: its percentages are not public, only its criteria)
 
 // Sections fade up as they scroll into view (visible straight away without JS
 // or with reduced motion; see [data-reveal] in index.css)
@@ -49,8 +49,7 @@ function PriceCalculator() {
   const { t } = useLang()
   const [plan, setPlan] = useState('starter')
   const [region, setRegion] = useState('mount_lebanon')
-  const [aidPct, setAidPct] = useState(0)
-  const q = quote({ plan, region, aidPct })
+  const q = quote({ plan, region })
 
   return (
     <div className="panel flex flex-col gap-4 bg-ink text-white ring-0">
@@ -67,12 +66,6 @@ function PriceCalculator() {
         {t.calcRegion}
         <select className="field-sm cursor-pointer" value={region} onChange={(e) => setRegion(e.target.value)}>
           {Object.keys(REGIONS).map((r) => <option key={r} value={r}>{t.regions[r]}</option>)}
-        </select>
-      </label>
-      <label className="flex flex-col gap-1.5 text-sm font-semibold text-white/80">
-        {t.calcAid}
-        <select className="field-sm cursor-pointer" value={aidPct} onChange={(e) => setAidPct(Number(e.target.value))}>
-          {AID_OPTIONS.map((a) => <option key={a} value={a}>{a ? `+${a}%` : t.calcNoAid}</option>)}
         </select>
       </label>
       <div className="mt-1 flex items-end justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3">

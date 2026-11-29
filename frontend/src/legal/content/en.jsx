@@ -169,9 +169,9 @@ export default {
 
         <h2>Financial aid</h2>
         <ul>
-          <li>Five tracks add to the regional discount: early career (+30%, once), income hardship (+10 to +40%), war or displacement (+20 to +30%), community care pledge (+20%) and sponsored seats (up to 100%, paid by an NGO, the Ministry of Public Health, the OPTL or a university).</li>
-          <li>The total discount is capped at 75%, and the price never goes below $6 a month, unless a sponsor pays for your seat.</li>
-          <li>We decide within 5 working days. Totals above 50% need a second reviewer. Aid lasts 6 months and is renewed with fresh proof.</li>
+          <li>Five tracks can add to the regional discount: early career (graduated in the last 24 months, given once), income hardship (based on your net practice income), war or displacement (your clinic, home or practice was affected), a community care pledge (free or reduced sessions for referred low-income patients) and sponsored seats (paid by an NGO, the Ministry of Public Health, the OPTL or a university).</li>
+          <li>Discounts are capped, and the price never goes below $6 a month, unless a sponsor pays for your seat.</li>
+          <li>We decide within 5 working days, based on your documents. Larger discounts are checked by two reviewers. Aid lasts 6 months and is renewed with fresh proof.</li>
         </ul>
 
         <h2>Paying a year ahead, pilot and referrals</h2>

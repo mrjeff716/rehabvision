@@ -167,9 +167,9 @@ export default {
 
         <h2>Ayuda económica</h2>
         <ul>
-          <li>Cinco vías se suman al descuento regional: inicio de carrera (+30 %, una vez), dificultades económicas (+10 a +40 %), guerra o desplazamiento (+20 a +30 %), compromiso de atención comunitaria (+20 %) y plazas patrocinadas (hasta el 100 %, pagadas por una ONG, el Ministerio de Salud Pública, la OPTL o una universidad).</li>
-          <li>El descuento total está limitado al 75 % y el precio nunca baja de 6 $ al mes, salvo que un patrocinador pague tu plaza.</li>
-          <li>Decidimos en 5 días laborables. Los totales por encima del 50 % necesitan un segundo revisor. La ayuda dura 6 meses y se renueva con justificantes nuevos.</li>
+          <li>Cinco vías pueden sumarse al descuento regional: inicio de carrera (graduado en los últimos 24 meses, una sola vez), dificultades económicas (según tus ingresos netos por la actividad), guerra o desplazamiento (tu consulta, casa o actividad se vio afectada), compromiso de atención comunitaria (sesiones gratuitas o reducidas para pacientes derivados con pocos recursos) y plazas patrocinadas (pagadas por una ONG, el Ministerio de Salud Pública, la OPTL o una universidad).</li>
+          <li>Los descuentos tienen un límite y el precio nunca baja de 6 $ al mes, salvo que un patrocinador pague tu plaza.</li>
+          <li>Decidimos en 5 días laborables según tus documentos. Los descuentos grandes los revisan dos revisores. La ayuda dura 6 meses y se renueva con justificantes nuevos.</li>
         </ul>
 
         <h2>Pago anual, piloto y recomendaciones</h2>

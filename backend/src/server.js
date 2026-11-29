@@ -20,6 +20,7 @@ import connectDB from './config/db.js'
 import { clientOrigins, trustProxySetting } from './config/deploy.js'
 import rateLimiter from './middleware/rateLimiter.js'
 import authRoutes from './routes/auth.js'
+import { adminSettingsProblems } from './middleware/auth.js'
 import exercisesRoutes from './routes/exercises.js'
 import customRoutes from './routes/custom.js'
 import patientRoutes from './routes/patient.js'
@@ -29,6 +30,7 @@ import physioAccountRoutes from './routes/physioAccount.js'
 import docsRoutes from './routes/docs.js'
 import { fileStoreEnabled } from './storage/fileStore.js'
 import adminRoutes from './routes/admin.js'
+import videoRoutes from './routes/videos.js'
 
 export const app = express()
 const PORT = process.env.PORT || 5001
@@ -81,6 +83,7 @@ app.use('/api/physio', physioRoutes)      // physio: patients, exercises, flags
 app.use('/api/sessions', sessionsRoutes)  // patient: save/list sessions
 app.use('/api/physio', physioAccountRoutes) // physio: profile, verification, aid, billing
 app.use('/api/docs', docsRoutes)          // physio: verification and aid documents
+app.use('/api/videos', videoRoutes)      // physio: model videos for exercises
 app.use('/api/admin', adminRoutes)        // review team: verification, aid, payments
 
 // Unknown /api route
@@ -107,6 +110,8 @@ async function start() {
   if (!fileStoreEnabled()) {
     console.warn('File storage (R2) is not configured: uploaded documents are kept in MongoDB. See backend/.env.example.')
   }
+  // The admin page (/admin): say clearly in the log if its settings look wrong
+  for (const problem of adminSettingsProblems()) console.warn('Admin page: ' + problem)
   // Express 5 also calls this when listening FAILS (e.g. port already in use),
   // so check for an error instead of always printing "running"
   app.listen(PORT, (err) => {

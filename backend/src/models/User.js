@@ -67,7 +67,8 @@ const userSchema = new mongoose.Schema(
       suggestedPct: Number,
       approvedPct: Number,   // aid % on top of the regional discount
       sponsorPct: Number,    // track E: share a sponsor pays
-      approvals: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }], // >50% total needs 2 reviewers
+      // >50% total needs 2 different reviewers: user ids, or 'admin' for the shared admin account
+      approvals: [String],
       submittedAt: Date,
       validUntil: Date,      // 6 months, then renew with fresh proof
       bannedUntil: Date,     // false documents: no aid for 12 months
@@ -77,6 +78,7 @@ const userSchema = new mongoose.Schema(
       plan: { type: String, enum: ['starter', 'growth', 'practice'], default: undefined },
       annual: Boolean,
       paidUntil: Date,
+      firstPaidAt: Date,     // first confirmed payment: "subscribed since"
       freeMonths: Number,    // referral / pilot credits, applied by a reviewer
       pilotUntil: Date,      // pilot physios pay half until this date
       pending: {             // a Whish/OMT transfer waiting to be confirmed

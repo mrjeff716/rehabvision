@@ -18,7 +18,8 @@ export const CUSTOM_PREFIX = 'custom:'
 export const MAX_CUSTOM_PER_PHYSIO = 100
 export const POSITIONS = ['standing', 'sitting', 'lying_back', 'lying_front', 'lying_side']
 export const APP_LANGS = ['en', 'fr', 'ar', 'hyw', 'es', 'de', 'it', 'tr']
-export const POSE_KEYS = ['rShoulder', 'rElbow', 'lShoulder', 'lElbow', 'rHip', 'rKnee', 'lHip', 'lKnee']
+export const POSE_KEYS = ['rShoulder', 'rElbow', 'lShoulder', 'lElbow', 'rHip', 'rKnee', 'lHip', 'lKnee', 'trunk', 'rShoulderAbd', 'lShoulderAbd', 'rHipAbd', 'lHipAbd']
+export const MAX_FRAMES = 8
 const MIN_RANGE_DEG = 10 // same as assignments: a rep needs some movement
 
 export const customId = (doc) => CUSTOM_PREFIX + String(doc._id)
@@ -30,12 +31,20 @@ const text = (v, max, required = true) =>
 const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi
 const angle = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 180
 
+// A recording: { view, side, frames: [2–8 poses] }. Older ones: { view, start, end, otherSide }.
+// Every joint is optional (missing = 0) and must be a number from -90 to 180.
+const validJoints = (p) => p && typeof p === 'object' && !Array.isArray(p) &&
+  Object.entries(p).every(([j, v]) => POSE_KEYS.includes(j) && typeof v === 'number' && Number.isFinite(v) && v >= -90 && v <= 180)
 function validPose(pose) {
   if (pose === undefined || pose === null) return true
   if (typeof pose !== 'object' || !['front', 'side'].includes(pose.view)) return false
-  return ['start', 'end'].every((k) => pose[k] && typeof pose[k] === 'object' &&
-    Object.keys(pose[k]).every((j) => POSE_KEYS.includes(j)) &&
-    POSE_KEYS.every((j) => typeof pose[k][j] === 'number' && Number.isFinite(pose[k][j]) && pose[k][j] >= -90 && pose[k][j] <= 180))
+  if (pose.frames !== undefined) {
+    return Object.keys(pose).every((k) => ['view', 'side', 'frames'].includes(k)) && ['r', 'l', undefined].includes(pose.side) &&
+      Array.isArray(pose.frames) && pose.frames.length >= 2 && pose.frames.length <= MAX_FRAMES && pose.frames.every(validJoints)
+  }
+  if (!Object.keys(pose).every((k) => ['view', 'start', 'end', 'otherSide'].includes(k))) return false
+  if (pose.otherSide !== undefined && !['relaxed', 'same'].includes(pose.otherSide)) return false
+  return validJoints(pose.start) && validJoints(pose.end)
 }
 
 // Checks what a physio sends. Returns { error } or { value } (cleaned, only known fields).

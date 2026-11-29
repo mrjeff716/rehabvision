@@ -53,14 +53,15 @@ export const AID_TRACKS = {
   E: { sponsored: true },                                     // NGO / MoPH / OPTL / university seat
 }
 
-// Suggested aid % for an application, before a reviewer decides
-export function suggestedAid(tracks = {}) {
+// Suggested aid % for an application, before a reviewer decides. The tracks can
+// add up to 120%, so it is capped: regional discount + aid never exceeds MAX_TOTAL.
+export function suggestedAid(tracks = {}, regionalPct = 0) {
   let pct = 0
   if (tracks.A) pct += AID_TRACKS.A.pct
   if (tracks.B) pct += AID_TRACKS.B.options[tracks.B] ?? 0
   if (tracks.C) pct += AID_TRACKS.C.options[tracks.C] ?? 0
   if (tracks.D) pct += AID_TRACKS.D.pct
-  return pct
+  return Math.max(0, Math.min(pct, MAX_TOTAL - regionalPct))
 }
 
 // Monthly price for a physio. aidPct: approved aid; sponsorPct: what a sponsor
@@ -78,6 +79,7 @@ export function quote({ plan = 'starter', region, aidPct = 0, sponsorPct = 0, pi
     list,
     regionalPct,
     aidPct,
+    aidAppliedPct: discountPct - regionalPct, // the part of the aid that counts after the cap
     discountPct,
     sponsorPct,
     pilot,

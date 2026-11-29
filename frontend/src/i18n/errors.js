@@ -6,6 +6,8 @@
 // =============================================================================
 
 const PATTERNS = [
+  [/^Paste a YouTube link$/, 'vidNeedYoutube'],
+  [/^Upload a video \(MP4, WebM or MOV\) under 15 MB$/, 'vidBadFile'],
   [/^Can't reach the server/, 'cantReach'],
   [/^Request failed \((\d+)\)$/, 'requestFailed'],
   [/^An account with this email already exists$/, 'emailTaken'],
@@ -72,6 +74,7 @@ const PATTERNS = [
   [/^You can create at most (\d+) exercises$/, 'cxErrMax'],
   [/^Already sent for review$/, 'cxErrAlready'],
   [/^Invalid username or password$/, 'adminInvalid'], // admin page sign-in
+  [/^Regional discount plus aid can be at most (\d+)%$/, 'aidOverCap'],
   [/^Exercise (\d+): invalid$/, 'exInvalid'],
   [/^Exercise (\d+): unknown exercise$/, 'exUnknown'],
   [/^Exercise (\d+): side must be left or right$/, 'exSide'],

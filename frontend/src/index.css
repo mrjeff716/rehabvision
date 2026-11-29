@@ -494,6 +494,7 @@
   }
   .mannequin .mq-handle:hover, .mannequin .mq-handle:focus-visible { r: 14; outline: none; stroke: theme('colors.accent.tint'); }
   .mannequin .mq-handle:active { cursor: grabbing; }
+.mannequin .mq-ghost .mq-limb { stroke: theme('colors.accent.DEFAULT'); stroke-opacity: 0.22; stroke-dasharray: 2 22; }  .mannequin .mq-flag line { stroke: theme('colors.ink'); stroke-width: 2.5; stroke-linecap: round; }  .mannequin .mq-flag path { fill: theme('colors.accent.DEFAULT'); }  .mannequin .mq-flag text { font-size: 8px; font-weight: 700; fill: #fff; }  @media (prefers-reduced-motion: no-preference) { .mannequin .mq-flag { animation: mq-flag-in .35s cubic-bezier(.3,1.6,.5,1); transform-box: fill-box; } }  @keyframes mq-flag-in { from { opacity: 0; scale: .3; } }  .mq-chip { @apply inline-flex h-8 min-w-8 items-center justify-center gap-1 rounded-full bg-paper px-2.5 text-xs font-bold text-ink transition hover:bg-accent/15; }  .mq-chip-on { @apply bg-ink text-white hover:bg-ink; }
 
   .segmented {
     @apply relative grid grid-cols-2 rounded-full bg-paper p-1;
@@ -768,3 +769,4 @@
     transform: none;
   }
 }
+

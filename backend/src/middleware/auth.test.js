@@ -64,3 +64,18 @@ test('shared routes (documents) accept an admin token without a user', async () 
   assert.equal(r.req.user, null)
   assert.equal(r.req.admin.id, 'admin')
 })
+
+test('settings pasted with quotes/spaces and a password pasted with a newline still work', async () => {
+  process.env.ADMIN_USERNAME = `  "${USER}" `
+  process.env.ADMIN_PASSWORD_HASH = ` '${hash}'\n`
+  assert.deepEqual(await checkAdminLogin(USER, `${PASS}\n`), { id: 'admin', name: 'Admin' })
+  assert.equal(await checkAdminLogin(USER, 'wrong'), null)
+})
+
+test('startup check explains wrong admin settings in plain words', async () => {
+  const { adminSettingsProblems } = await import('./auth.js')
+  assert.deepEqual(adminSettingsProblems({ ADMIN_USERNAME: USER, ADMIN_PASSWORD_HASH: hash }), [])
+  assert.match(adminSettingsProblems({ ADMIN_USERNAME: USER, ADMIN_PASSWORD_HASH: 'myPlainPassword' })[0], /not a bcrypt hash/)
+  assert.match(adminSettingsProblems({ ADMIN_USERNAME: USER })[0], /ADMIN_PASSWORD_HASH is empty/)
+  assert.match(adminSettingsProblems({})[0], /not set/)
+})
