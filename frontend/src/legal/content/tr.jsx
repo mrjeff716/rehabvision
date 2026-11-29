@@ -47,7 +47,7 @@ export default {
         <ul>
           <li><b>Fizyoterapistiniz</b>, ona bağlandığınızda: adınız, e-posta adresiniz, atanan egzersizler, en son 50 egzersiz sonucunuz (bağlanmadan önceki sonuçlar dahil) ve bunlara dayanan haftalık “ilgi gerektirenler” özeti. Fizyoterapistinizi kaldırırsanız {B.name} içindeki hiçbir verinizi artık göremez ve atanan egzersizleriniz silinir.</li>
           <li>Bir fizyoterapistin herkese açık kimliğini giren <b>hastalar</b> o fizyoterapistin adını ve kimliğini görür.</li>
-          <li>Hizmeti bizim için işleten <b>hizmet sağlayıcılar</b>: Netlify (web sitesini barındırır), Render (sunucumuzu çalıştırır), özel MongoDB veritabanımız ve e-posta sağlayıcımız (şifre sıfırlama e-postalarını gönderir). Verileri yalnızca bize hizmet sunmak için kullanabilirler.</li>
+          <li>Hizmeti bizim için işleten <b>hizmet sağlayıcılar</b>: Vercel (web sitesini barındırır), Render (sunucumuzu çalıştırır), özel MongoDB veritabanımız ve e-posta sağlayıcımız (şifre sıfırlama e-postalarını gönderir). Verileri yalnızca bize hizmet sunmak için kullanabilirler.</li>
           <li>Yetkili makamlar, yalnızca yasanın paylaşmamızı gerektirdiği durumlarda.</li>
           <li><b>İnceleme ekibimiz</b> fizyoterapistlerin doğrulama ve destek belgelerini yalnızca bunlar hakkında karar vermek için görür. Onayınızla bunları Fizyoterapistler Odası (OPTL) veya belgeyi düzenleyen kurumla kontrol edebilir ve onaylanan destek dosyalarının yaklaşık %10’unu her çeyrekte denetleyebiliriz.</li>
           <li><b>Giriş yapmış hastalar</b>, rehberde listelenmeyi seçen fizyoterapistlerin adını, bölgesini, kliniğini, dillerini ve doğrulanmış rozetini görür.</li>

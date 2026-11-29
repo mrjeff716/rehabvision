@@ -41,7 +41,7 @@ const PORT = process.env.PORT || 5001
 
 // --- Middleware: runs on every request before it reaches a route -----------
 
-// CORS: only allow the website (Vite dev server by default, the Netlify site
+// CORS: only allow the website (Vite dev server by default, the Vercel site
 // when hosted; see CLIENT_ORIGIN) to call this API from a browser. Other
 // sites' pages are blocked.
 app.use(cors({ origin: clientOrigins() }))

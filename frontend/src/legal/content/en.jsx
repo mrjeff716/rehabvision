@@ -49,7 +49,7 @@ export default {
         <ul>
           <li><b>Your physiotherapist</b>, once you link to them: your name, email address, assigned exercises, your 50 most recent exercise results (including results from before you linked to them), and a weekly &ldquo;needs attention&rdquo; summary based on them. If you remove your physiotherapist, they can no longer see any of your data in {B.name}, and your assigned exercises are cleared.</li>
           <li><b>Patients</b> who enter a physiotherapist&rsquo;s public ID see that physiotherapist&rsquo;s name and ID.</li>
-          <li><b>Service providers</b> that run the service for us: Netlify (hosts the website), Render (runs our server), our private MongoDB database, and our email provider (sends password-reset emails). They may only use the data to provide their service to us.</li>
+          <li><b>Service providers</b> that run the service for us: Vercel (hosts the website), Render (runs our server), our private MongoDB database, and our email provider (sends password-reset emails). They may only use the data to provide their service to us.</li>
           <li>Authorities, only where the law requires us to share it.</li>
           <li><b>Our review team</b> sees physiotherapists&rsquo; verification and aid documents, only to decide on them. With your consent we may check them with the Order of Physiotherapists (OPTL) or the issuer, and audit about 10% of approved aid files each quarter.</li>
           <li><b>Logged-in patients</b> see the name, region, clinic, languages and verified badge of physiotherapists who choose to be listed in the directory.</li>
