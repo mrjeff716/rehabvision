@@ -8,6 +8,8 @@
 //   POST /api/admin/payment/:id              { decision: 'confirm'|'reject' }
 //   POST /api/admin/physio/:id/free-month    -> use one referral/pilot credit
 //   POST /api/admin/physio/:id/pilot         { on } -> pilot: month 1 free, then half price for 12 months
+//   GET  /api/admin/physio/:id               -> one physio in full: profile, subscription, aid, patients, documents
+//   POST /api/admin/physio/:id/aid-ban       { lift: true } -> lift a financial-aid ban early
 //   GET  /api/admin/custom-requests          -> physio-made exercises suggested for the catalog
 //   POST /api/admin/custom-requests/:id      { decision: 'approve'|'reject', note }
 //   ...and the Physiotherapists page tools (featuring, reported notes, photos): routes/adminDirectory.js
@@ -19,13 +21,15 @@ import User from '../models/User.js'
 import Document from '../models/Document.js'
 import { checkAdminLogin, requireAdmin, signAdminToken } from '../middleware/auth.js'
 import { authLimiter } from '../middleware/rateLimiter.js'
-import { regionalDiscount, MAX_TOTAL } from '../data/pricing.js'
-import { addMonths, currentQuote, isVerified } from '../data/physioStatus.js'
+import { regionalDiscount, MAX_TOTAL, PLANS, REGIONS } from '../data/pricing.js'
+import { addMonths, currentQuote, isPaused, isVerified, maxPatients } from '../data/physioStatus.js'
 import CustomExercise from '../models/CustomExercise.js'
+import Feedback, { FEEDBACK_KINDS } from '../models/Feedback.js'
 import { catalogBrief, toCatalogEntry } from '../data/customExercises.js'
 import Featuring from '../models/Featuring.js'
 import Rating from '../models/Rating.js'
 import directoryAdminRoutes from './adminDirectory.js'
+import Session from '../models/Session.js'
 
 const router = Router()
 // The admin page signs in here (shared admin account or a reviewer's own email).
@@ -44,16 +48,17 @@ router.use(requireAdmin)
 
 router.get('/summary', async (req, res, next) => {
   try {
-    const [verifications, aid, payments, freeMonths, catalog, featuring, reports] = await Promise.all([
+    const [verifications, aid, payments, freeMonths, catalog, feedback, featuring, reports] = await Promise.all([
       User.countDocuments({ role: 'physio', 'verification.status': 'pending' }),
       User.countDocuments({ role: 'physio', 'aid.status': 'pending' }),
       User.countDocuments({ role: 'physio', 'billing.pending.reference': { $exists: true } }),
       User.countDocuments({ role: 'physio', 'billing.freeMonths': { $gt: 0 } }),
       CustomExercise.countDocuments({ 'catalogRequest.status': 'pending' }),
+      Feedback.countDocuments({ status: 'new' }),
       Featuring.countDocuments({ status: 'pending' }),   // featuring payments to confirm
       Rating.countDocuments({ reportState: 'open' }),    // reported patient notes
     ])
-    res.json({ name: req.admin.name, waiting: { verifications, aid, payments, freeMonths, catalog, featuring, reports } })
+    res.json({ name: req.admin.name, waiting: { verifications, aid, payments, freeMonths, catalog, feedback, featuring, reports } })
   } catch (e) {
     next(e)
   }
@@ -86,7 +91,7 @@ router.get('/queue', async (_req, res, next) => {
       ],
     }).select('name email publicId region phone clinic languages verification aid billing createdAt')
     const docs = await Document.find({ owner: { $in: physios.map((p) => p._id) } }).sort({ createdAt: 1 })
-    const all = await User.find({ role: 'physio' }).select('name email publicId verification billing').sort({ name: 1 })
+    const all = await User.find({ role: 'physio' }).select('name email publicId region verification billing aid banned createdAt').sort({ name: 1 })
     res.json({
       queue: physios.map((p) => ({
         ...p.toJSON(),
@@ -95,7 +100,7 @@ router.get('/queue', async (_req, res, next) => {
         quote: currentQuote(p),
         docs: docs.filter((d) => d.owner.equals(p._id)),
       })),
-      physios: all.map((p) => ({ ...p.toJSON(), verified: isVerified(p) })),
+      physios: all.map((p) => ({ ...p.toJSON(), verified: isVerified(p), paused: isPaused(p) })),
     })
   } catch (e) {
     next(e)
@@ -155,6 +160,10 @@ router.post('/aid/:id', async (req, res, next) => {
     const aidPct = Number(pct)
     const sponsor = Number(sponsorPct ?? 0)
     if (!Number.isInteger(aidPct) || aidPct < 0 || aidPct > MAX_TOTAL) return res.status(400).json({ error: 'Aid must be 0–75%' })
+    // regional discount + aid can never pass the cap (and so never 100%)
+    if (regionalDiscount(physio.region) + aidPct > MAX_TOTAL) {
+      return res.status(400).json({ error: `Regional discount plus aid can be at most ${MAX_TOTAL}%` })
+    }
     if (!Number.isInteger(sponsor) || sponsor < 0 || sponsor > 100 || (sponsor > 0 && !aid.tracks?.E)) {
       return res.status(400).json({ error: 'Sponsor share must be 0–100%, for sponsored seats only' })
     }
@@ -193,6 +202,7 @@ router.post('/payment/:id', async (req, res, next) => {
     if (decision === 'confirm') {
       const from = billing.paidUntil && new Date(billing.paidUntil) > new Date() ? billing.paidUntil : new Date()
       billing.paidUntil = addMonths(from, pending.months || 1)
+      billing.firstPaidAt ??= new Date()
     }
     physio.billing = billing
     await physio.save()
@@ -237,6 +247,109 @@ router.post('/physio/:id/pilot', async (req, res, next) => {
   }
 })
 
+// Ban a physio from the whole website (login and every page), or lift it.
+//   POST /api/admin/physio/:id/ban  { ban: true, reason } | { ban: false }
+router.post('/physio/:id/ban', async (req, res, next) => {
+  try {
+    const physio = await findPhysio(req, res)
+    if (!physio) return
+    if (req.body?.ban === true) {
+      physio.banned = { at: new Date(), reason: cleanNote(req.body.reason) ?? '', by: req.admin.id }
+      physio.listed = false
+    } else if (req.body?.ban === false) physio.banned = undefined
+    else return res.status(400).json({ error: 'Invalid decision' })
+    await physio.save()
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// Change a subscription by hand: plan, monthly/yearly, paid-until date,
+// or add/remove months. Every field is optional.
+//   POST /api/admin/physio/:id/subscription  { plan, annual, paidUntil: 'YYYY-MM-DD'|null, addMonths }
+router.post('/physio/:id/subscription', async (req, res, next) => {
+  try {
+    const physio = await findPhysio(req, res)
+    if (!physio) return
+    const { plan, annual, paidUntil, addMonths: add, region } = req.body ?? {}
+    if (region !== undefined) {
+      if (!REGIONS[region]) return res.status(400).json({ error: 'Invalid subscription details' })
+      physio.region = region // the region sets the regional discount
+    }
+    const billing = physio.toJSON().billing ?? {}
+    const bad = () => res.status(400).json({ error: 'Invalid subscription details' })
+    if (plan !== undefined) { if (!PLANS[plan]) return bad(); billing.plan = plan }
+    if (annual !== undefined) { if (typeof annual !== 'boolean') return bad(); billing.annual = annual }
+    if (paidUntil !== undefined) {
+      if (paidUntil === null) delete billing.paidUntil
+      else {
+        const d = new Date(paidUntil)
+        if (typeof paidUntil !== 'string' || Number.isNaN(d.getTime())) return bad()
+        billing.paidUntil = d
+      }
+    }
+    if (add !== undefined) {
+      if (!Number.isInteger(add) || add === 0 || Math.abs(add) > 36) return bad()
+      const from = billing.paidUntil && new Date(billing.paidUntil) > new Date() ? billing.paidUntil : new Date()
+      billing.paidUntil = addMonths(from, add)
+    }
+    if (billing.paidUntil && new Date(billing.paidUntil) > new Date()) billing.firstPaidAt ??= new Date()
+    physio.billing = billing
+    await physio.save()
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// One physio in full, for the admin page's Physiotherapists tab
+router.get('/physio/:id', async (req, res, next) => {
+  try {
+    const physio = await findPhysio(req, res)
+    if (!physio) return
+    const [patientCount, customCount, docs, pastPatients, current] = await Promise.all([
+      User.countDocuments({ role: 'patient', physio: physio._id }),
+      CustomExercise.countDocuments({ owner: physio._id }),
+      Document.find({ owner: physio._id }).sort({ createdAt: 1 }),
+      Session.distinct('patient', { physio: physio._id }),
+      User.find({ role: 'patient', physio: physio._id }).distinct('_id'),
+    ])
+    const allTime = new Set([...pastPatients, ...current].map(String)).size
+    res.json({
+      physio: {
+        ...physio.toJSON(),
+        verified: isVerified(physio),
+        regionalPct: regionalDiscount(physio.region),
+        quote: currentQuote(physio),
+        maxPatients: maxPatients(physio),
+        paused: isPaused(physio),
+        patientCount,
+        patientsAllTime: allTime,
+        customCount,
+        docs,
+      },
+    })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// Lift a financial-aid ban early (e.g. after an appeal). The physio can apply again.
+router.post('/physio/:id/aid-ban', async (req, res, next) => {
+  try {
+    const physio = await findPhysio(req, res)
+    if (!physio) return
+    if (req.body?.lift !== true) return res.status(400).json({ error: 'Invalid decision' })
+    if (!physio.aid?.bannedUntil) return res.status(400).json({ error: 'Nothing to review' })
+    physio.aid = { ...physio.toJSON().aid, bannedUntil: undefined }
+    await physio.save()
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
 
 // --- Option D: physio-made exercises suggested for the shared catalog --------
 // Each comes with its generated brief: the catalog entry, the angles.js line
@@ -274,6 +387,46 @@ router.post('/custom-requests/:id', async (req, res, next) => {
     }
     await doc.save()
     res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+
+// ---- Feedback from patients and physios ----------------------------------------
+//   GET  /api/admin/feedback?status=new|done&kind=   -> messages, newest first, with who sent them
+//   POST /api/admin/feedback/:id  { status: 'new'|'done', reply }
+
+router.get('/feedback', async (req, res, next) => {
+  try {
+    const filter = {}
+    if (['new', 'done'].includes(req.query.status)) filter.status = req.query.status
+    if (FEEDBACK_KINDS.includes(req.query.kind)) filter.kind = req.query.kind
+    const feedback = await Feedback.find(filter).sort({ createdAt: -1 }).limit(200).populate('user', 'name email publicId role')
+    res.json({ feedback })
+  } catch (e) {
+    next(e)
+  }
+})
+
+router.post('/feedback/:id', async (req, res, next) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) return res.status(404).json({ error: 'Not found' })
+    const fb = await Feedback.findById(req.params.id)
+    if (!fb) return res.status(404).json({ error: 'Not found' })
+    const { status, reply } = req.body ?? {}
+    if (status !== undefined) {
+      if (!['new', 'done'].includes(status)) return res.status(400).json({ error: 'Invalid decision' })
+      fb.status = status
+    }
+    if (reply !== undefined) {
+      if (typeof reply !== 'string' || reply.length > 2000) return res.status(400).json({ error: 'Invalid decision' })
+      fb.reply = reply.trim()
+      fb.repliedAt = new Date()
+    }
+    fb.handledBy = req.admin.id
+    await fb.save()
+    res.json({ feedback: fb })
   } catch (e) {
     next(e)
   }

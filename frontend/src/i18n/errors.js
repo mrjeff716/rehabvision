@@ -6,6 +6,10 @@
 // =============================================================================
 
 const PATTERNS = [
+  [/^This account has been suspended$/, 'accountSuspended'],
+  [/^Invalid subscription details$/, 'invalidSub'],
+  [/^Paste a YouTube link$/, 'vidNeedYoutube'],
+  [/^Upload a video \(MP4, WebM or MOV\) under 15 MB$/, 'vidBadFile'],
   [/^Can't reach the server/, 'cantReach'],
   [/^Request failed \((\d+)\)$/, 'requestFailed'],
   [/^An account with this email already exists$/, 'emailTaken'],
@@ -98,6 +102,7 @@ const PATTERNS = [
   [/^Days must be a whole number from 1 to 90$/, 'adDaysRange'],
   [/^This physiotherapist is not visible to patients yet$/, 'adNotPublic'],
   [/^This placement has already ended$/, 'adEnded'],
+  [/^Regional discount plus aid can be at most (\d+)%$/, 'aidOverCap'],
   [/^Exercise (\d+): invalid$/, 'exInvalid'],
   [/^Exercise (\d+): unknown exercise$/, 'exUnknown'],
   [/^Exercise (\d+): side must be left or right$/, 'exSide'],

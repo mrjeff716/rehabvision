@@ -20,7 +20,7 @@ import Rating from '../models/Rating.js'
 import Session from '../models/Session.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { REGIONS } from '../data/pricing.js'
-import { maxPatients } from '../data/physioStatus.js'
+import { isPaused, maxPatients } from '../data/physioStatus.js'
 import {
   LIMITS, PROMPT_AFTER_SESSIONS, SORTS, SPECIALTIES, canRate, fold, isPublic, shortName, sortDirectory, validateRating,
 } from '../data/directory.js'
@@ -46,6 +46,7 @@ export function directoryFilter(query = {}) {
     'profile.years': { $type: 'number' },
     'verification.status': { $in: ['approved', 'pending'] }, // "pending" here = yearly renewal of an approved physio
     'verification.verifiedUntil': { $exists: true },
+    'banned.at': { $exists: false }, // banned by the review team: hidden from patients
   }
   const { region, lang, specialty, minRating, homeVisits } = query
   if (typeof region === 'string' && Object.hasOwn(REGIONS, region)) filter.region = region
@@ -115,7 +116,8 @@ router.get('/physios/:publicId', async (req, res, next) => {
       physio: { ...toProfile(p, { featured: featuredNow.length > 0, notes: chosen }), featuredIn: featuredNow },
       notes,
       isMyPhysio: mine,
-      full: !mine && patientCount >= maxPatients(p),
+      // same rule as PUT /api/patient/physio: plan cap, or subscription paused
+      full: !mine && (patientCount >= maxPatients(p) || isPaused(p)),
     })
   } catch (e) {
     next(e)

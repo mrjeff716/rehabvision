@@ -98,7 +98,7 @@ export default function BillingPanel({ account, reload }) {
           <dl className="divide-y divide-rule">
             {row(t.listPrice, money(q.list))}
             {row(account.profile.region ? t.regionalDiscount(t.regions[account.profile.region]) : t.noRegionYet, minus(q.regionalPct))}
-            {q.aidPct > 0 && row(t.aidDiscount, `−${q.aidPct}%`)}
+            {q.aidAppliedPct > 0 && row(t.aidDiscount, `−${q.aidAppliedPct}%`)}
             {q.pilot && row(t.pilotPrice, '−50%')}
             {q.sponsorPct > 0 && row(t.sponsorShare, `−${q.sponsorPct}%`)}
             {row(t.monthly, money(q.monthly), true)}

@@ -1,6 +1,6 @@
 // =============================================================================
 // DirectoryAdmin.jsx — the review team's tools for the Physiotherapists page
-// (admin page, /admin):
+// (admin page, /admin, the Featuring and Reported notes tabs):
 //   Featuring: price per day and slots per region; Whish/OMT payments to
 //     confirm; who is featured now (and booked), grouped by region with days
 //     left, to extend or cancel; feature any listed physio for free/sponsored.
@@ -58,11 +58,11 @@ function FeaturingAdmin({ onChanged }) {
     setData(d)
     setSettings((s) => s ?? { pricePerDay: d.settings.pricePerDay, slotsPerRegion: d.settings.slotsPerRegion })
   }, [])
-  useEffect(() => { load().catch(() => setData({ error: true })) }, [load])
+  useEffect(() => { load().catch((e) => setData({ error: e.message })) }, [load])
   const { busy, error, run } = useAction(async () => { await load(); await onChanged() })
 
   if (!data) return <div className="skeleton h-40" aria-busy="true" aria-label={t.loading} />
-  if (data.error) return null
+  if (data.error) return <p role="alert" className="alert-error">{tr(data.error)}</p>
 
   const byRegion = Object.keys(REGIONS).map((r) => [r, data.placements.filter((p) => p.region === r)]).filter(([, list]) => list.length)
   const activeIn = (r) => data.placements.filter((p) => p.region === r && p.state === 'active').length
@@ -264,13 +264,11 @@ function ModerationAdmin({ onChanged }) {
   )
 }
 
-export default function DirectoryAdmin({ onChanged }) {
-  const { t } = useLang()
+// tab: "featuring" (placements, payments, free featuring) or "reports" (notes, photos)
+export default function DirectoryAdmin({ tab, onChanged }) {
   return (
-    <div className="flex flex-col gap-8 border-t border-rule pt-8">
-      <h2 className="text-2xl font-semibold sm:text-3xl">{t.adDirTitle}</h2>
-      <FeaturingAdmin onChanged={onChanged} />
-      <ModerationAdmin onChanged={onChanged} />
+    <div className="flex flex-col gap-8">
+      {tab === 'featuring' ? <FeaturingAdmin onChanged={onChanged} /> : <ModerationAdmin onChanged={onChanged} />}
     </div>
   )
 }

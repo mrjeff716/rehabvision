@@ -12,7 +12,7 @@ import { Router } from 'express'
 import User from '../models/User.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { publicUser } from './auth.js'
-import { isVerified, maxPatients } from '../data/physioStatus.js'
+import { isPaused, isVerified, maxPatients } from '../data/physioStatus.js'
 
 const router = Router()
 router.use(requireAuth, requireRole('patient'))
@@ -55,7 +55,7 @@ router.put('/physio', async (req, res, next) => {
     if (!patient.physio || !patient.physio.equals(physio._id)) {
       // The physio's plan caps how many patients they can have
       const count = await User.countDocuments({ role: 'patient', physio: physio._id })
-      if (count >= maxPatients(physio)) {
+      if (count >= maxPatients(physio) || isPaused(physio)) {
         return res.status(409).json({ error: "This physiotherapist can't take new patients right now" })
       }
       // Switching to a new physio: the old physio's exercise plan no longer applies

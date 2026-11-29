@@ -13,6 +13,8 @@ test('always: listed physios with a region, years of experience and a verificati
   assert.ok(Array.isArray(f.region.$in) && f.region.$in.includes('beirut'))
   // first-time "pending" physios have no verifiedUntil, so they are excluded here
   assert.deepEqual(f['verification.verifiedUntil'], { $exists: true })
+  // banned by the review team: never listed
+  assert.deepEqual(f['banned.at'], { $exists: false })
 })
 
 test('region, language, specialty and home visits filters', () => {

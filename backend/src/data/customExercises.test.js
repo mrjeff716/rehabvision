@@ -61,3 +61,12 @@ test('assignments accept only this physio’s own custom ids', () => {
   assert.ok(validateAssignments([{ ...a, exerciseId: mine }], 3, new Set([mine])).exercises)
   assert.equal(validateAssignments([{ ...a, exerciseId: other }], 3, new Set([mine])).error, 'Exercise 1: unknown exercise')
 })
+
+test('recordings: trunk lean and the other-side setting are accepted, unknown fields are not', () => {
+  const pose = { ...good.pose, view: 'side', otherSide: 'same', start: { ...good.pose.start, trunk: 30 } }
+  assert.ok(validateCustom({ ...good, pose }).value)
+  assert.ok(validateCustom(good).value) // older recordings without trunk / otherSide
+  assert.equal(validateCustom({ ...good, pose: { ...pose, otherSide: 'flying' } }).error, 'Invalid exercise details')
+  assert.equal(validateCustom({ ...good, pose: { ...pose, extra: 1 } }).error, 'Invalid exercise details')
+  assert.equal(validateCustom({ ...good, pose: { ...pose, start: { ...pose.start, trunk: 500 } } }).error, 'Invalid exercise details')
+})

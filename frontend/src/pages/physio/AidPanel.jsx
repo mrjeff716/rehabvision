@@ -11,7 +11,7 @@ import DocCapture from '../../components/DocCapture'
 import { StatusPill } from './VerificationPanel'
 import { api } from '../../api'
 import { useLang } from '../../i18n/AppLanguage'
-import { AID_TRACKS, suggestedAid } from '../../billing/pricing'
+import { AID_TRACKS } from '../../billing/pricing' // percentages stay with the review team
 
 // Same as AID_DOCS in backend/src/routes/physioAccount.js
 const AID_DOCS = {
@@ -122,7 +122,6 @@ export default function AidPanel({ account, reload }) {
 
           {chosen.length > 0 && (
             <>
-              <p className="pill-ok self-start">{t.suggested(suggestedAid(tracks))}</p>
               <section className="flex flex-col gap-4">
                 <h2 className="section-title mb-0">{t.docsForTracks}</h2>
                 <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

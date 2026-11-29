@@ -41,6 +41,11 @@ describe('public profile', () => {
     assert.equal(isPublic(physio({ verification: { status: 'approved', verifiedUntil: at(-31) } }), NOW), false)
   })
 
+  test('a physio banned by the review team is never shown, even when verified and listed', () => {
+    assert.equal(isPublic(physio({ banned: { at: at(-1), reason: 'fake documents' } }), NOW), false)
+    assert.deepEqual(profileMissing(physio({ banned: { at: at(-1) } }), NOW), ['verified'])
+  })
+
   test('profile fields are length-checked and cleaned', () => {
     assert.deepEqual(validateProfile({ title: '  Physiotherapist, MSc ', area: 'Hamra', bio: '' }).profile, { title: 'Physiotherapist, MSc', area: 'Hamra', bio: null })
     assert.equal(validateProfile({ title: 'x'.repeat(61) }).error, 'Too long: title (max 60 characters)')

@@ -1,17 +1,21 @@
 // =============================================================================
-// ReviewPanel.jsx — the review team's queue (accounts in ADMIN_EMAILS):
-// verify physios, decide financial aid (a second reviewer above 50% total),
-// confirm Whish/OMT payments, apply free months, manage the pilot, and handle
-// physio-made exercises suggested for the shared catalog.
+// ReviewPanel.jsx — the review team's tools on the admin page, one tab at a
+// time (tab = verification | aid | payments | free | catalog | physios):
+// verify physios, decide financial aid (a second reviewer above 50% total) and
+// lift aid bans, confirm Whish/OMT payments, apply free months, catalog
+// suggestions, and every physio's full record (PhysioTracker).
 // =============================================================================
 
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'react-hot-toast'
-import { Ban, Check, Gift, LoaderCircle, RefreshCw, X } from 'lucide-react'
+import { Ban, Check, Gift, LoaderCircle, RefreshCw, ShieldOff, X } from 'lucide-react'
 import { DocThumb } from '../../components/DocCapture'
 import { StatusPill } from './VerificationPanel'
 import { api } from '../../api'
 import { useLang } from '../../i18n/AppLanguage'
+import { AID_TRACKS, MAX_TOTAL } from '../../billing/pricing'
+import PhysioTracker from './PhysioTracker'
+import FeedbackInbox from './FeedbackInbox'
 
 function Decision({ title, children }) {
   return (
@@ -22,7 +26,8 @@ function Decision({ title, children }) {
   )
 }
 
-function QueueItem({ p, onDone }) {
+// kind: which decision this card is for (verification | aid | payments | free)
+function QueueItem({ p, kind, onDone }) {
   const { t, tr, locale } = useLang()
   const [note, setNote] = useState('')
   const [specialist, setSpecialist] = useState(false)
@@ -65,7 +70,7 @@ function QueueItem({ p, onDone }) {
         <StatusPill status={p.verification?.status}>{t.vStatus[p.verification?.status ?? 'none']?.split(':')[0]}</StatusPill>
       </div>
 
-      {p.docs.length > 0 && (
+      {['verification', 'aid'].includes(kind) && p.docs.length > 0 && (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {p.docs.map((d) => (
             <li key={d._id} className="flex flex-col gap-1">
@@ -76,11 +81,13 @@ function QueueItem({ p, onDone }) {
         </ul>
       )}
 
-      <label className="field-label">{t.noteToPhysio}
-        <input className="field-sm" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
-      </label>
+      {['verification', 'aid'].includes(kind) && (
+        <label className="field-label">{t.noteToPhysio}
+          <input className="field-sm" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
+        </label>
+      )}
 
-      {p.verification?.status === 'pending' && (
+      {kind === 'verification' && (
         <Decision title={`${t.reviewVerification}, ${t.submitted(date(p.verification.submittedAt))}`}>
           <label className="consent"><input type="checkbox" checked={specialist} onChange={(e) => setSpecialist(e.target.checked)} /><span>{t.markSpecialist}</span></label>
           <div className="flex flex-wrap gap-2">
@@ -90,16 +97,19 @@ function QueueItem({ p, onDone }) {
         </Decision>
       )}
 
-      {p.aid?.status === 'pending' && (
+      {kind === 'aid' && (
         <Decision title={t.reviewAid}>
           <p className="text-sm">
             <b>{t.tracksChosen}</b>{' '}
-            {Object.entries(tracks).map(([k, v]) => `${k} ${t.trackTitles[k][0]}${typeof v === 'string' ? ` (${t.bandOptions[v] ?? t.warOptions[v] ?? v})` : ''}`).join(', ')}
+            {Object.entries(tracks).map(([k, v]) => {
+              const pct = typeof v === 'string' ? AID_TRACKS[k]?.options?.[v] : AID_TRACKS[k]?.pct
+              return `${k} ${t.trackTitles[k][0]}${typeof v === 'string' ? ` (${t.bandOptions[v] ?? t.warOptions[v] ?? v})` : ''}${pct ? ` +${pct}%` : ''}`
+            }).join(', ')}
           </p>
           <p className="text-sm text-muted">{t.regionalIs(p.regionalPct)}. {t.suggested(p.aid.suggestedPct)}</p>
           <div className="flex flex-wrap gap-3">
             <label className="field-label">{t.aidPct}
-              <input className="field-sm w-24" type="number" min="0" max="75" value={pct} onChange={(e) => setPct(e.target.value)} />
+              <input className="field-sm w-24" type="number" min="0" max={Math.max(0, MAX_TOTAL - p.regionalPct)} value={pct} onChange={(e) => setPct(e.target.value)} />
             </label>
             {tracks.E && (
               <label className="field-label">{t.sponsorPct}
@@ -115,7 +125,7 @@ function QueueItem({ p, onDone }) {
         </Decision>
       )}
 
-      {p.billing?.pending?.reference && (
+      {kind === 'payments' && (
         <Decision title={t.reviewPayment}>
           <p className="text-sm">
             {t.paymentPending(p.billing.pending.amount, p.billing.pending.reference)} ({p.billing.pending.method.toUpperCase()}, {t.forMonths(p.billing.pending.months)})
@@ -127,7 +137,7 @@ function QueueItem({ p, onDone }) {
         </Decision>
       )}
 
-      {p.billing?.freeMonths > 0 && (
+      {kind === 'free' && (
         <Decision title={t.reviewCredits}>
           <p className="text-sm">{t.freeMonthsLeft(p.billing.freeMonths)}</p>
           {btn('free', 'btn-secondary self-start', Gift, t.useFreeMonth, `/admin/physio/${p._id}/free-month`, {})}
@@ -231,12 +241,22 @@ function CatalogRequests({ onDone }) {
   )
 }
 
-// onChanged: called after anything is decided (the admin page refreshes its counts)
-export default function ReviewPanel({ onChanged }) {
-  const { t, tr } = useLang()
+// Which queue entries belong to which tab
+const IN_TAB = {
+  verification: (p) => p.verification?.status === 'pending',
+  aid: (p) => p.aid?.status === 'pending',
+  payments: (p) => !!p.billing?.pending?.reference,
+  free: (p) => p.billing?.freeMonths > 0,
+}
+
+// tab: which tab to show; onChanged: called after anything is decided (the
+// admin page refreshes its counts)
+export default function ReviewPanel({ tab = 'verification', onChanged }) {
+  const { t, tr, locale } = useLang()
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
-  const [busyPilot, setBusyPilot] = useState('')
+  const [busy, setBusy] = useState('')
+  const date = (d) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(d))
 
   const load = useCallback(async () => {
     setError('')
@@ -247,22 +267,29 @@ export default function ReviewPanel({ onChanged }) {
       setError(err.message)
       setData((d) => d ?? { queue: [], physios: [] })
     }
-  }, [])
+  }, [onChanged])
   useEffect(() => { load() }, [load])
 
-  const pilot = async (p) => {
-    setBusyPilot(p._id)
+  const liftBan = async (p) => {
+    setBusy(p._id)
     try {
-      await api(`/admin/physio/${p._id}/pilot`, { method: 'POST', body: { on: !p.billing?.pilotUntil } })
+      await api(`/admin/physio/${p._id}/aid-ban`, { method: 'POST', body: { lift: true } })
+      toast.success(t.adminBanLifted)
       await load()
     } catch (err) {
       setError(err.message)
     } finally {
-      setBusyPilot('')
+      setBusy('')
     }
   }
 
+  if (tab === 'catalog') return <CatalogRequests onDone={onChanged} />
+  if (tab === 'feedback') return <FeedbackInbox onDone={onChanged} />
   if (!data) return <div className="skeleton h-48" aria-busy="true" aria-label={t.loading} />
+  if (tab === 'physios') return <PhysioTracker physios={data.physios} onChanged={load} />
+
+  const items = data.queue.filter(IN_TAB[tab] ?? (() => false))
+  const banned = data.physios.filter((p) => p.aid?.bannedUntil && new Date(p.aid.bannedUntil) > new Date())
 
   return (
     <div className="stagger flex flex-col gap-6">
@@ -271,30 +298,31 @@ export default function ReviewPanel({ onChanged }) {
         <button className="btn-secondary" onClick={load}><RefreshCw aria-hidden /> {t.refreshList}</button>
       </div>
       {error && <p role="alert" className="alert-error">{tr(error)}</p>}
-      {data.queue.length === 0
+      {items.length === 0
         ? <p className="panel text-center text-muted">{t.queueEmpty}</p>
-        : <ul className="flex flex-col gap-5">{data.queue.map((p) => <QueueItem key={p._id} p={p} onDone={load} />)}</ul>}
+        : <ul className="flex flex-col gap-5">{items.map((p) => <QueueItem key={p._id + tab} p={p} kind={tab} onDone={load} />)}</ul>}
 
-      <CatalogRequests onDone={onChanged} />
-
-      <section className="panel">
-        <h2 className="section-title">{t.allPhysios}</h2>
-        <ul className="divide-y divide-rule">
-          {data.physios.map((p) => (
-            <li key={p._id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-              <span>
-                <span className="font-semibold">{p.name}</span> <bdi dir="ltr" className="text-sm text-muted">{p.publicId}</bdi>
-              </span>
-              <span className="flex flex-wrap items-center gap-2">
-                <StatusPill status={p.verified ? 'approved' : p.verification?.status}>{t.vStatus[p.verified ? 'approved' : p.verification?.status ?? 'none']?.split(':')[0]}</StatusPill>
-                <button className="btn-ghost" disabled={busyPilot === p._id} onClick={() => pilot(p)}>
-                  {busyPilot === p._id && <LoaderCircle aria-hidden className="animate-spin" />} {p.billing?.pilotUntil ? t.pilotOff : t.pilotOn}
-                </button>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* Financial aid tab: physios banned after false documents, and lifting a ban early */}
+      {tab === 'aid' && (
+        <section className="panel flex flex-col gap-3">
+          <h2 className="section-title mb-0">{t.adminBannedTitle}</h2>
+          {banned.length === 0 ? <p className="text-sm text-muted">{t.adminNoBans}</p> : (
+            <ul className="divide-y divide-rule">
+              {banned.map((p) => (
+                <li key={p._id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <span>
+                    <span className="font-semibold">{p.name}</span> <bdi dir="ltr" className="text-sm text-muted">{p.publicId}</bdi>
+                    <span className="block text-sm text-danger">{t.adminBannedUntil(date(p.aid.bannedUntil))}</span>
+                  </span>
+                  <button className="btn-secondary" disabled={busy === p._id} onClick={() => liftBan(p)}>
+                    {busy === p._id ? <LoaderCircle aria-hidden className="animate-spin" /> : <ShieldOff aria-hidden />} {t.adminLiftBan}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
     </div>
   )
 }

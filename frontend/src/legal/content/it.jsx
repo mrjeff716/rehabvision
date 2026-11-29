@@ -185,9 +185,9 @@ export default {
 
         <h2>Aiuto economico</h2>
         <ul>
-          <li>Cinque percorsi si aggiungono allo sconto regionale: inizio carriera (+30 %, una volta), difficoltà economiche (da +10 a +40 %), guerra o sfollamento (da +20 a +30 %), impegno di assistenza alla comunità (+20 %) e posti sponsorizzati (fino al 100 %, pagati da una ONG, dal Ministero della Salute Pubblica, dall’OPTL o da un’università).</li>
-          <li>Lo sconto totale è limitato al 75 % e il prezzo non scende mai sotto i 6 $ al mese, a meno che uno sponsor non paghi il tuo posto.</li>
-          <li>Decidiamo entro 5 giorni lavorativi. I totali sopra il 50 % richiedono un secondo revisore. L’aiuto dura 6 mesi e si rinnova con nuove prove.</li>
+          <li>Cinque percorsi possono aggiungersi allo sconto regionale: inizio carriera (laurea negli ultimi 24 mesi, una sola volta), difficoltà economiche (in base al reddito netto dall’attività), guerra o sfollamento (studio, casa o attività colpiti), impegno di assistenza alla comunità (sedute gratuite o ridotte per pazienti a basso reddito inviati da altri) e posti sponsorizzati (pagati da una ONG, dal Ministero della Salute Pubblica, dall’OPTL o da un’università).</li>
+          <li>Gli sconti hanno un tetto massimo e il prezzo non scende mai sotto i 6 $ al mese, a meno che uno sponsor non paghi il tuo posto.</li>
+          <li>Decidiamo entro 5 giorni lavorativi in base ai tuoi documenti. Gli sconti più consistenti sono verificati da due revisori. L’aiuto dura 6 mesi e si rinnova con nuove prove.</li>
         </ul>
 
         <h2>Pagamento annuale, pilota e inviti</h2>

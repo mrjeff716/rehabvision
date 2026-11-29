@@ -185,9 +185,9 @@ export default {
 
         <h2>Finanzielle Hilfe</h2>
         <ul>
-          <li>Fünf Programme kommen zum regionalen Rabatt hinzu: Berufseinstieg (+30 %, einmalig), finanzielle Notlage (+10 bis +40 %), Krieg oder Vertreibung (+20 bis +30 %), Verpflichtung zur Gemeinschaftsversorgung (+20 %) und gesponserte Plätze (bis zu 100 %, bezahlt von einer NGO, dem Gesundheitsministerium, der OPTL oder einer Universität).</li>
-          <li>Der Gesamtrabatt ist auf 75 % begrenzt, und der Preis fällt nie unter 6 $ im Monat, außer ein Sponsor zahlt deinen Platz.</li>
-          <li>Wir entscheiden innerhalb von 5 Werktagen. Summen über 50 % brauchen eine zweite Prüfung. Die Hilfe gilt 6 Monate und wird mit neuen Nachweisen verlängert.</li>
+          <li>Fünf Programme können zum regionalen Rabatt hinzukommen: Berufseinstieg (Abschluss in den letzten 24 Monaten, einmalig), finanzielle Notlage (nach deinem Nettoeinkommen aus der Praxis), Krieg oder Vertreibung (Praxis, Zuhause oder Tätigkeit betroffen), Verpflichtung zur Gemeinschaftsversorgung (kostenlose oder ermäßigte Einheiten für überwiesene einkommensschwache Patienten) und gesponserte Plätze (bezahlt von einer NGO, dem Gesundheitsministerium, der OPTL oder einer Universität).</li>
+          <li>Rabatte sind begrenzt, und der Preis fällt nie unter 6 $ im Monat, außer ein Sponsor zahlt deinen Platz.</li>
+          <li>Wir entscheiden innerhalb von 5 Werktagen anhand deiner Dokumente. Größere Rabatte prüfen zwei Personen. Die Hilfe gilt 6 Monate und wird mit neuen Nachweisen verlängert.</li>
         </ul>
 
         <h2>Jahreszahlung, Pilot und Empfehlungen</h2>

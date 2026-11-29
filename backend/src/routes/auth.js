@@ -118,6 +118,7 @@ router.post('/login', authLimiter, async (req, res, next) => {
     if (!user || !ok) {
       return res.status(401).json({ error: 'Invalid email or password' })
     }
+    if (user.banned?.at) return res.status(403).json({ error: 'This account has been suspended' })
 
     // Remember the app language they use, for emails (e.g. rating emails to physios)
     const lang = appLang(req.body.lang)

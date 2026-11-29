@@ -12,8 +12,8 @@ import { Router } from 'express'
 import User from '../models/User.js'
 import Document from '../models/Document.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
-import { AID_TRACKS, PLANS, REGIONS, suggestedAid } from '../data/pricing.js'
-import { currentQuote, isVerified, maxPatients } from '../data/physioStatus.js'
+import { AID_TRACKS, PLANS, REGIONS, regionalDiscount, suggestedAid } from '../data/pricing.js'
+import { currentQuote, isVerified, maxPatients, coveredUntil, isPaused, pausedFrom } from '../data/physioStatus.js'
 
 const router = Router()
 router.use(requireAuth, requireRole('physio'))
@@ -45,6 +45,7 @@ router.get('/account', async (req, res, next) => {
       quote: currentQuote(me),
       patientCount,
       maxPatients: maxPatients(me),
+      access: { coveredUntil: coveredUntil(me), pausedFrom: pausedFrom(me), paused: isPaused(me) },
       docs,
     })
   } catch (e) {
@@ -69,6 +70,10 @@ router.put('/profile', async (req, res, next) => {
     // The region sets the price, so it can't change while the verification is being reviewed
     if (region !== undefined && region !== me.region && me.verification?.status === 'pending') {
       return res.status(409).json({ error: 'Documents under review cannot be changed' })
+    }
+    // ...and once verified it is locked: the workplace proof confirmed it (only the review team can change it)
+    if (region !== undefined && region !== me.region && me.verification?.status === 'approved') {
+      return res.status(409).json({ error: 'Your region was confirmed during verification. Contact the RehabVision team to change it.' })
     }
     if (region !== undefined) me.region = region
     if (phone !== undefined) me.phone = phone?.trim() || null
@@ -140,7 +145,7 @@ router.post('/aid', async (req, res, next) => {
       ...me.toJSON().aid,
       status: 'pending',
       tracks: clean,
-      suggestedPct: suggestedAid(clean),
+      suggestedPct: suggestedAid(clean, regionalDiscount(me.region)),
       approvals: [],
       submittedAt: new Date(),
       note: undefined,

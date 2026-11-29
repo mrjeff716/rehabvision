@@ -18,6 +18,7 @@ export const addDays = (date, n) => new Date(new Date(date).getTime() + n * DAY)
 // Approved, and the yearly re-check isn't more than 30 days overdue. A yearly
 // renewal under review (pending, with an earlier approval) still counts.
 export function isVerified(physio, now = new Date()) {
+  if (physio?.banned?.at) return false // banned: invisible to patients
   const v = physio?.verification
   return ['approved', 'pending'].includes(v?.status) && !!v.verifiedUntil && addDays(v.verifiedUntil, GRACE_DAYS) > now
 }
@@ -41,6 +42,16 @@ export function currentQuote(physio, now = new Date()) {
     annual: !!physio.billing?.annual,
   })
 }
+
+// Soft pause: when the subscription has ended (plus a grace period), the physio
+// can still log in and their patients keep exercising, but they can't take new
+// patients or change exercise plans until they pay. New accounts get a free
+// first month (no payment yet = covered for TRIAL_DAYS after sign-up).
+export const TRIAL_DAYS = 30
+export const PAY_GRACE_DAYS = 7
+export const coveredUntil = (physio) => physio?.billing?.paidUntil ?? addDays(physio?.createdAt ?? new Date(), TRIAL_DAYS)
+export const pausedFrom = (physio) => addDays(coveredUntil(physio), PAY_GRACE_DAYS)
+export const isPaused = (physio, now = new Date()) => pausedFrom(physio) <= now
 
 export const maxPatients = (physio) => PLANS[planOf(physio)].maxPatients
 // Exercises one patient can have at once on this physio's plan (null = no plan limit)

@@ -20,7 +20,7 @@ import { sendFeaturingEmail } from '../config/directoryMail.js'
 const DAY = 24 * 3600 * 1000
 
 // The fields of a physio needed for cards and profiles (never email, never documents)
-export const PUBLIC_FIELDS = 'name publicId region clinic languages listed verification profile rating phone billing.plan'
+export const PUBLIC_FIELDS = 'name publicId region clinic languages listed verification profile rating phone billing.plan billing.paidUntil createdAt banned' // banned / paused: physioStatus.js
 
 // Recompute a physio's average after a rating changes (hidden notes still count)
 export async function recomputeRating(physioId) {

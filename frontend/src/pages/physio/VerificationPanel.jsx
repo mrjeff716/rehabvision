@@ -93,13 +93,13 @@ export default function VerificationPanel({ account, reload }) {
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="field-label">
             {t.region}
-            <select className="field" value={profile.region ?? ''} disabled={locked} required
+            <select className="field" value={profile.region ?? ''} disabled={locked || v.status === 'approved'} required
               onChange={(e) => setProfile({ ...profile, region: e.target.value || null })}>
               <option value="">{t.chooseRegion}</option>
               {Object.keys(REGIONS).map((r) => <option key={r} value={r}>{t.regions[r]}</option>)}
             </select>
             <span className="label-hint">{t.chooseRegion}</span>
-            <span className="text-xs font-normal">{t.regionHelp}</span>
+            <span className="text-xs font-normal">{v.status === 'approved' ? t.regionLocked : t.regionHelp}</span>
           </label>
           <label className="field-label">
             {t.phone}

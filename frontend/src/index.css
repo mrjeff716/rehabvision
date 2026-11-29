@@ -494,6 +494,24 @@
   }
   .mannequin .mq-handle:hover, .mannequin .mq-handle:focus-visible { r: 14; outline: none; stroke: theme('colors.accent.tint'); }
   .mannequin .mq-handle:active { cursor: grabbing; }
+.mannequin .mq-ghost .mq-limb { stroke: theme('colors.accent.DEFAULT'); stroke-opacity: 0.22; stroke-dasharray: 2 22; }  .mannequin .mq-flag line { stroke: theme('colors.ink'); stroke-width: 2.5; stroke-linecap: round; }  .mannequin .mq-flag path { fill: theme('colors.accent.DEFAULT'); }  .mannequin .mq-flag text { font-size: 8px; font-weight: 700; fill: #fff; }  @media (prefers-reduced-motion: no-preference) { .mannequin .mq-flag { animation: mq-flag-in .35s cubic-bezier(.3,1.6,.5,1); transform-box: fill-box; } }  @keyframes mq-flag-in { from { opacity: 0; scale: .3; } }  .mq-chip { @apply inline-flex h-8 min-w-8 items-center justify-center gap-1 rounded-full bg-paper px-2.5 text-xs font-bold text-ink transition hover:bg-accent/15; }  .mq-chip-on { @apply bg-ink text-white hover:bg-ink; }
+  /* clearer figure: right side teal, left side amber, round joints, hands and feet */
+  .mannequin .mq-trunk, .mannequin .mq-head { fill: theme('colors.ink'); fill-opacity: .85; }
+  .mannequin .mq-r .mq-limb, .mannequin .mq-r .mq-foot { stroke: theme('colors.accent.DEFAULT'); }
+  .mannequin .mq-l .mq-limb, .mannequin .mq-l .mq-foot { stroke: theme('colors.amber.DEFAULT'); }
+  .mannequin .mq-joint, .mannequin .mq-end { fill: theme('colors.ink'); stroke: white; stroke-width: 2.5; }
+  .mannequin .mq-foot { stroke-width: 11; stroke-linecap: round; }
+  .mannequin .mq-back .mq-limb, .mannequin .mq-back .mq-foot { stroke-opacity: .35; }
+  .mannequin .mq-back .mq-joint, .mannequin .mq-back .mq-end { opacity: .35; }
+  .mannequin .mq-eye { fill: white; }
+  .mannequin .mq-r-text, .mannequin .mq-l-text { font-size: 15px; font-weight: 800; }
+  .mannequin .mq-r-text { fill: theme('colors.accent.DEFAULT'); }
+  .mannequin .mq-l-text { fill: theme('colors.amber.ink'); }
+  .mannequin .mq-handle-r { fill: theme('colors.accent.DEFAULT'); }
+  .mannequin .mq-handle-l { fill: theme('colors.amber.DEFAULT'); }
+  .mannequin .mq-handle-on { stroke: theme('colors.ink'); stroke-width: 3; }
+  .mannequin .mq-readout { font-size: 15px; font-weight: 700; fill: theme('colors.ink'); paint-order: stroke; stroke: white; stroke-width: 5px; }
+  .mq-range { accent-color: theme('colors.accent.DEFAULT'); width: 100%; }
 
   .segmented {
     @apply relative grid grid-cols-2 rounded-full bg-paper p-1;
@@ -507,6 +525,11 @@
   [dir="rtl"] .segmented:has(> label:nth-of-type(2) :checked) .segmented-indicator {
     transform: translateX(-100%);
   }
+  /* three options (e.g. front / side / top view) */
+  .segmented-3 { @apply grid-cols-3; }
+  .segmented-3 .segmented-indicator { width: calc(33.333% - 0.17rem); }
+  .segmented-3:has(> label:nth-of-type(3) :checked) .segmented-indicator { transform: translateX(200%); }
+  [dir="rtl"] .segmented-3:has(> label:nth-of-type(3) :checked) .segmented-indicator { transform: translateX(-200%); }
   .segmented > label {
     @apply relative z-10 flex min-h-[2.75rem] cursor-pointer items-center justify-center rounded-full px-2 text-center text-sm font-semibold text-muted transition-colors duration-300
       has-[:checked]:text-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent;
@@ -874,4 +897,11 @@
     animation: none;
     stroke-dashoffset: 0;
   }
+}
+
+
+/* Feedback sent: a green pop instead of anything red */
+@media (prefers-reduced-motion: no-preference) {
+  .fb-sent { animation: fb-sent-pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+  @keyframes fb-sent-pop { from { opacity: 0; transform: scale(.92); } }
 }

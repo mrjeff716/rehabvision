@@ -6,7 +6,8 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { BadgeCheck, CreditCard, Dumbbell, HandHeart, IdCard, ShieldAlert, UsersRound } from 'lucide-react'
+import { BadgeCheck, CreditCard, Dumbbell, HandHeart, IdCard, MessagesSquare, ShieldAlert, UsersRound } from 'lucide-react'
+import FeedbackPanel from '../components/FeedbackPanel'
 import PhysioHome from './PhysioHome'
 import VerificationPanel from './physio/VerificationPanel'
 import BillingPanel from './physio/BillingPanel'
@@ -19,7 +20,8 @@ import { useLang } from '../i18n/AppLanguage'
 
 export default function PhysioDashboard() {
   const { user, logout } = useAuth()
-  const { t, tr } = useLang()
+  const { t, tr, locale } = useLang()
+  const fmtDate = (d) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(d))
   const [params, setParams] = useSearchParams()
   const [account, setAccount] = useState(null)
   const [error, setError] = useState('')
@@ -44,6 +46,7 @@ export default function PhysioDashboard() {
     ['verification', t.tabVerification, BadgeCheck],
     ['billing', t.tabBilling, CreditCard],
     ['aid', t.tabAid, HandHeart],
+    ['feedback', t.fbTitle, MessagesSquare],
   ]
   const tab = tabs.some(([k]) => k === params.get('tab')) ? params.get('tab') : 'patients'
   const go = (key) => setParams(key === 'patients' ? {} : { tab: key })
@@ -101,11 +104,19 @@ export default function PhysioDashboard() {
                 <button className="btn-dark" onClick={() => go('verification')}>{t.goVerify}</button>
               </div>
             )}
+            {account?.access && new Date(account.access.coveredUntil) <= new Date() && (
+              <div className={`notice mb-6 flex-wrap items-center ${account.access.paused ? 'bg-danger-tint text-danger' : 'bg-amber-tint text-amber-ink'}`} role="status">
+                <CreditCard aria-hidden />
+                <span className="flex-1">{account.access.paused ? t.payPaused : t.payGrace(fmtDate(account.access.pausedFrom))}</span>
+                <button className="btn-dark" onClick={() => go('billing')}>{t.payRenew}</button>
+              </div>
+            )}
             <PhysioHome />
           </>
         )}
         {tab === 'custom' && <CustomExercisesPanel />}
         {tab === 'profile' && <PublicProfilePanel reload={reload} />}
+        {tab === 'feedback' && <FeedbackPanel />}
         {['verification', 'billing', 'aid'].includes(tab) && (account
           ? tab === 'verification' ? <VerificationPanel account={account} reload={reload} />
             : tab === 'billing' ? <BillingPanel account={account} reload={reload} />

@@ -185,9 +185,9 @@ export default {
 
         <h2>Aide financière</h2>
         <ul>
-          <li>Cinq volets s’ajoutent à la remise régionale : début de carrière (+30 %, une fois), difficultés de revenus (+10 à +40 %), guerre ou déplacement (+20 à +30 %), engagement de soins solidaires (+20 %) et places parrainées (jusqu’à 100 %, payées par une ONG, le ministère de la Santé publique, l’OPTL ou une université).</li>
-          <li>La remise totale est plafonnée à 75 %, et le prix ne descend jamais sous 6 $ par mois, sauf si un parrain paie votre place.</li>
-          <li>Nous décidons sous 5 jours ouvrés. Au-delà de 50 % au total, un second examinateur est nécessaire. L’aide dure 6 mois et se renouvelle avec de nouveaux justificatifs.</li>
+          <li>Cinq volets peuvent s’ajouter à la remise régionale : début de carrière (diplômé depuis moins de 24 mois, accordé une fois), difficultés de revenus (selon vos revenus nets d’exercice), guerre ou déplacement (cabinet, domicile ou activité touchés), engagement de soins solidaires (séances gratuites ou réduites pour des patients à faibles revenus orientés) et places parrainées (payées par une ONG, le ministère de la Santé publique, l’OPTL ou une université).</li>
+          <li>Les remises sont plafonnées, et le prix ne descend jamais sous 6 $ par mois, sauf si un parrain paie votre place.</li>
+          <li>Nous décidons sous 5 jours ouvrés, sur la base de vos documents. Les remises importantes sont vérifiées par deux examinateurs. L’aide dure 6 mois et se renouvelle avec de nouveaux justificatifs.</li>
         </ul>
 
         <h2>Paiement annuel, pilote et parrainage</h2>
