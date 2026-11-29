@@ -52,6 +52,8 @@ const userSchema = new mongoose.Schema(
     clinic: { type: String, default: null, maxlength: 120 },
     languages: { type: [String], default: undefined }, // e.g. ['ar', 'en', 'fr']
     listed: { type: Boolean, default: false },     // shown in the patient directory
+    // Banned by the review team: can't log in or use the app, hidden from patients
+    banned: { at: Date, reason: { type: String, maxlength: 500 }, by: String },
     referredBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
     verification: {
       status: { type: String, enum: ['none', 'pending', 'approved', 'rejected'], default: undefined },

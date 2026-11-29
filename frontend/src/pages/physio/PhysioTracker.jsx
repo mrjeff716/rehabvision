@@ -9,7 +9,8 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'react-hot-toast'
-import { ArrowLeft, Gift, LoaderCircle, Search, ShieldOff } from 'lucide-react'
+import { ArrowLeft, Ban, CalendarPlus, Gift, LoaderCircle, Search, ShieldOff } from 'lucide-react'
+import useConfirm from '../../components/useConfirm'
 import { DocThumb } from '../../components/DocCapture'
 import { StatusPill } from './VerificationPanel'
 import { api } from '../../api'
@@ -30,11 +31,49 @@ const Row = ({ label, children }) => (
   </div>
 )
 
+// Admin control of the subscription: plan, monthly/yearly, paid-until, add or remove months
+function SubscriptionControls({ p, busy, act }) {
+  const { t } = useLang()
+  const b = p.billing ?? {}
+  const [plan, setPlan] = useState(b.plan ?? 'starter')
+  const [annual, setAnnual] = useState(!!b.annual)
+  const [until, setUntil] = useState(b.paidUntil ? new Date(b.paidUntil).toISOString().slice(0, 10) : '')
+  const path = `/admin/physio/${p._id}/subscription`
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl bg-paper p-4 sm:col-span-2">
+      <p className="text-xs font-semibold text-muted">{t.adminSubControl}</p>
+      <div className="flex flex-wrap items-end gap-3">
+        <label className="field-label">{t.currentPlan}
+          <select className="field-sm" value={plan} onChange={(e) => setPlan(e.target.value)}>
+            {['starter', 'growth', 'practice'].map((k) => <option key={k} value={k}>{t.plans[k]}</option>)}
+          </select>
+        </label>
+        <label className="field-label">{t.adminRenewal}
+          <input className="field-sm" type="date" value={until} onChange={(e) => setUntil(e.target.value)} />
+        </label>
+        <label className="flex items-center gap-2 pb-2 text-sm font-medium"><input type="checkbox" checked={annual} onChange={(e) => setAnnual(e.target.checked)} /> {t.adminAnnual}</label>
+        <button className="btn-primary" disabled={!!busy} onClick={act('sub', path, { plan, annual, paidUntil: until || null }, t.decisionSaved)}>
+          {busy === 'sub' && <LoaderCircle aria-hidden className="animate-spin" />} {t.adminSaveSub}
+        </button>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {[1, 12, -1].map((n) => (
+          <button key={n} className="btn-secondary" disabled={!!busy} onClick={act(`m${n}`, path, { addMonths: n }, t.decisionSaved)}>
+            {busy === `m${n}` ? <LoaderCircle aria-hidden className="animate-spin" /> : <CalendarPlus aria-hidden />} {t.adminAddMonths(n)}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function Detail({ id, onBack, onChanged }) {
   const { t, tr, locale } = useLang()
   const [p, setP] = useState(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState('')
+  const [banReason, setBanReason] = useState('')
+  const [confirm, confirmDialog] = useConfirm()
   const date = (d) => (d ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(d)) : null)
   const money = (n) => `$${Number(n).toFixed(2)}`
   // time since they joined, in the biggest fitting unit
@@ -81,6 +120,7 @@ function Detail({ id, onBack, onChanged }) {
 
   return (
     <div className="flex flex-col gap-5 animate-fade-up">
+      {confirmDialog}
       <button className="btn-ghost self-start" onClick={onBack}><ArrowLeft aria-hidden className="rtl:-scale-x-100" /> {t.adminBack}</button>
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -105,6 +145,7 @@ function Detail({ id, onBack, onChanged }) {
         <Row label={t.pilotPrice}>{pilot ? t.adminUntil(date(b.pilotUntil)) : '—'}</Row>
         <Row label={t.reviewCredits}>{b.freeMonths || 0}</Row>
         <Row label={t.reviewPayment}>{b.pending?.reference ? t.paymentPending(b.pending.amount, b.pending.reference) : '—'}</Row>
+        <SubscriptionControls p={p} busy={busy} act={act} />
         <div className="flex flex-wrap gap-2 sm:col-span-2">
           <button className="btn-secondary" disabled={!!busy} onClick={act('pilot', `/admin/physio/${p._id}/pilot`, { on: !pilot }, t.decisionSaved)}>
             {busy === 'pilot' && <LoaderCircle aria-hidden className="animate-spin" />} {pilot ? t.pilotOff : t.pilotOn}
@@ -116,6 +157,28 @@ function Detail({ id, onBack, onChanged }) {
           )}
         </div>
       </Section>
+
+      <section className={`panel flex flex-col gap-3 ${p.banned?.at ? 'ring-2 ring-danger/50' : ''}`}>
+        <h3 className="section-title mb-0">{t.adminAccountBan}</h3>
+        {p.banned?.at ? (
+          <>
+            <p className="alert-error">{t.adminBannedSince(date(p.banned.at))}{p.banned.reason ? ` — ${p.banned.reason}` : ''}</p>
+            <button className="btn-secondary self-start" disabled={!!busy} onClick={act('unban', `/admin/physio/${p._id}/ban`, { ban: false }, t.adminUnbanned)}>
+              {busy === 'unban' ? <LoaderCircle aria-hidden className="animate-spin" /> : <ShieldOff aria-hidden />} {t.adminUnban}
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="text-sm text-muted">{t.adminBanHelp}</p>
+            <textarea className="field min-h-[4rem]" maxLength={500} placeholder={t.adminBanReason} value={banReason} onChange={(e) => setBanReason(e.target.value)} dir="auto" />
+            <button className="btn-danger self-start" disabled={!!busy} onClick={async () => {
+              if (await confirm({ title: t.adminBanConfirm(p.name), message: t.adminBanHelp, confirmLabel: t.adminBan })) act('ban', `/admin/physio/${p._id}/ban`, { ban: true, reason: banReason }, t.adminBannedDone)()
+            }}>
+              {busy === 'ban' ? <LoaderCircle aria-hidden className="animate-spin" /> : <Ban aria-hidden />} {t.adminBan}
+            </button>
+          </>
+        )}
+      </section>
 
       <Section title={t.tabAid}>
         <Row label={t.adminStatus}>{t.aidStatus[a.status ?? 'none']?.split(':')[0]}</Row>
@@ -197,6 +260,7 @@ export default function PhysioTracker({ physios, onChanged }) {
                   <span className="flex flex-wrap items-center gap-2">
                     {p.aid?.status === 'approved' && <span className="pill-ok text-xs">{t.aidStatus.approved}</span>}
                     {banned && <span className="pill-bad text-xs">{t.adminBannedTitle}</span>}
+                    {p.banned?.at && <span className="pill-bad text-xs">{t.adminAccountBanned}</span>}
                     <StatusPill status={p.verified ? 'approved' : p.verification?.status}>{t.vStatus[p.verified ? 'approved' : p.verification?.status ?? 'none']?.split(':')[0]}</StatusPill>
                   </span>
                 </button>

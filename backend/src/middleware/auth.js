@@ -52,6 +52,7 @@ export async function requireAuth(req, res, next) {
     if (user.passwordChangedAt && payload.iat < Math.floor(user.passwordChangedAt.getTime() / 1000)) {
       return res.status(401).json({ error: 'Your password was changed, please log in again' })
     }
+    if (user.banned?.at) return res.status(403).json({ error: 'This account has been suspended' })
     req.user = user
     next()
   } catch (e) {

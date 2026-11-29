@@ -18,6 +18,7 @@ export const addDays = (date, n) => new Date(new Date(date).getTime() + n * DAY)
 // Approved, and the yearly re-check isn't more than 30 days overdue. A yearly
 // renewal under review (pending, with an earlier approval) still counts.
 export function isVerified(physio, now = new Date()) {
+  if (physio?.banned?.at) return false // banned: invisible to patients
   const v = physio?.verification
   return ['approved', 'pending'].includes(v?.status) && !!v.verifiedUntil && addDays(v.verifiedUntil, GRACE_DAYS) > now
 }

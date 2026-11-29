@@ -20,7 +20,7 @@ import User from '../models/User.js'
 import Document from '../models/Document.js'
 import { checkAdminLogin, requireAdmin, signAdminToken } from '../middleware/auth.js'
 import { authLimiter } from '../middleware/rateLimiter.js'
-import { regionalDiscount, MAX_TOTAL } from '../data/pricing.js'
+import { regionalDiscount, MAX_TOTAL, PLANS } from '../data/pricing.js'
 import { addMonths, currentQuote, isVerified, maxPatients } from '../data/physioStatus.js'
 import CustomExercise from '../models/CustomExercise.js'
 import { catalogBrief, toCatalogEntry } from '../data/customExercises.js'
@@ -83,7 +83,7 @@ router.get('/queue', async (_req, res, next) => {
       ],
     }).select('name email publicId region phone clinic languages verification aid billing createdAt')
     const docs = await Document.find({ owner: { $in: physios.map((p) => p._id) } }).sort({ createdAt: 1 })
-    const all = await User.find({ role: 'physio' }).select('name email publicId region verification billing aid createdAt').sort({ name: 1 })
+    const all = await User.find({ role: 'physio' }).select('name email publicId region verification billing aid banned createdAt').sort({ name: 1 })
     res.json({
       queue: physios.map((p) => ({
         ...p.toJSON(),
@@ -232,6 +232,58 @@ router.post('/physio/:id/pilot', async (req, res, next) => {
       // Month 1 free (slide 11), granted once
       freeMonths: (billing.freeMonths ?? 0) + (on && !alreadyPilot ? 1 : 0),
     }
+    await physio.save()
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// Ban a physio from the whole website (login and every page), or lift it.
+//   POST /api/admin/physio/:id/ban  { ban: true, reason } | { ban: false }
+router.post('/physio/:id/ban', async (req, res, next) => {
+  try {
+    const physio = await findPhysio(req, res)
+    if (!physio) return
+    if (req.body?.ban === true) {
+      physio.banned = { at: new Date(), reason: cleanNote(req.body.reason) ?? '', by: req.admin.id }
+      physio.listed = false
+    } else if (req.body?.ban === false) physio.banned = undefined
+    else return res.status(400).json({ error: 'Invalid decision' })
+    await physio.save()
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// Change a subscription by hand: plan, monthly/yearly, paid-until date,
+// or add/remove months. Every field is optional.
+//   POST /api/admin/physio/:id/subscription  { plan, annual, paidUntil: 'YYYY-MM-DD'|null, addMonths }
+router.post('/physio/:id/subscription', async (req, res, next) => {
+  try {
+    const physio = await findPhysio(req, res)
+    if (!physio) return
+    const { plan, annual, paidUntil, addMonths: add } = req.body ?? {}
+    const billing = physio.toJSON().billing ?? {}
+    const bad = () => res.status(400).json({ error: 'Invalid subscription details' })
+    if (plan !== undefined) { if (!PLANS[plan]) return bad(); billing.plan = plan }
+    if (annual !== undefined) { if (typeof annual !== 'boolean') return bad(); billing.annual = annual }
+    if (paidUntil !== undefined) {
+      if (paidUntil === null) delete billing.paidUntil
+      else {
+        const d = new Date(paidUntil)
+        if (typeof paidUntil !== 'string' || Number.isNaN(d.getTime())) return bad()
+        billing.paidUntil = d
+      }
+    }
+    if (add !== undefined) {
+      if (!Number.isInteger(add) || add === 0 || Math.abs(add) > 36) return bad()
+      const from = billing.paidUntil && new Date(billing.paidUntil) > new Date() ? billing.paidUntil : new Date()
+      billing.paidUntil = addMonths(from, add)
+    }
+    if (billing.paidUntil && new Date(billing.paidUntil) > new Date()) billing.firstPaidAt ??= new Date()
+    physio.billing = billing
     await physio.save()
     res.json({ ok: true })
   } catch (e) {

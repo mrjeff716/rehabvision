@@ -112,6 +112,7 @@ router.post('/login', authLimiter, async (req, res, next) => {
     if (!user || !ok) {
       return res.status(401).json({ error: 'Invalid email or password' })
     }
+    if (user.banned?.at) return res.status(403).json({ error: 'This account has been suspended' })
 
     res.json({ token: signToken(user), user: await publicUser(user) })
   } catch (e) {

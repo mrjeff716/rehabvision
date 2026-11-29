@@ -6,6 +6,8 @@
 // =============================================================================
 
 const PATTERNS = [
+  [/^This account has been suspended$/, 'accountSuspended'],
+  [/^Invalid subscription details$/, 'invalidSub'],
   [/^Paste a YouTube link$/, 'vidNeedYoutube'],
   [/^Upload a video \(MP4, WebM or MOV\) under 15 MB$/, 'vidBadFile'],
   [/^Can't reach the server/, 'cantReach'],
