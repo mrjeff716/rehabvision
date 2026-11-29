@@ -1,17 +1,17 @@
 // =============================================================================
-// PhysioDashboard.jsx — the physio's home: tabs for Patients (PhysioHome),
-// Verification, Plan and billing, Financial aid, and Review for the review
-// team. The chosen tab is in the URL (?tab=...), so links and Back work.
+// PhysioDashboard.jsx — the physio's home: tabs for Patients (PhysioHome), My exercises,
+// Verification, Plan and billing, Financial aid. (The review team has its own
+// page: /admin.) The chosen tab is in the URL (?tab=...), so links and Back work.
 // =============================================================================
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { BadgeCheck, ClipboardCheck, CreditCard, HandHeart, ShieldAlert, UsersRound } from 'lucide-react'
+import { BadgeCheck, CreditCard, Dumbbell, HandHeart, ShieldAlert, UsersRound } from 'lucide-react'
 import PhysioHome from './PhysioHome'
 import VerificationPanel from './physio/VerificationPanel'
 import BillingPanel from './physio/BillingPanel'
 import AidPanel from './physio/AidPanel'
-import ReviewPanel from './physio/ReviewPanel'
+import CustomExercisesPanel from './physio/CustomExercisesPanel'
 import { useAuth } from '../auth/authContext'
 import { api } from '../api'
 import { useLang } from '../i18n/AppLanguage'
@@ -38,10 +38,10 @@ export default function PhysioDashboard() {
 
   const tabs = [
     ['patients', t.tabPatients, UsersRound],
+    ['custom', t.tabCustom, Dumbbell],
     ['verification', t.tabVerification, BadgeCheck],
     ['billing', t.tabBilling, CreditCard],
     ['aid', t.tabAid, HandHeart],
-    ...(user.isAdmin ? [['review', t.tabReview, ClipboardCheck]] : []),
   ]
   const tab = tabs.some(([k]) => k === params.get('tab')) ? params.get('tab') : 'patients'
   const go = (key) => setParams(key === 'patients' ? {} : { tab: key })
@@ -59,7 +59,7 @@ export default function PhysioDashboard() {
     const ro = new ResizeObserver(measure)
     list.querySelectorAll('[role="tab"]').forEach((el) => ro.observe(el))
     return () => ro.disconnect()
-  }, [tab, t, user.isAdmin])
+  }, [tab, t])
 
   // Arrow keys move between tabs (ARIA tabs pattern)
   const onKey = (e) => {
@@ -102,7 +102,7 @@ export default function PhysioDashboard() {
             <PhysioHome />
           </>
         )}
-        {tab === 'review' && <ReviewPanel />}
+        {tab === 'custom' && <CustomExercisesPanel />}
         {['verification', 'billing', 'aid'].includes(tab) && (account
           ? tab === 'verification' ? <VerificationPanel account={account} reload={reload} />
             : tab === 'billing' ? <BillingPanel account={account} reload={reload} />

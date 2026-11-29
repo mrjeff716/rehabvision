@@ -28,6 +28,8 @@ const TermsPage = legal('TermsPage')
 const PricingPage = legal('PricingPage')
 const CookiesPage = legal('CookiesPage')
 const AccessibilityPage = legal('AccessibilityPage')
+// The review team's page: separate sign-in, loaded only when opened
+const AdminPage = lazy(() => import('./pages/AdminPage'))
 
 const App = () => {
   const { user, loading } = useAuth()
@@ -66,6 +68,7 @@ const App = () => {
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/cookies" element={<CookiesPage />} />
         <Route path="/accessibility" element={<AccessibilityPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>

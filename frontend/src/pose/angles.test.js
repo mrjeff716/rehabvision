@@ -70,7 +70,7 @@ test("measureAngle uses the right landmarks for each exercise and side", () => {
   // Left side points are all at the origin -> no angle
   assert.equal(measureAngle("supine_heel_slide", "left", world), null);
   assert.equal(measureAngle("unknown", "right", world), null);
-  assert.equal(Object.keys(EXERCISES).length, 6);
+  assert.equal(Object.keys(EXERCISES).length, 16);
 });
 
 test("bicep curl: straight arm 0°, elbow bent to a right angle 90°", () => {
@@ -154,4 +154,76 @@ test("safety range has a 5° margin", () => {
   assert.equal(outsideSafeRange(104, plan), false);
   assert.equal(outsideSafeRange(106, plan), true);
   assert.equal(outsideSafeRange(-6, plan), true);
+});
+
+// ---- The 10 exercises added in catalog v1.1 ----
+const body = () => Array.from({ length: 33 }, () => p(0, 0));
+
+test("hip flexion (knee raise): thigh in line with trunk 0°, thigh forward 90°", () => {
+  const w = body();
+  // Right side: shoulder(12) above hip(24); knee(26) below, then forward
+  w[12] = p(0, -1); w[24] = p(0, 0); w[26] = p(0, 1);
+  close(measureAngle("standing_hip_flexion", "right", w), 0);
+  w[26] = p(1, 0);
+  close(measureAngle("standing_hip_flexion", "right", w), 90);
+  // Lying down (straight leg raise): same maths, rotated body
+  w[12] = p(-1, 0); w[24] = p(0, 0); w[26] = p(Math.cos(Math.PI / 4), -Math.sin(Math.PI / 4));
+  close(measureAngle("supine_straight_leg_raise", "right", w), 45);
+});
+
+test("hip extension: leg 20° behind the trunk line reads 20°", () => {
+  const w = body(), rad = (d) => (d * Math.PI) / 180;
+  w[11] = p(0, -1); w[23] = p(0, 0); w[25] = p(-Math.sin(rad(20)), Math.cos(rad(20)));
+  close(measureAngle("standing_hip_extension", "left", w), 20);
+});
+
+test("side-lying hip abduction: body rotated 90° (lying) still reads 30°", () => {
+  const w = body(), L = 0.45, rad = (d) => (d * Math.PI) / 180;
+  // Standing pose with the right leg 30° out, then rotate the whole body 90°
+  const stand = { sh: p(0.1, -0.5), hip: p(0.1, 0), knee: p(0.1 + L * Math.sin(rad(30)), L * Math.cos(rad(30))), other: p(-0.1, 0) };
+  const rot = (q) => p(-q.y, q.x);
+  w[12] = rot(stand.sh); w[24] = rot(stand.hip); w[26] = rot(stand.knee); w[23] = rot(stand.other);
+  close(measureAngle("side_lying_hip_abduction", "right", w), 30);
+});
+
+test("shoulder abduction and scaption: arm at side 0°, horizontal 90°", () => {
+  const w = body();
+  // Left: hip(23) below shoulder(11), elbow(13) straight down, then out to the side
+  w[23] = p(0, 1); w[11] = p(0, 0); w[13] = p(0, 1);
+  close(measureAngle("standing_shoulder_abduction", "left", w), 0);
+  w[13] = p(-1, 0);
+  close(measureAngle("standing_shoulder_abduction", "left", w), 90);
+  // Scaption: arm horizontal but 30° forward (z), still 90° of elevation in 3D
+  w[13] = p(-Math.cos(Math.PI / 6), 0, -Math.sin(Math.PI / 6));
+  close(measureAngle("standing_shoulder_scaption", "left", w), 90);
+});
+
+test("knee exercises reuse knee flexion: prone bend and mini squat read 90° and 45°", () => {
+  const w = body(), rad = (d) => (d * Math.PI) / 180;
+  w[24] = p(-1, 0); w[26] = p(0, 0); w[28] = p(0, -1); // lying: shank up = 90°
+  close(measureAngle("prone_knee_flexion", "right", w), 90);
+  w[24] = p(0, -1); w[26] = p(0, 0); w[28] = p(Math.sin(rad(45)), Math.cos(rad(45)));
+  close(measureAngle("mini_squat", "right", w), 45);
+  close(measureAngle("standing_knee_flexion", "right", w), 45);
+});
+
+test("sit to stand 90° -> 0° (angle goes DOWN): 3 good reps", () => {
+  const { reps, done } = run({ start: 90, target: 0 }, cycles(90, 0, 3));
+  assert.equal(reps, 3);
+  assert.ok(done.every((d) => d.reachedTarget));
+});
+
+test("every catalog exercise has a name and How-to in all 8 languages", async () => {
+  const catalog = JSON.parse(readFileSync(
+    new URL("../../../backend/src/data/rehabilitation_exercises_mediapipe.json", import.meta.url), "utf8"));
+  const { LANGUAGES } = await import("../i18n/messages.js");
+  const { PATIENT_TEXT } = await import("../i18n/patientText.js");
+  for (const e of catalog.exercises) {
+    for (const lang of ["en", "fr", "ar", "hyw", "es", "de", "it", "tr"]) {
+      assert.ok(LANGUAGES[lang].exercises[e.id], `${e.id}: no ${lang} name`);
+      if (lang === "en") continue; // English How-to comes from the catalog itself
+      const h = PATIENT_TEXT[lang].howTo[e.id];
+      assert.ok(h?.setup && h.form?.length && h.camera, `${e.id}: no ${lang} How-to`);
+    }
+  }
 });

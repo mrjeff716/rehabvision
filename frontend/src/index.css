@@ -479,6 +479,22 @@
   }
 
   /* ---------- Segmented control (Patient / Physiotherapist) ---------- */
+  /* Body model physios pose (Mannequin.jsx) */
+  .mannequin .mq-floor { @apply stroke-ink/15; stroke-width: 3; stroke-linecap: round; }
+  .mannequin .mq-limb { fill: none; stroke: theme('colors.ink'); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+  .mannequin .mq-back { stroke-opacity: 0.18; }
+  /* side view: a lighter, wider trunk so the dark arm and leg read in front of it */
+  .mannequin .mq-spine { stroke-width: 38; stroke: theme('colors.ink'); stroke-opacity: 0.28; }
+  .mannequin .mq-neck { stroke-width: 12; }
+  .mannequin .mq-trunk { fill: theme('colors.ink'); stroke: theme('colors.ink'); stroke-width: 14; stroke-linejoin: round; }
+  .mannequin .mq-head { fill: theme('colors.ink'); }
+  .mannequin .mq-handle {
+    fill: theme('colors.accent.DEFAULT'); stroke: white; stroke-width: 4; cursor: grab;
+    transition: r 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .mannequin .mq-handle:hover, .mannequin .mq-handle:focus-visible { r: 14; outline: none; stroke: theme('colors.accent.tint'); }
+  .mannequin .mq-handle:active { cursor: grabbing; }
+
   .segmented {
     @apply relative grid grid-cols-2 rounded-full bg-paper p-1;
   }

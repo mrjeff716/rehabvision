@@ -12,10 +12,9 @@ import { Check, Copy, LoaderCircle, Plus, RefreshCw, Search } from 'lucide-react
 import useConfirm from '../components/useConfirm'
 import { useAuth } from '../auth/authContext'
 import { api } from '../api'
+import { loadCatalog } from '../pose/catalog'
 import { getStrings } from '../i18n/messages'
 import { useLang } from '../i18n/AppLanguage'
-
-const MAX_EXERCISES = 3
 
 // Share of reps that reached the target: mostly good, mixed, or mostly short
 const goodRepTone = (s) => {
@@ -53,6 +52,7 @@ const PhysioHome = () => {
   const [refreshing, setRefreshing] = useState(false)
   const [copied, setCopied] = useState(false)
   const [query, setQuery] = useState('')
+  const [maxExercises, setMaxExercises] = useState(3) // the plan's limit per patient (null = none)
 
   // Expired login -> back to the login page; anything else -> show the message
   const handleError = useCallback((e) => (e.status === 401 ? logout() : setError(e.message)), [logout])
@@ -61,12 +61,13 @@ const PhysioHome = () => {
     setError('')
     try {
       const [c, p, f] = await Promise.all([
-        api('/exercises'),
+        loadCatalog(), // built-in + my own exercises
         api('/physio/patients'),
         api('/physio/flags'),
       ])
       setCatalog(c)
       setPatients(p.patients)
+      setMaxExercises(p.maxExercises ?? null)
       setFlags(f.flagged)
     } catch (e) {
       handleError(e)
@@ -164,7 +165,7 @@ const PhysioHome = () => {
         ) : (
           <ul className="stagger flex flex-col gap-4">
             {shownPatients.map((p) => (
-              <PatientCard key={p._id} patient={p} catalog={catalog} onChanged={load} onError={handleError} />
+              <PatientCard key={p._id} patient={p} catalog={catalog} maxExercises={maxExercises} onChanged={load} onError={handleError} />
             ))}
           </ul>
         )}
@@ -182,7 +183,7 @@ const PhysioHome = () => {
 }
 
 // One patient: their current exercises, plus buttons to edit / see sessions / remove
-function PatientCard({ patient, catalog, onChanged, onError }) {
+function PatientCard({ patient, catalog, maxExercises, onChanged, onError }) {
   const { t, locale } = useLang()
   const [editing, setEditing] = useState(false)
   const [sessions, setSessions] = useState(null) // null = not loaded/hidden
@@ -250,6 +251,7 @@ function PatientCard({ patient, catalog, onChanged, onError }) {
         <AssignmentEditor
           patient={patient}
           catalog={catalog}
+          maxExercises={maxExercises}
           onSaved={() => { setEditing(false); onChanged() }}
           onError={onError}
         />
@@ -328,8 +330,8 @@ function rowErrors(r, t) {
   return err
 }
 
-// Edit a patient's exercise list (max 3). The server checks every value again.
-function AssignmentEditor({ patient, catalog, onSaved, onError }) {
+// Edit a patient's exercise list (up to the plan's limit; null = none). The server checks every value again.
+function AssignmentEditor({ patient, catalog, maxExercises, onSaved, onError }) {
   const { t, tr } = useLang()
   const nameOf = useExerciseName(catalog)
   const [rows, setRows] = useState(() =>
@@ -412,7 +414,7 @@ function AssignmentEditor({ patient, catalog, onSaved, onError }) {
 
   return (
     <div className="mt-4 animate-fade-up border-t border-ink bg-paper p-4 sm:p-5">
-      <p className="mb-4 text-xs leading-relaxed text-muted">{t.editorIntro(MAX_EXERCISES)}</p>
+      <p className="mb-4 text-xs leading-relaxed text-muted">{t.editorIntro(maxExercises)}</p>
       {rows.map((r, i) => (
         <div key={i} className="mb-4 flex animate-fade-up flex-col gap-3 border border-rule bg-white p-4">
           <div className="flex flex-wrap items-end gap-3">
@@ -420,7 +422,13 @@ function AssignmentEditor({ patient, catalog, onSaved, onError }) {
               {t.exercise}
               <select className="field-sm" value={r.exerciseId}
                 onChange={(e) => updateRow(i, defaultsFor(catalog, e.target.value))}>
-                {catalog.exercises.map((ex) => <option key={ex.id} value={ex.id}>{nameOf(ex.id)}</option>)}
+                {/* built-in exercises, then this physio's own (My exercises tab) */}
+                {catalog.exercises.filter((ex) => !ex.custom).map((ex) => <option key={ex.id} value={ex.id}>{nameOf(ex.id)}</option>)}
+                {catalog.exercises.some((ex) => ex.custom) && (
+                  <optgroup label={t.tabCustom}>
+                    {catalog.exercises.filter((ex) => ex.custom).map((ex) => <option key={ex.id} value={ex.id}>{ex.name}</option>)}
+                  </optgroup>
+                )}
               </select>
             </label>
             <label className="field-label">
@@ -455,7 +463,7 @@ function AssignmentEditor({ patient, catalog, onSaved, onError }) {
       ))}
       {error && <p role="alert" className="alert-error mb-3">{tr(error)}</p>}
       <div className="flex gap-2">
-        <button className="btn-secondary" onClick={addRow} disabled={rows.length >= MAX_EXERCISES}>
+        <button className="btn-secondary" onClick={addRow} disabled={maxExercises != null && rows.length >= maxExercises}>
           <Plus aria-hidden /> {t.addExercise}
         </button>
         <button className="btn-primary" onClick={save} disabled={busy}>

@@ -9,9 +9,10 @@
 // =============================================================================
 
 export const PLANS = {
-  starter: { price: 20, maxPatients: 10 },
-  growth: { price: 35, maxPatients: 25 },
-  practice: { price: 50, maxPatients: 50 },
+  // maxExercises: how many exercises one patient can have at once (null = no plan limit)
+  starter: { price: 20, maxPatients: 10, maxExercises: 3 },
+  growth: { price: 35, maxPatients: 25, maxExercises: 6 },
+  practice: { price: 50, maxPatients: 50, maxExercises: null },
 }
 
 // P: typical clinic session price in the region (USD), N: need score 0–1

@@ -1,9 +1,9 @@
 {
-  "title": "Six representative rehabilitation exercises for MediaPipe joint-angle tracking",
-  "version": "1.0",
+  "title": "Sixteen representative rehabilitation exercises for MediaPipe joint-angle tracking",
+  "version": "1.1",
   "date_created": "2026-11-14",
   "units": "degrees",
-  "scope_note": "These are six widely used examples, NOT an evidence-based ranking of the six most common exercises worldwide.",
+  "scope_note": "These are sixteen widely used examples, NOT an evidence-based ranking of the sixteen most common exercises worldwide.",
   "safety_note": "Healthy normative ROM is NOT a rehabilitation prescription, required performance threshold, or safe movement limit. A licensed physiotherapist or physician must set diagnosis-, procedure-, and phase-specific limits and goals for each patient. Stop and seek clinical advice for new or escalating symptoms. The software is intended to assist rather than replace clinical assessment.",
   "measurement_note": "MediaPipe estimates external landmarks; the resulting angles are approximations, not clinically validated goniometry or intra-articular joint motion. Calibrate cameras, align with the relevant motion plane, track 3D / multi-view consistency where feasible, and validate degree error against a clinical reference before clinical deployment.",
   "patient_specific_fields_required_before_use": [
@@ -459,6 +459,724 @@
         "rom_norms",
         "mediapipe_landmarks"
       ]
+    },
+    {
+      "id": "standing_hip_flexion",
+      "name": "Standing hip flexion (knee raise)",
+      "region": "lower_body",
+      "primary_joint": "hip",
+      "movement": "hip_flexion",
+      "purpose": "Strengthen hip flexors and practise lifting the leg for walking and stairs",
+      "setup": "Stand tall beside a sturdy support, holding it for balance, feet hip-width apart.",
+      "ideal_form": [
+        "Keep the trunk upright; do not lean back as the knee rises.",
+        "Lift the target knee forward and up, with the knee bent, to a comfortable height.",
+        "Keep the pelvis level and the standing leg steady.",
+        "Lower the foot slowly to the floor. Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "hip",
+        "motion": "flexion",
+        "neutral": 0,
+        "healthy_reference_max": 120,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is the thigh in line with the trunk; about 120° is a conventional healthy hip-flexion reference with the knee bent, not an exercise target."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 90,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "hip",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_shoulder",
+            "left_hip",
+            "left_knee"
+          ],
+          "right": [
+            "right_shoulder",
+            "right_hip",
+            "right_knee"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            11,
+            23,
+            25
+          ],
+          "right": [
+            12,
+            24,
+            26
+          ]
+        },
+        "calculation": "Hip flexion = 180 - included angle at the hip formed by shoulder-hip-knee landmarks; 0° is the thigh in line with the trunk. Trunk lean changes this value, so the trunk should stay upright.",
+        "preferred_camera_view": "True side view of the target leg; shoulder, hip and knee fully visible.",
+        "output": "peak_hip_flexion_deg"
+      },
+      "form_flags": [
+        "trunk_leaning_back",
+        "pelvic_tilt",
+        "standing_knee_buckling",
+        "leg_swinging"
+      ],
+      "sources": [
+        "uhsussex_standing",
+        "worcs_adv_hip",
+        "rom_norms",
+        "physiopedia_rom",
+        "mediapipe_landmarks"
+      ]
+    },
+    {
+      "id": "supine_straight_leg_raise",
+      "name": "Straight leg raise (lying on your back)",
+      "region": "lower_body",
+      "primary_joint": "hip",
+      "movement": "hip_flexion_knee_extended",
+      "purpose": "Strengthen the thigh (quadriceps) and hip flexors while keeping the knee straight",
+      "setup": "Lie on your back on a firm bed or floor, head on a pillow, with the other knee bent and that foot flat.",
+      "ideal_form": [
+        "Tighten the thigh muscle so the target knee is fully straight.",
+        "Lift the straight leg slowly, no higher than the bent knee.",
+        "Keep the lower back resting on the surface; do not arch or twist.",
+        "Lower the leg slowly, keeping the knee straight. Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "hip",
+        "motion": "flexion_with_knee_extended",
+        "neutral": 0,
+        "healthy_reference_max": 80,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is the leg flat; hip flexion with a straight knee is limited by the hamstrings (often 70–90° in healthy adults). Leaflets usually lift much less (about 15–45°)."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 45,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "hip",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_shoulder",
+            "left_hip",
+            "left_knee"
+          ],
+          "right": [
+            "right_shoulder",
+            "right_hip",
+            "right_knee"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            11,
+            23,
+            25
+          ],
+          "right": [
+            12,
+            24,
+            26
+          ]
+        },
+        "calculation": "Hip flexion = 180 - included angle at the hip formed by shoulder-hip-knee landmarks; 0° is the leg in line with the trunk.",
+        "preferred_camera_view": "True side view of the target leg at bed height; shoulder, hip and knee visible and not hidden by the other leg.",
+        "output": "peak_hip_flexion_deg"
+      },
+      "form_flags": [
+        "knee_bends_during_lift",
+        "lower_back_arches",
+        "pelvic_rotation",
+        "leg_dropped_quickly"
+      ],
+      "sources": [
+        "southtees_slr",
+        "umich_slr",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ]
+    },
+    {
+      "id": "standing_hip_extension",
+      "name": "Standing hip extension (leg back)",
+      "region": "lower_body",
+      "primary_joint": "hip",
+      "movement": "hip_extension",
+      "purpose": "Strengthen the buttock muscles for walking and standing up",
+      "setup": "Stand tall facing a sturdy support, holding it with both hands.",
+      "ideal_form": [
+        "Keep the trunk upright; do not lean forward.",
+        "Move the target leg straight back with the knee straight.",
+        "Keep the pelvis level and the lower back still; do not arch it.",
+        "Return slowly to the starting position. Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "hip",
+        "motion": "extension",
+        "neutral": 0,
+        "healthy_reference_max": 20,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is the thigh in line with the trunk; references give about 20° (Norkin & White) to 30° (some AAOS tables) of healthy hip extension. The camera measures the trunk-thigh angle, so leaning forward overstates it."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 20,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "hip",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_shoulder",
+            "left_hip",
+            "left_knee"
+          ],
+          "right": [
+            "right_shoulder",
+            "right_hip",
+            "right_knee"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            11,
+            23,
+            25
+          ],
+          "right": [
+            12,
+            24,
+            26
+          ]
+        },
+        "calculation": "Hip extension = 180 - included angle at the hip formed by shoulder-hip-knee landmarks; 0° is the thigh in line with the trunk. Forward trunk lean inflates the value.",
+        "preferred_camera_view": "True side view of the target leg; shoulder, hip and knee fully visible.",
+        "output": "peak_hip_extension_deg"
+      },
+      "form_flags": [
+        "trunk_leaning_forward",
+        "lower_back_arching",
+        "knee_bending",
+        "pelvic_rotation"
+      ],
+      "sources": [
+        "uhb_hip_standing",
+        "uhsussex_standing",
+        "rom_norms",
+        "physiopedia_rom",
+        "mediapipe_landmarks"
+      ]
+    },
+    {
+      "id": "side_lying_hip_abduction",
+      "name": "Side-lying hip abduction (top leg raise)",
+      "region": "lower_body",
+      "primary_joint": "hip",
+      "movement": "hip_abduction",
+      "purpose": "Strengthen the outer hip muscles that keep the pelvis level when walking",
+      "setup": "Lie on your side with the exercising leg on top, the bottom knee slightly bent and the head supported.",
+      "ideal_form": [
+        "Keep the top leg straight and in line with the body.",
+        "Lift the top leg up, about level with the hip, leading with the heel.",
+        "Do not let the pelvis roll backwards.",
+        "Lower the leg slowly. Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "hip",
+        "motion": "abduction",
+        "neutral": 0,
+        "healthy_reference_max": 45,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0–45° is an approximate conventional healthy range; leaflets usually lift only to about hip level, and the range may be restricted after surgery."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 30,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "hip",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_shoulder",
+            "left_hip",
+            "left_knee",
+            "right_hip"
+          ],
+          "right": [
+            "right_shoulder",
+            "right_hip",
+            "right_knee",
+            "left_hip"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            11,
+            23,
+            25,
+            24
+          ],
+          "right": [
+            12,
+            24,
+            26,
+            23
+          ]
+        },
+        "calculation": "Angle of the top thigh (hip->knee) away from its neutral direction, perpendicular to the line between both hips, in the image plane; the same estimate as standing hip abduction.",
+        "preferred_camera_view": "Camera facing the front of the body; both hips, the top knee and the shoulder visible.",
+        "output": "peak_hip_abduction_deg"
+      },
+      "form_flags": [
+        "pelvis_rolls_back",
+        "hip_flexes_forward",
+        "trunk_side_bend",
+        "leg_swinging"
+      ],
+      "sources": [
+        "southtees_sl_abd",
+        "ruh_hip_strength",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ]
+    },
+    {
+      "id": "standing_knee_flexion",
+      "name": "Standing hamstring curl (knee bend)",
+      "region": "lower_body",
+      "primary_joint": "knee",
+      "movement": "knee_flexion",
+      "purpose": "Strengthen the hamstrings and regain knee bending in standing",
+      "setup": "Stand tall holding a sturdy chair or table, knees together.",
+      "ideal_form": [
+        "Bend the target knee to bring the heel towards the buttock.",
+        "Keep the thigh pointing down, in line with the other thigh.",
+        "Keep the trunk upright and the hips still.",
+        "Lower the foot slowly. Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "knee",
+        "motion": "flexion",
+        "neutral": 0,
+        "healthy_reference_max": 135,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is a straight knee; 135° is a conventional full-flexion reference. Standing curls usually reach less (about 90°)."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 90,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "knee",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_knee",
+            "left_ankle"
+          ],
+          "right": [
+            "right_hip",
+            "right_knee",
+            "right_ankle"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            25,
+            27
+          ],
+          "right": [
+            24,
+            26,
+            28
+          ]
+        },
+        "calculation": "Knee flexion = 180 - included angle at the knee formed by hip-knee-ankle landmarks; 0° is a straight leg.",
+        "preferred_camera_view": "True side view of the target leg; hip, knee and ankle fully visible.",
+        "output": "peak_knee_flexion_deg"
+      },
+      "form_flags": [
+        "thigh_moves_forward",
+        "trunk_leaning",
+        "hip_hitching",
+        "leg_swinging"
+      ],
+      "sources": [
+        "york_knee",
+        "rnoh_tkr",
+        "rom_norms",
+        "cdc_rom",
+        "mediapipe_landmarks"
+      ]
+    },
+    {
+      "id": "prone_knee_flexion",
+      "name": "Prone knee bend (lying on your front)",
+      "region": "lower_body",
+      "primary_joint": "knee",
+      "movement": "knee_flexion",
+      "purpose": "Regain knee bending and strengthen the hamstrings without standing",
+      "setup": "Lie on your front on a firm bed or floor, legs straight, forehead resting on your hands.",
+      "ideal_form": [
+        "Bend the target knee to bring the heel towards the buttock.",
+        "Keep the hips flat on the surface.",
+        "Keep the thigh still; only the lower leg moves.",
+        "Lower the foot slowly. Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "knee",
+        "motion": "flexion",
+        "neutral": 0,
+        "healthy_reference_max": 135,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is a straight knee; 135° is a conventional full-flexion reference, not a target after injury or surgery."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 90,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "knee",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_knee",
+            "left_ankle"
+          ],
+          "right": [
+            "right_hip",
+            "right_knee",
+            "right_ankle"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            25,
+            27
+          ],
+          "right": [
+            24,
+            26,
+            28
+          ]
+        },
+        "calculation": "Knee flexion = 180 - included angle at the knee formed by hip-knee-ankle landmarks; 0° is a straight leg.",
+        "preferred_camera_view": "True side view at bed height; hip, knee and ankle visible and not hidden by the other leg.",
+        "output": "peak_knee_flexion_deg"
+      },
+      "form_flags": [
+        "hips_lift_from_surface",
+        "thigh_lifts",
+        "lower_back_arching",
+        "other_leg_obscures_landmarks"
+      ],
+      "sources": [
+        "york_knee",
+        "rnoh_tkr",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ]
+    },
+    {
+      "id": "mini_squat",
+      "name": "Mini squat",
+      "region": "lower_body",
+      "primary_joint": "knee",
+      "movement": "knee_flexion_closed_chain",
+      "purpose": "Strengthen the thighs and buttocks in a functional, weight-bearing position",
+      "setup": "Stand with feet hip-width apart, holding a support if needed, weight even on both feet.",
+      "ideal_form": [
+        "Bend both knees and push the hips back as if starting to sit.",
+        "Go only as low as is comfortable, with heels down.",
+        "Keep the knees in line with the toes, not falling inwards.",
+        "Straighten up slowly to standing. Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "knee",
+        "motion": "flexion",
+        "neutral": 0,
+        "healthy_reference_max": 135,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is a straight knee; a mini squat usually bends only to about 30–60°, far less than the 135° full-flexion reference."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 45,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "knee",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_knee",
+            "left_ankle"
+          ],
+          "right": [
+            "right_hip",
+            "right_knee",
+            "right_ankle"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            25,
+            27
+          ],
+          "right": [
+            24,
+            26,
+            28
+          ]
+        },
+        "calculation": "Knee flexion = 180 - included angle at the knee formed by hip-knee-ankle landmarks of the chosen side; 0° is standing straight.",
+        "preferred_camera_view": "True side view; hip, knee and ankle of the chosen side fully visible.",
+        "output": "peak_knee_flexion_deg"
+      },
+      "form_flags": [
+        "knees_fall_inwards",
+        "heels_lift",
+        "trunk_leaning_far_forward",
+        "weight_shifted_to_one_side"
+      ],
+      "sources": [
+        "royaldevon_knee",
+        "fhft_knee",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ]
+    },
+    {
+      "id": "sit_to_stand",
+      "name": "Sit to stand",
+      "region": "lower_body",
+      "primary_joint": "knee",
+      "movement": "knee_extension_closed_chain",
+      "purpose": "Practise standing up from a chair to build leg strength and independence",
+      "setup": "Sit near the front of a sturdy chair, feet flat and hip-width apart, slightly behind the knees.",
+      "ideal_form": [
+        "Lean forward slightly, then push through both feet to stand up.",
+        "Try not to push off with your hands, unless your physiotherapist allows it.",
+        "Stand up fully, then sit back down slowly and with control.",
+        "Keep the knees in line with the toes. Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "knee",
+        "motion": "extension_from_flexion",
+        "neutral": 0,
+        "healthy_reference_max": 135,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "Sitting is about 90° of knee flexion and standing about 0°; 135° is the conventional full-flexion reference."
+      },
+      "illustrative_motion_deg": {
+        "start": 90,
+        "end": 0,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "knee",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_knee",
+            "left_ankle"
+          ],
+          "right": [
+            "right_hip",
+            "right_knee",
+            "right_ankle"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            25,
+            27
+          ],
+          "right": [
+            24,
+            26,
+            28
+          ]
+        },
+        "calculation": "Knee flexion = 180 - included angle at the knee formed by hip-knee-ankle landmarks; about 90° seated, 0° standing. Reps count as the knee straightens.",
+        "preferred_camera_view": "True side view of the chosen side, with the chair visible; hip, knee and ankle not hidden by the chair.",
+        "output": "min_knee_flexion_deg"
+      },
+      "form_flags": [
+        "pushes_off_with_hands",
+        "knees_fall_inwards",
+        "drops_into_chair",
+        "ankle_occluded_by_chair"
+      ],
+      "sources": [
+        "royaldevon_knee",
+        "whittington_sts",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ]
+    },
+    {
+      "id": "standing_shoulder_abduction",
+      "name": "Standing shoulder abduction (arm out to the side)",
+      "region": "upper_body",
+      "primary_joint": "shoulder",
+      "movement": "shoulder_abduction",
+      "purpose": "Restore or monitor lifting the arm out to the side",
+      "setup": "Stand or sit tall with the arm by your side, palm facing forward or thumb pointing up.",
+      "ideal_form": [
+        "Lift the arm out to the side with the thumb leading the way.",
+        "Keep the elbow straight and the shoulder blade relaxed; do not shrug.",
+        "Keep the trunk upright; do not lean away to the other side.",
+        "Lower the arm slowly. Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "shoulder",
+        "motion": "abduction",
+        "neutral": 0,
+        "healthy_reference_max": 180,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is the arm at the side; 180° is a conventional healthy reference that includes shoulder-blade movement, not a post-injury target."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 90,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "shoulder",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_shoulder",
+            "left_elbow"
+          ],
+          "right": [
+            "right_hip",
+            "right_shoulder",
+            "right_elbow"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            11,
+            13
+          ],
+          "right": [
+            24,
+            12,
+            14
+          ]
+        },
+        "calculation": "Shoulder abduction = included angle at the shoulder between shoulder->hip and shoulder->elbow; 0° arm at side, 90° arm horizontal, 180° overhead.",
+        "preferred_camera_view": "Front view; shoulder, elbow and the hip on the same side fully visible.",
+        "output": "peak_shoulder_abduction_deg"
+      },
+      "form_flags": [
+        "shoulder_shrug",
+        "trunk_side_lean",
+        "elbow_bending",
+        "arm_moving_forward_out_of_plane"
+      ],
+      "sources": [
+        "cuh_shoulder_rom",
+        "nhsaaa_shoulder",
+        "rom_norms",
+        "cdc_rom",
+        "mediapipe_landmarks"
+      ]
+    },
+    {
+      "id": "standing_shoulder_scaption",
+      "name": "Scaption (arm raise at a 30° angle)",
+      "region": "upper_body",
+      "primary_joint": "shoulder",
+      "movement": "shoulder_elevation_scapular_plane",
+      "purpose": "Strengthen the shoulder in the comfortable plane between raising forward and to the side",
+      "setup": "Stand tall with the arm by your side, thumb pointing up, arm turned about 30° forward from the side.",
+      "ideal_form": [
+        "Raise the arm in that 30° direction, thumb up, elbow straight.",
+        "Stop at shoulder height unless your physiotherapist allows higher.",
+        "Do not shrug or lean the trunk back.",
+        "Lower the arm slowly. Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "shoulder",
+        "motion": "elevation_in_scapular_plane",
+        "neutral": 0,
+        "healthy_reference_max": 170,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is the arm at the side; about 170–180° is a healthy elevation reference. Strengthening usually stops near shoulder height (about 90°)."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 90,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "shoulder",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_shoulder",
+            "left_elbow"
+          ],
+          "right": [
+            "right_hip",
+            "right_shoulder",
+            "right_elbow"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            11,
+            13
+          ],
+          "right": [
+            24,
+            12,
+            14
+          ]
+        },
+        "calculation": "Arm elevation = included angle at the shoulder between shoulder->hip and shoulder->elbow, from 3D landmarks so the 30° plane does not distort it.",
+        "preferred_camera_view": "Front view turned slightly towards the moving arm; shoulder, elbow and hip on that side fully visible.",
+        "output": "peak_shoulder_elevation_deg"
+      },
+      "form_flags": [
+        "shoulder_shrug",
+        "trunk_leaning_back",
+        "arm_drifts_out_of_30_degree_plane",
+        "elbow_bending"
+      ],
+      "sources": [
+        "nhsaaa_shoulder",
+        "cuh_shoulder_rom",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ]
     }
   ],
   "sources": [
@@ -518,6 +1236,96 @@
       "title": "South Tees Hospitals NHS — Hip abduction in standing",
       "type": "hospital_exercise_guidance",
       "url": "https://www.southtees.nhs.uk/resources/hip-abduction-in-standing/"
+    },
+    {
+      "id": "southtees_slr",
+      "title": "South Tees Hospitals NHS — Straight leg raise",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.southtees.nhs.uk/?p=31380"
+    },
+    {
+      "id": "umich_slr",
+      "title": "Michigan Medicine — Straight leg raise (ACL rehabilitation)",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.med.umich.edu/1libr/PMR/ACLReconstruction/StraightLegRaise.pdf"
+    },
+    {
+      "id": "uhsussex_standing",
+      "title": "University Hospitals Sussex NHS — Standing exercises",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.uhsussex.nhs.uk/resources/standing-exercises/"
+    },
+    {
+      "id": "uhb_hip_standing",
+      "title": "University Hospitals Birmingham NHS — Hip exercises (standing)",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.uhb.nhs.uk/services/trauma-and-orthopaedics/hip-fracture-surgery-hospital-stay-and-recovery/hip-exercises-standing/"
+    },
+    {
+      "id": "worcs_adv_hip",
+      "title": "Worcestershire Acute Hospitals NHS — Advanced hip exercises",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.worcsacute.nhs.uk/leaflets/advanced-hip-exercises/"
+    },
+    {
+      "id": "southtees_sl_abd",
+      "title": "South Tees Hospitals NHS — Hip abduction in side lying",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.southtees.nhs.uk/?p=32200"
+    },
+    {
+      "id": "ruh_hip_strength",
+      "title": "Royal United Hospitals Bath NHS — Hip strengthening exercises (PHY033)",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.ruh.nhs.uk/patients/patient_information/PHY033_Hip_strengthening_exercises.pdf"
+    },
+    {
+      "id": "york_knee",
+      "title": "York and Scarborough Teaching Hospitals NHS — Knee exercises",
+      "type": "hospital_exercise_guidance",
+      "url": "https://yorkhospitals.nhs.uk/seecmsfile/?id=6834"
+    },
+    {
+      "id": "rnoh_tkr",
+      "title": "Royal National Orthopaedic Hospital NHS — Total knee replacement exercise pack",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/total-knee-replacement-exercise-pack"
+    },
+    {
+      "id": "royaldevon_knee",
+      "title": "Royal Devon University Healthcare NHS — Knee exercises",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.royaldevon.nhs.uk/media/1y4l4yyl/patient-information-leaflet-knee-exercises-rde-20-017-001.pdf"
+    },
+    {
+      "id": "fhft_knee",
+      "title": "Frimley Health NHS — Knee exercises after manipulation under anaesthetic",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/knee-mua"
+    },
+    {
+      "id": "whittington_sts",
+      "title": "Whittington Health NHS — Sit to stand exercise",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.whittington.nhs.uk/document.ashx?id=7516"
+    },
+    {
+      "id": "cuh_shoulder_rom",
+      "title": "Cambridge University Hospitals NHS — Shoulder range of movement exercises",
+      "type": "hospital_exercise_guidance",
+      "url": "https://cuh.nhs.uk/patient-information/shoulder-range-of-movement-exercises"
+    },
+    {
+      "id": "nhsaaa_shoulder",
+      "title": "NHS Ayrshire & Arran — Weak and painful shoulder exercises",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.nhsaaa.net/wp-content/uploads/section-1-weak-and-painful-shoulder.pdf"
+    },
+    {
+      "id": "physiopedia_rom",
+      "title": "Physiopedia — Range of motion normative values (summary of AAOS and other tables)",
+      "type": "clinical_reference_summary",
+      "url": "https://www.physio-pedia.com/Range_of_Motion_Normative_Values"
     }
   ]
 }

@@ -1,23 +1,57 @@
 // =============================================================================
 // admin.js — the review team (emails in ADMIN_EMAILS). Business plan slides 8–9.
+//   POST /api/admin/login                    { username, password } -> admin page token
+//   GET  /api/admin/summary                  -> what is waiting (counts) and who is signed in
 //   GET  /api/admin/queue                    -> pending verifications, aid, payments
 //   POST /api/admin/verification/:id         { decision: 'approve'|'reject', note, specialist }
 //   POST /api/admin/aid/:id                  { decision: 'approve'|'reject'|'fraud', pct, sponsorPct, note }
 //   POST /api/admin/payment/:id              { decision: 'confirm'|'reject' }
 //   POST /api/admin/physio/:id/free-month    -> use one referral/pilot credit
 //   POST /api/admin/physio/:id/pilot         { on } -> pilot: month 1 free, then half price for 12 months
+//   GET  /api/admin/custom-requests          -> physio-made exercises suggested for the catalog
+//   POST /api/admin/custom-requests/:id      { decision: 'approve'|'reject', note }
 // =============================================================================
 
 import { Router } from 'express'
 import mongoose from 'mongoose'
 import User from '../models/User.js'
 import Document from '../models/Document.js'
-import { requireAdmin, requireAuth } from '../middleware/auth.js'
+import { checkAdminLogin, requireAdmin, signAdminToken } from '../middleware/auth.js'
+import { authLimiter } from '../middleware/rateLimiter.js'
 import { regionalDiscount, MAX_TOTAL } from '../data/pricing.js'
 import { addMonths, currentQuote, isVerified } from '../data/physioStatus.js'
+import CustomExercise from '../models/CustomExercise.js'
+import { catalogBrief, toCatalogEntry } from '../data/customExercises.js'
 
 const router = Router()
-router.use(requireAuth, requireAdmin)
+// The admin page signs in here (shared admin account or a reviewer's own email).
+// Same rate limit as the normal login; the same error for any wrong detail.
+router.post('/login', authLimiter, async (req, res, next) => {
+  try {
+    const who = await checkAdminLogin(req.body?.username, req.body?.password)
+    if (!who) return res.status(401).json({ error: 'Invalid username or password' })
+    res.json({ token: signAdminToken(who), name: who.name })
+  } catch (e) {
+    next(e)
+  }
+})
+
+router.use(requireAdmin)
+
+router.get('/summary', async (req, res, next) => {
+  try {
+    const [verifications, aid, payments, freeMonths, catalog] = await Promise.all([
+      User.countDocuments({ role: 'physio', 'verification.status': 'pending' }),
+      User.countDocuments({ role: 'physio', 'aid.status': 'pending' }),
+      User.countDocuments({ role: 'physio', 'billing.pending.reference': { $exists: true } }),
+      User.countDocuments({ role: 'physio', 'billing.freeMonths': { $gt: 0 } }),
+      CustomExercise.countDocuments({ 'catalogRequest.status': 'pending' }),
+    ])
+    res.json({ name: req.admin.name, waiting: { verifications, aid, payments, freeMonths, catalog } })
+  } catch (e) {
+    next(e)
+  }
+})
 
 const SECOND_REVIEW_ABOVE = 50 // % total discount that needs a second reviewer
 const NOTE_MAX = 500
@@ -119,7 +153,8 @@ router.post('/aid/:id', async (req, res, next) => {
       return res.status(400).json({ error: 'Sponsor share must be 0–100%, for sponsored seats only' })
     }
     const approvals = (aid.approvals ?? []).map(String)
-    if (!approvals.includes(String(req.user._id))) approvals.push(String(req.user._id))
+    // each reviewer counts once: the shared admin account is one, each reviewer's own login another
+    if (!approvals.includes(req.admin.id)) approvals.push(req.admin.id)
     const total = regionalDiscount(physio.region) + aidPct
     const done = total <= SECOND_REVIEW_ABOVE || approvals.length >= 2
 
@@ -190,6 +225,48 @@ router.post('/physio/:id/pilot', async (req, res, next) => {
       freeMonths: (billing.freeMonths ?? 0) + (on && !alreadyPilot ? 1 : 0),
     }
     await physio.save()
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+
+// --- Option D: physio-made exercises suggested for the shared catalog --------
+// Each comes with its generated brief: the catalog entry, the angles.js line
+// and the checklist (translations, sources) for adding it for everyone.
+router.get('/custom-requests', async (_req, res, next) => {
+  try {
+    const docs = await CustomExercise.find({ 'catalogRequest.status': 'pending' })
+      .sort({ 'catalogRequest.requestedAt': 1 }).populate('owner', 'name email publicId')
+    res.json({
+      requests: docs.map((d) => ({
+        _id: d._id,
+        owner: d.owner,
+        requestedAt: d.catalogRequest.requestedAt,
+        exercise: toCatalogEntry(d),
+        brief: catalogBrief(d),
+      })),
+    })
+  } catch (e) {
+    next(e)
+  }
+})
+
+router.post('/custom-requests/:id', async (req, res, next) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) return res.status(404).json({ error: 'Not found' })
+    const doc = await CustomExercise.findOne({ _id: req.params.id, 'catalogRequest.status': 'pending' })
+    if (!doc) return res.status(400).json({ error: 'Nothing to review' })
+    const { decision } = req.body ?? {}
+    if (!['approve', 'reject'].includes(decision)) return res.status(400).json({ error: 'Invalid decision' })
+    doc.catalogRequest = {
+      ...doc.catalogRequest.toObject(),
+      status: decision === 'approve' ? 'approved' : 'rejected',
+      note: cleanNote(req.body.note),
+      decidedAt: new Date(),
+    }
+    await doc.save()
     res.json({ ok: true })
   } catch (e) {
     next(e)

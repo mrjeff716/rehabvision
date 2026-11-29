@@ -1,7 +1,8 @@
 // =============================================================================
 // ReviewPanel.jsx — the review team's queue (accounts in ADMIN_EMAILS):
 // verify physios, decide financial aid (a second reviewer above 50% total),
-// confirm Whish/OMT payments, apply free months and manage the pilot.
+// confirm Whish/OMT payments, apply free months, manage the pilot, and handle
+// physio-made exercises suggested for the shared catalog.
 // =============================================================================
 
 import { useCallback, useEffect, useState } from 'react'
@@ -137,7 +138,101 @@ function QueueItem({ p, onDone }) {
   )
 }
 
-export default function ReviewPanel() {
+// Option D: physio-made exercises suggested for the shared catalog, each with
+// its generated brief (catalog entry, angles.js line, what is left to do).
+function CatalogRequests({ onDone }) {
+  const { t, tr, locale } = useLang()
+  const [requests, setRequests] = useState(null)
+  const [notes, setNotes] = useState({})
+  const [busy, setBusy] = useState('')
+  const [error, setError] = useState('')
+  const date = (d) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(d))
+
+  const load = useCallback(async () => {
+    try {
+      setRequests((await api('/admin/custom-requests')).requests)
+    } catch (err) {
+      setError(err.message)
+      setRequests((r) => r ?? [])
+    }
+  }, [])
+  useEffect(() => { load() }, [load])
+
+  const decide = async (r, decision) => {
+    setError('')
+    setBusy(r._id + decision)
+    try {
+      await api(`/admin/custom-requests/${r._id}`, { method: 'POST', body: { decision, note: notes[r._id] ?? '' } })
+      toast.success(t.decisionSaved)
+      await load()
+      onDone?.()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const copy = async (r) => {
+    const b = r.brief
+    const text = `${JSON.stringify(b.entry, null, 2)}\n\n// frontend/src/pose/angles.js\n${b.anglesCode}\n\n${b.checklist.map((c) => `- ${c}`).join('\n')}`
+    try {
+      await navigator.clipboard.writeText(text)
+      toast.success(t.copied)
+    } catch {
+      toast.error(t.copyFailed)
+    }
+  }
+
+  return (
+    <section className="panel flex flex-col gap-4">
+      <h2 className="section-title mb-0">{t.cxReviewTitle}</h2>
+      <p className="text-sm text-muted">{t.cxGeneratedHelp}</p>
+      {error && <p role="alert" className="alert-error">{tr(error)}</p>}
+      {requests === null ? <div className="skeleton h-24" aria-busy="true" aria-label={t.loading} />
+        : requests.length === 0 ? <p className="text-center text-muted">{t.cxReviewEmpty}</p>
+          : (
+            <ul className="flex flex-col gap-4">
+              {requests.map((r) => (
+                <li key={r._id} className="flex flex-col gap-3 rounded-2xl bg-paper p-4">
+                  <div>
+                    <h3 className="text-lg font-semibold" lang={r.exercise.lang} dir="auto">{r.exercise.name}</h3>
+                    <p className="text-sm text-muted">
+                      {t.cxFrom(r.owner?.name ?? '?')} <bdi dir="ltr">{r.owner?.publicId}</bdi> · {t.submitted(date(r.requestedAt))}
+                    </p>
+                    <p className="text-sm">
+                      {t[`cxMove_${r.exercise.movement}`]} · {r.exercise.illustrative_motion_deg.start}° → {r.exercise.illustrative_motion_deg.end}°
+                    </p>
+                  </div>
+                  <details className="rounded-xl bg-white p-3 text-sm">
+                    <summary>{t.cxGenerated}</summary>
+                    <pre dir="ltr" className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap text-xs"><code>{JSON.stringify(r.brief.entry, null, 2)}</code></pre>
+                    <pre dir="ltr" className="mt-2 overflow-auto whitespace-pre-wrap text-xs"><code>{r.brief.anglesCode}</code></pre>
+                    <ul dir="ltr" lang="en" className="mt-2 list-disc ps-5 text-xs">{r.brief.checklist.map((c) => <li key={c}>{c}</li>)}</ul>
+                  </details>
+                  <label className="field-label">
+                    {t.noteToPhysio}
+                    <input className="field-sm" maxLength={500} value={notes[r._id] ?? ''} onChange={(e) => setNotes((n) => ({ ...n, [r._id]: e.target.value }))} />
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    <button className="btn-secondary" onClick={() => copy(r)}>{t.cxCopy}</button>
+                    <button className="btn-primary" disabled={!!busy} onClick={() => decide(r, 'approve')}>
+                      {busy === r._id + 'approve' ? <LoaderCircle aria-hidden className="animate-spin" /> : <Check aria-hidden />} {t.cxAccept}
+                    </button>
+                    <button className="btn-danger" disabled={!!busy} onClick={() => decide(r, 'reject')}>
+                      {busy === r._id + 'reject' ? <LoaderCircle aria-hidden className="animate-spin" /> : <X aria-hidden />} {t.cxDecline}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+    </section>
+  )
+}
+
+// onChanged: called after anything is decided (the admin page refreshes its counts)
+export default function ReviewPanel({ onChanged }) {
   const { t, tr } = useLang()
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
@@ -147,6 +242,7 @@ export default function ReviewPanel() {
     setError('')
     try {
       setData(await api('/admin/queue'))
+      onChanged?.()
     } catch (err) {
       setError(err.message)
       setData((d) => d ?? { queue: [], physios: [] })
@@ -178,6 +274,8 @@ export default function ReviewPanel() {
       {data.queue.length === 0
         ? <p className="panel text-center text-muted">{t.queueEmpty}</p>
         : <ul className="flex flex-col gap-5">{data.queue.map((p) => <QueueItem key={p._id} p={p} onDone={load} />)}</ul>}
+
+      <CatalogRequests onDone={onChanged} />
 
       <section className="panel">
         <h2 className="section-title">{t.allPhysios}</h2>

@@ -50,7 +50,8 @@ function speak(text, speechLang) {
  * onFinish(summary) = called with the results when "Finish session" is pressed
  * onCancel() = go back without saving
  */
-export default function ExerciseCoach({ assignment, lang = DEFAULT_LANG, onFinish, onCancel }) {
+// name: shown when the exercise has no translated name (physio-made exercises)
+export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, onFinish, onCancel }) {
   const videoRef = useRef(null);   // the <video> showing the camera
   const canvasRef = useRef(null);  // the <canvas> on top where the skeleton is drawn
   const { landmarkerRef, ready, error } = usePoseLandmarker(); // the pose model
@@ -245,7 +246,7 @@ export default function ExerciseCoach({ assignment, lang = DEFAULT_LANG, onFinis
   if (!points || error) {
     return (
       <div dir={t.dir} className="mx-auto flex max-w-[640px] flex-col gap-4">
-        <p className="alert-error">{!points ? `Unknown exercise: ${assignment.exerciseId}` : t.ui.modelError + String(error)}</p>
+        <p className="alert-error">{!points ? t.ui.unknownExercise : t.ui.modelError + String(error)}</p>
         {backButton}
       </div>
     );
@@ -262,7 +263,7 @@ export default function ExerciseCoach({ assignment, lang = DEFAULT_LANG, onFinis
           <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
         </button>
         <h2 className="me-auto text-xl font-bold leading-snug sm:text-2xl">
-          {t.exercises[assignment.exerciseId] ?? assignment.exerciseId}
+          {t.exercises[assignment.exerciseId] ?? name ?? assignment.exerciseId}
           <span className="chip ms-2 bg-accent-tint align-middle text-accent">{t.ui[assignment.side]}</span>
         </h2>
         <button className="btn-secondary px-3" onClick={toggleVoice} aria-pressed={voiceOn}

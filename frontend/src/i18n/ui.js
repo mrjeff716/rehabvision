@@ -169,7 +169,7 @@ const en = {
   thTarget: 'Target',
   left: 'Left',
   right: 'Right',
-  editorIntro: (max) => `Angles in degrees, 0° = neutral (e.g. straight knee). Defaults are healthy reference values, not a prescription — set them for this patient. Max ${max} exercises.`,
+  editorIntro: (max) => `Angles in degrees, 0° = neutral (e.g. straight knee). Defaults are healthy reference values, not a prescription — set them for this patient.${max ? ` Max ${max} exercises.` : ''}`,
   exercise: 'Exercise',
   side: 'Side',
   startDeg: 'Start °',
@@ -398,7 +398,7 @@ const fr = {
   thTarget: 'Objectif',
   left: 'Gauche',
   right: 'Droite',
-  editorIntro: (max) => `Angles en degrés, 0° = position neutre (par ex. genou tendu). Les valeurs par défaut sont des références pour une personne en bonne santé, pas une prescription : adaptez-les à ce patient. ${max} exercices maximum.`,
+  editorIntro: (max) => `Angles en degrés, 0° = position neutre (par ex. genou tendu). Les valeurs par défaut sont des références pour une personne en bonne santé, pas une prescription : adaptez-les à ce patient.${max ? ` ${max} exercices maximum.` : ''}`,
   exercise: 'Exercice',
   side: 'Côté',
   startDeg: 'Départ °',
@@ -625,7 +625,7 @@ const ar = {
   thTarget: 'الهدف',
   left: 'اليسار',
   right: 'اليمين',
-  editorIntro: (max) => `الزوايا بالدرجات، 0° = الوضع المحايد (مثل الركبة المستقيمة). القيم الافتراضية مرجعية لشخص سليم وليست وصفة علاجية — حدّدها لهذا المريض. الحد الأقصى لعدد التمارين: ${max}.`,
+  editorIntro: (max) => `الزوايا بالدرجات، 0° = الوضع المحايد (مثل الركبة المستقيمة). القيم الافتراضية مرجعية لشخص سليم وليست وصفة علاجية — حدّدها لهذا المريض.${max ? ` الحد الأقصى لعدد التمارين: ${max}.` : ''}`,
   exercise: 'التمرين',
   side: 'الجهة',
   startDeg: 'البداية °',
@@ -696,6 +696,8 @@ const ar = {
 }
 
 import { PRO as PRO_BASE } from './pro'
+import { CUSTOM } from './custom' // physio-made exercises, all 8 languages
+import { ADMIN } from './admin'   // the review team's admin page, all 8 languages
 import * as hyw from './langs/hyw'
 import * as es from './langs/es'
 import * as de from './langs/de'
@@ -713,9 +715,11 @@ export const PRO = { ...PRO_BASE, ...pick('pro') }
 export const uiStrings = (lang) => {
   const chosen = UI[lang] ?? en
   const pro = PRO[lang] ?? PRO.en // website, verification, billing, aid, review (pro.js)
+  const cx = CUSTOM[lang] ?? CUSTOM.en
+  const ad = ADMIN[lang] ?? ADMIN.en
   return {
-    ...en, ...PRO.en, ...chosen, ...pro,
-    titles: { ...en.titles, ...PRO.en.titlesPro, ...chosen.titles, ...pro.titlesPro },
-    err: { ...en.err, ...PRO.en.errPro, ...chosen.err, ...pro.errPro },
+    ...en, ...PRO.en, ...CUSTOM.en, ...ADMIN.en, ...chosen, ...pro, ...cx, ...ad,
+    titles: { ...en.titles, ...PRO.en.titlesPro, ...ADMIN.en.titles, ...chosen.titles, ...pro.titlesPro, ...ad.titles },
+    err: { ...en.err, ...PRO.en.errPro, ...CUSTOM.en.err, ...ADMIN.en.err, ...chosen.err, ...pro.errPro, ...cx.err, ...ad.err },
   }
 }

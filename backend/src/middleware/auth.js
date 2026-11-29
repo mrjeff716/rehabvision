@@ -4,9 +4,12 @@
 // After login/register, the server gives the browser a signed token. The
 // browser sends it back on every request as:  Authorization: Bearer <token>
 // requireAuth checks the signature, loads the user, and puts it on req.user.
+// The admin page (/admin) uses its own short-lived token: requireAdmin.
 // =============================================================================
 
+import { createHash } from 'node:crypto'
 import jwt from 'jsonwebtoken'
+import bcrypt from 'bcryptjs'
 import User from '../models/User.js'
 
 const TOKEN_LIFETIME = '7d'
@@ -36,6 +39,8 @@ export async function requireAuth(req, res, next) {
   } catch {
     return res.status(401).json({ error: 'Your session has expired, please log in again' })
   }
+  // An admin-page token is not a user login
+  if (payload.admin) return res.status(401).json({ error: 'Please log in' })
 
   try {
     // Load the user fresh from the database, so deleted users are locked out
@@ -54,14 +59,94 @@ export async function requireAuth(req, res, next) {
   }
 }
 
-// Reviewers (verification, aid, payments) are the accounts whose email is in
-// ADMIN_EMAILS (comma-separated). No one can make themselves a reviewer.
-export const isAdmin = (user) =>
-  !!user && (process.env.ADMIN_EMAILS || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean).includes(user.email)
+// Reviewers (verification, aid, payments, catalog suggestions) are the accounts
+// whose email is in ADMIN_EMAILS (comma-separated). No one can make themselves a reviewer.
+const adminEmails = () => (process.env.ADMIN_EMAILS || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean)
+export const isAdmin = (user) => !!user && adminEmails().includes(user.email)
 
-export function requireAdmin(req, res, next) {
-  if (!isAdmin(req.user)) return res.status(403).json({ error: 'Only reviewers can do this' })
-  next()
+// --- Admin page (/admin) -----------------------------------------------------
+// One login form, two ways in:
+//   the shared admin account: ADMIN_USERNAME + ADMIN_PASSWORD_HASH (a bcrypt
+//     hash; the password itself is never stored on the server or in the code), or
+//   a reviewer's own email + password (ADMIN_EMAILS), so decisions that need two
+//     different reviewers (aid above 50%) can still get them.
+const ADMIN_TOKEN_LIFETIME = '8h'
+export const SHARED_ADMIN_ID = 'admin'
+// The token carries this, so changing the admin password ends existing admin sessions
+const adminKeyVersion = () => createHash('sha256').update(process.env.ADMIN_PASSWORD_HASH || '').digest('hex').slice(0, 16)
+// Failed logins run bcrypt too, so a wrong username takes as long as a wrong password
+let dummyHash
+const dummy = () => (dummyHash ??= bcrypt.hashSync('not-a-real-password', 10))
+
+// Returns { id, name } for valid admin-page credentials, otherwise null
+export async function checkAdminLogin(username, password) {
+  if (typeof username !== 'string' || typeof password !== 'string' || username.length > 254 || password.length > 200) return null
+  const u = username.trim()
+  const { ADMIN_USERNAME, ADMIN_PASSWORD_HASH } = process.env
+  if (ADMIN_USERNAME && ADMIN_PASSWORD_HASH && u === ADMIN_USERNAME) {
+    return (await bcrypt.compare(password, ADMIN_PASSWORD_HASH)) ? { id: SHARED_ADMIN_ID, name: 'Admin' } : null
+  }
+  if (adminEmails().includes(u.toLowerCase())) {
+    const user = await User.findOne({ email: u.toLowerCase() })
+    if (user?.passwordHash && (await bcrypt.compare(password, user.passwordHash))) return { id: String(user._id), name: user.name }
+    return null
+  }
+  await bcrypt.compare(password, dummy())
+  return null
+}
+
+export function signAdminToken({ id, name }) {
+  return jwt.sign({ sub: id, name, admin: true, v: adminKeyVersion() }, secret(), { expiresIn: ADMIN_TOKEN_LIFETIME })
+}
+
+// Lets the review team through and puts { id, name } on req.admin:
+// an admin-page token, or (as before) a reviewer's normal login.
+export async function requireAdmin(req, res, next) {
+  const [scheme, token] = (req.get('authorization') || '').split(' ')
+  if (scheme !== 'Bearer' || !token) return res.status(401).json({ error: 'Please log in' })
+  let payload
+  try {
+    payload = jwt.verify(token, secret(), { algorithms: ['HS256'] })
+  } catch {
+    return res.status(401).json({ error: 'Your session has expired, please log in again' })
+  }
+  if (!payload.admin) {
+    return requireAuth(req, res, () => {
+      if (!isAdmin(req.user)) return res.status(403).json({ error: 'Only reviewers can do this' })
+      req.admin = { id: String(req.user._id), name: req.user.name }
+      next()
+    })
+  }
+  try {
+    if (payload.sub === SHARED_ADMIN_ID) {
+      // admin password changed or removed since this token was issued
+      if (!process.env.ADMIN_PASSWORD_HASH || payload.v !== adminKeyVersion()) {
+        return res.status(401).json({ error: 'Your session has expired, please log in again' })
+      }
+    } else {
+      // a reviewer's own admin session: still on the team, password unchanged
+      const user = await User.findById(payload.sub)
+      if (!user || !isAdmin(user)) return res.status(403).json({ error: 'Only reviewers can do this' })
+      if (user.passwordChangedAt && payload.iat < Math.floor(user.passwordChangedAt.getTime() / 1000)) {
+        return res.status(401).json({ error: 'Your password was changed, please log in again' })
+      }
+    }
+    req.admin = { id: payload.sub, name: payload.name }
+    next()
+  } catch (e) {
+    next(e)
+  }
+}
+
+// For routes both users and the admin page use (opening a physio's document):
+// an admin-page token goes through requireAdmin (req.user = null); anything else requireAuth.
+export function requireUserOrAdmin(req, res, next) {
+  const [, token] = (req.get('authorization') || '').split(' ')
+  if (token && jwt.decode(token)?.admin) {
+    req.user = null
+    return requireAdmin(req, res, next)
+  }
+  return requireAuth(req, res, next)
 }
 
 // Use after requireAuth: only lets one role through (e.g. requireRole('physio'))

@@ -79,6 +79,7 @@ export default function BillingPanel({ account, reload }) {
               </div>
               <p className="text-3xl font-semibold tabular-nums">${p.price}<span className="text-base font-medium text-muted">{t.perMonth}</span></p>
               <p className="text-sm text-muted">{t.upToPatients(p.maxPatients)}</p>
+              <p className="text-sm text-muted">{t.exercisesPerPatient(p.maxExercises)}</p>
               {current
                 ? <p className="mt-auto pt-2 text-sm font-semibold text-accent">{t.patientsUsed(patientCount, p.maxPatients)}</p>
                 : (

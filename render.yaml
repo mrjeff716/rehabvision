@@ -40,6 +40,11 @@ services:
       # Review team emails (verification, aid, payments), comma-separated
       - key: ADMIN_EMAILS
         sync: false
+      # Admin page (/admin) shared account: username + bcrypt hash of the password (never the password)
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
       # Private Cloudflare R2 bucket for uploaded documents (see backend/.env.example)
       - key: R2_ACCOUNT_ID
         sync: false

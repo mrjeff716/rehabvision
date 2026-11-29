@@ -73,7 +73,7 @@ export function hipAbductionAngle(shoulder, hip, knee, otherHip) {
   return (Math.atan2(Math.abs(cross), dot) * 180) / Math.PI;
 }
 
-// The six exercises from the catalog. For each side: which landmark IDs to
+// The exercises from the catalog. For each side: which landmark IDs to
 // use, and how to turn them into the clinical angle.
 export const EXERCISES = {
   supine_heel_slide: {
@@ -108,9 +108,84 @@ export const EXERCISES = {
     landmarks: { left: [11, 23, 25, 24], right: [12, 24, 26, 23] },
     measure: ([shoulder, hip, knee, otherHip]) => hipAbductionAngle(shoulder, hip, knee, otherHip),
   },
+
+  // Hip flexion/extension: angle between trunk (hip->shoulder) and thigh (hip->knee);
+  // 0° = thigh in line with the trunk. Unsigned, so trunk lean changes it.
+  standing_hip_flexion: {
+    landmarks: { left: [11, 23, 25], right: [12, 24, 26] },
+    measure: ([shoulder, hip, knee]) => flexionAngle(shoulder, hip, knee),
+  },
+  supine_straight_leg_raise: {
+    landmarks: { left: [11, 23, 25], right: [12, 24, 26] },
+    measure: ([shoulder, hip, knee]) => flexionAngle(shoulder, hip, knee),
+  },
+  standing_hip_extension: {
+    landmarks: { left: [11, 23, 25], right: [12, 24, 26] },
+    measure: ([shoulder, hip, knee]) => flexionAngle(shoulder, hip, knee),
+  },
+  side_lying_hip_abduction: {
+    // same frontal-plane estimate as standing abduction; works lying down
+    // because it only uses directions relative to the pelvis and trunk
+    landmarks: { left: [11, 23, 25, 24], right: [12, 24, 26, 23] },
+    measure: ([shoulder, hip, knee, otherHip]) => hipAbductionAngle(shoulder, hip, knee, otherHip),
+  },
+  // Knee flexion: hip -> knee -> ankle, 0° = straight leg
+  standing_knee_flexion: {
+    landmarks: { left: [23, 25, 27], right: [24, 26, 28] },
+    measure: ([hip, knee, ankle]) => flexionAngle(hip, knee, ankle),
+  },
+  prone_knee_flexion: {
+    landmarks: { left: [23, 25, 27], right: [24, 26, 28] },
+    measure: ([hip, knee, ankle]) => flexionAngle(hip, knee, ankle),
+  },
+  mini_squat: {
+    landmarks: { left: [23, 25, 27], right: [24, 26, 28] },
+    measure: ([hip, knee, ankle]) => flexionAngle(hip, knee, ankle),
+  },
+  sit_to_stand: {
+    // ~90° sitting -> 0° standing (the angle goes DOWN, like seated knee extension)
+    landmarks: { left: [23, 25, 27], right: [24, 26, 28] },
+    measure: ([hip, knee, ankle]) => flexionAngle(hip, knee, ankle),
+  },
+  // Shoulder elevation: angle at the shoulder between shoulder->hip and
+  // shoulder->elbow; 0° arm at side, 90° horizontal. 3D landmarks, so the
+  // plane (side or 30° forward) doesn't distort it.
+  standing_shoulder_abduction: {
+    landmarks: { left: [23, 11, 13], right: [24, 12, 14] },
+    measure: ([hip, shoulder, elbow]) => jointAngle(hip, shoulder, elbow),
+  },
+  standing_shoulder_scaption: {
+    landmarks: { left: [23, 11, 13], right: [24, 12, 14] },
+    measure: ([hip, shoulder, elbow]) => jointAngle(hip, shoulder, elbow),
+  },
 };
 
 // Landmark IDs an exercise needs on a given side (or null if unknown)
+// Movements physios can build their own exercises from (templates and the body
+// model). Same keys and landmark IDs as backend/src/data/movements.js (a test
+// checks); `measure` names the maths used.
+const MEASURES = {
+  flexion: ([a, b, c]) => flexionAngle(a, b, c),
+  joint: ([a, b, c]) => jointAngle(a, b, c),
+  hipAbduction: ([shoulder, hip, knee, otherHip]) => hipAbductionAngle(shoulder, hip, knee, otherHip),
+};
+export const MOVEMENTS = {
+  elbow_flexion: { joint: "elbow", measure: "flexion", view: "side", ids: { left: [11, 13, 15], right: [12, 14, 16] } },
+  shoulder_elevation: { joint: "shoulder", measure: "joint", view: "front", ids: { left: [23, 11, 13], right: [24, 12, 14] } },
+  hip_flexion_extension: { joint: "hip", measure: "flexion", view: "side", ids: { left: [11, 23, 25], right: [12, 24, 26] } },
+  hip_abduction: { joint: "hip", measure: "hipAbduction", view: "front", ids: { left: [11, 23, 25, 24], right: [12, 24, 26, 23] } },
+  knee_flexion: { joint: "knee", measure: "flexion", view: "side", ids: { left: [23, 25, 27], right: [24, 26, 28] } },
+};
+
+// Makes physio-made exercises ("custom:<id>", from GET /api/custom-exercises)
+// measurable by the coach, through their movement. No code per exercise.
+export function registerCustomExercises(entries = []) {
+  for (const e of entries) {
+    const m = MOVEMENTS[e.movement];
+    if (m) EXERCISES[e.id] = { landmarks: m.ids, measure: MEASURES[m.measure] };
+  }
+}
+
 export function landmarksFor(exerciseId, side) {
   return EXERCISES[exerciseId]?.landmarks[side] ?? null;
 }

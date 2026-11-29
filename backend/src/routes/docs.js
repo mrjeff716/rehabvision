@@ -12,12 +12,12 @@ import { randomUUID } from 'node:crypto'
 import { Router } from 'express'
 import mongoose from 'mongoose'
 import Document, { DOC_KINDS } from '../models/Document.js'
-import { isAdmin, requireAuth, requireRole } from '../middleware/auth.js'
+import { isAdmin, requireRole, requireUserOrAdmin } from '../middleware/auth.js'
 import readUpload from '../storage/readUpload.js'
 import { deleteFile, fileStoreEnabled, getFile, putFile } from '../storage/fileStore.js'
 
 const router = Router()
-router.use(requireAuth)
+router.use(requireUserOrAdmin) // the admin page opens documents too
 
 // Kinds that can hold several files (3 months of income proof, several certificates...)
 const MULTI = new Set(['income_proof', 'certificate', 'displacement_proof'])
@@ -82,7 +82,8 @@ router.get('/:id', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) return res.status(404).json({ error: 'Not found' })
     const doc = await Document.findById(req.params.id).select('+data +storageKey')
-    if (!doc || (!doc.owner.equals(req.user._id) && !isAdmin(req.user))) return res.status(404).json({ error: 'Not found' })
+    const allowed = req.admin || (req.user && (doc?.owner.equals(req.user._id) || isAdmin(req.user)))
+    if (!doc || !allowed) return res.status(404).json({ error: 'Not found' })
     res.set({
       'Content-Type': doc.mime,
       'Content-Length': String(doc.size),

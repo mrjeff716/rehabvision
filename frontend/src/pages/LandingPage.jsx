@@ -203,6 +203,7 @@ export default function LandingPage() {
                   <h3 className="text-lg font-semibold">{t.plans[key]}</h3>
                   <p className="text-4xl font-semibold tabular-nums">${p.price}<span className="text-base font-medium text-muted">{t.perMonth}</span></p>
                   <p className="text-sm text-muted">{t.upToPatients(p.maxPatients)}</p>
+                  <p className="text-sm text-muted">{t.exercisesPerPatient(p.maxExercises)}</p>
                   <p className="text-sm font-semibold text-accent">{t.perPatient((p.price / p.maxPatients).toFixed(2))}</p>
                 </li>
               ))}

@@ -61,6 +61,17 @@ const PATTERNS = [
   [/^Aid must be 0–75%$/, 'aidRange'],
   [/^Sponsor share must be 0–100%/, 'sponsorRange'],
   [/^No free months to use$/, 'noFreeMonths'],
+  // physio-made exercises (backend/src/data/customExercises.js, routes/custom.js)
+  [/^Exercise name is required/, 'cxErrName'],
+  [/^Unknown movement$/, 'cxErrMovement'],
+  [/^Angles must be numbers from 0 to 180, at least 10° apart$/, 'cxErrAngles'],
+  [/^The starting position is required/, 'cxErrSetup'],
+  [/^Add 1 to 8 steps/, 'cxErrSteps'],
+  [/^Invalid exercise details$/, 'cxErrDetails'],
+  [/^This exercise is assigned to a patient/, 'cxErrAssigned'],
+  [/^You can create at most (\d+) exercises$/, 'cxErrMax'],
+  [/^Already sent for review$/, 'cxErrAlready'],
+  [/^Invalid username or password$/, 'adminInvalid'], // admin page sign-in
   [/^Exercise (\d+): invalid$/, 'exInvalid'],
   [/^Exercise (\d+): unknown exercise$/, 'exUnknown'],
   [/^Exercise (\d+): side must be left or right$/, 'exSide'],

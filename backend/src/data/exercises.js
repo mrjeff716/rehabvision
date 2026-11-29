@@ -23,8 +23,10 @@ export const EXERCISES_BY_ID = Object.fromEntries(
 
 export const SIDES = ['left', 'right']
 
-// A physiotherapist can assign at most this many exercises to one patient
-export const MAX_EXERCISES_PER_PATIENT = 3
+// The plan sets how many exercises one patient can have (3, 6 or no limit:
+// see PLANS in pricing.js). This is only the technical ceiling behind "no
+// limit", so one patient document can't grow without bound.
+export const MAX_EXERCISES_PER_PATIENT = 50
 
 export function isValidExerciseId(id) {
   return typeof id === 'string' && Object.hasOwn(EXERCISES_BY_ID, id)

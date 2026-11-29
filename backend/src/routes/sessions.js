@@ -10,6 +10,8 @@ import mongoose from 'mongoose'
 import Session from '../models/Session.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { isValidExerciseId, SIDES } from '../data/exercises.js'
+import CustomExercise from '../models/CustomExercise.js'
+import { isCustomId, objectIdOf } from '../data/customExercises.js'
 
 const router = Router()
 router.use(requireAuth, requireRole('patient'))
@@ -26,7 +28,10 @@ router.post('/', async (req, res, next) => {
   try {
     const { exerciseId, side, plan, reps, painScore, incident, performedAt } = req.body ?? {}
 
-    if (!isValidExerciseId(exerciseId)) return res.status(400).json({ error: 'Unknown exercise' })
+    // Built-in exercise, or a custom one that still exists (sessions saved offline may arrive later)
+    const known = isValidExerciseId(exerciseId) ||
+      (isCustomId(exerciseId) && await CustomExercise.exists({ _id: objectIdOf(exerciseId) }))
+    if (!known) return res.status(400).json({ error: 'Unknown exercise' })
     if (!SIDES.includes(side)) return res.status(400).json({ error: 'side must be left or right' })
 
     if (!plan || typeof plan !== 'object' ||

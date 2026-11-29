@@ -21,6 +21,16 @@ function storageSet(key, value) {
 export const getToken = () => storageGet(TOKEN_KEY);
 export const setToken = (token) => storageSet(TOKEN_KEY, token);
 
+// Admin page (/admin): its own token, separate from any physio/patient login on
+// this device. While the admin page is open (setAdminMode(true)), every request
+// carries the admin token instead (review queue, documents).
+const ADMIN_KEY = "adminToken";
+export const getAdminToken = () => storageGet(ADMIN_KEY);
+export const setAdminToken = (token) => storageSet(ADMIN_KEY, token);
+let adminMode = false;
+export const setAdminMode = (on) => { adminMode = on; };
+const authToken = () => (adminMode ? getAdminToken() : getToken());
+
 // An error from the API, with the HTTP status (0 = couldn't reach the server)
 export class ApiError extends Error {
   constructor(message, status) {
@@ -44,7 +54,7 @@ export async function api(path, { method = "GET", body } = {}) {
   const headers = {};
   const isForm = body instanceof FormData;
   if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
-  const token = getToken();
+  const token = authToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let res;
@@ -133,7 +143,7 @@ async function doFlush(userId) {
 
 // A private file (verification/aid document) as a Blob, sent with the login token
 export async function apiBlob(path) {
-  const token = getToken();
+  const token = authToken();
   let res;
   try {
     res = await fetch(`${API_BASE}/api${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });

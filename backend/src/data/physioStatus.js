@@ -43,3 +43,5 @@ export function currentQuote(physio, now = new Date()) {
 }
 
 export const maxPatients = (physio) => PLANS[planOf(physio)].maxPatients
+// Exercises one patient can have at once on this physio's plan (null = no plan limit)
+export const maxExercises = (physio) => PLANS[planOf(physio)].maxExercises

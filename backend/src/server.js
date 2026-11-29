@@ -21,6 +21,7 @@ import { clientOrigins, trustProxySetting } from './config/deploy.js'
 import rateLimiter from './middleware/rateLimiter.js'
 import authRoutes from './routes/auth.js'
 import exercisesRoutes from './routes/exercises.js'
+import customRoutes from './routes/custom.js'
 import patientRoutes from './routes/patient.js'
 import physioRoutes from './routes/physio.js'
 import sessionsRoutes from './routes/sessions.js'
@@ -74,6 +75,7 @@ app.get('/api/health', (_req, res) => res.json({ ok: true }))
 
 app.use('/api/auth', authRoutes)          // register, login, who am I
 app.use('/api/exercises', exercisesRoutes) // the exercise catalog
+app.use('/api/custom-exercises', customRoutes) // physio-made exercises
 app.use('/api/patient', patientRoutes)    // patient: find/link physio
 app.use('/api/physio', physioRoutes)      // physio: patients, exercises, flags
 app.use('/api/sessions', sessionsRoutes)  // patient: save/list sessions

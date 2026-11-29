@@ -16,6 +16,7 @@ import useConfirm from '../components/useConfirm'
 import { useAuth } from '../auth/authContext'
 import { api, addSessionReport, saveSession, flushPendingSessions } from '../api'
 import ExerciseCoach from '../pose/ExerciseCoach'
+import { loadCatalog } from '../pose/catalog'
 import PainReport from '../components/PainReport'
 import PhysioDirectory from '../components/PhysioDirectory'
 import { LANGUAGES, getStrings, loadLang, saveLang } from '../i18n/messages'
@@ -46,7 +47,7 @@ const PatientHome = () => {
   // load exercise instructions, and send any sessions saved while offline.
   useEffect(() => {
     refresh().catch((e) => { if (e.status === 401) logout() })
-    api('/exercises').then(setCatalog).catch(() => {})
+    loadCatalog().then(setCatalog).catch(() => {}) // built-in + my physio's own exercises in my plan
     flushPendingSessions(user._id).then((n) => {
       if (n) toast.success(tRef.current.sentEarlier(n))
     })
@@ -139,6 +140,7 @@ const PatientHome = () => {
       <ExerciseCoach
         key={active._id}
         assignment={active}
+        name={catalog?.exercises.find((e) => e.id === active.exerciseId)?.name}
         lang={coachLang}
         onFinish={handleFinish}
         onCancel={() => setActive(null)}
@@ -212,12 +214,16 @@ const PatientHome = () => {
             <ul className="stagger flex flex-col gap-4">
               {exercises.map((a) => {
                 const info = catalogById[a.exerciseId]
-                // translated instructions (i18n/patientText.js) if we have them, else the catalog's English
+                // translated instructions (i18n/patientText.js) if we have them, else the catalog's English.
+                // Physio-made exercises: their own text, in the language they wrote it in.
+                const custom = info?.custom
                 const translated = howTo[a.exerciseId]
                 const how = translated ?? (info && { setup: info.setup, form: info.ideal_form, camera: info.measurement.preferred_camera_view })
+                const textLang = translated ? {} : custom ? { lang: info.lang, dir: "auto" } : { lang: "en", dir: "ltr" }
                 return (
                   <li key={a._id} className="card card-hover flex flex-col gap-2 p-5 sm:p-6">
-                    <h3 className="text-lg font-bold leading-snug text-ink">{exerciseNames[a.exerciseId] ?? a.exerciseId}</h3>
+                    <h3 className="text-lg font-bold leading-snug text-ink" {...(custom ? { lang: info.lang, dir: "auto" } : {})}>{exerciseNames[a.exerciseId] ?? info?.name ?? a.exerciseId}</h3>
+                    {custom && <p className="-mt-1 text-xs font-medium text-muted">{t.cxByPhysio}</p>}
                     <div className="flex flex-wrap gap-2">
                       <span className="chip bg-accent-tint text-accent-hover">{t[a.side]}</span>
                       <span className="chip">{t.repsFromTo(a.reps, a.startAngle, a.targetAngle)}</span>
@@ -228,17 +234,23 @@ const PatientHome = () => {
                     </p>
                     {how && (
                       <details className="mt-1 rounded-2xl bg-paper px-4 py-3 text-sm text-ink [&[open]>summary]:mb-2 [&>p]:leading-relaxed">
-                        <summary>{t.howToDoIt} {!translated && t.instructionsInEnglish && <span className="font-normal text-muted">{t.instructionsInEnglish}</span>}</summary>
-                        <div {...(translated ? {} : { lang: "en", dir: "ltr" })} className="text-start">
+                        <summary>{t.howToDoIt} {!translated && !custom && t.instructionsInEnglish && <span className="font-normal text-muted">{t.instructionsInEnglish}</span>}</summary>
+                        <div {...textLang} className="text-start">
                           <p>{how.setup}</p>
                           <ul className="my-2 list-disc space-y-1 ps-5 marker:text-accent">
                             {how.form.map((line) => <li key={line}>{line}</li>)}
                           </ul>
-                          <p className="text-xs font-medium text-muted">{pageUi.camera} {how.camera}</p>
+                          {how.camera && <p className="text-xs font-medium text-muted">{pageUi.camera} {how.camera}</p>}
                         </div>
+                        {custom && (info.equipment || info.hold_seconds > 0) && (
+                          <ul className="mt-2 flex flex-wrap gap-2">
+                            {info.equipment && <li className="chip"><span>{t.cxEquipment}:</span> <bdi lang={info.lang}>{info.equipment}</bdi></li>}
+                            {info.hold_seconds > 0 && <li className="chip">{t.cxHoldLine(info.hold_seconds)}</li>}
+                          </ul>
+                        )}
                       </details>
                     )}
-                    <button className="btn-primary btn-lg mt-2 w-full sm:w-auto sm:self-start" onClick={() => setActive(a)}>
+                    <button className="btn-primary btn-lg mt-2 w-full sm:w-auto sm:self-start" onClick={() => setActive(a)} disabled={a.exerciseId.startsWith("custom:") && !info}>
                       <Play aria-hidden className="rtl:-scale-x-100" /> {t.startExercise}
                     </button>
                   </li>

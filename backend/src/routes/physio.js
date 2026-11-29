@@ -1,7 +1,7 @@
 // =============================================================================
 // physio.js — things only a logged-in PHYSIOTHERAPIST can do.
 //   GET    /api/physio/patients                    -> my linked patients + their exercises
-//   PUT    /api/physio/patients/:id/exercises      -> set a patient's exercises (max 3)
+//   PUT    /api/physio/patients/:id/exercises      -> set a patient's exercises (plan limit: 3, 6 or none)
 //   DELETE /api/physio/patients/:id                -> remove a patient from my list
 //   GET    /api/physio/patients/:id/sessions       -> a patient's recent sessions
 //   GET    /api/physio/flags                       -> my patients who need attention
@@ -14,6 +14,9 @@ import User from '../models/User.js'
 import Session from '../models/Session.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { isValidExerciseId, SIDES, MAX_EXERCISES_PER_PATIENT } from '../data/exercises.js'
+import { maxExercises } from '../data/physioStatus.js'
+import CustomExercise from '../models/CustomExercise.js'
+import { customId } from '../data/customExercises.js'
 
 const router = Router()
 router.use(requireAuth, requireRole('physio'))
@@ -38,10 +41,13 @@ const isAngle = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && 
 // Checks the exercise list a physio sends. Returns { error } or { exercises }.
 // Every rule here protects the patient, so nothing is silently "fixed" —
 // a bad value is rejected with a message saying which exercise and why.
-export function validateAssignments(input) {
+// planLimit: the physio's plan limit (null = none); the technical ceiling always applies.
+// customIds: ids of this physio's own custom exercises ("custom:<id>"), also allowed.
+export function validateAssignments(input, planLimit = null, customIds = new Set()) {
   if (!Array.isArray(input)) return { error: 'exercises must be a list' }
-  if (input.length > MAX_EXERCISES_PER_PATIENT) {
-    return { error: `A patient can have at most ${MAX_EXERCISES_PER_PATIENT} exercises` }
+  const limit = Math.min(planLimit ?? Infinity, MAX_EXERCISES_PER_PATIENT)
+  if (input.length > limit) {
+    return { error: `A patient can have at most ${limit} exercises` }
   }
 
   const seen = new Set()
@@ -49,7 +55,7 @@ export function validateAssignments(input) {
   for (const [i, a] of input.entries()) {
     const where = `Exercise ${i + 1}`
     if (!a || typeof a !== 'object') return { error: `${where}: invalid` }
-    if (!isValidExerciseId(a.exerciseId)) return { error: `${where}: unknown exercise` }
+    if (!isValidExerciseId(a.exerciseId) && !customIds.has(a.exerciseId)) return { error: `${where}: unknown exercise` }
     if (!SIDES.includes(a.side)) return { error: `${where}: side must be left or right` }
 
     const key = `${a.exerciseId}:${a.side}`
@@ -101,7 +107,7 @@ router.get('/patients', async (req, res, next) => {
     const patients = await User.find({ role: 'patient', physio: req.user._id })
       .select('name email exercises createdAt')
       .sort({ name: 1 })
-    res.json({ patients })
+    res.json({ patients, maxExercises: maxExercises(req.user) }) // the editor shows the plan's limit
   } catch (e) {
     next(e)
   }
@@ -112,7 +118,9 @@ router.put('/patients/:id/exercises', async (req, res, next) => {
     const patient = await findMyPatient(req, res)
     if (!patient) return
 
-    const { error, exercises } = validateAssignments(req.body?.exercises)
+    const mine = await CustomExercise.find({ owner: req.user._id }).select('_id')
+    const customIds = new Set(mine.map(customId))
+    const { error, exercises } = validateAssignments(req.body?.exercises, maxExercises(req.user), customIds)
     if (error) return res.status(400).json({ error })
 
     patient.exercises = exercises
