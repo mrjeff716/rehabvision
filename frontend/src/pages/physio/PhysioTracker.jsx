@@ -15,6 +15,7 @@ import { DocThumb } from '../../components/DocCapture'
 import { StatusPill } from './VerificationPanel'
 import { api } from '../../api'
 import { useLang } from '../../i18n/AppLanguage'
+import { REGIONS } from '../../billing/pricing'
 
 function Section({ title, children }) {
   return (
@@ -37,6 +38,7 @@ function SubscriptionControls({ p, busy, act }) {
   const b = p.billing ?? {}
   const [plan, setPlan] = useState(b.plan ?? 'starter')
   const [annual, setAnnual] = useState(!!b.annual)
+  const [region, setRegion] = useState(p.region ?? '')
   const [until, setUntil] = useState(b.paidUntil ? new Date(b.paidUntil).toISOString().slice(0, 10) : '')
   const path = `/admin/physio/${p._id}/subscription`
   return (
@@ -48,11 +50,17 @@ function SubscriptionControls({ p, busy, act }) {
             {['starter', 'growth', 'practice'].map((k) => <option key={k} value={k}>{t.plans[k]}</option>)}
           </select>
         </label>
+        <label className="field-label">{t.region}
+          <select className="field-sm" value={region} onChange={(e) => setRegion(e.target.value)}>
+            {!region && <option value="">—</option>}
+            {Object.keys(REGIONS).map((r) => <option key={r} value={r}>{t.regions[r]}</option>)}
+          </select>
+        </label>
         <label className="field-label">{t.adminRenewal}
           <input className="field-sm" type="date" value={until} onChange={(e) => setUntil(e.target.value)} />
         </label>
         <label className="flex items-center gap-2 pb-2 text-sm font-medium"><input type="checkbox" checked={annual} onChange={(e) => setAnnual(e.target.checked)} /> {t.adminAnnual}</label>
-        <button className="btn-primary" disabled={!!busy} onClick={act('sub', path, { plan, annual, paidUntil: until || null }, t.decisionSaved)}>
+        <button className="btn-primary" disabled={!!busy} onClick={act('sub', path, { plan, annual, paidUntil: until || null, ...(region ? { region } : {}) }, t.decisionSaved)}>
           {busy === 'sub' && <LoaderCircle aria-hidden className="animate-spin" />} {t.adminSaveSub}
         </button>
       </div>

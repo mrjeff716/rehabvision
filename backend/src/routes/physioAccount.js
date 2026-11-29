@@ -71,6 +71,10 @@ router.put('/profile', async (req, res, next) => {
     if (region !== undefined && region !== me.region && me.verification?.status === 'pending') {
       return res.status(409).json({ error: 'Documents under review cannot be changed' })
     }
+    // ...and once verified it is locked: the workplace proof confirmed it (only the review team can change it)
+    if (region !== undefined && region !== me.region && me.verification?.status === 'approved') {
+      return res.status(409).json({ error: 'Your region was confirmed during verification. Contact the RehabVision team to change it.' })
+    }
     if (region !== undefined) me.region = region
     if (phone !== undefined) me.phone = phone?.trim() || null
     if (clinic !== undefined) me.clinic = clinic?.trim() || null

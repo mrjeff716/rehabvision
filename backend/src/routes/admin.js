@@ -20,7 +20,7 @@ import User from '../models/User.js'
 import Document from '../models/Document.js'
 import { checkAdminLogin, requireAdmin, signAdminToken } from '../middleware/auth.js'
 import { authLimiter } from '../middleware/rateLimiter.js'
-import { regionalDiscount, MAX_TOTAL, PLANS } from '../data/pricing.js'
+import { regionalDiscount, MAX_TOTAL, PLANS, REGIONS } from '../data/pricing.js'
 import { addMonths, currentQuote, isPaused, isVerified, maxPatients } from '../data/physioStatus.js'
 import CustomExercise from '../models/CustomExercise.js'
 import { catalogBrief, toCatalogEntry } from '../data/customExercises.js'
@@ -264,7 +264,11 @@ router.post('/physio/:id/subscription', async (req, res, next) => {
   try {
     const physio = await findPhysio(req, res)
     if (!physio) return
-    const { plan, annual, paidUntil, addMonths: add } = req.body ?? {}
+    const { plan, annual, paidUntil, addMonths: add, region } = req.body ?? {}
+    if (region !== undefined) {
+      if (!REGIONS[region]) return res.status(400).json({ error: 'Invalid subscription details' })
+      physio.region = region // the region sets the regional discount
+    }
     const billing = physio.toJSON().billing ?? {}
     const bad = () => res.status(400).json({ error: 'Invalid subscription details' })
     if (plan !== undefined) { if (!PLANS[plan]) return bad(); billing.plan = plan }
