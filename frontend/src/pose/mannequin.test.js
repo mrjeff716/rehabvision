@@ -37,3 +37,14 @@ test('old front-view recordings still mean "out to the side"', () => {
   assert.equal(rec.frames[1].rHip, 0)
   assert.equal(detectMovement(rec).movement, 'hip_abduction')
 })
+
+test('top view: an arm at shoulder height swings from the side to the front', async () => {
+  const { dragPatch, handles: hs, figure: fig } = await import('./mannequin.js')
+  const pose = { ...NEUTRAL, rShoulderAbd: 90 }
+  const h = hs('top').find((x) => x.key === 'rShoulderAbd')
+  const S = fig(pose, 'top').limbs.rArm[0]
+  const p = dragPatch(pose, h, S, { x: S.x, y: S.y + 50 }) // drag straight forward
+  assert.equal(p.rShoulder, 90)
+  assert.equal(p.rShoulderAbd, 0)
+  assert.equal(detectMovement({ frames: [pose, { ...pose, ...p }] }), null) // still at shoulder height: elevation unchanged
+})

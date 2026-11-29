@@ -27,7 +27,7 @@ const add = (p, v, len) => ({ x: p.x + v.x * len, y: p.y + v.y * len });
 export const LIMITS = { trunk: [-30, 90], Shoulder: [-90, 180], ShoulderAbd: [-40, 180], Elbow: [0, 160], Hip: [-45, 140], HipAbd: [-25, 80], Knee: [0, 160] };
 const limit = (key, v) => {
   const [lo, hi] = LIMITS[key === "trunk" ? "trunk" : key.slice(1)];
-  return Math.round(clamp(v, lo, hi));
+  return Math.round(clamp(v, lo, hi)) || 0; // no -0
 };
 
 // Older recordings: { start, end }, and front-view Shoulder/Hip meant "out to the side"
@@ -59,8 +59,46 @@ function onFloor(fig) {
 
 // Points to draw. Front: the person faces you (their right is on your left).
 // Side: facing right; the chosen side in front, the other side faded behind.
+// Top: seen from above, facing the bottom of the screen (their right on your left).
 export function figure(pose, view, side = "r") {
+  if (view === "top") return topFigure(pose);
   return onFloor(view === "front" ? frontFigure(pose) : sideFigure(pose, side));
+}
+
+// From above: a segment's out-to-side part (x) and forward part (down the screen)
+function topFigure(pose) {
+  const seg = (a, f, sign) => ({ x: sign * Math.sin(rad(a)) * Math.cos(rad(f)), y: Math.sin(rad(f)) });
+  const arm = (S, s, sign) => {
+    const a = p0(pose, `${s}ShoulderAbd`), f = p0(pose, `${s}Shoulder`);
+    const e = add(S, seg(a, f, sign), UA);
+    return [S, e, add(e, seg(a, f + p0(pose, `${s}Elbow`), sign), FA)];
+  };
+  const leg = (H, s, sign) => {
+    const a = p0(pose, `${s}HipAbd`), h = p0(pose, `${s}Hip`);
+    const k = add(H, seg(a, h, sign), TH);
+    return [H, k, add(k, seg(a, h - p0(pose, `${s}Knee`), sign), SH)];
+  };
+  const rS = { x: 108, y: 150 }, lS = { x: 192, y: 150 }, rH = { x: 132, y: 150 }, lH = { x: 168, y: 150 };
+  return {
+    head: { x: 150, y: 150 }, neck: { x: 150, y: 150 }, trunk: [rS, lS],
+    limbs: { rArm: arm(rS, "r", -1), lArm: arm(lS, "l", 1), rLeg: leg(rH, "r", -1), lLeg: leg(lH, "l", 1) },
+  };
+}
+
+// Top-view drag: keep how high the limb is raised, turn it around the body
+// (e.g. arm at shoulder height swung from the side to the front).
+function swing(pose, abdKey, flexKey, theta, sign) {
+  const a = p0(pose, abdKey), f = p0(pose, flexKey);
+  const vert = Math.cos(rad(a)) * Math.cos(rad(f)); // downward part, unchanged
+  const h = Math.sqrt(Math.max(0, 1 - vert * vert)); // horizontal reach
+  const F = h * Math.cos(rad(theta)), L = h * sign * Math.sin(rad(theta));
+  return { [flexKey]: limit(flexKey, deg(Math.asin(clamp(F, -1, 1)))), [abdKey]: limit(abdKey, deg(Math.atan2(L, vert))) };
+}
+
+// The pose change for dragging handle h to point p
+export function dragPatch(pose, h, pivot, p) {
+  const theta = deg(Math.atan2(p.x - pivot.x, p.y - pivot.y));
+  return h.swing ? swing(pose, h.swing[0], h.swing[1], theta, h.sign) : { [h.key]: limit(h.key, h.angle(pose, theta)) };
 }
 
 function frontFigure(pose) {
@@ -123,6 +161,12 @@ const cosd = (d) => Math.cos(rad(d));
 // Draggable handles: joint (pose key), limb, pivot point, dragged point, and
 // how a drag direction becomes the joint angle.
 export function handles(view, side = "r") {
+  if (view === "top") {
+    return [["r", -1], ["l", 1]].flatMap(([s, sign]) => [
+      { key: `${s}ShoulderAbd`, limb: `${s}Arm`, pivot: 0, tip: 1, sign, swing: [`${s}ShoulderAbd`, `${s}Shoulder`] },
+      { key: `${s}HipAbd`, limb: `${s}Leg`, pivot: 0, tip: 1, sign, swing: [`${s}HipAbd`, `${s}Hip`] },
+    ]);
+  }
   if (view === "front") {
     const hs = [];
     for (const [s, sign] of [["r", -1], ["l", 1]]) {
@@ -150,6 +194,16 @@ export function angleFromDrag(pose, h, pivot, p) {
   const theta = deg(Math.atan2(p.x - pivot.x, p.y - pivot.y));
   return limit(h.key, h.angle(pose, theta));
 }
+
+// Sliders for fine-tuning one joint group: [pose key, label key, min, max]
+export function sliders(key) {
+  const s = key[0], j = key === "trunk" ? "trunk" : key.slice(1).replace("Abd", "");
+  const row = (k, label) => [k, label, ...LIMITS[k === "trunk" ? "trunk" : k.slice(1)]];
+  if (j === "trunk") return [row("trunk", "cxSlLean")];
+  if (j === "Shoulder" || j === "Elbow") return [row(`${s}ShoulderAbd`, "cxSlOut"), row(`${s}Shoulder`, "cxSlFwd"), row(`${s}Elbow`, "cxSlBend")];
+  return [row(`${s}HipAbd`, "cxSlOut"), row(`${s}Hip`, "cxSlFwd"), row(`${s}Knee`, "cxSlBend")];
+}
+export const setJoint = (pose, key, v) => ({ ...pose, [key]: limit(key, v) });
 
 export function nudge(pose, key, step) {
   return { ...pose, [key]: limit(key, p0(pose, key) + step) };

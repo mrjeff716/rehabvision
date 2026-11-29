@@ -258,6 +258,7 @@ export default function PhysioTracker({ physios, onChanged }) {
                     </span>
                   </span>
                   <span className="flex flex-wrap items-center gap-2">
+                    {p.paused && <span className="pill-wait text-xs">{t.adminPaused}</span>}
                     {p.aid?.status === 'approved' && <span className="pill-ok text-xs">{t.aidStatus.approved}</span>}
                     {banned && <span className="pill-bad text-xs">{t.adminBannedTitle}</span>}
                     {p.banned?.at && <span className="pill-bad text-xs">{t.adminAccountBanned}</span>}

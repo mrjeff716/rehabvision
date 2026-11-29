@@ -7,6 +7,7 @@
 
 export const CUSTOM = {
   en: {
+    cxViewTop: "Top view", cxTopHelp: "Seen from above. Raise an arm or leg first (front or side view), then drag it around the body here, e.g. an arm at shoulder height from the side to the front.", cxSlOut: "Out to the side", cxSlFwd: "Forward / back", cxSlBend: "Bend", cxSlLean: "Trunk lean", cxPickJoint: "Select a dot to fine-tune that joint with sliders.",
     vidTitle: "Model video", vidSaved: "Video saved", vidRemoved: "Video removed", vidTooBig: "Videos must be under 15 MB", vidEdit: "Change model video", vidAdd: "Add a model video",
     vidHelp: "Show patients how it is done: paste a YouTube link or upload a clip (MP4, WebM or MOV, up to 15 MB). All your patients with this exercise will see it.", vidLink: "Use YouTube link", vidUpload: "Upload a video", vidRemove: "Remove video", vidWatch: "Watch how it’s done",
     tabCustom: 'My exercises',
@@ -66,6 +67,7 @@ export const CUSTOM = {
     },
   },
   fr: {
+    cxViewTop: "Vue de dessus", cxTopHelp: "Vu d’en haut. Levez d’abord un bras ou une jambe (vue de face ou de profil), puis faites-le tourner autour du corps ici, par ex. un bras à hauteur d’épaule du côté vers l’avant.", cxSlOut: "Sur le côté", cxSlFwd: "Avant / arrière", cxSlBend: "Flexion", cxSlLean: "Inclinaison du tronc", cxPickJoint: "Sélectionnez un point pour régler cette articulation avec des curseurs.",
     vidTitle: "Vidéo modèle", vidSaved: "Vidéo enregistrée", vidRemoved: "Vidéo supprimée", vidTooBig: "Les vidéos doivent faire moins de 15 Mo", vidEdit: "Changer la vidéo modèle", vidAdd: "Ajouter une vidéo modèle",
     vidHelp: "Montrez aux patients comment faire : collez un lien YouTube ou importez une vidéo (MP4, WebM ou MOV, 15 Mo max.). Tous vos patients ayant cet exercice la verront.", vidLink: "Utiliser le lien YouTube", vidUpload: "Importer une vidéo", vidRemove: "Supprimer la vidéo", vidWatch: "Voir comment faire",
     tabCustom: 'Mes exercices',
@@ -125,6 +127,7 @@ export const CUSTOM = {
     },
   },
   ar: {
+    cxViewTop: "منظر علوي", cxTopHelp: "من الأعلى. ارفع الذراع أو الساق أولاً (من الأمام أو الجانب)، ثم حرّكها حول الجسم هنا، مثل ذراع بمستوى الكتف من الجانب إلى الأمام.", cxSlOut: "إلى الجانب", cxSlFwd: "إلى الأمام / الخلف", cxSlBend: "ثني", cxSlLean: "ميل الجذع", cxPickJoint: "اختر نقطة لضبط هذا المفصل بدقة عبر المنزلقات.",
     vidTitle: "فيديو توضيحي", vidSaved: "تم حفظ الفيديو", vidRemoved: "تم حذف الفيديو", vidTooBig: "يجب أن يكون الفيديو أقل من 15 ميغابايت", vidEdit: "غيّر الفيديو التوضيحي", vidAdd: "أضف فيديو توضيحياً",
     vidHelp: "أرِ المرضى طريقة الأداء: الصق رابط يوتيوب أو حمّل مقطعاً (MP4 أو WebM أو MOV، حتى 15 ميغابايت). سيراه كل مرضاك الذين لديهم هذا التمرين.", vidLink: "استخدم رابط يوتيوب", vidUpload: "حمّل فيديو", vidRemove: "احذف الفيديو", vidWatch: "شاهد طريقة الأداء",
     tabCustom: 'تماريني',
@@ -184,6 +187,7 @@ export const CUSTOM = {
     },
   },
   hyw: {
+    cxViewTop: "Վերէն տեսք", cxTopHelp: "Վերէն դիտուած։ Նախ բարձրացուցէք բազուկ մը կամ ոտք մը (առջեւէն կամ կողքէն), ապա հոս դարձուցէք մարմինին շուրջ, օրինակ՝ ուսի բարձրութեան բազուկ մը կողքէն դէպի առջեւ։", cxSlOut: "Դէպի կողք", cxSlFwd: "Առջեւ / ետեւ", cxSlBend: "Ծալում", cxSlLean: "Իրանի թեքում", cxPickJoint: "Ընտրեցէք կէտ մը՝ այդ յօդը սահիչներով ճշգրտելու համար։",
     vidTitle: "Օրինակ տեսանիւթ", vidSaved: "Տեսանիւթը պահուեցաւ", vidRemoved: "Տեսանիւթը ջնջուեցաւ", vidTooBig: "Տեսանիւթերը պէտք է 15 MB-էն պզտիկ ըլլան", vidEdit: "Փոխել օրինակ տեսանիւթը", vidAdd: "Աւելցնել օրինակ տեսանիւթ",
     vidHelp: "Ցոյց տուէք հիւանդներուն ինչպէս կատարել․ տեղադրեցէք YouTube-ի յղում մը կամ վերբեռնեցէք տեսանիւթ մը (MP4, WebM կամ MOV, մինչեւ 15 MB)։ Այս վարժութիւնը ունեցող ձեր բոլոր հիւանդները պիտի տեսնեն զայն։", vidLink: "Գործածել YouTube-ի յղումը", vidUpload: "Վերբեռնել տեսանիւթ", vidRemove: "Ջնջել տեսանիւթը", vidWatch: "Տեսնել ինչպէս կը կատարուի",
     tabCustom: 'Վարժութիւններս',
@@ -243,6 +247,7 @@ export const CUSTOM = {
     },
   },
   es: {
+    cxViewTop: "Vista superior", cxTopHelp: "Visto desde arriba. Primero levanta un brazo o una pierna (vista frontal o lateral) y luego gíralo alrededor del cuerpo aquí, p. ej. un brazo a la altura del hombro del lado hacia delante.", cxSlOut: "Hacia el lado", cxSlFwd: "Adelante / atrás", cxSlBend: "Flexión", cxSlLean: "Inclinación del tronco", cxPickJoint: "Selecciona un punto para ajustar esa articulación con controles deslizantes.",
     vidTitle: "Vídeo modelo", vidSaved: "Vídeo guardado", vidRemoved: "Vídeo eliminado", vidTooBig: "Los vídeos deben pesar menos de 15 MB", vidEdit: "Cambiar el vídeo modelo", vidAdd: "Añadir un vídeo modelo",
     vidHelp: "Muestra a los pacientes cómo se hace: pega un enlace de YouTube o sube un vídeo (MP4, WebM o MOV, hasta 15 MB). Lo verán todos tus pacientes con este ejercicio.", vidLink: "Usar enlace de YouTube", vidUpload: "Subir un vídeo", vidRemove: "Quitar el vídeo", vidWatch: "Ver cómo se hace",
     tabCustom: 'Mis ejercicios',
@@ -302,6 +307,7 @@ export const CUSTOM = {
     },
   },
   de: {
+    cxViewTop: "Draufsicht", cxTopHelp: "Von oben gesehen. Hebe zuerst einen Arm oder ein Bein (Vorder- oder Seitenansicht) und ziehe ihn hier um den Körper, z. B. einen Arm auf Schulterhöhe von der Seite nach vorn.", cxSlOut: "Zur Seite", cxSlFwd: "Vor / zurück", cxSlBend: "Beugung", cxSlLean: "Rumpfneigung", cxPickJoint: "Wähle einen Punkt, um das Gelenk mit Schiebereglern genau einzustellen.",
     vidTitle: "Mustervideo", vidSaved: "Video gespeichert", vidRemoved: "Video entfernt", vidTooBig: "Videos müssen kleiner als 15 MB sein", vidEdit: "Mustervideo ändern", vidAdd: "Mustervideo hinzufügen",
     vidHelp: "Zeige Patienten, wie es geht: füge einen YouTube-Link ein oder lade ein Video hoch (MP4, WebM oder MOV, bis 15 MB). Alle deine Patienten mit dieser Übung sehen es.", vidLink: "YouTube-Link verwenden", vidUpload: "Video hochladen", vidRemove: "Video entfernen", vidWatch: "So geht’s",
     tabCustom: 'Meine Übungen',
@@ -361,6 +367,7 @@ export const CUSTOM = {
     },
   },
   it: {
+    cxViewTop: "Vista dall’alto", cxTopHelp: "Visto dall’alto. Prima solleva un braccio o una gamba (vista frontale o laterale), poi ruotalo intorno al corpo qui, ad es. un braccio all’altezza della spalla dal lato in avanti.", cxSlOut: "Di lato", cxSlFwd: "Avanti / indietro", cxSlBend: "Flessione", cxSlLean: "Inclinazione del tronco", cxPickJoint: "Seleziona un punto per regolare quell’articolazione con i cursori.",
     vidTitle: "Video dimostrativo", vidSaved: "Video salvato", vidRemoved: "Video rimosso", vidTooBig: "I video devono essere sotto i 15 MB", vidEdit: "Cambia video dimostrativo", vidAdd: "Aggiungi un video dimostrativo",
     vidHelp: "Mostra ai pazienti come si fa: incolla un link YouTube o carica un video (MP4, WebM o MOV, fino a 15 MB). Lo vedranno tutti i tuoi pazienti con questo esercizio.", vidLink: "Usa il link YouTube", vidUpload: "Carica un video", vidRemove: "Rimuovi il video", vidWatch: "Guarda come si fa",
     tabCustom: 'I miei esercizi',
@@ -420,6 +427,7 @@ export const CUSTOM = {
     },
   },
   tr: {
+    cxViewTop: "Üstten görünüm", cxTopHelp: "Yukarıdan görünüm. Önce bir kolu veya bacağı kaldırın (önden veya yandan), sonra burada vücudun etrafında döndürün; örn. omuz hizasındaki kolu yandan öne.", cxSlOut: "Yana doğru", cxSlFwd: "İleri / geri", cxSlBend: "Bükme", cxSlLean: "Gövde eğimi", cxPickJoint: "O eklemi kaydırıcılarla ayarlamak için bir nokta seçin.",
     vidTitle: "Örnek video", vidSaved: "Video kaydedildi", vidRemoved: "Video kaldırıldı", vidTooBig: "Videolar 15 MB’den küçük olmalı", vidEdit: "Örnek videoyu değiştir", vidAdd: "Örnek video ekle",
     vidHelp: "Hastalara nasıl yapıldığını gösterin: bir YouTube bağlantısı yapıştırın veya video yükleyin (MP4, WebM veya MOV, en fazla 15 MB). Bu egzersizi olan tüm hastalarınız görecek.", vidLink: "YouTube bağlantısını kullan", vidUpload: "Video yükle", vidRemove: "Videoyu kaldır", vidWatch: "Nasıl yapıldığını izle",
     tabCustom: 'Egzersizlerim',

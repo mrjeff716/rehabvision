@@ -14,7 +14,7 @@ import User from '../models/User.js'
 import Session from '../models/Session.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { isValidExerciseId, SIDES, MAX_EXERCISES_PER_PATIENT } from '../data/exercises.js'
-import { maxExercises } from '../data/physioStatus.js'
+import { maxExercises, isPaused } from '../data/physioStatus.js'
 import CustomExercise from '../models/CustomExercise.js'
 import { customId } from '../data/customExercises.js'
 
@@ -120,6 +120,7 @@ router.put('/patients/:id/exercises', async (req, res, next) => {
 
     const mine = await CustomExercise.find({ owner: req.user._id }).select('_id')
     const customIds = new Set(mine.map(customId))
+    if (isPaused(req.user)) return res.status(402).json({ error: 'Your subscription has ended. Renew it in the Billing tab to make changes.' })
     const { error, exercises } = validateAssignments(req.body?.exercises, maxExercises(req.user), customIds)
     if (error) return res.status(400).json({ error })
 

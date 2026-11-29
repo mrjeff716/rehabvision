@@ -6,6 +6,7 @@
 
 export const ADMIN = {
   en: {
+    payPaused: "Your subscription has ended. Renew it to take new patients and change exercise plans. Your patients can still do their exercises.", payGrace: (d) => `Your subscription has ended. Renew before ${d} to keep adding patients and changing exercise plans.`, payRenew: "Renew", adminPaused: "Paused (unpaid)",
     adminAccountBan: "Website access", adminBannedSince: (d) => `Banned from the website since ${d}`, adminUnban: "Lift the ban", adminUnbanned: "Ban lifted",
     adminBanHelp: "A banned physiotherapist can’t log in or use any page, and patients can no longer find or link to them. Their data is kept.", adminBanReason: "Reason (only the review team sees it)", adminBanConfirm: (n) => `Ban ${n} from the website?`, adminBan: "Ban from the website",
     adminBannedDone: "Physiotherapist banned", adminAccountBanned: "Banned", adminSubControl: "Change the subscription by hand", adminSaveSub: "Save subscription",
@@ -40,9 +41,10 @@ export const ADMIN = {
     adminSearchPh: "Search by name, email or ID",
     adminNoMatch: "No physiotherapist matches.",
     titles: { '/admin': 'Admin' },
-    err: { accountSuspended: "This account has been suspended. Contact the RehabVision team.", invalidSub: "Check the subscription details.", adminInvalid: 'Invalid username or password', aidOverCap: (n) => `Regional discount plus aid can be at most ${n}%` },
+    err: { subEnded: "Your subscription has ended. Renew it in the Billing tab to make changes.", accountSuspended: "This account has been suspended. Contact the RehabVision team.", invalidSub: "Check the subscription details.", adminInvalid: 'Invalid username or password', aidOverCap: (n) => `Regional discount plus aid can be at most ${n}%` },
   },
   fr: {
+    payPaused: "Votre abonnement a pris fin. Renouvelez-le pour accueillir de nouveaux patients et modifier les programmes. Vos patients peuvent toujours faire leurs exercices.", payGrace: (d) => `Votre abonnement a pris fin. Renouvelez-le avant le ${d} pour continuer à ajouter des patients et modifier les programmes.`, payRenew: "Renouveler", adminPaused: "En pause (impayé)",
     adminAccountBan: "Accès au site", adminBannedSince: (d) => `Banni du site depuis le ${d}`, adminUnban: "Lever le bannissement", adminUnbanned: "Bannissement levé",
     adminBanHelp: "Un kinésithérapeute banni ne peut plus se connecter ni utiliser aucune page, et les patients ne peuvent plus le trouver ni se lier à lui. Ses données sont conservées.", adminBanReason: "Motif (visible seulement par l’équipe)", adminBanConfirm: (n) => `Bannir ${n} du site ?`, adminBan: "Bannir du site",
     adminBannedDone: "Kinésithérapeute banni", adminAccountBanned: "Banni", adminSubControl: "Modifier l’abonnement manuellement", adminSaveSub: "Enregistrer l’abonnement",
@@ -77,9 +79,10 @@ export const ADMIN = {
     adminSearchPh: "Rechercher par nom, e-mail ou identifiant",
     adminNoMatch: "Aucun kinésithérapeute ne correspond.",
     titles: { '/admin': 'Administration' },
-    err: { accountSuspended: "Ce compte a été suspendu. Contactez l’équipe RehabVision.", invalidSub: "Vérifiez les détails de l’abonnement.", adminInvalid: 'Nom d’utilisateur ou mot de passe incorrect', aidOverCap: (n) => `La remise régionale et l’aide ne peuvent pas dépasser ${n} % au total` },
+    err: { subEnded: "Votre abonnement a pris fin. Renouvelez-le dans l’onglet Facturation pour faire des modifications.", accountSuspended: "Ce compte a été suspendu. Contactez l’équipe RehabVision.", invalidSub: "Vérifiez les détails de l’abonnement.", adminInvalid: 'Nom d’utilisateur ou mot de passe incorrect', aidOverCap: (n) => `La remise régionale et l’aide ne peuvent pas dépasser ${n} % au total` },
   },
   ar: {
+    payPaused: "انتهى اشتراكك. جدّده لاستقبال مرضى جدد وتعديل برامج التمارين. لا يزال مرضاك قادرين على أداء تمارينهم.", payGrace: (d) => `انتهى اشتراكك. جدّده قبل ${d} لتواصل إضافة المرضى وتعديل برامج التمارين.`, payRenew: "جدّد", adminPaused: "متوقف (غير مدفوع)",
     adminAccountBan: "الوصول إلى الموقع", adminBannedSince: (d) => `محظور من الموقع منذ ${d}`, adminUnban: "ارفع الحظر", adminUnbanned: "تم رفع الحظر",
     adminBanHelp: "لا يستطيع المعالج المحظور تسجيل الدخول أو استخدام أي صفحة، ولا يمكن للمرضى إيجاده أو الارتباط به. تبقى بياناته محفوظة.", adminBanReason: "السبب (يراه فريق المراجعة فقط)", adminBanConfirm: (n) => `حظر ${n} من الموقع؟`, adminBan: "احظر من الموقع",
     adminBannedDone: "تم حظر المعالج", adminAccountBanned: "محظور", adminSubControl: "عدّل الاشتراك يدوياً", adminSaveSub: "احفظ الاشتراك",
@@ -114,9 +117,10 @@ export const ADMIN = {
     adminSearchPh: "ابحث بالاسم أو البريد أو الرمز",
     adminNoMatch: "لا يوجد معالج مطابق.",
     titles: { '/admin': 'الإدارة' },
-    err: { accountSuspended: "تم تعليق هذا الحساب. تواصل مع فريق RehabVision.", invalidSub: "تحقق من تفاصيل الاشتراك.", adminInvalid: 'اسم المستخدم أو كلمة المرور غير صحيحة', aidOverCap: (n) => `لا يمكن أن يتجاوز مجموع الخصم الإقليمي والمساعدة ${n}%` },
+    err: { subEnded: "انتهى اشتراكك. جدّده من تبويب الفوترة لإجراء التغييرات.", accountSuspended: "تم تعليق هذا الحساب. تواصل مع فريق RehabVision.", invalidSub: "تحقق من تفاصيل الاشتراك.", adminInvalid: 'اسم المستخدم أو كلمة المرور غير صحيحة', aidOverCap: (n) => `لا يمكن أن يتجاوز مجموع الخصم الإقليمي والمساعدة ${n}%` },
   },
   hyw: {
+    payPaused: "Ձեր բաժանորդագրութիւնը աւարտեցաւ։ Նորոգեցէք զայն՝ նոր հիւանդներ ընդունելու եւ վարժութեան ծրագիրները փոխելու համար։ Ձեր հիւանդները տակաւին կրնան իրենց վարժութիւնները կատարել։", payGrace: (d) => `Ձեր բաժանորդագրութիւնը աւարտեցաւ։ Նորոգեցէք մինչեւ ${d}՝ հիւանդներ աւելցնելը եւ ծրագիրները փոխելը շարունակելու համար։`, payRenew: "Նորոգել", adminPaused: "Դադրեցուած (չվճարուած)",
     adminAccountBan: "Կայքի մուտք", adminBannedSince: (d) => `Կայքէն արգիլուած է ${d}-էն ի վեր`, adminUnban: "Վերցնել արգելքը", adminUnbanned: "Արգելքը վերցուեցաւ",
     adminBanHelp: "Արգիլուած ֆիզիոթերապիստը չի կրնար մուտք գործել կամ որեւէ էջ գործածել, եւ հիւանդները այլեւս չեն կրնար գտնել կամ կապուիլ իրեն։ Իր տուեալները կը պահուին։", adminBanReason: "Պատճառ (միայն ստուգող խումբը կը տեսնէ)", adminBanConfirm: (n) => `Արգիլե՞լ ${n}-ը կայքէն`, adminBan: "Արգիլել կայքէն",
     adminBannedDone: "Ֆիզիոթերապիստը արգիլուեցաւ", adminAccountBanned: "Արգիլուած", adminSubControl: "Ձեռքով փոխել բաժանորդագրութիւնը", adminSaveSub: "Պահել բաժանորդագրութիւնը",
@@ -151,9 +155,10 @@ export const ADMIN = {
     adminSearchPh: "Փնտռել անունով, ել. հասցէով կամ թիւով",
     adminNoMatch: "Համապատասխան ֆիզիոթերափիսթ չկայ։",
     titles: { '/admin': 'Վարչութիւն' },
-    err: { accountSuspended: "Այս հաշիւը կասեցուած է։ Կապուեցէք RehabVision-ի խումբին հետ։", invalidSub: "Ստուգեցէք բաժանորդագրութեան մանրամասնութիւնները։", adminInvalid: 'Սխալ օգտանուն կամ գաղտնաբառ', aidOverCap: (n) => `Շրջանային զեղչն ու օժանդակութիւնը միասին առաւելագոյնը ${n}% կրնան ըլլալ` },
+    err: { subEnded: "Ձեր բաժանորդագրութիւնը աւարտեցաւ։ Փոփոխութիւններ ընելու համար նորոգեցէք զայն Վճարում բաժինէն։", accountSuspended: "Այս հաշիւը կասեցուած է։ Կապուեցէք RehabVision-ի խումբին հետ։", invalidSub: "Ստուգեցէք բաժանորդագրութեան մանրամասնութիւնները։", adminInvalid: 'Սխալ օգտանուն կամ գաղտնաբառ', aidOverCap: (n) => `Շրջանային զեղչն ու օժանդակութիւնը միասին առաւելագոյնը ${n}% կրնան ըլլալ` },
   },
   es: {
+    payPaused: "Tu suscripción ha terminado. Renuévala para aceptar pacientes nuevos y cambiar los planes de ejercicios. Tus pacientes pueden seguir haciendo sus ejercicios.", payGrace: (d) => `Tu suscripción ha terminado. Renuévala antes del ${d} para seguir añadiendo pacientes y cambiando planes.`, payRenew: "Renovar", adminPaused: "En pausa (impago)",
     adminAccountBan: "Acceso al sitio", adminBannedSince: (d) => `Bloqueado del sitio desde el ${d}`, adminUnban: "Levantar el bloqueo", adminUnbanned: "Bloqueo levantado",
     adminBanHelp: "Un fisioterapeuta bloqueado no puede iniciar sesión ni usar ninguna página, y los pacientes ya no pueden encontrarlo ni vincularse. Sus datos se conservan.", adminBanReason: "Motivo (solo lo ve el equipo de revisión)", adminBanConfirm: (n) => `¿Bloquear a ${n} del sitio?`, adminBan: "Bloquear del sitio",
     adminBannedDone: "Fisioterapeuta bloqueado", adminAccountBanned: "Bloqueado", adminSubControl: "Cambiar la suscripción manualmente", adminSaveSub: "Guardar suscripción",
@@ -188,9 +193,10 @@ export const ADMIN = {
     adminSearchPh: "Buscar por nombre, correo o ID",
     adminNoMatch: "Ningún fisioterapeuta coincide.",
     titles: { '/admin': 'Administración' },
-    err: { accountSuspended: "Esta cuenta ha sido suspendida. Contacta con el equipo de RehabVision.", invalidSub: "Revisa los datos de la suscripción.", adminInvalid: 'Usuario o contraseña incorrectos', aidOverCap: (n) => `El descuento regional más la ayuda no pueden superar el ${n} %` },
+    err: { subEnded: "Tu suscripción ha terminado. Renuévala en la pestaña Facturación para hacer cambios.", accountSuspended: "Esta cuenta ha sido suspendida. Contacta con el equipo de RehabVision.", invalidSub: "Revisa los datos de la suscripción.", adminInvalid: 'Usuario o contraseña incorrectos', aidOverCap: (n) => `El descuento regional más la ayuda no pueden superar el ${n} %` },
   },
   de: {
+    payPaused: "Dein Abo ist abgelaufen. Verlängere es, um neue Patienten aufzunehmen und Übungspläne zu ändern. Deine Patienten können ihre Übungen weiterhin machen.", payGrace: (d) => `Dein Abo ist abgelaufen. Verlängere es vor dem ${d}, um weiter Patienten hinzuzufügen und Pläne zu ändern.`, payRenew: "Verlängern", adminPaused: "Pausiert (unbezahlt)",
     adminAccountBan: "Zugang zur Website", adminBannedSince: (d) => `Seit ${d} von der Website gesperrt`, adminUnban: "Sperre aufheben", adminUnbanned: "Sperre aufgehoben",
     adminBanHelp: "Gesperrte Physiotherapeuten können sich nicht anmelden und keine Seite nutzen; Patienten können sie nicht mehr finden oder sich verbinden. Die Daten bleiben erhalten.", adminBanReason: "Grund (nur für das Prüfteam sichtbar)", adminBanConfirm: (n) => `${n} von der Website sperren?`, adminBan: "Von der Website sperren",
     adminBannedDone: "Physiotherapeut gesperrt", adminAccountBanned: "Gesperrt", adminSubControl: "Abo manuell ändern", adminSaveSub: "Abo speichern",
@@ -225,9 +231,10 @@ export const ADMIN = {
     adminSearchPh: "Nach Name, E-Mail oder ID suchen",
     adminNoMatch: "Keine Physiotherapie gefunden.",
     titles: { '/admin': 'Verwaltung' },
-    err: { accountSuspended: "Dieses Konto wurde gesperrt. Wende dich an das RehabVision-Team.", invalidSub: "Prüfe die Abo-Angaben.", adminInvalid: 'Benutzername oder Passwort ist falsch', aidOverCap: (n) => `Regionaler Rabatt und Hilfe zusammen dürfen höchstens ${n} % betragen` },
+    err: { subEnded: "Dein Abo ist abgelaufen. Verlängere es im Tab Abrechnung, um Änderungen vorzunehmen.", accountSuspended: "Dieses Konto wurde gesperrt. Wende dich an das RehabVision-Team.", invalidSub: "Prüfe die Abo-Angaben.", adminInvalid: 'Benutzername oder Passwort ist falsch', aidOverCap: (n) => `Regionaler Rabatt und Hilfe zusammen dürfen höchstens ${n} % betragen` },
   },
   it: {
+    payPaused: "Il tuo abbonamento è scaduto. Rinnovalo per accettare nuovi pazienti e modificare i piani di esercizi. I tuoi pazienti possono ancora fare i loro esercizi.", payGrace: (d) => `Il tuo abbonamento è scaduto. Rinnovalo entro il ${d} per continuare ad aggiungere pazienti e modificare i piani.`, payRenew: "Rinnova", adminPaused: "In pausa (non pagato)",
     adminAccountBan: "Accesso al sito", adminBannedSince: (d) => `Bloccato dal sito dal ${d}`, adminUnban: "Rimuovi il blocco", adminUnbanned: "Blocco rimosso",
     adminBanHelp: "Un fisioterapista bloccato non può accedere né usare alcuna pagina, e i pazienti non possono più trovarlo o collegarsi. I suoi dati vengono conservati.", adminBanReason: "Motivo (visibile solo al team di revisione)", adminBanConfirm: (n) => `Bloccare ${n} dal sito?`, adminBan: "Blocca dal sito",
     adminBannedDone: "Fisioterapista bloccato", adminAccountBanned: "Bloccato", adminSubControl: "Modifica l’abbonamento manualmente", adminSaveSub: "Salva abbonamento",
@@ -262,9 +269,10 @@ export const ADMIN = {
     adminSearchPh: "Cerca per nome, email o ID",
     adminNoMatch: "Nessun fisioterapista corrisponde.",
     titles: { '/admin': 'Amministrazione' },
-    err: { accountSuspended: "Questo account è stato sospeso. Contatta il team di RehabVision.", invalidSub: "Controlla i dati dell’abbonamento.", adminInvalid: 'Nome utente o password non validi', aidOverCap: (n) => `Sconto regionale e aiuto insieme non possono superare il ${n} %` },
+    err: { subEnded: "Il tuo abbonamento è scaduto. Rinnovalo nella scheda Fatturazione per apportare modifiche.", accountSuspended: "Questo account è stato sospeso. Contatta il team di RehabVision.", invalidSub: "Controlla i dati dell’abbonamento.", adminInvalid: 'Nome utente o password non validi', aidOverCap: (n) => `Sconto regionale e aiuto insieme non possono superare il ${n} %` },
   },
   tr: {
+    payPaused: "Aboneliğiniz sona erdi. Yeni hasta kabul etmek ve egzersiz planlarını değiştirmek için yenileyin. Hastalarınız egzersizlerini yapmaya devam edebilir.", payGrace: (d) => `Aboneliğiniz sona erdi. Hasta eklemeye ve planları değiştirmeye devam etmek için ${d} tarihinden önce yenileyin.`, payRenew: "Yenile", adminPaused: "Duraklatıldı (ödenmedi)",
     adminAccountBan: "Site erişimi", adminBannedSince: (d) => `${d} tarihinden beri siteden yasaklı`, adminUnban: "Yasağı kaldır", adminUnbanned: "Yasak kaldırıldı",
     adminBanHelp: "Yasaklanan fizyoterapist giriş yapamaz ve hiçbir sayfayı kullanamaz; hastalar onu bulamaz veya bağlanamaz. Verileri saklanır.", adminBanReason: "Sebep (yalnızca inceleme ekibi görür)", adminBanConfirm: (n) => `${n} siteden yasaklansın mı?`, adminBan: "Siteden yasakla",
     adminBannedDone: "Fizyoterapist yasaklandı", adminAccountBanned: "Yasaklı", adminSubControl: "Aboneliği elle değiştir", adminSaveSub: "Aboneliği kaydet",
@@ -299,6 +307,6 @@ export const ADMIN = {
     adminSearchPh: "Ad, e-posta veya kimliğe göre ara",
     adminNoMatch: "Eşleşen fizyoterapist yok.",
     titles: { '/admin': 'Yönetim' },
-    err: { accountSuspended: "Bu hesap askıya alındı. RehabVision ekibiyle iletişime geçin.", invalidSub: "Abonelik bilgilerini kontrol edin.", adminInvalid: 'Kullanıcı adı veya şifre hatalı', aidOverCap: (n) => `Bölgesel indirim ve destek toplamı en fazla %${n} olabilir` },
+    err: { subEnded: "Aboneliğiniz sona erdi. Değişiklik yapmak için Faturalandırma sekmesinden yenileyin.", accountSuspended: "Bu hesap askıya alındı. RehabVision ekibiyle iletişime geçin.", invalidSub: "Abonelik bilgilerini kontrol edin.", adminInvalid: 'Kullanıcı adı veya şifre hatalı', aidOverCap: (n) => `Bölgesel indirim ve destek toplamı en fazla %${n} olabilir` },
   },
 }

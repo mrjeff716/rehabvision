@@ -21,7 +21,7 @@ import Document from '../models/Document.js'
 import { checkAdminLogin, requireAdmin, signAdminToken } from '../middleware/auth.js'
 import { authLimiter } from '../middleware/rateLimiter.js'
 import { regionalDiscount, MAX_TOTAL, PLANS } from '../data/pricing.js'
-import { addMonths, currentQuote, isVerified, maxPatients } from '../data/physioStatus.js'
+import { addMonths, currentQuote, isPaused, isVerified, maxPatients } from '../data/physioStatus.js'
 import CustomExercise from '../models/CustomExercise.js'
 import { catalogBrief, toCatalogEntry } from '../data/customExercises.js'
 import Session from '../models/Session.js'
@@ -92,7 +92,7 @@ router.get('/queue', async (_req, res, next) => {
         quote: currentQuote(p),
         docs: docs.filter((d) => d.owner.equals(p._id)),
       })),
-      physios: all.map((p) => ({ ...p.toJSON(), verified: isVerified(p) })),
+      physios: all.map((p) => ({ ...p.toJSON(), verified: isVerified(p), paused: isPaused(p) })),
     })
   } catch (e) {
     next(e)
@@ -311,6 +311,7 @@ router.get('/physio/:id', async (req, res, next) => {
         regionalPct: regionalDiscount(physio.region),
         quote: currentQuote(physio),
         maxPatients: maxPatients(physio),
+        paused: isPaused(physio),
         patientCount,
         patientsAllTime: allTime,
         customCount,
