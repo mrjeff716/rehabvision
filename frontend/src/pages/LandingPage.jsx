@@ -168,8 +168,10 @@ export default function LandingPage() {
                   <h3 className={`text-lg font-semibold ${wide ? 'text-2xl text-white sm:text-3xl' : ''}`}>{title}</h3>
                   <p className={wide ? 'max-w-md text-white/75' : 'text-sm text-muted'}>{text}</p>
                   {wide && (
-                    <div className="mt-auto max-w-sm pt-6">
-                      <RangeArc start={20} target={120} min={10} max={130} dark angleLabel={t.demoAngle} repsLabel={t.demoReps} />
+                    <div className="mt-auto pt-6">
+                      {/* Decorative: the tile's (translated) title and text already say what it shows */}
+                      <img src="/feature-tracking.jpg" alt="" width="1146" height="1048" loading="lazy" decoding="async"
+                        className="w-full rounded-2xl object-cover ring-1 ring-white/10" />
                     </div>
                   )}
                 </li>
