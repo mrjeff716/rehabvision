@@ -15,10 +15,11 @@ export default function Tabs({ tabs, value, onChange, label, idPrefix = 'tab' })
     if (!list) return
     const measure = () => {
       const el = list.querySelector('[aria-selected="true"]')
-      if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth })
+      if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth, top: el.offsetTop, height: el.offsetHeight })
     }
     measure()
     const ro = new ResizeObserver(measure)
+    ro.observe(list) // a tab can move to another row when the page narrows
     list.querySelectorAll('[role="tab"]').forEach((el) => ro.observe(el))
     return () => ro.disconnect()
   }, [value, tabs])
@@ -35,7 +36,7 @@ export default function Tabs({ tabs, value, onChange, label, idPrefix = 'tab' })
 
   return (
     <div ref={listRef} role="tablist" aria-label={label} className="tabs" onKeyDown={onKey}>
-      {indicator && <span aria-hidden className="tab-indicator" style={{ left: indicator.left, width: indicator.width }} />}
+      {indicator && <span aria-hidden className="tab-indicator" style={indicator} />}
       {tabs.map(([key, text, Icon, badge]) => (
         <button key={key} id={`${idPrefix}-${key}`} role="tab" type="button" className="tab" aria-selected={value === key}
           aria-controls={`${idPrefix}-panel`} tabIndex={value === key ? 0 : -1} onClick={() => onChange(key)}>

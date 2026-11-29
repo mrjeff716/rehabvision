@@ -9,7 +9,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { Megaphone, Search, SearchX } from 'lucide-react'
+import { MapPin, Megaphone, Search, SearchX } from 'lucide-react'
 import PhysioCard from '../components/physios/PhysioCard'
 import { api } from '../api'
 import { useAuth } from '../auth/authContext'
@@ -133,6 +133,7 @@ export default function PhysiosPage() {
         </div>
       </section>
 
+      {!filters.region && <p className="notice bg-accent-tint text-sm text-accent-hover"><MapPin aria-hidden /> {t.dirPickRegion}</p>}
       {error && <p role="alert" className="alert-error">{tr(error)}</p>}
 
       <section aria-busy={list === null} aria-live="polite" className="flex flex-col gap-4">

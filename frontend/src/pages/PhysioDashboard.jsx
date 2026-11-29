@@ -58,10 +58,11 @@ export default function PhysioDashboard() {
     if (!list) return
     const measure = () => {
       const el = list.querySelector('[aria-selected="true"]')
-      if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth })
+      if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth, top: el.offsetTop, height: el.offsetHeight })
     }
     measure()
     const ro = new ResizeObserver(measure)
+    ro.observe(list) // a tab can move to another row when the page narrows
     list.querySelectorAll('[role="tab"]').forEach((el) => ro.observe(el))
     return () => ro.disconnect()
   }, [tab, t])
@@ -82,7 +83,7 @@ export default function PhysioDashboard() {
   return (
     <div className="flex flex-col gap-8">
       <div ref={listRef} role="tablist" aria-label={t.dashboardNav} className="tabs" onKeyDown={onKey}>
-        {indicator && <span aria-hidden className="tab-indicator" style={{ left: indicator.left, width: indicator.width }} />}
+        {indicator && <span aria-hidden className="tab-indicator" style={indicator} />}
         {tabs.map(([key, label, Icon]) => (
           <button key={key} id={`tab-${key}`} role="tab" type="button" className="tab" aria-selected={tab === key}
             aria-controls="tab-panel" tabIndex={tab === key ? 0 : -1} onClick={() => go(key)}>

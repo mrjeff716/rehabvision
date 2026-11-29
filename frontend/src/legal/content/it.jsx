@@ -200,7 +200,7 @@ export default {
         <h2>Messa in evidenza</h2>
         <ul>
           <li>Un fisioterapista verificato con il profilo pubblico completo può essere messo in evidenza in cima alla pagina Fisioterapisti, nella propria regione di lavoro, per {P.featureDays} giorni.</li>
-          <li>Il prezzo è il numero di giorni × il prezzo al giorno mostrato nell’app prima di pagare, meno il tuo sconto regionale (lo stesso dei piani; l’aiuto economico non si applica).</li>
+          <li>Il prezzo parte dal prezzo di 1 giorno mostrato nell’app prima di pagare ed è più basso al giorno per periodi più lunghi (3, 7, 14 e 30 giorni); poi si applica il tuo sconto regionale (lo stesso dei piani; l’aiuto finanziario non si applica).</li>
           <li>Paghi con trasferimento Whish Money o OMT. La messa in evidenza inizia quando confermiamo il pagamento, o alla prima data in cui si libera un posto: solo pochi fisioterapisti (attualmente {P.featureSlots}) sono in evidenza per regione allo stesso tempo. L’app mostra questa data prima del pagamento.</li>
           <li><b>Rimborsi:</b> una messa in evidenza non è rimborsata una volta iniziata. Prima dell’inizio puoi chiedere il rimborso completo. Se non troviamo il tuo pagamento, la messa in evidenza non inizia e ti avvisiamo. Se annulliamo una messa in evidenza in corso senza che tu abbia violato i <Link to="/terms">Termini</Link>, rimborsiamo i giorni non usati.</li>
         </ul>

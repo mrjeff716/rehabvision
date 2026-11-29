@@ -93,7 +93,7 @@ const PATTERNS = [
   [/^Reasons can be up to 300 characters$/, 'dirReasonLong'],
   [/^You already reported this note$/, 'dirAlreadyReported'],
   [/^Complete your public profile first$/, 'dirProfileFirst'],
-  [/^Choose 7, 14 or 30 days$/, 'dirDays'],
+  [/^Choose 1, 3, 7, 14 or 30 days$/, 'dirDays'],
   [/^You already have a featuring request waiting$/, 'dirFtPending'],
   [/^You can rate a physiotherapist after a session with them$/, 'dirRateAfter'],
   [/^You already rated this physiotherapist$/, 'dirAlreadyRated'],

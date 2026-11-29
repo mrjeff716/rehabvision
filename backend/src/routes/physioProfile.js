@@ -186,7 +186,7 @@ router.post('/featuring', ...physioOnly, async (req, res, next) => {
     const me = req.user
     const { days, method, reference } = req.body ?? {}
     if (!isPublic(me)) return res.status(403).json({ error: 'Complete your public profile first' })
-    if (!FEATURE_DAYS.includes(days)) return res.status(400).json({ error: 'Choose 7, 14 or 30 days' })
+    if (!FEATURE_DAYS.includes(days)) return res.status(400).json({ error: 'Choose 1, 3, 7, 14 or 30 days' })
     if (!['whish', 'omt'].includes(method)) return res.status(400).json({ error: 'Choose Whish or OMT' })
     if (typeof reference !== 'string' || !REF_RE.test(reference.trim())) {
       return res.status(400).json({ error: 'Enter the transfer reference from your receipt' })

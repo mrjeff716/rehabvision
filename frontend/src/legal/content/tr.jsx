@@ -200,7 +200,7 @@ export default {
         <h2>Öne çıkarma</h2>
         <ul>
           <li>Herkese açık profili tamamlanmış doğrulanmış bir fizyoterapist, kendi çalışma bölgesinde Fizyoterapistler sayfasının en üstünde {P.featureDays} gün boyunca öne çıkarılabilir.</li>
-          <li>Fiyat, gün sayısı × ödeme yapmadan önce uygulamada gösterilen günlük fiyattır; bölgesel indiriminiz düşülür (planlardaki indirimin aynısı; maddi destek uygulanmaz).</li>
+          <li>Fiyat, ödemeden önce uygulamada gösterilen 1 günlük fiyattan başlar ve daha uzun sürelerde (3, 7, 14 ve 30 gün) günlük olarak daha ucuzdur; ardından bölgesel indiriminiz düşülür (planlardakiyle aynı indirim; finansal yardım uygulanmaz).</li>
           <li>Whish Money veya OMT havalesiyle ödersiniz. Öne çıkarma, ödemeyi onayladığımızda ya da bir yerin boşaldığı ilk tarihte başlar: her bölgede aynı anda yalnızca birkaç fizyoterapist (şu anda {P.featureSlots}) öne çıkarılır. Uygulama bu tarihi ödemeden önce gösterir.</li>
           <li><b>İadeler:</b> öne çıkarma başladıktan sonra iade edilmez. Başlamadan önce tam iade isteyebilirsiniz. Ödemenizi bulamazsak öne çıkarma başlamaz ve size haber veririz. Siz <Link to="/terms">Koşulları</Link> ihlal etmeden süren bir öne çıkarmayı iptal edersek kullanılmayan günleri iade ederiz.</li>
         </ul>

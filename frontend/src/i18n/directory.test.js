@@ -55,9 +55,9 @@ test('DIRECTORY: every new server message is translated (errors.js)', async () =
     'Unknown specialty', 'Choose up to 5 specialties', 'Choose 1 to 5 stars', 'Invalid rating',
     'Notes can be up to 500 characters', 'Upload a photo (JPG, PNG or WebP)', 'Choose up to 3 notes',
     'This note cannot be featured', 'Reasons can be up to 300 characters', 'You already reported this note',
-    'Complete your public profile first', 'Choose 7, 14 or 30 days', 'You already have a featuring request waiting',
+    'Complete your public profile first', 'Choose 1, 3, 7, 14 or 30 days', 'You already have a featuring request waiting',
     'You can rate a physiotherapist after a session with them', 'You already rated this physiotherapist',
-    'Price per day must be from 0 to 100 dollars', 'Slots per region must be a whole number from 1 to 10',
+    'Price per day must be from 0 to 100 dollars', 'Slots per region must be a whole number from 1 to 50',
     'Days must be a whole number from 1 to 90', 'This physiotherapist is not visible to patients yet',
     'This placement has already ended',
   ]

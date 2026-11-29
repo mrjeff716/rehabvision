@@ -537,8 +537,8 @@
 
   /* ---------- Dashboard tabs: a white pill slides to the chosen tab ---------- */
   .tabs {
-    @apply relative flex gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-soft ring-1 ring-ink/5;
-    scrollbar-width: none;
+    /* wraps onto more rows instead of running past the rounded outline */
+    @apply relative flex flex-wrap gap-1 rounded-[1.75rem] bg-white p-1.5 shadow-soft ring-1 ring-ink/5;
   }
   .tab {
     @apply relative z-10 inline-flex min-h-[2.5rem] shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold text-muted transition-colors duration-300 hover:text-ink;
@@ -550,7 +550,7 @@
     @apply text-white;
   }
   .tab-indicator {
-    @apply pointer-events-none absolute inset-y-1.5 rounded-full bg-ink transition-all duration-500 ease-spring;
+    @apply pointer-events-none absolute rounded-full bg-ink transition-all duration-500 ease-spring;
   }
   .tab-badge {
     @apply grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-amber px-1 text-xs font-bold text-ink;

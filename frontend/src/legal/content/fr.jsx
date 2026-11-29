@@ -200,7 +200,7 @@ export default {
         <h2>Mise en avant</h2>
         <ul>
           <li>Un kinésithérapeute vérifié dont le profil public est complet peut être mis en avant en haut de la page Kinésithérapeutes, dans sa propre région d’exercice, pendant {P.featureDays} jours.</li>
-          <li>Le prix est le nombre de jours × le prix par jour affiché dans l’application avant de payer, moins votre remise régionale (la même que pour les abonnements ; l’aide financière ne s’applique pas).</li>
+          <li>Le prix part du tarif d’1 jour affiché dans l’application avant de payer, et baisse par jour pour les durées plus longues (3, 7, 14 et 30 jours) ; votre remise régionale est ensuite déduite (la même que pour les forfaits ; l’aide financière ne s’applique pas).</li>
           <li>Vous payez par virement Whish Money ou OMT. La mise en avant commence quand nous confirmons le paiement, ou à la première date où une place est libre : seuls quelques kinésithérapeutes (actuellement {P.featureSlots}) sont mis en avant par région en même temps. L’application indique cette date avant le paiement.</li>
           <li><b>Remboursements :</b> une mise en avant n’est pas remboursée une fois commencée. Avant son début, vous pouvez demander un remboursement complet. Si nous ne trouvons pas votre paiement, la mise en avant ne commence pas et nous vous prévenons. Si nous annulons une mise en avant en cours sans que vous ayez enfreint les <Link to="/terms">Conditions</Link>, nous remboursons les jours non utilisés.</li>
         </ul>

@@ -30,7 +30,7 @@ export const POLICY = {
   adultAge: 18,           // under this age, patients need a supervising parent or guardian
   // Featured listing on the Physiotherapists page (backend/src/data/directory.js;
   // the price per day is set by the review team and shown in the app before paying)
-  featureDays: '7, 14, 30', // durations a physio can buy
+  featureDays: '1, 3, 7, 14, 30', // durations a physio can buy
   featureSlots: 3,          // default number of featured physios per region at once
   minRatings: 3,            // the average is shown from this many ratings
 }

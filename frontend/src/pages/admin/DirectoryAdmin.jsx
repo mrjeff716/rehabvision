@@ -81,7 +81,7 @@ function FeaturingAdmin({ onChanged }) {
           <input className="field-sm w-32" type="number" min="0" max="100" step="0.01" required value={settings.pricePerDay} onChange={(e) => setSettings({ ...settings, pricePerDay: e.target.value })} />
         </label>
         <label className="field-label">{t.adSlots}
-          <input className="field-sm w-24" type="number" min="1" max="10" step="1" required value={settings.slotsPerRegion} onChange={(e) => setSettings({ ...settings, slotsPerRegion: e.target.value })} />
+          <input className="field-sm w-24" type="number" min="1" max="50" step="1" required value={settings.slotsPerRegion} onChange={(e) => setSettings({ ...settings, slotsPerRegion: e.target.value })} />
         </label>
         <button className="btn-secondary" disabled={busy === 'settings'}><Spinner on={busy === 'settings'} /> {t.adSaveSettings}</button>
       </form>

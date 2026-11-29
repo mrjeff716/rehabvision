@@ -94,7 +94,7 @@ function Featuring({ data, base, reload }) {
             <form onSubmit={send} onInvalidCapture={(e) => { e.preventDefault(); e.currentTarget.querySelector(':invalid')?.focus() }} className="flex flex-col gap-4">
               <fieldset>
                 <legend className="sr-only">{t.ftTitle}</legend>
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                   {f.quotes.map((q) => (
                     <label key={q.days} className={`card cursor-pointer p-4 transition duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-accent ${days === q.days ? 'ring-2 ring-accent' : 'hover:ring-accent/30'}`}>
                       <input type="radio" name="ft-days" className="sr-only" checked={days === q.days} onChange={() => setDays(q.days)} />
