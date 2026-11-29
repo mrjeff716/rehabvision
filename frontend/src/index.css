@@ -792,3 +792,9 @@
   }
 }
 
+
+/* Feedback sent: a green pop instead of anything red */
+@media (prefers-reduced-motion: no-preference) {
+  .fb-sent { animation: fb-sent-pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+  @keyframes fb-sent-pop { from { opacity: 0; transform: scale(.92); } }
+}

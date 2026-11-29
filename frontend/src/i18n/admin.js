@@ -6,6 +6,7 @@
 
 export const ADMIN = {
   en: {
+    fbWhereReplies: "Our team’s replies appear on this page, under “Messages you sent”.", fbMinChars: "At least 5 characters", fbHasReply: "New reply",
     fbTitle: "Feedback",
     fbIntro: "Report a problem, tell us what you think, suggest an improvement or ask for help. The RehabVision team reads every message and replies here.",
     fbKindLabel: "What is it about?",
@@ -65,6 +66,7 @@ export const ADMIN = {
     err: { fbNeedKind: "Choose what your message is about.", fbNeedMessage: "Write a message of 5 to 2000 characters.", regionConfirmed: "Your region was confirmed during verification. Contact the RehabVision team to change it.", subEnded: "Your subscription has ended. Renew it in the Billing tab to make changes.", accountSuspended: "This account has been suspended. Contact the RehabVision team.", invalidSub: "Check the subscription details.", adminInvalid: 'Invalid username or password', aidOverCap: (n) => `Regional discount plus aid can be at most ${n}%` },
   },
   fr: {
+    fbWhereReplies: "Les réponses de notre équipe apparaissent sur cette page, sous « Vos messages envoyés ».", fbMinChars: "Au moins 5 caractères", fbHasReply: "Nouvelle réponse",
     fbTitle: "Avis",
     fbIntro: "Signalez un problème, donnez votre avis, proposez une amélioration ou demandez de l’aide. L’équipe RehabVision lit chaque message et répond ici.",
     fbKindLabel: "De quoi s’agit-il ?",
@@ -124,6 +126,7 @@ export const ADMIN = {
     err: { fbNeedKind: "Choisissez le sujet de votre message.", fbNeedMessage: "Écrivez un message de 5 à 2000 caractères.", regionConfirmed: "Votre région a été confirmée lors de la vérification. Contactez l’équipe RehabVision pour la changer.", subEnded: "Votre abonnement a pris fin. Renouvelez-le dans l’onglet Facturation pour faire des modifications.", accountSuspended: "Ce compte a été suspendu. Contactez l’équipe RehabVision.", invalidSub: "Vérifiez les détails de l’abonnement.", adminInvalid: 'Nom d’utilisateur ou mot de passe incorrect', aidOverCap: (n) => `La remise régionale et l’aide ne peuvent pas dépasser ${n} % au total` },
   },
   ar: {
+    fbWhereReplies: "تظهر ردود فريقنا في هذه الصفحة، تحت «رسائلك المرسلة».", fbMinChars: "5 أحرف على الأقل", fbHasReply: "رد جديد",
     fbTitle: "الملاحظات",
     fbIntro: "أبلغ عن مشكلة، شاركنا رأيك، اقترح تحسيناً أو اطلب المساعدة. يقرأ فريق RehabVision كل رسالة ويردّ هنا.",
     fbKindLabel: "بماذا تتعلق رسالتك؟",
@@ -183,6 +186,7 @@ export const ADMIN = {
     err: { fbNeedKind: "اختر موضوع رسالتك.", fbNeedMessage: "اكتب رسالة من 5 إلى 2000 حرف.", regionConfirmed: "تم تأكيد منطقتك أثناء التحقق. تواصل مع فريق RehabVision لتغييرها.", subEnded: "انتهى اشتراكك. جدّده من تبويب الفوترة لإجراء التغييرات.", accountSuspended: "تم تعليق هذا الحساب. تواصل مع فريق RehabVision.", invalidSub: "تحقق من تفاصيل الاشتراك.", adminInvalid: 'اسم المستخدم أو كلمة المرور غير صحيحة', aidOverCap: (n) => `لا يمكن أن يتجاوز مجموع الخصم الإقليمي والمساعدة ${n}%` },
   },
   hyw: {
+    fbWhereReplies: "Մեր խումբին պատասխանները կ՚երեւին այս էջին վրայ՝ «Ձեր ղրկած նամակները» բաժինին տակ։", fbMinChars: "Առնուազն 5 նիշ", fbHasReply: "Նոր պատասխան",
     fbTitle: "Կարծիք",
     fbIntro: "Զեկուցեցէք խնդիր մը, յայտնեցէք ձեր կարծիքը, առաջարկեցէք բարելաւում մը կամ օգնութիւն խնդրեցէք։ RehabVision-ի խումբը կը կարդայ իւրաքանչիւր նամակ եւ կը պատասխանէ հոս։",
     fbKindLabel: "Ինչի՞ մասին է",
@@ -242,6 +246,7 @@ export const ADMIN = {
     err: { fbNeedKind: "Ընտրեցէք ձեր նամակին նիւթը։", fbNeedMessage: "Գրեցէք 5-էն 2000 նիշէ նամակ մը։", regionConfirmed: "Ձեր շրջանը հաստատուեցաւ ստուգման ընթացքին։ Փոխելու համար կապուեցէք RehabVision-ի խումբին հետ։", subEnded: "Ձեր բաժանորդագրութիւնը աւարտեցաւ։ Փոփոխութիւններ ընելու համար նորոգեցէք զայն Վճարում բաժինէն։", accountSuspended: "Այս հաշիւը կասեցուած է։ Կապուեցէք RehabVision-ի խումբին հետ։", invalidSub: "Ստուգեցէք բաժանորդագրութեան մանրամասնութիւնները։", adminInvalid: 'Սխալ օգտանուն կամ գաղտնաբառ', aidOverCap: (n) => `Շրջանային զեղչն ու օժանդակութիւնը միասին առաւելագոյնը ${n}% կրնան ըլլալ` },
   },
   es: {
+    fbWhereReplies: "Las respuestas de nuestro equipo aparecen en esta página, en «Mensajes enviados».", fbMinChars: "Al menos 5 caracteres", fbHasReply: "Nueva respuesta",
     fbTitle: "Comentarios",
     fbIntro: "Informa de un problema, danos tu opinión, sugiere una mejora o pide ayuda. El equipo de RehabVision lee cada mensaje y responde aquí.",
     fbKindLabel: "¿De qué se trata?",
@@ -301,6 +306,7 @@ export const ADMIN = {
     err: { fbNeedKind: "Elige de qué trata tu mensaje.", fbNeedMessage: "Escribe un mensaje de 5 a 2000 caracteres.", regionConfirmed: "Tu región se confirmó durante la verificación. Contacta con el equipo de RehabVision para cambiarla.", subEnded: "Tu suscripción ha terminado. Renuévala en la pestaña Facturación para hacer cambios.", accountSuspended: "Esta cuenta ha sido suspendida. Contacta con el equipo de RehabVision.", invalidSub: "Revisa los datos de la suscripción.", adminInvalid: 'Usuario o contraseña incorrectos', aidOverCap: (n) => `El descuento regional más la ayuda no pueden superar el ${n} %` },
   },
   de: {
+    fbWhereReplies: "Die Antworten unseres Teams erscheinen auf dieser Seite unter „Deine gesendeten Nachrichten“.", fbMinChars: "Mindestens 5 Zeichen", fbHasReply: "Neue Antwort",
     fbTitle: "Feedback",
     fbIntro: "Melde ein Problem, gib Feedback, schlage eine Verbesserung vor oder bitte um Hilfe. Das RehabVision-Team liest jede Nachricht und antwortet hier.",
     fbKindLabel: "Worum geht es?",
@@ -360,6 +366,7 @@ export const ADMIN = {
     err: { fbNeedKind: "Wähle, worum es in deiner Nachricht geht.", fbNeedMessage: "Schreibe eine Nachricht mit 5 bis 2000 Zeichen.", regionConfirmed: "Deine Region wurde bei der Verifizierung bestätigt. Wende dich an das RehabVision-Team, um sie zu ändern.", subEnded: "Dein Abo ist abgelaufen. Verlängere es im Tab Abrechnung, um Änderungen vorzunehmen.", accountSuspended: "Dieses Konto wurde gesperrt. Wende dich an das RehabVision-Team.", invalidSub: "Prüfe die Abo-Angaben.", adminInvalid: 'Benutzername oder Passwort ist falsch', aidOverCap: (n) => `Regionaler Rabatt und Hilfe zusammen dürfen höchstens ${n} % betragen` },
   },
   it: {
+    fbWhereReplies: "Le risposte del nostro team compaiono in questa pagina, sotto «Messaggi inviati».", fbMinChars: "Almeno 5 caratteri", fbHasReply: "Nuova risposta",
     fbTitle: "Feedback",
     fbIntro: "Segnala un problema, dacci la tua opinione, suggerisci un miglioramento o chiedi aiuto. Il team di RehabVision legge ogni messaggio e risponde qui.",
     fbKindLabel: "Di cosa si tratta?",
@@ -419,6 +426,7 @@ export const ADMIN = {
     err: { fbNeedKind: "Scegli l’argomento del messaggio.", fbNeedMessage: "Scrivi un messaggio da 5 a 2000 caratteri.", regionConfirmed: "La tua regione è stata confermata durante la verifica. Contatta il team di RehabVision per cambiarla.", subEnded: "Il tuo abbonamento è scaduto. Rinnovalo nella scheda Fatturazione per apportare modifiche.", accountSuspended: "Questo account è stato sospeso. Contatta il team di RehabVision.", invalidSub: "Controlla i dati dell’abbonamento.", adminInvalid: 'Nome utente o password non validi', aidOverCap: (n) => `Sconto regionale e aiuto insieme non possono superare il ${n} %` },
   },
   tr: {
+    fbWhereReplies: "Ekibimizin yanıtları bu sayfada, “Gönderdiğiniz mesajlar” altında görünür.", fbMinChars: "En az 5 karakter", fbHasReply: "Yeni yanıt",
     fbTitle: "Geri bildirim",
     fbIntro: "Bir sorun bildirin, görüşünüzü paylaşın, iyileştirme önerin veya yardım isteyin. RehabVision ekibi her mesajı okur ve burada yanıtlar.",
     fbKindLabel: "Konu nedir?",
