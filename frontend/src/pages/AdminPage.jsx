@@ -142,7 +142,7 @@ export default function AdminPage() {
           </h1>
           {error && <p role="alert" className="alert-error">{tr(error)}</p>}
           {/* Each area in its own tab; the badge is how many are waiting there */}
-          <Tabs label={t.adminTitle} idPrefix="admin-tab" value={tab} onChange={go}
+          <Tabs label={t.adminTitle} idPrefix="admin-tab" value={tab} onChange={go} prevLabel={t.tabsPrev} nextLabel={t.tabsNext}
             tabs={TABS.map(([key, count, Icon, label]) => [key, t[label], Icon, count ? summary?.waiting[count] : 0])} />
           {summary && total === 0 && <p className="text-sm text-muted">{t.adminAllClear}</p>}
         </section>

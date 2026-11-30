@@ -31,10 +31,13 @@ const BAYES_WEIGHT = 5
 const BAYES_PRIOR = 3.5
 
 // Featuring
-export const FEATURE_DAYS = [7, 14, 30]
-export const DEFAULT_SETTINGS = { pricePerDay: 1, slotsPerRegion: 3 }
+export const FEATURE_DAYS = [1, 3, 7, 14, 30]
+// Longer featuring is cheaper per day: share of the 1-day price paid per day
+export const DAY_RATE = { 1: 1, 3: 0.9, 7: 0.8, 14: 0.7, 30: 0.6 }
+// pricePerDay = the price of 1 day ($3: 1 day $3, 3 days $8.10, 7 days $16.80, 14 days $29.40, 30 days $54)
+export const DEFAULT_SETTINGS = { pricePerDay: 3, slotsPerRegion: 10 }
 export const MAX_PRICE_PER_DAY = 100
-export const MAX_SLOTS = 10
+export const MAX_SLOTS = 50
 export const MAX_GRANT_DAYS = 90
 export const REMIND_DAYS_BEFORE = 2
 
@@ -153,13 +156,14 @@ export function featureState(f, now = new Date()) {
 
 export const daysLeft = (f, now = new Date()) => Math.max(0, Math.ceil((new Date(f.endsAt) - now) / DAY))
 
-// Price of featuring: days × price per day, minus the physio's regional discount
-// (the same rule as the plans). Rounded to cents.
+// Price of featuring: days × the 1-day price × the duration's day rate (longer is
+// cheaper per day), minus the physio's regional discount (the same rule as the
+// plans). Rounded to cents. The quote's pricePerDay is what one day costs at that duration.
 export function featuringQuote({ days, pricePerDay, region }) {
   const regionalPct = regionalDiscount(region)
-  const list = days * pricePerDay
+  const list = Math.round(days * pricePerDay * (DAY_RATE[days] ?? 1) * 100) / 100
   const amount = Math.round(list * (1 - regionalPct / 100) * 100) / 100
-  return { days, pricePerDay, regionalPct, list: Math.round(list * 100) / 100, amount }
+  return { days, pricePerDay: Math.round((list / days) * 100) / 100, regionalPct, list, amount }
 }
 
 // The earliest moment, from `now`, at which a placement of `days` days fits in a

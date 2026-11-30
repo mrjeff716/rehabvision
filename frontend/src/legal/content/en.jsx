@@ -215,7 +215,7 @@ export default {
         <h2>Featured listing</h2>
         <ul>
           <li>A verified physiotherapist with a complete public profile can be featured at the top of the Physiotherapists page in their own practice region for {P.featureDays} days.</li>
-          <li>The price is the number of days × the price per day shown in the app before you pay, minus your regional discount (the same discount as the plans; financial aid does not apply).</li>
+          <li>The price starts from the price of 1 day shown in the app before you pay, and is lower per day for longer periods (3, 7, 14 and 30 days); then your regional discount comes off (the same discount as the plans; financial aid does not apply).</li>
           <li>You pay by Whish Money or OMT transfer. Featuring starts when we confirm the payment, or on the first date a place is free: only a few physiotherapists (currently {P.featureSlots}) are featured per region at the same time. The app shows that date before you pay.</li>
           <li><b>Refunds:</b> a featured listing is not refunded once it has started. Before it starts you can ask for a full refund. If we cannot find your payment, the listing does not start and we tell you. If we cancel a running listing without you breaking the <Link to="/terms">Terms</Link>, we refund the days not used.</li>
         </ul>

@@ -211,7 +211,7 @@ export default {
         <h2>Hervorhebung</h2>
         <ul>
           <li>Ein verifizierter Physiotherapeut mit vollständigem öffentlichem Profil kann oben auf der Seite „Physiotherapeuten“ in seiner eigenen Praxisregion für {P.featureDays} Tage hervorgehoben werden.</li>
-          <li>Der Preis ist die Anzahl der Tage × der Tagespreis, der vor dem Bezahlen in der App angezeigt wird, abzüglich Ihres Regionalrabatts (derselbe Rabatt wie bei den Abos; finanzielle Unterstützung gilt nicht).</li>
+          <li>Der Preis geht vom Preis für 1 Tag aus, der vor dem Bezahlen in der App angezeigt wird, und ist für längere Zeiträume (3, 7, 14 und 30 Tage) pro Tag günstiger; danach wird dein regionaler Rabatt abgezogen (derselbe wie bei den Abos; finanzielle Hilfe gilt nicht).</li>
           <li>Sie zahlen per Whish-Money- oder OMT-Überweisung. Die Hervorhebung beginnt, wenn wir die Zahlung bestätigen, oder am ersten Tag, an dem ein Platz frei ist: Pro Region werden nur wenige Physiotherapeuten (derzeit {P.featureSlots}) gleichzeitig hervorgehoben. Die App zeigt dieses Datum vor dem Bezahlen.</li>
           <li><b>Erstattungen:</b> Eine Hervorhebung wird nicht erstattet, sobald sie begonnen hat. Vor dem Beginn können Sie eine volle Erstattung verlangen. Finden wir Ihre Zahlung nicht, beginnt die Hervorhebung nicht und wir informieren Sie. Stornieren wir eine laufende Hervorhebung, ohne dass Sie gegen die <Link to="/terms">Nutzungsbedingungen</Link> verstoßen haben, erstatten wir die ungenutzten Tage.</li>
         </ul>

@@ -166,15 +166,21 @@ describe('directory order', () => {
 })
 
 describe('featuring', () => {
-  test('durations are 7, 14 or 30 days', () => {
-    assert.deepEqual(FEATURE_DAYS, [7, 14, 30])
+  test('durations are 1, 3, 7, 14 or 30 days', () => {
+    assert.deepEqual(FEATURE_DAYS, [1, 3, 7, 14, 30])
   })
 
-  test('price = days × price per day − the regional discount', () => {
-    assert.deepEqual(featuringQuote({ days: 7, pricePerDay: 1, region: 'beirut' }), { days: 7, pricePerDay: 1, regionalPct: 0, list: 7, amount: 7 })
-    const akkar = featuringQuote({ days: 30, pricePerDay: 1, region: 'akkar' })
+  test('$3 for 1 day, then cheaper per day the longer it runs', () => {
+    const totals = FEATURE_DAYS.map((days) => featuringQuote({ days, pricePerDay: 3, region: 'beirut' }))
+    assert.deepEqual(totals.map((q) => q.amount), [3, 8.1, 16.8, 29.4, 54])
+    const perDay = totals.map((q) => q.pricePerDay)
+    assert.ok(perDay.every((p, i) => i === 0 || p < perDay[i - 1]))
+  })
+
+  test('the regional discount comes off the tiered price', () => {
+    const akkar = featuringQuote({ days: 30, pricePerDay: 3, region: 'akkar' })
     assert.equal(akkar.regionalPct, regionalDiscount('akkar'))
-    assert.equal(akkar.amount, Math.round(30 * (1 - regionalDiscount('akkar') / 100) * 100) / 100)
+    assert.equal(akkar.amount, Math.round(54 * (1 - regionalDiscount('akkar') / 100) * 100) / 100)
   })
 
   test('active only between start and end (expiry checked by date)', () => {

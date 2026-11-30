@@ -88,7 +88,7 @@ router.put('/featuring/settings', async (req, res, next) => {
       return res.status(400).json({ error: 'Price per day must be from 0 to 100 dollars' })
     }
     if (!Number.isInteger(slotsPerRegion) || slotsPerRegion < 1 || slotsPerRegion > MAX_SLOTS) {
-      return res.status(400).json({ error: 'Slots per region must be a whole number from 1 to 10' })
+      return res.status(400).json({ error: 'Slots per region must be a whole number from 1 to 50' })
     }
     await Setting.updateOne(
       { key: 'featuring' },

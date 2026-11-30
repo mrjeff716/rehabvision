@@ -38,8 +38,8 @@ export default function AuthProvider({ children }) {
     return data.user;
   }, [lang]);
 
-  const register = useCallback(async ({ name, email, password, role, referralId }) => {
-    const data = await api("/auth/register", { method: "POST", body: { name, email, password, role, referralId: referralId || undefined, lang } });
+  const register = useCallback(async ({ name, email, password, role, referralId, region }) => {
+    const data = await api("/auth/register", { method: "POST", body: { name, email, password, role, referralId: referralId || undefined, region: region || undefined, lang } });
     setToken(data.token);
     setUser(data.user);
     return data.user;

@@ -211,7 +211,7 @@ export default {
         <h2>Destacado</h2>
         <ul>
           <li>Un fisioterapeuta verificado con el perfil público completo puede aparecer destacado al principio de la página de Fisioterapeutas, en su propia región de trabajo, durante {P.featureDays} días.</li>
-          <li>El precio es el número de días × el precio por día que muestra la aplicación antes de pagar, menos tu descuento regional (el mismo que en los planes; la ayuda económica no se aplica).</li>
+          <li>El precio parte del precio de 1 día que se muestra en la app antes de pagar, y es más barato por día en periodos más largos (3, 7, 14 y 30 días); después se descuenta tu descuento regional (el mismo que en los planes; la ayuda económica no se aplica).</li>
           <li>Pagas por transferencia de Whish Money u OMT. El destacado empieza cuando confirmamos el pago, o en la primera fecha en que quede un hueco libre: solo unos pocos fisioterapeutas (ahora {P.featureSlots}) están destacados por región a la vez. La aplicación muestra esa fecha antes de pagar.</li>
           <li><b>Reembolsos:</b> un destacado no se reembolsa una vez que ha empezado. Antes de que empiece puedes pedir el reembolso completo. Si no encontramos tu pago, el destacado no empieza y te avisamos. Si cancelamos un destacado en curso sin que hayas incumplido las <Link to="/terms">Condiciones</Link>, te devolvemos los días no usados.</li>
         </ul>

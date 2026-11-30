@@ -17,6 +17,7 @@ import { isAdmin, requireAuth, signToken } from '../middleware/auth.js'
 import { authLimiter, resetLimiter } from '../middleware/rateLimiter.js'
 import { sendPasswordResetEmail } from '../config/mailer.js'
 import { clientUrl } from '../config/deploy.js'
+import { REGIONS } from '../data/pricing.js'
 
 const router = Router()
 
@@ -51,7 +52,7 @@ export async function publicUser(user) {
 
 router.post('/register', authLimiter, async (req, res, next) => {
   try {
-    const { name, email, password, role, referralId, lang } = req.body ?? {}
+    const { name, email, password, role, referralId, lang, region } = req.body ?? {}
 
     if (typeof name !== 'string' || !name.trim() || name.trim().length > 100) {
       return res.status(400).json({ error: 'Please enter your name (max 100 characters)' })
@@ -75,6 +76,8 @@ router.post('/register', authLimiter, async (req, res, next) => {
     const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS)
     const base = { name: name.trim(), email: normalizedEmail, passwordHash, role, lang: appLang(lang) }
     if (role === 'patient') base.exercises = []
+    // optional: pre-selects their region on the Physiotherapists page
+    if (role === 'patient' && typeof region === 'string' && Object.hasOwn(REGIONS, region)) base.region = region
     // Physio-to-physio referral: both get a free month once the new physio is verified
     if (role === 'physio' && typeof referralId === 'string' && referralId.trim()) {
       const referrer = await User.findOne({ publicId: referralId.trim().toUpperCase(), role: 'physio' }, '_id')

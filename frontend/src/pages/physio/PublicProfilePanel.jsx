@@ -53,6 +53,7 @@ function Featuring({ data, base, reload }) {
   const [days, setDays] = useState(f.days[0])
   const [method, setMethod] = useState('whish')
   const [reference, setReference] = useState('')
+  const [formKey, setFormKey] = useState(0) // fresh form after sending: the emptied box isn't shown as an error
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
   const date = (d) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(d))
@@ -71,6 +72,7 @@ function Featuring({ data, base, reload }) {
     run('send', async () => {
       await api('/physio/featuring', { method: 'POST', body: { days, method, reference } })
       setReference('')
+      setFormKey((k) => k + 1)
       toast.success(t.ftSent)
     })
   }
@@ -91,10 +93,10 @@ function Featuring({ data, base, reload }) {
           {pending ? (
             <p className="notice bg-amber-tint text-amber-ink"><Clock aria-hidden /> {t.ftState.pending}: {t.ftDays(pending.days)}, ${amount(pending.amount)} <bdi dir="ltr">({pending.reference})</bdi></p>
           ) : (
-            <form onSubmit={send} onInvalidCapture={(e) => { e.preventDefault(); e.currentTarget.querySelector(':invalid')?.focus() }} className="flex flex-col gap-4">
+            <form key={formKey} onSubmit={send} onInvalidCapture={(e) => { e.preventDefault(); e.currentTarget.querySelector(':invalid')?.focus() }} className="flex flex-col gap-4">
               <fieldset>
                 <legend className="sr-only">{t.ftTitle}</legend>
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                   {f.quotes.map((q) => (
                     <label key={q.days} className={`card cursor-pointer p-4 transition duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-accent ${days === q.days ? 'ring-2 ring-accent' : 'hover:ring-accent/30'}`}>
                       <input type="radio" name="ft-days" className="sr-only" checked={days === q.days} onChange={() => setDays(q.days)} />

@@ -13,12 +13,13 @@ import { useAuth } from '../auth/authContext'
 import PasswordField from '../components/PasswordField'
 import AuthLayout from '../components/AuthLayout'
 import { useLang } from '../i18n/AppLanguage'
+import { REGIONS } from '../billing/pricing'
 
 const RegisterPage = () => {
   const { register } = useAuth()
   const { t, tr } = useLang()
   const [params] = useSearchParams() // the website's "I'm a physiotherapist" button opens ?role=physio
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: params.get('role') === 'physio' ? 'physio' : 'patient', referralId: '' })
+  const [form, setForm] = useState({ name: '', email: '', password: '', role: params.get('role') === 'physio' ? 'physio' : 'patient', referralId: '', region: '' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -86,6 +87,17 @@ const RegisterPage = () => {
               <input id="reg-referral" className="field font-mono uppercase placeholder:normal-case" placeholder="PT-XXXXXX" dir="ltr"
                 value={form.referralId} onChange={update('referralId')} pattern="s*[Pp][Tt]-[A-Za-z0-9]{6}s*" aria-describedby="reg-referral-help" />
               <p id="reg-referral-help" className="-mt-1 text-xs text-muted">{t.referralHelp}</p>
+            </>
+          )}
+
+          {form.role === 'patient' && (
+            <>
+              <label className="form-label" htmlFor="reg-region">{t.regRegion}</label>
+              <select id="reg-region" className="field" value={form.region} onChange={update('region')} aria-describedby="reg-region-help">
+                <option value="">{t.regRegionSkip}</option>
+                {Object.keys(REGIONS).map((r) => <option key={r} value={r}>{t.regions[r]}</option>)}
+              </select>
+              <p id="reg-region-help" className="-mt-1 text-xs text-muted">{t.regRegionHelp}</p>
             </>
           )}
 
