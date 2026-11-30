@@ -33,6 +33,7 @@ export default {
           <li><b>Aide financière (kinésithérapeutes qui la demandent) :</b> les volets choisis et leurs justificatifs : déclaration et justificatifs de revenus, lettre de la municipalité ou du moukhtar, dates de diplôme, preuves de déplacement, de dégâts ou de blessure, lettres d’engagement ou de parrainage, et la décision.</li>
           <li><b>Paiements :</b> la formule choisie, la référence du transfert Whish Money ou OMT que vous saisissez, le montant et la date jusqu’à laquelle vous avez payé.</li>
           <li><b>Douleur et incidents :</b> après une séance, le patient peut noter sa douleur de 0 à 10 et décrire un problème. Votre kinésithérapeute le voit avec la séance.</li>
+          <li><b>Votre région (patients, facultatif) :</b> à l’inscription, un patient peut choisir sa région. Nous l’utilisons uniquement pour afficher d’abord cette région sur la page Kinésithérapeutes ; les kinésithérapeutes ne la voient pas. Pour la modifier ou la supprimer, écrivez à {mailto(B.privacyEmail)}.</li>
         </ul>
         <p>Les programmes d’exercices et les résultats sont des <b>données de santé</b>. Nous les utilisons uniquement pour faire fonctionner le service pour vous et votre physiothérapeute.</p>
 

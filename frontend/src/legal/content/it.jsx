@@ -33,6 +33,7 @@ export default {
           <li><b>Aiuto economico (fisioterapisti che lo richiedono):</b> i percorsi scelti e i relativi documenti: dichiarazione e prove di reddito, lettera del comune o del mokhtar, date di laurea, prove di sfollamento, danni o lesioni, lettere di impegno o dello sponsor, e la decisione.</li>
           <li><b>Pagamenti:</b> il piano scelto, il riferimento del trasferimento Whish Money o OMT che inserisci, l’importo e fino a quando hai pagato.</li>
           <li><b>Dolore e incidenti:</b> dopo una sessione i pazienti possono valutare il dolore da 0 a 10 e descrivere un problema. Il tuo fisioterapista lo vede insieme alla sessione.</li>
+          <li><b>La tua regione (pazienti, facoltativa):</b> alla registrazione un paziente può scegliere la propria regione. La usiamo solo per mostrare prima quella regione nella pagina Fisioterapisti; i fisioterapisti non la vedono. Per modificarla o cancellarla, scrivi a {mailto(B.privacyEmail)}.</li>
         </ul>
         <p>I piani e i risultati degli esercizi sono <b>dati sanitari</b>. Li usiamo solo per fornire il servizio a te e al tuo fisioterapista.</p>
 

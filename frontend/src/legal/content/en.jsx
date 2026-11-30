@@ -37,6 +37,7 @@ export default {
           <li><b>Financial aid (physiotherapists who apply):</b> the aid tracks you choose and their documents: income declaration and proof, municipality or mokhtar letter, graduation dates, displacement, damage or injury evidence, pledge or sponsor letters, and the decision.</li>
           <li><b>Payments:</b> the plan you choose, the Whish Money or OMT transfer reference you enter, the amount, and until when you have paid.</li>
           <li><b>Pain and incidents:</b> after a session, patients can rate their pain from 0 to 10 and describe a problem. Your physiotherapist sees it with the session.</li>
+          <li><b>Your region (patients, optional):</b> when signing up, a patient can choose their region. We use it only to show that region first on the Physiotherapists page; physiotherapists do not see it. To change or remove it, email {mailto(B.privacyEmail)}.</li>
         </ul>
         <p>Exercise plans and results are <b>health data</b>. We only use them to run the service for you and your physiotherapist.</p>
 
