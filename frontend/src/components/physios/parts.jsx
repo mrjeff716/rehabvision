@@ -7,7 +7,7 @@
 // =============================================================================
 
 import { useId, useMemo, useState } from 'react'
-import { Award, Star } from 'lucide-react'
+import { Award, Sparkles, Star } from 'lucide-react'
 import { photoUrl } from '../../api'
 import { useLang } from '../../i18n/AppLanguage'
 
@@ -57,17 +57,17 @@ export function RatingBadge({ rating, className = '' }) {
   )
 }
 
-// A paid placement is always labelled, in words and not only by colour.
-// The ribbon across the top of a featured physio's card and profile: says
-// where they are featured and that it is a paid placement, so it can't be
-// mistaken for a recommendation. Its shine runs twice, only without "reduce motion".
+// The gold ribbon across the top of a featured physio's card and profile.
+// Featuring is always labelled in words ("Featured in Beirut"), not only by
+// colour (see the Terms). A light sweep crosses it twice, only without
+// "reduce motion" (index.css .featured-banner).
 export function FeaturedBanner({ region, className = '' }) {
   const { t } = useLang()
   return (
     <p className={`featured-banner ${className}`}>
-      <Award aria-hidden />
-      <span className="font-bold">{region && t.regions[region] ? t.featuredIn(t.regions[region]) : t.featuredBadge}</span>
-      <span className="featured-banner-sub">{t.featuredPaid}</span>
+      <span className="featured-banner-icon" aria-hidden><Award /></span>
+      <span className="min-w-0 truncate">{region && t.regions[region] ? t.featuredIn(t.regions[region]) : t.featuredBadge}</span>
+      <Sparkles aria-hidden className="featured-banner-spark" />
     </p>
   )
 }

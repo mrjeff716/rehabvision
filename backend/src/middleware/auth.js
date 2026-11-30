@@ -9,7 +9,7 @@
 
 import { createHash } from 'node:crypto'
 import jwt from 'jsonwebtoken'
-import bcrypt from 'bcryptjs'
+import * as bcrypt from '../config/passwords.js'
 import User from '../models/User.js'
 
 const TOKEN_LIFETIME = '7d'

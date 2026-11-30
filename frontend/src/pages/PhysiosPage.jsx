@@ -9,7 +9,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { MapPin, Search, SearchX } from 'lucide-react'
+import { Award, MapPin, Search, SearchX } from 'lucide-react'
 import PhysioCard from '../components/physios/PhysioCard'
 import { api } from '../api'
 import { useAuth } from '../auth/authContext'
@@ -80,6 +80,10 @@ export default function PhysiosPage() {
   }, [filters, logout])
 
   const anyFilter = filters.region || filters.lang || filters.specialty || filters.minRating || filters.homeVisits || filters.q
+  // The page shown so far, split: featured physios (always first, from the server) and the rest
+  const visible = list?.slice(0, shown) ?? []
+  const featured = visible.filter((p) => p.featured)
+  const others = visible.filter((p) => !p.featured)
   const clear = () => {
     setTyped('')
     try { localStorage.setItem(REGION_KEY, '') } catch { /* ignore */ }
@@ -150,9 +154,26 @@ export default function PhysiosPage() {
         ) : (
           <>
             <p className="text-sm font-semibold text-muted">{t.dirResults(list.length)}</p>
-            <ul className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {list.slice(0, shown).map((p) => <li key={p.publicId}><PhysioCard p={p} /></li>)}
-            </ul>
+            {featured.length > 0 && (
+              // Featured physios get their own gold area, so they can't be mixed up with the rest
+              <section aria-labelledby="featured-title" className="featured-zone">
+                <h3 id="featured-title" className="featured-zone-title">
+                  <span className="featured-banner-icon" aria-hidden><Award /></span>
+                  {filters.region ? t.featuredIn(t.regions[filters.region]) : t.featuredBadge}
+                </h3>
+                <ul className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {featured.map((p) => <li key={p.publicId}><PhysioCard p={p} /></li>)}
+                </ul>
+              </section>
+            )}
+            {others.length > 0 && (
+              <>
+                {featured.length > 0 && <h3 className="text-lg font-semibold text-ink">{t.dirOthers}</h3>}
+                <ul className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {others.map((p) => <li key={p.publicId}><PhysioCard p={p} /></li>)}
+                </ul>
+              </>
+            )}
             {shown < list.length && (
               <button className="btn-secondary self-center" onClick={() => setShown((n) => n + PAGE)}>{t.dirShowMore}</button>
             )}

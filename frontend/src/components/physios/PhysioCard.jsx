@@ -6,7 +6,7 @@
 // =============================================================================
 
 import { Link } from 'react-router'
-import { BadgeCheck, Home, MapPin, Video } from 'lucide-react'
+import { BadgeCheck, Home, MapPin, Star, Video } from 'lucide-react'
 import { Avatar, FeaturedBanner, RatingBadge } from './parts'
 import { useLang } from '../../i18n/AppLanguage'
 
@@ -16,10 +16,13 @@ export default function PhysioCard({ p, preview = false }) {
   const Wrapper = preview ? 'div' : Link
   return (
     <Wrapper {...(preview ? {} : { to: `/physios/${p.publicId}` })}
-      className={`card flex h-full flex-col gap-3 p-5 ${preview ? '' : 'card-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent'} ${p.featured ? 'overflow-hidden ring-2 ring-amber' : ''}`}>
+      className={`card flex h-full flex-col gap-3 p-5 ${preview ? '' : 'card-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent'} ${p.featured ? 'card-featured' : ''}`}>
       {p.featured && <FeaturedBanner region={p.region} className="-mx-5 -mt-5 mb-1" />}
       <div className="flex items-start gap-4">
-        <Avatar name={p.name} photoKey={p.photoKey} />
+        <span className="relative shrink-0">
+          <Avatar name={p.name} photoKey={p.photoKey} className={p.featured ? 'avatar-featured' : ''} />
+          {p.featured && <span className="avatar-star" aria-hidden><Star /></span>}
+        </span>
         <div className="min-w-0 flex-1">
           <h3 className="flex flex-wrap items-center gap-x-1.5 text-lg font-semibold leading-snug text-ink">
             <span className="truncate">{p.name}</span>

@@ -11,7 +11,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'react-hot-toast'
 import {
-  ArrowLeft, BadgeCheck, Building2, Check, ExternalLink, Home, Languages, LoaderCircle, MapPin, MessageCircle, UserPlus, Video,
+  ArrowLeft, BadgeCheck, Building2, Check, ExternalLink, Home, Languages, LoaderCircle, MapPin, MessageCircle, Star, UserPlus, Video,
 } from 'lucide-react'
 import { Avatar, FeaturedBanner, RatingBadge } from '../components/physios/parts'
 import NoteItem from '../components/physios/NoteItem'
@@ -109,10 +109,13 @@ export default function PhysioProfilePage() {
       {back}
       {error && <p role="alert" className="alert-error">{tr(error)}</p>}
 
-      <section className={`panel flex flex-col gap-5 animate-fade-up ${p.featured ? 'overflow-hidden ring-2 ring-amber' : ''}`}>
+      <section className={`panel flex flex-col gap-5 animate-fade-up ${p.featured ? 'card-featured' : ''}`}>
         {p.featured && <FeaturedBanner region={p.region} className="-mx-5 -mt-5 sm:-mx-7 sm:-mt-7" />}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <Avatar name={p.name} photoKey={p.photoKey} size="h-28 w-28 text-3xl" className="self-center sm:self-start" />
+          <span className="relative shrink-0 self-center sm:self-start">
+            <Avatar name={p.name} photoKey={p.photoKey} size="h-28 w-28 text-3xl" className={p.featured ? 'avatar-featured' : ''} />
+            {p.featured && <span className="avatar-star avatar-star-lg" aria-hidden><Star /></span>}
+          </span>
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <h1 className="flex flex-wrap items-center gap-2 text-2xl font-semibold sm:text-3xl">
               {p.name}

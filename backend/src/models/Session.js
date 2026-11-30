@@ -48,4 +48,7 @@ const sessionSchema = new mongoose.Schema(
   { timestamps: true },
 )
 
+// A patient's sessions by date: the weekly flags and the session lists use it
+sessionSchema.index({ patient: 1, performedAt: -1 })
+
 export default mongoose.model('Session', sessionSchema)

@@ -17,6 +17,7 @@ import { isValidExerciseId, SIDES, MAX_EXERCISES_PER_PATIENT } from '../data/exe
 import { maxExercises, isPaused } from '../data/physioStatus.js'
 import CustomExercise from '../models/CustomExercise.js'
 import { customId } from '../data/customExercises.js'
+import { FLAG_DAYS, flagPatients, weeklyStatsPipeline } from '../data/flags.js'
 
 const router = Router()
 router.use(requireAuth, requireRole('physio'))
@@ -158,45 +159,15 @@ router.get('/patients/:id/sessions', async (req, res, next) => {
   }
 })
 
-// Patients who need attention in the last 7 days. A patient is flagged if:
-//   - fewer than 50% of their reps reached the target, or
-//   - they did fewer than 3 sessions (including none at all)
-//   - they rated pain 7/10 or more, or reported an incident
-// Worst first.
+// Patients who need attention in the last 7 days (rules in data/flags.js).
+// The database adds up each patient's week, so the server never loads the
+// sessions themselves (load test, Nov 2026: this was the slowest request).
 router.get('/flags', async (req, res, next) => {
   try {
-    const since = new Date(Date.now() - 7 * 24 * 3600 * 1000)
-    const patients = await User.find({ role: 'patient', physio: req.user._id }).select('name')
-    const sessions = await Session.find({
-      patient: { $in: patients.map((p) => p._id) },
-      performedAt: { $gte: since },
-    }).select('patient totalReps goodReps performedAt painScore incident')
-
-    const flagged = []
-    for (const p of patients) {
-      const mine = sessions.filter((s) => s.patient.equals(p._id))
-      const total = mine.reduce((sum, s) => sum + (s.totalReps || 0), 0)
-      const good = mine.reduce((sum, s) => sum + (s.goodReps || 0), 0)
-      const quality = total > 0 ? good / total : 0
-      const lastSeen = mine.reduce((latest, s) => (!latest || s.performedAt > latest ? s.performedAt : latest), null)
-
-      const maxPain = mine.reduce((m, s) => Math.max(m, s.painScore ?? 0), 0)
-      const incidents = mine.filter((s) => s.incident).map((s) => s.incident)
-
-      const reasons = []
-      if (mine.length < 3) reasons.push(`only ${mine.length} session(s) this week`)
-      if (total > 0 && quality < 0.5) reasons.push(`only ${Math.round(quality * 100)}% of reps reached the target`)
-      if (mine.length > 0 && total === 0) reasons.push('sessions had no completed reps')
-      if (maxPain >= 7) reasons.push(`pain rated ${maxPain}/10`)
-      if (incidents.length) reasons.push(`reported: ${incidents.join(' | ')}`)
-
-      if (reasons.length) {
-        flagged.push({ patientId: p._id, name: p.name, sessions: mine.length, total, good, quality, lastSeen, maxPain, incidents, reasons })
-      }
-    }
-    // Safety first: incidents and high pain, then lowest quality
-    flagged.sort((a, b) => (b.incidents.length > 0) - (a.incidents.length > 0) || b.maxPain - a.maxPain || a.quality - b.quality)
-    res.json({ flagged })
+    const since = new Date(Date.now() - FLAG_DAYS * 24 * 3600 * 1000)
+    const patients = await User.find({ role: 'patient', physio: req.user._id }).select('name').lean()
+    const stats = await Session.aggregate(weeklyStatsPipeline(patients.map((p) => p._id), since))
+    res.json({ flagged: flagPatients(patients, stats) })
   } catch (e) {
     next(e)
   }
