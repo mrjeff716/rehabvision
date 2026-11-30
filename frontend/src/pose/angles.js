@@ -225,22 +225,33 @@ export function makeSmoother(alpha = 0.3) {
 // physio's target angle (1). This works for every exercise, whether the angle
 // goes up (heel slide, arm raise) or down (seated knee extension).
 //
-// Lenient on purpose, for patients in rehab:
-//   - a rep STARTS once they get 40% of the way to the target
+// Lenient on what counts, strict on when it counts (patients in rehab, and a
+// camera that jitters by a few degrees):
+//   - a rep STARTS once they get 50% of the way to the target
 //   - it COUNTS once they come back to within 20% of the start
 //     (they don't need to return all the way)
 //   - it's a GOOD rep if it got 80% of the way to the target
-// The gap between 40% and 20% stops small wobbles from counting twice.
-export const REP_START_PROGRESS = 0.4;
+//   - going past the target and back towards it is still the SAME rep: only
+//     coming back near the start ends it
+//   - each change (start, return) must hold for 3 frames in a row, and
+//     a rep must last at least 12 frames (~0.4 s), so one noisy frame or a
+//     wobble around a threshold never counts as a rep
+// The wide gap between 50% and 20% stops small wobbles from counting twice.
+export const REP_START_PROGRESS = 0.5;
 export const REP_RETURN_PROGRESS = 0.2;
 export const REACHED_TARGET_PROGRESS = 0.8;
+export const CONFIRM_FRAMES = 3;   // ~0.1 s at 30 frames per second
+export const MIN_REP_FRAMES = 12;  // ~0.4 s: faster than any real rehab rep
 
-// Returns a function: call it with each angle; it reports the rep count and,
-// when a rep has just finished, `completed` with the furthest angle reached.
+// Returns a function: call it with each angle (once per camera frame); it
+// reports the rep count and, when a rep has just finished, `completed` with
+// the furthest angle reached.
 export function makeRepCounter({ start, target }) {
   const range = target - start;
   let phase = "rest";        // "rest" (near start) or "active" (doing a rep)
   let reps = 0;
+  let streak = 0;            // frames in a row past the next threshold
+  let frames = 0;            // frames since the rep started
   let peakProgress = 0;      // furthest progress in the current rep
   let peakAngle = null;      // the angle at that point
 
@@ -250,24 +261,34 @@ export function makeRepCounter({ start, target }) {
     const progress = (angle - start) / range;
 
     if (phase === "rest") {
-      if (progress >= REP_START_PROGRESS) {        // started moving towards the target
+      streak = progress >= REP_START_PROGRESS ? streak + 1 : 0;
+      if (progress > peakProgress) { peakProgress = progress; peakAngle = angle; }
+      if (streak >= CONFIRM_FRAMES) {              // really moving towards the target
         phase = "active";
-        peakProgress = progress;
-        peakAngle = angle;
+        streak = 0;
+        frames = CONFIRM_FRAMES;
+      } else if (streak === 0) {
+        peakProgress = 0;                          // not started: forget wobbles
+        peakAngle = null;
       }
     } else {
-      if (progress > peakProgress) {               // new furthest point
+      frames += 1;
+      if (progress > peakProgress) {               // new furthest point (past the target too)
         peakProgress = progress;
         peakAngle = angle;
       }
-      if (progress <= REP_RETURN_PROGRESS) {       // came back: one rep done
+      streak = progress <= REP_RETURN_PROGRESS ? streak + 1 : 0;
+      if (streak >= CONFIRM_FRAMES && frames >= MIN_REP_FRAMES) { // came back: one rep done
         phase = "rest";
+        streak = 0;
         reps += 1;
         completed = {
           peakAngle: Math.round(peakAngle),
           peakProgress,
           reachedTarget: peakProgress >= REACHED_TARGET_PROGRESS,
         };
+        peakProgress = 0;
+        peakAngle = null;
       }
     }
     return { reps, phase, completed };

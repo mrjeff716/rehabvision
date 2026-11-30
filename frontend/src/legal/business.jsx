@@ -8,7 +8,7 @@ export const BUSINESS = {
   country: 'Lebanon',
   email: 'rehabvisionofficial@gmail.com',
   privacyEmail: 'rehabvisionofficial@gmail.com',
-  lastUpdated: '2026-11-29', // date these policies take effect (YYYY-MM-DD)
+  lastUpdated: '2026-11-30', // date these policies take effect (YYYY-MM-DD)
 }
 
 // Monthly price per physiotherapist, by how many active patients they can have
@@ -25,7 +25,8 @@ export const POLICY = {
   refundReplyDays: 10,    // business days to answer a refund request
   refundPayDays: 14,      // days to pay an approved refund
   outageHours: 72,        // continuous downtime that earns a pro-rata refund
-  latePaymentDays: 14,    // grace period before an unpaid account is limited
+  latePaymentDays: 7,     // grace before an unpaid account is paused (backend physioStatus.js PAY_GRACE_DAYS)
+  trialDays: 30,          // free first month for every new physio (backend physioStatus.js TRIAL_DAYS)
   priceNoticeDays: 30,    // notice before a price change
   adultAge: 18,           // under this age, patients need a supervising parent or guardian
   // Featured listing on the Physiotherapists page (backend/src/data/directory.js;

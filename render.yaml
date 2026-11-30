@@ -22,7 +22,8 @@ services:
         generateValue: true # Render makes a long random secret
       - key: MONGO_DB_NAME
         value: physio-coach
-      # The Vercel site's address, e.g. https://rehabvision.vercel.app
+      # The website address, e.g. https://www.rehabvision.org (its www / non-www twin
+      # is allowed automatically; see backend/src/config/deploy.js)
       # (several allowed, separated by commas; the first is used in emails)
       - key: CLIENT_ORIGIN
         sync: false

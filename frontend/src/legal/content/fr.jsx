@@ -47,7 +47,7 @@ export default {
         <ul>
           <li><b>Votre physiothérapeute</b>, une fois que vous êtes lié à lui : votre nom, votre adresse e-mail, les exercices attribués, vos 50 résultats les plus récents (y compris ceux antérieurs à votre lien avec lui), et un résumé hebdomadaire « à surveiller » basé sur ces résultats. Si vous retirez votre physiothérapeute, il ne peut plus voir aucune de vos données dans {B.name}, et vos exercices attribués sont supprimés.</li>
           <li><b>Les patients</b> qui saisissent l’identifiant public d’un physiothérapeute voient son nom et son identifiant.</li>
-          <li><b>Les prestataires</b> qui font fonctionner le service pour nous : Vercel (héberge le site), Render (fait fonctionner notre serveur), notre base de données MongoDB privée et notre fournisseur d’e-mail (envoie les e-mails de réinitialisation du mot de passe). Ils ne peuvent utiliser les données que pour nous fournir leur service.</li>
+          <li><b>Les prestataires</b> qui font fonctionner le service pour nous : Vercel (héberge le site), Render (fait fonctionner notre serveur), notre base de données MongoDB privée, Cloudflare R2 (stockage privé des documents, photos et vidéos envoyés) et notre fournisseur d’e-mail (envoie les e-mails de réinitialisation du mot de passe). Ils ne peuvent utiliser les données que pour nous fournir leur service.</li>
           <li>Les autorités, uniquement lorsque la loi nous y oblige.</li>
           <li><b>Notre équipe d’examen</b> voit les documents de vérification et d’aide des kinésithérapeutes, uniquement pour décider. Avec votre accord, nous pouvons les vérifier auprès de l’Ordre des physiothérapeutes (OPTL) ou de l’émetteur, et auditer environ 10 % des dossiers d’aide acceptés chaque trimestre.</li>
           <li><b>Les patients connectés</b> voient le nom, la région, le cabinet, les langues et le badge vérifié des kinésithérapeutes qui choisissent d’apparaître dans l’annuaire.</li>
@@ -63,11 +63,22 @@ export default {
           <li><b>Paiements de mise en avant.</b> Pour une mise en avant, nous conservons la région, le nombre de jours, le montant, la référence du virement Whish ou OMT et les dates, comme pour les paiements d’abonnement.</li>
         </ul>
 
+        <h2>Retours, vidéos d’exercices et notre équipe d’examen</h2>
+        <ul>
+          <li><b>Retours.</b> Lorsque vous nous envoyez un retour (un problème, une idée, un commentaire ou une demande d’aide), nous conservons votre message, son type, si vous êtes patient ou kinésithérapeute, la date, la réponse de notre équipe et s’il a été traité. Notre équipe d’examen le lit pour vous répondre et améliorer {B.name}. Nous le conservons tant que votre compte est ouvert.</li>
+          <li><b>Vidéos d’exercices.</b> Un kinésithérapeute peut ajouter une vidéo de démonstration à un exercice : un lien YouTube ou un clip qu’il envoie (15 Mo maximum). Seuls ses patients la voient. Les clips envoyés sont conservés dans notre stockage privé et supprimés quand le kinésithérapeute les remplace ou les retire.</li>
+          <li><b>YouTube.</b> Lorsqu’une page affiche une vidéo YouTube, votre navigateur la charge depuis le service de confidentialité renforcée de YouTube (youtube-nocookie.com) : Google reçoit donc votre adresse IP et les informations de votre navigateur. Dès que vous la lancez, YouTube peut enregistrer des éléments dans votre navigateur selon la politique de confidentialité de Google. Les clips envoyés n’utilisent pas YouTube.</li>
+          <li><b>Exercices créés par les kinésithérapeutes.</b> Un kinésithérapeute peut créer ses propres exercices (nom, instructions, angles et positions du modèle du corps). Lui seul peut les voir et les attribuer, sauf s’il en propose un pour la liste commune ; notre équipe d’examen le voit alors pour décider.</li>
+          <li><b>La vue kinésithérapeutes de notre équipe d’examen.</b> Pour gérer la vérification, les abonnements, l’aide financière et l’assistance, notre équipe d’examen voit le compte de chaque kinésithérapeute à un seul endroit : profil, vérification, formule et paiements, aide, documents, et nombre de patients et d’exercices propres. Elle ne voit que des nombres, jamais le nom ou les résultats des patients.</li>
+          <li><b>Décisions sur les comptes.</b> Si notre équipe bannit un compte ou modifie un abonnement à la main, nous conservons la date, le motif et la personne qui a décidé. Un kinésithérapeute banni ne peut plus se connecter et n’apparaît plus aux patients.</li>
+        </ul>
+
         <h2>Pourquoi nous les utilisons (base légale)</h2>
         <ul>
           <li>Compte et facturation : pour fournir le service auquel vous vous êtes inscrit.</li>
           <li>Données de santé (programmes et résultats) : avec votre consentement explicite, donné lors de la création d’un compte patient. Vous pouvez le retirer à tout moment en retirant votre physiothérapeute ou en nous demandant de supprimer votre compte. Le retrait ne remet pas en cause l’utilisation antérieure.</li>
           <li>Adresse IP pour la limitation des requêtes : pour garder le service sûr et disponible.</li>
+          <li>Retours, décisions sur les comptes et dossiers d’examen : pour vous répondre, protéger le service et appliquer nos conditions.</li>
         </ul>
         <p>Nous respectons la loi libanaise n° 81 de 2018 relative aux transactions électroniques et aux données personnelles et, pour les utilisateurs dans l’Union européenne, le Règlement général sur la protection des données (RGPD).</p>
 
@@ -193,7 +204,7 @@ export default {
         <h2>Paiement annuel, pilote et parrainage</h2>
         <ul>
           <li>Payez 12 mois d’avance pour le prix de 10.</li>
-          <li>Les kinésithérapeutes du pilote ont le premier mois offert, puis la moitié du prix pendant 12 mois.</li>
+          <li>Les kinésithérapeutes du pilote paient aussi moitié prix pendant 12 mois après le premier mois gratuit.</li>
           <li>Recommandez un autre kinésithérapeute avec votre identifiant public : vous recevez chacun un mois offert une fois son compte vérifié.</li>
         </ul>
 
@@ -207,9 +218,9 @@ export default {
 
         <h2>Facturation</h2>
         <ul>
+          <li><b>Premier mois gratuit :</b> tout nouveau compte de kinésithérapeute est gratuit pendant ses {P.trialDays} premiers jours, à compter de l’inscription. Vous ne payez rien d’ici là.</li>
           <li>Vous êtes facturé chaque mois, d’avance, à partir du jour où votre abonnement commence.</li>
-          <li>Votre formule dépend du nombre de patients liés à vous en même temps. Si vous dépassez la limite de votre formule, nous vous demanderons de passer à la formule suivante à partir du mois de facturation suivant. Nous ne facturons jamais les mois passés.</li>
-          <li>Le passage à une formule supérieure prend effet immédiatement ; le nouveau prix s’applique à partir du mois de facturation suivant. Le passage à une formule inférieure prend effet au mois de facturation suivant, à condition que vos patients y tiennent.</li>
+          <li>Un changement de formule prend effet immédiatement. Vous ne pouvez passer à une formule plus petite que si vos patients actuels y tiennent. Le nouveau prix s’applique à partir de votre prochain paiement ; le mois déjà payé n’est ni refacturé ni remboursé.</li>
           <li>Vous ne pouvez pas lier plus de patients que votre formule ne le permet ; choisissez d’abord une formule plus grande dans Formule et paiement.</li>
         </ul>
 
@@ -234,7 +245,7 @@ export default {
         <p>Écrivez à {mailto(B.email)} dans les {P.refundRequestDays} jours suivant le paiement, en indiquant votre nom et la date du paiement. Nous répondons sous {P.refundReplyDays} jours ouvrables et versons les remboursements acceptés sous {P.refundPayDays} jours, si possible par le même moyen de paiement.</p>
 
         <h2>Retard de paiement</h2>
-        <p>Si une facture n’est pas payée dans les {P.latePaymentDays} jours suivant son échéance, nous pouvons limiter votre compte à la consultation jusqu’au paiement. Nous ne supprimons jamais les données des patients à cause d’un retard de paiement.</p>
+        <p>Si votre période payée, ou votre premier mois gratuit, se termine et que vous n’avez pas payé dans les {P.latePaymentDays} jours, votre compte est mis en pause jusqu’au paiement : vous pouvez toujours vous connecter, voir vos patients et les retirer, et vos patients continuent leurs exercices actuels, mais vous ne pouvez ni lier de nouveaux patients ni modifier les programmes d’exercices. Pendant la pause, aucun nouveau patient ne peut se lier à vous. Nous ne supprimons jamais les données des patients à cause d’un retard de paiement.</p>
 
         <h2>Changements de prix</h2>
         <p>Nous vous écrirons au moins {P.priceNoticeDays} jours avant tout changement de prix. Le nouveau prix s’applique à partir du premier mois de facturation suivant l’avis, et vous pouvez résilier avant.</p>
@@ -258,8 +269,10 @@ export default {
             <tr><td><code>appLanguage</code></td><td>La langue choisie pour l’application</td><td>Quand vous effacez les données du navigateur</td></tr>
             <tr><td><code>coachLanguage</code></td><td>La langue du coach que vous avez choisie</td><td>Quand vous effacez les données du navigateur</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Retient que vous avez fermé l’avis sur le stockage</td><td>Quand vous effacez les données du navigateur</td></tr>
+            <tr><td><code>physiosRegion</code></td><td>La région choisie sur la page Kinésithérapeutes</td><td>Quand vous effacez les données du navigateur</td></tr>
           </tbody>
         </table>
+        <p>Si votre kinésithérapeute ajoute une vidéo YouTube à un exercice, elle est chargée depuis youtube-nocookie.com. Dès que vous la lancez, YouTube peut enregistrer ses propres éléments dans votre navigateur selon la politique de confidentialité de Google ; {B.name} ne peut ni les lire ni les contrôler. Voir la <Link to="/privacy">Politique de confidentialité</Link>.</p>
         <p>Ces éléments sont strictement nécessaires au service que vous avez demandé ; nous ne demandons donc pas votre consentement. Si nous ajoutons un jour des cookies facultatifs ou un outil d’analyse, nous vous demanderons d’abord votre consentement et vous pourrez refuser.</p>
         <p>Vous pouvez supprimer ces éléments à tout moment dans les réglages de votre navigateur (pour ce site : effacer les données du site). Vous serez alors déconnecté, et les résultats non encore envoyés seront perdus.</p>
       </>

@@ -14,6 +14,7 @@ import { useAuth } from '../auth/authContext'
 import { api } from '../api'
 import { loadCatalog } from '../pose/catalog'
 import { VideoPicker } from '../components/ExerciseVideo'
+import ExercisePicker from '../components/ExercisePicker'
 import { getStrings } from '../i18n/messages'
 import { useLang } from '../i18n/AppLanguage'
 
@@ -334,7 +335,6 @@ function rowErrors(r, t) {
 // Edit a patient's exercise list (up to the plan's limit; null = none). The server checks every value again.
 function AssignmentEditor({ patient, catalog, maxExercises, onSaved, onError }) {
   const { t, tr } = useLang()
-  const nameOf = useExerciseName(catalog)
   const [rows, setRows] = useState(() =>
     (patient.exercises ?? []).map((a) => ({
       exerciseId: a.exerciseId,
@@ -419,19 +419,8 @@ function AssignmentEditor({ patient, catalog, maxExercises, onSaved, onError }) 
       {rows.map((r, i) => (
         <div key={i} className="mb-4 flex animate-fade-up flex-col gap-3 border border-rule bg-white p-4">
           <div className="flex flex-wrap items-end gap-3">
-            <label className="field-label">
-              {t.exercise}
-              <select className="field-sm" value={r.exerciseId}
-                onChange={(e) => updateRow(i, defaultsFor(catalog, e.target.value))}>
-                {/* built-in exercises, then this physio's own (My exercises tab) */}
-                {catalog.exercises.filter((ex) => !ex.custom).map((ex) => <option key={ex.id} value={ex.id}>{nameOf(ex.id)}</option>)}
-                {catalog.exercises.some((ex) => ex.custom) && (
-                  <optgroup label={t.tabCustom}>
-                    {catalog.exercises.filter((ex) => ex.custom).map((ex) => <option key={ex.id} value={ex.id}>{ex.name}</option>)}
-                  </optgroup>
-                )}
-              </select>
-            </label>
+            <ExercisePicker catalog={catalog} label={t.exercise} value={r.exerciseId}
+              onChange={(id) => updateRow(i, defaultsFor(catalog, id))} />
             <label className="field-label">
               {t.side}
               <select className="field-sm" value={r.side} onChange={(e) => updateRow(i, { side: e.target.value })}>

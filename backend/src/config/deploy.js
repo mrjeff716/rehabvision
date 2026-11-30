@@ -11,13 +11,47 @@ const DEV_ORIGIN = 'http://localhost:5173'
 // The website address(es) allowed to call this API, from CLIENT_ORIGIN.
 // Several can be given, separated by commas, e.g.
 //   CLIENT_ORIGIN=https://rehabvision.vercel.app,https://www.rehabvision.com
-// A trailing "/" is removed, because browsers send the origin without one.
+// A trailing "/" (or any path) is removed, because browsers send the origin
+// without one.
+//
+// A domain and its "www." twin are always allowed together: the host
+// redirects one to the other (rehabvision.org -> www.rehabvision.org), and the
+// browser sends the address it lands on, so listing only one of them would
+// block every request from the real site.
 export function clientOrigins() {
-  const list = (process.env.CLIENT_ORIGIN || DEV_ORIGIN)
+  const listed = (process.env.CLIENT_ORIGIN || DEV_ORIGIN)
     .split(',')
-    .map((s) => s.trim().replace(/\/+$/, ''))
+    .map(normalizeOrigin)
     .filter(Boolean)
-  return list.length ? list : [DEV_ORIGIN]
+  const all = listed.flatMap((o) => [o, wwwTwin(o)]).filter(Boolean)
+  return all.length ? [...new Set(all)] : [DEV_ORIGIN]
+}
+
+// "https://Example.org/" -> "https://example.org" (null if it isn't a web address)
+function normalizeOrigin(value) {
+  const s = value.trim()
+  if (!s) return null
+  try {
+    const u = new URL(s)
+    return /^https?:$/.test(u.protocol) ? u.origin : null
+  } catch {
+    return s.replace(/\/+$/, '') // not a full URL: keep it as written (old behaviour)
+  }
+}
+
+// https://www.site.org <-> https://site.org. Only for a bare domain (two
+// labels, e.g. rehabvision.org) and its www form: never for localhost, IP
+// addresses or someone else's subdomains such as rehabvision.vercel.app.
+function wwwTwin(origin) {
+  let u
+  try { u = new URL(origin) } catch { return null }
+  const host = u.hostname
+  if (/^[\d.]+$/.test(host) || host.includes(':')) return null // IP address
+  const labels = host.split('.')
+  if (labels[0] === 'www' && labels.length === 3) u.hostname = labels.slice(1).join('.')
+  else if (labels.length === 2) u.hostname = `www.${host}`
+  else return null
+  return u.origin
 }
 
 // The main website address: the first one in CLIENT_ORIGIN.

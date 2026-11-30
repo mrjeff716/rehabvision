@@ -47,7 +47,7 @@ export default {
         <ul>
           <li><b>Deine Physiotherapie</b>, sobald du dich mit ihr verbindest: dein Name, deine E-Mail-Adresse, die zugewiesenen Übungen, deine 50 neuesten Übungsergebnisse (auch solche von vor der Verbindung) und eine wöchentliche Übersicht „brauchen Aufmerksamkeit“, die darauf beruht. Wenn du deine Physiotherapie entfernst, kann sie keine deiner Daten in {B.name} mehr sehen, und deine zugewiesenen Übungen werden gelöscht.</li>
           <li><b>Patienten</b>, die die öffentliche ID einer Physiotherapie eingeben, sehen deren Namen und ID.</li>
-          <li><b>Dienstleister</b>, die den Dienst für uns betreiben: Vercel (hostet die Website), Render (betreibt unseren Server), unsere private MongoDB-Datenbank und unser E-Mail-Anbieter (versendet E-Mails zum Zurücksetzen des Passworts). Sie dürfen die Daten nur nutzen, um uns ihren Dienst zu erbringen.</li>
+          <li><b>Dienstleister</b>, die den Dienst für uns betreiben: Vercel (hostet die Website), Render (betreibt unseren Server), unsere private MongoDB-Datenbank, Cloudflare R2 (privater Speicher für hochgeladene Dokumente, Fotos und Videos) und unser E-Mail-Anbieter (versendet E-Mails zum Zurücksetzen des Passworts). Sie dürfen die Daten nur nutzen, um uns ihren Dienst zu erbringen.</li>
           <li>Behörden, nur soweit das Gesetz uns zur Weitergabe verpflichtet.</li>
           <li><b>Unser Prüfteam</b> sieht die Verifizierungs- und Hilfedokumente der Physiotherapeuten, nur um darüber zu entscheiden. Mit deiner Einwilligung können wir sie bei der Physiotherapeutenkammer (OPTL) oder der ausstellenden Stelle prüfen und jedes Quartal etwa 10 % der bewilligten Hilfeanträge kontrollieren.</li>
           <li><b>Angemeldete Patienten</b> sehen Namen, Region, Praxis, Sprachen und Verifiziert-Abzeichen der Physiotherapeuten, die im Verzeichnis gelistet sein möchten.</li>
@@ -63,11 +63,22 @@ export default {
           <li><b>Zahlungen für Hervorhebungen.</b> Für eine Hervorhebung speichern wir die Region, die Anzahl der Tage, den Betrag, die Referenz der Whish- oder OMT-Überweisung und die Daten, wie bei Abo-Zahlungen.</li>
         </ul>
 
+        <h2>Feedback, Übungsvideos und unser Prüfteam</h2>
+        <ul>
+          <li><b>Feedback.</b> Wenn du uns Feedback sendest (ein Problem, eine Idee, eine Rückmeldung oder eine Bitte um Hilfe), speichern wir deine Nachricht, ihre Art, ob du Patient oder Physiotherapeut bist, das Datum, die Antwort unseres Teams und ob sie erledigt ist. Unser Prüfteam liest sie, um dir zu antworten und {B.name} zu verbessern. Wir bewahren sie auf, solange dein Konto besteht.</li>
+          <li><b>Übungsvideos.</b> Physiotherapeuten können einer Übung ein Vorführvideo hinzufügen: einen YouTube-Link oder einen hochgeladenen Clip (bis 15 MB). Nur ihre eigenen Patienten sehen es. Hochgeladene Clips liegen in unserem privaten Speicher und werden gelöscht, wenn der Physiotherapeut sie ersetzt oder entfernt.</li>
+          <li><b>YouTube.</b> Zeigt eine Seite ein YouTube-Video, lädt dein Browser es über den erweiterten Datenschutzmodus von YouTube (youtube-nocookie.com); Google erhält dabei deine IP-Adresse und Browserdaten. Sobald du es abspielst, kann YouTube nach der Datenschutzerklärung von Google Daten in deinem Browser speichern. Hochgeladene Clips nutzen YouTube nicht.</li>
+          <li><b>Von Physiotherapeuten erstellte Übungen.</b> Physiotherapeuten können eigene Übungen anlegen (Name, Anleitung, Winkel und Positionen des Körpermodells). Nur sie selbst sehen und vergeben sie – außer sie schlagen eine für die gemeinsame Liste vor; dann sieht unser Prüfteam sie, um zu entscheiden.</li>
+          <li><b>Die Physiotherapeuten-Ansicht unseres Prüfteams.</b> Für Verifizierung, Abos, finanzielle Hilfe und Support sieht unser Prüfteam das Konto jedes Physiotherapeuten an einem Ort: Profil, Verifizierung, Tarif und Zahlungen, Hilfe, Dokumente sowie die Zahl der Patienten und eigenen Übungen. Es zeigt nur Zahlen, nie Namen oder Ergebnisse von Patienten.</li>
+          <li><b>Entscheidungen zu Konten.</b> Sperrt unser Team ein Konto oder ändert ein Abo von Hand, speichern wir Datum, Grund und wer entschieden hat. Gesperrte Physiotherapeuten können sich nicht anmelden und sind für Patienten nicht sichtbar.</li>
+        </ul>
+
         <h2>Warum wir sie nutzen (Rechtsgrundlage)</h2>
         <ul>
           <li>Konto- und Abrechnungsdaten: um den Dienst zu erbringen, für den du dich angemeldet hast.</li>
           <li>Gesundheitsdaten (Übungspläne und Ergebnisse): mit deiner ausdrücklichen Einwilligung, die du beim Erstellen eines Patientenkontos gibst. Du kannst sie jederzeit widerrufen, indem du deine Physiotherapie entfernst oder uns bittest, dein Konto zu löschen. Der Widerruf berührt die Nutzung davor nicht.</li>
           <li>IP-Adresse zur Begrenzung von Anfragen: um den Dienst sicher und verfügbar zu halten.</li>
+          <li>Feedback, Kontoentscheidungen und Prüfunterlagen: um dir zu antworten, den Dienst sicher zu halten und unsere Bedingungen durchzusetzen.</li>
         </ul>
         <p>Wir halten uns an das libanesische Gesetz Nr. 81 von 2018 über elektronische Transaktionen und personenbezogene Daten sowie, für Nutzer in der Europäischen Union, an die Datenschutz-Grundverordnung (DSGVO).</p>
 
@@ -193,7 +204,7 @@ export default {
         <h2>Jahreszahlung, Pilot und Empfehlungen</h2>
         <ul>
           <li>Zahl 12 Monate im Voraus zum Preis von 10.</li>
-          <li>Pilot-Physiotherapeuten erhalten den ersten Monat kostenlos, danach 12 Monate zum halben Preis.</li>
+          <li>Pilot-Physiotherapeuten zahlen nach dem kostenlosen ersten Monat außerdem 12 Monate lang den halben Preis.</li>
           <li>Empfiehl eine andere Physiotherapie mit deiner öffentlichen ID: Ihr bekommt beide einen Gratismonat, sobald sie verifiziert ist.</li>
         </ul>
 
@@ -207,9 +218,9 @@ export default {
 
         <h2>Abrechnung</h2>
         <ul>
+          <li><b>Erster Monat kostenlos:</b> Jedes neue Physiotherapeuten-Konto ist in den ersten {P.trialDays} Tagen ab der Registrierung kostenlos. Bis dahin zahlst du nichts.</li>
           <li>Die Abrechnung erfolgt monatlich im Voraus ab dem Tag, an dem dein Abonnement beginnt.</li>
-          <li>Dein Tarif hängt davon ab, wie viele Patienten gleichzeitig mit dir verbunden sind. Überschreitest du die Grenze deines Tarifs, bitten wir dich, ab deinem nächsten Abrechnungsmonat in den nächsthöheren Tarif zu wechseln. Vergangene Monate berechnen wir nie nach.</li>
-          <li>Der Wechsel in einen größeren Tarif gilt sofort; der neue Preis beginnt mit deinem nächsten Abrechnungsmonat. Der Wechsel in einen kleineren Tarif gilt ab deinem nächsten Abrechnungsmonat, sofern deine Patienten hineinpassen.</li>
+          <li>Ein Tarifwechsel gilt sofort. In einen kleineren Tarif kannst du nur wechseln, wenn deine aktuellen Patienten hineinpassen. Der neue Preis gilt ab deiner nächsten Zahlung; der bereits bezahlte Monat wird weder erneut berechnet noch erstattet.</li>
           <li>Du kannst nicht mehr Patienten verbinden, als dein Tarif erlaubt; wähle zuerst unter Tarif und Abrechnung einen größeren Tarif.</li>
         </ul>
 
@@ -234,7 +245,7 @@ export default {
         <p>Schreib innerhalb von {P.refundRequestDays} Tagen nach der Zahlung an {mailto(B.email)}, mit deinem Namen und dem Zahlungsdatum. Wir antworten innerhalb von {P.refundReplyDays} Werktagen und zahlen bewilligte Erstattungen innerhalb von {P.refundPayDays} Tagen aus, wenn möglich auf demselben Weg, auf dem du bezahlt hast.</p>
 
         <h2>Zahlungsverzug</h2>
-        <p>Wird eine Rechnung nicht innerhalb von {P.latePaymentDays} Tagen nach Fälligkeit bezahlt, können wir dein Konto bis zur Zahlung auf reine Ansicht beschränken. Wegen Zahlungsverzugs löschen wir nie Daten von Patienten.</p>
+        <p>Endet dein bezahlter Zeitraum oder dein kostenloser erster Monat und zahlst du nicht innerhalb von {P.latePaymentDays} Tagen, wird dein Konto bis zur Zahlung pausiert: Du kannst dich weiter anmelden, deine Patienten sehen und entfernen, und deine Patienten machen ihre aktuellen Übungen weiter, aber du kannst keine neuen Patienten verbinden und keine Übungspläne ändern. Während der Pause können sich keine neuen Patienten mit dir verbinden. Wegen Zahlungsverzugs löschen wir nie Daten von Patienten.</p>
 
         <h2>Preisänderungen</h2>
         <p>Wir informieren dich mindestens {P.priceNoticeDays} Tage vor einer Preisänderung per E-Mail. Der neue Preis gilt ab deinem ersten Abrechnungsmonat nach der Mitteilung, und du kannst vorher kündigen.</p>
@@ -258,8 +269,10 @@ export default {
             <tr><td><code>appLanguage</code></td><td>Die Sprache, die du für die App gewählt hast</td><td>Wenn du deine Browserdaten löschst</td></tr>
             <tr><td><code>coachLanguage</code></td><td>Die Sprache, die du für den Coach gewählt hast</td><td>Wenn du deine Browserdaten löschst</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Merkt sich, dass du den Speicherhinweis geschlossen hast</td><td>Wenn du deine Browserdaten löschst</td></tr>
+            <tr><td><code>physiosRegion</code></td><td>Die Region, die du auf der Seite „Physiotherapeuten“ gewählt hast</td><td>Wenn du deine Browserdaten löschst</td></tr>
           </tbody>
         </table>
+        <p>Fügt dein Physiotherapeut einer Übung ein YouTube-Video hinzu, wird es von youtube-nocookie.com geladen. Sobald du es abspielst, kann YouTube nach der Datenschutzerklärung von Google eigene Daten in deinem Browser speichern; {B.name} kann sie weder lesen noch steuern. Siehe <Link to="/privacy">Datenschutzerklärung</Link>.</p>
         <p>Diese Einträge sind für den von dir gewünschten Dienst unbedingt erforderlich, deshalb fragen wir nicht nach einer Einwilligung. Sollten wir je optionale Cookies oder Analysen einführen, fragen wir zuerst nach deiner Einwilligung, und du kannst ablehnen.</p>
         <p>Du kannst diese Einträge jederzeit in den Browsereinstellungen löschen (für diese Website: Websitedaten löschen). Du wirst dann abgemeldet, und noch nicht gesendete Ergebnisse gehen verloren.</p>
       </>

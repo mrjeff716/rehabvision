@@ -1,7 +1,9 @@
 // =============================================================================
-// English policy text. The French and Arabic files must say the same thing.
+// English policy text. The other 7 language files must say the same thing.
 // Facts come from the code (checked November 2026):
-//   data stored: backend/src/models/User.js, Session.js
+//   data stored: backend/src/models/User.js, Session.js, Feedback.js,
+//     ExerciseVideo.js, CustomExercise.js; files in Cloudflare R2 (storage/fileStore.js)
+//   admin physio view: GET /api/admin/physio/:id (counts only, no patient data)
 //   browser storage: src/api.js, src/i18n/messages.js, StorageNotice.jsx
 //   camera frames are analysed on the device (src/pose/); only numbers are sent
 // =============================================================================
@@ -49,7 +51,7 @@ export default {
         <ul>
           <li><b>Your physiotherapist</b>, once you link to them: your name, email address, assigned exercises, your 50 most recent exercise results (including results from before you linked to them), and a weekly &ldquo;needs attention&rdquo; summary based on them. If you remove your physiotherapist, they can no longer see any of your data in {B.name}, and your assigned exercises are cleared.</li>
           <li><b>Patients</b> who enter a physiotherapist&rsquo;s public ID see that physiotherapist&rsquo;s name and ID.</li>
-          <li><b>Service providers</b> that run the service for us: Vercel (hosts the website), Render (runs our server), our private MongoDB database, and our email provider (sends password-reset emails). They may only use the data to provide their service to us.</li>
+          <li><b>Service providers</b> that run the service for us: Vercel (hosts the website), Render (runs our server), our private MongoDB database, Cloudflare R2 (private storage for uploaded documents, photos and videos), and our email provider (sends password-reset emails). They may only use the data to provide their service to us.</li>
           <li>Authorities, only where the law requires us to share it.</li>
           <li><b>Our review team</b> sees physiotherapists&rsquo; verification and aid documents, only to decide on them. With your consent we may check them with the Order of Physiotherapists (OPTL) or the issuer, and audit about 10% of approved aid files each quarter.</li>
           <li><b>Logged-in patients</b> see the name, region, clinic, languages and verified badge of physiotherapists who choose to be listed in the directory.</li>
@@ -65,11 +67,22 @@ export default {
           <li><b>Featuring payments.</b> For a featured listing we keep the region, the number of days, the amount, the Whish or OMT transfer reference and the dates, like plan payments.</li>
         </ul>
 
+        <h2>Feedback, exercise videos and our review team</h2>
+        <ul>
+          <li><b>Feedback.</b> When you send us feedback (a problem, an idea, a comment or a request for help), we keep your message, its type, whether you are a patient or a physiotherapist, the date, our team&rsquo;s reply and whether it is handled. Our review team reads it to answer you and improve {B.name}. We keep it while your account is open.</li>
+          <li><b>Exercise videos.</b> A physiotherapist can add a model video to an exercise: a YouTube link or a clip they upload (up to 15 MB). Only that physiotherapist&rsquo;s patients see it. Uploaded clips are kept in our private storage and deleted when the physiotherapist replaces or removes them.</li>
+          <li><b>YouTube.</b> When a page shows a YouTube video, your browser loads it from YouTube&rsquo;s privacy-enhanced service (youtube-nocookie.com), so Google receives your IP address and browser details. Once you play it, YouTube may store items in your browser under Google&rsquo;s own privacy policy. Uploaded clips do not use YouTube.</li>
+          <li><b>Exercises made by physiotherapists.</b> A physiotherapist can create their own exercises (name, instructions, angles and body-model positions). Only they can see and assign them, unless they suggest one for the shared list; our review team then sees it to decide.</li>
+          <li><b>Our review team&rsquo;s physiotherapist view.</b> To handle verification, subscriptions, financial aid and support, our review team sees each physiotherapist&rsquo;s account in one place: profile, verification, plan and payments, aid, documents, and how many patients and own exercises they have. It shows only counts, never patients&rsquo; names or results.</li>
+          <li><b>Account decisions.</b> If our team bans an account or changes a subscription by hand, we keep the date, the reason and who decided. A banned physiotherapist cannot log in and is hidden from patients.</li>
+        </ul>
+
         <h2>Why we use it (legal basis)</h2>
         <ul>
           <li>Account and billing details: to provide the service you signed up for.</li>
           <li>Health data (exercise plans and results): with your explicit consent, given when you create a patient account. You can withdraw it at any time by removing your physiotherapist or asking us to delete your account. Withdrawing does not affect use before that.</li>
           <li>IP address for rate limiting: to keep the service secure and available.</li>
+          <li>Feedback, account decisions and review records: to answer you, keep the service safe and apply our Terms.</li>
         </ul>
         <p>We follow Lebanon&rsquo;s Law No. 81 of 2018 on electronic transactions and personal data, and, for users in the European Union, the General Data Protection Regulation (GDPR).</p>
 
@@ -195,7 +208,7 @@ export default {
         <h2>Paying a year ahead, pilot and referrals</h2>
         <ul>
           <li>Pay 12 months ahead for the price of 10.</li>
-          <li>Pilot physiotherapists get their first month free, then half price for 12 months.</li>
+          <li>Pilot physiotherapists also pay half price for 12 months after the free first month.</li>
           <li>Refer another physiotherapist with your public ID: you both get one free month once they are verified.</li>
         </ul>
 
@@ -209,9 +222,9 @@ export default {
 
         <h2>Billing</h2>
         <ul>
+          <li><b>Free first month:</b> every new physiotherapist account is free for its first {P.trialDays} days, counted from sign-up. You pay nothing until then.</li>
           <li>You are billed monthly, in advance, from the day your subscription starts.</li>
-          <li>Your plan depends on how many patients are linked to you at the same time. If you go above your plan&rsquo;s limit, we will ask you to move to the next plan from your next billing month. We never charge for past months.</li>
-          <li>Moving to a bigger plan takes effect straight away; the new price starts from your next billing month. Moving to a smaller plan takes effect from your next billing month, as long as your patients fit within it.</li>
+          <li>Changing plan takes effect straight away. You can move to a smaller plan only if your current patients fit within it. The new price applies from your next payment; the month you have already paid for is not charged again or refunded.</li>
           <li>You cannot link more patients than your plan allows; choose a bigger plan first in Plan and billing.</li>
         </ul>
 
@@ -236,7 +249,7 @@ export default {
         <p>Email {mailto(B.email)} within {P.refundRequestDays} days of the payment, with your name and the payment date. We reply within {P.refundReplyDays} business days, and pay approved refunds within {P.refundPayDays} days, using the same method you paid with where possible.</p>
 
         <h2>Late payment</h2>
-        <p>If an invoice is not paid within {P.latePaymentDays} days of its due date, we may limit your account to viewing only until it is paid. We never delete patients&rsquo; data because of a late payment.</p>
+        <p>If your paid period, or your free first month, ends and you have not paid within {P.latePaymentDays} days, your account is paused until you pay: you can still log in, see your patients and remove them, and your patients keep doing their current exercises, but you cannot link new patients or change exercise plans. While it is paused, new patients cannot link to you. We never delete patients&rsquo; data because of a late payment.</p>
 
         <h2>Price changes</h2>
         <p>We will email you at least {P.priceNoticeDays} days before a price change. The new price applies from your first billing month after the notice, and you can cancel before then.</p>
@@ -260,8 +273,10 @@ export default {
             <tr><td><code>appLanguage</code></td><td>The language you chose for the app</td><td>When you clear your browser data</td></tr>
             <tr><td><code>coachLanguage</code></td><td>The coach language you chose</td><td>When you clear your browser data</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Remembers that you closed the storage notice</td><td>When you clear your browser data</td></tr>
+            <tr><td><code>physiosRegion</code></td><td>The region you chose on the Physiotherapists page</td><td>When you clear your browser data</td></tr>
           </tbody>
         </table>
+        <p>If your physiotherapist adds a YouTube video to an exercise, it is loaded from youtube-nocookie.com. Once you play it, YouTube may store its own items in your browser under Google&rsquo;s privacy policy; {B.name} cannot read or control them. See the <Link to="/privacy">Privacy policy</Link>.</p>
         <p>These items are strictly necessary for the service you asked for, so we do not ask for consent to use them. If we ever add optional cookies or analytics, we will ask for your consent first and you will be able to refuse.</p>
         <p>You can delete these items at any time in your browser settings (for this site: clear site data). You will then be logged out, and any results not yet sent will be lost.</p>
       </>

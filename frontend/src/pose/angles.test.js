@@ -21,13 +21,17 @@ function cycles(from, to, times, back = from) {
   for (let i = 0; i < times; i++) { step(from, to); step(to, back); }
   return out;
 }
-function run(plan, angles) {
+// Feeds the angles to a rep counter, each one held for `hold` camera frames
+// (3 frames per 5° step is about 50°/s at 30 fps, a normal rehab pace)
+function run(plan, angles, hold = 3) {
   const count = makeRepCounter(plan);
   const done = [];
   let last;
   for (const a of angles) {
-    last = count(a);
-    if (last.completed) done.push(last.completed);
+    for (let i = 0; i < hold; i++) {
+      last = count(a);
+      if (last.completed) done.push(last.completed);
+    }
   }
   return { reps: last.reps, done };
 }
@@ -145,8 +149,41 @@ test("shoulder raise 0° -> 120° x2 counts on the way back down", () => {
 });
 
 test("missing frames (null) are ignored", () => {
-  const { reps } = run({ start: 0, target: 90 }, [0, null, 50, null, 90, null, 10]);
+  const { reps } = run({ start: 0, target: 90 }, [0, null, 50, null, 90, null, 10], 5);
   assert.equal(reps, 1);
+});
+
+test("going past the target and back to it is one rep, not two", () => {
+  // Target 90°: up to 110°, back to 85°, up to 105°, back to 80°, then rest
+  const angles = [...cycles(0, 110, 1, 85), ...cycles(85, 105, 1, 80), ...cycles(80, 0, 1, 0)];
+  const { reps, done } = run({ start: 0, target: 90 }, angles);
+  assert.equal(reps, 1);
+  assert.equal(done[0].peakAngle, 110);
+  assert.ok(done[0].reachedTarget);
+});
+
+test("overshoot then back: 3 reps of 0° -> 110° -> 0° with a 90° target count 3", () => {
+  const { reps } = run({ start: 0, target: 90 }, cycles(0, 110, 3));
+  assert.equal(reps, 3);
+});
+
+test("one noisy frame never starts or ends a rep", () => {
+  // At rest, a single frame reads 70°: no rep
+  assert.equal(run({ start: 0, target: 90 }, [0, 0, 0, 70, 0, 0, 0], 1).reps, 0);
+  // Mid-rep, a single frame reads 5°: the rep goes on, then counts once
+  const glitch = [...Array(10).fill(90), 5, ...Array(10).fill(90), ...Array(5).fill(0)];
+  assert.equal(run({ start: 0, target: 90 }, glitch, 1).reps, 1);
+});
+
+test("flickering around the start threshold doesn't count", () => {
+  // 44° and 46° alternate around 45° (50% of 90°) without ever holding
+  const flicker = [0, 44, 46, 44, 46, 44, 46, 44, 0, 0, 0, 0];
+  assert.equal(run({ start: 0, target: 90 }, flicker, 1).reps, 0);
+});
+
+test("a jerk faster than any real rep doesn't count", () => {
+  // 0° -> 90° -> 0° in 8 frames (about a quarter of a second)
+  assert.equal(run({ start: 0, target: 90 }, [0, 90, 90, 90, 0, 0, 0, 0], 1).reps, 0);
 });
 
 test("safety range has a 5° margin", () => {

@@ -1,13 +1,13 @@
 // =============================================================================
 // PhysioCard.jsx — one physiotherapist in the patients' list (and in the
 // physio's own preview): photo, name + title, verified badge, region/area,
-// years of experience, languages, top specialties, rating, "Featured".
+// years of experience, languages, top specialties, rating, and a "Featured" ribbon on top.
 // The whole card is one link to the profile page (/physios/PT-XXXXXX).
 // =============================================================================
 
 import { Link } from 'react-router'
 import { BadgeCheck, Home, MapPin, Video } from 'lucide-react'
-import { Avatar, FeaturedBadge, RatingBadge } from './parts'
+import { Avatar, FeaturedBanner, RatingBadge } from './parts'
 import { useLang } from '../../i18n/AppLanguage'
 
 export default function PhysioCard({ p, preview = false }) {
@@ -16,7 +16,8 @@ export default function PhysioCard({ p, preview = false }) {
   const Wrapper = preview ? 'div' : Link
   return (
     <Wrapper {...(preview ? {} : { to: `/physios/${p.publicId}` })}
-      className={`card flex h-full flex-col gap-3 p-5 ${preview ? '' : 'card-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent'} ${p.featured ? 'ring-2 ring-amber/70' : ''}`}>
+      className={`card flex h-full flex-col gap-3 p-5 ${preview ? '' : 'card-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent'} ${p.featured ? 'overflow-hidden ring-2 ring-amber' : ''}`}>
+      {p.featured && <FeaturedBanner region={p.region} className="-mx-5 -mt-5 mb-1" />}
       <div className="flex items-start gap-4">
         <Avatar name={p.name} photoKey={p.photoKey} />
         <div className="min-w-0 flex-1">
@@ -27,7 +28,6 @@ export default function PhysioCard({ p, preview = false }) {
           {p.title && <p className="truncate text-sm text-muted" dir="auto">{p.title}</p>}
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <RatingBadge rating={p.rating} />
-            {p.featured && <FeaturedBadge />}
           </div>
         </div>
       </div>

@@ -13,7 +13,7 @@ import { toast } from 'react-hot-toast'
 import {
   ArrowLeft, BadgeCheck, Building2, Check, ExternalLink, Home, Languages, LoaderCircle, MapPin, MessageCircle, UserPlus, Video,
 } from 'lucide-react'
-import { Avatar, FeaturedBadge, RatingBadge } from '../components/physios/parts'
+import { Avatar, FeaturedBanner, RatingBadge } from '../components/physios/parts'
 import NoteItem from '../components/physios/NoteItem'
 import useReport from '../components/physios/ReportDialog'
 import useConfirm from '../components/useConfirm'
@@ -109,7 +109,8 @@ export default function PhysioProfilePage() {
       {back}
       {error && <p role="alert" className="alert-error">{tr(error)}</p>}
 
-      <section className="panel flex flex-col gap-5 animate-fade-up">
+      <section className={`panel flex flex-col gap-5 animate-fade-up ${p.featured ? 'overflow-hidden ring-2 ring-amber' : ''}`}>
+        {p.featured && <FeaturedBanner region={p.region} className="-mx-5 -mt-5 sm:-mx-7 sm:-mt-7" />}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           <Avatar name={p.name} photoKey={p.photoKey} size="h-28 w-28 text-3xl" className="self-center sm:self-start" />
           <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -119,7 +120,7 @@ export default function PhysioProfilePage() {
               {p.specialist && <span className="pill-ok text-xs">{t.specialistBadge}</span>}
             </h1>
             {p.title && <p className="text-muted" dir="auto">{p.title}</p>}
-            <div className="flex flex-wrap items-center gap-2"><RatingBadge rating={p.rating} />{p.featured && <FeaturedBadge />}</div>
+            <div className="flex flex-wrap items-center gap-2"><RatingBadge rating={p.rating} /></div>
             {place && <p className="flex items-center gap-1.5 text-sm text-muted"><MapPin aria-hidden className="h-4 w-4" /><span dir="auto">{place}</span></p>}
             <p className="text-sm font-semibold">{p.years != null && t.yearsExp(p.years)}</p>
           </div>

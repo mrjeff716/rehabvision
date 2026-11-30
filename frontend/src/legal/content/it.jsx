@@ -47,7 +47,7 @@ export default {
         <ul>
           <li><b>Il tuo fisioterapista</b>, una volta collegato: nome, email, esercizi assegnati, i tuoi 50 risultati più recenti (compresi quelli precedenti al collegamento) e un riepilogo settimanale «richiedono attenzione» basato su di essi. Se rimuovi il tuo fisioterapista, non potrà più vedere nessuno dei tuoi dati in {B.name} e gli esercizi assegnati verranno cancellati.</li>
           <li><b>I pazienti</b> che inseriscono l’ID pubblico di un fisioterapista vedono il suo nome e il suo ID.</li>
-          <li><b>I fornitori di servizi</b> che gestiscono il servizio per noi: Vercel (ospita il sito), Render (esegue il nostro server), il nostro database privato MongoDB e il nostro fornitore di email (invia le email di reimpostazione della password). Possono usare i dati solo per fornirci il loro servizio.</li>
+          <li><b>I fornitori di servizi</b> che gestiscono il servizio per noi: Vercel (ospita il sito), Render (esegue il nostro server), il nostro database privato MongoDB, Cloudflare R2 (archivio privato per documenti, foto e video caricati) e il nostro fornitore di email (invia le email di reimpostazione della password). Possono usare i dati solo per fornirci il loro servizio.</li>
           <li>Le autorità, solo quando la legge ci obbliga a condividerli.</li>
           <li><b>Il nostro team di revisione</b> vede i documenti di verifica e di aiuto dei fisioterapisti, solo per decidere su di essi. Con il tuo consenso possiamo verificarli presso l’Ordine dei fisioterapisti (OPTL) o chi li ha emessi, e controllare ogni trimestre circa il 10 % delle pratiche di aiuto approvate.</li>
           <li><b>I pazienti connessi</b> vedono nome, regione, studio, lingue e badge di verifica dei fisioterapisti che scelgono di comparire nell’elenco.</li>
@@ -63,11 +63,22 @@ export default {
           <li><b>Pagamenti per la messa in evidenza.</b> Per una messa in evidenza conserviamo la regione, il numero di giorni, l’importo, il riferimento del trasferimento Whish o OMT e le date, come per i pagamenti dei piani.</li>
         </ul>
 
+        <h2>Feedback, video degli esercizi e il nostro team di revisione</h2>
+        <ul>
+          <li><b>Feedback.</b> Quando ci invii un feedback (un problema, un’idea, un commento o una richiesta di aiuto), conserviamo il messaggio, il tipo, se sei paziente o fisioterapista, la data, la risposta del nostro team e se è stato gestito. Il nostro team di revisione lo legge per risponderti e migliorare {B.name}. Lo conserviamo finché il tuo account è aperto.</li>
+          <li><b>Video degli esercizi.</b> Un fisioterapista può aggiungere un video dimostrativo a un esercizio: un link YouTube o una clip che carica (fino a 15 MB). Lo vedono solo i suoi pazienti. Le clip caricate sono conservate nel nostro archivio privato e cancellate quando il fisioterapista le sostituisce o le rimuove.</li>
+          <li><b>YouTube.</b> Quando una pagina mostra un video YouTube, il browser lo carica dal servizio di privacy avanzata di YouTube (youtube-nocookie.com), quindi Google riceve il tuo indirizzo IP e i dati del browser. Quando lo avvii, YouTube può salvare elementi nel browser secondo l’informativa privacy di Google. Le clip caricate non usano YouTube.</li>
+          <li><b>Esercizi creati dai fisioterapisti.</b> Un fisioterapista può creare esercizi propri (nome, istruzioni, angoli e posizioni del modello del corpo). Solo lui può vederli e assegnarli, a meno che ne proponga uno per l’elenco comune; in quel caso il nostro team di revisione lo vede per decidere.</li>
+          <li><b>La vista fisioterapisti del nostro team di revisione.</b> Per gestire verifica, abbonamenti, aiuti economici e assistenza, il nostro team di revisione vede l’account di ogni fisioterapista in un unico posto: profilo, verifica, piano e pagamenti, aiuto, documenti e quanti pazienti ed esercizi propri ha. Mostra solo numeri, mai nomi o risultati dei pazienti.</li>
+          <li><b>Decisioni sugli account.</b> Se il nostro team blocca un account o modifica un abbonamento a mano, conserviamo la data, il motivo e chi ha deciso. Un fisioterapista bloccato non può accedere ed è nascosto ai pazienti.</li>
+        </ul>
+
         <h2>Perché li usiamo (base giuridica)</h2>
         <ul>
           <li>Dati dell’account e di fatturazione: per fornire il servizio a cui ti sei iscritto.</li>
           <li>Dati sanitari (piani e risultati degli esercizi): con il tuo consenso esplicito, dato quando crei un account paziente. Puoi revocarlo in qualsiasi momento rimuovendo il tuo fisioterapista o chiedendoci di cancellare l’account. La revoca non incide sull’uso precedente.</li>
           <li>Indirizzo IP per limitare le richieste: per mantenere il servizio sicuro e disponibile.</li>
+          <li>Feedback, decisioni sugli account e registri di revisione: per risponderti, mantenere sicuro il servizio e applicare le nostre condizioni.</li>
         </ul>
         <p>Rispettiamo la Legge libanese n. 81 del 2018 sulle transazioni elettroniche e i dati personali e, per gli utenti nell’Unione europea, il Regolamento generale sulla protezione dei dati (GDPR).</p>
 
@@ -193,7 +204,7 @@ export default {
         <h2>Pagamento annuale, pilota e inviti</h2>
         <ul>
           <li>Paga 12 mesi in anticipo al prezzo di 10.</li>
-          <li>I fisioterapisti del pilota hanno il primo mese gratis, poi metà prezzo per 12 mesi.</li>
+          <li>I fisioterapisti del pilota pagano inoltre metà prezzo per 12 mesi dopo il primo mese gratuito.</li>
           <li>Invita un altro fisioterapista con il tuo ID pubblico: ricevete entrambi un mese gratis quando sarà verificato.</li>
         </ul>
 
@@ -207,9 +218,9 @@ export default {
 
         <h2>Fatturazione</h2>
         <ul>
+          <li><b>Primo mese gratuito:</b> ogni nuovo account di fisioterapista è gratuito per i primi {P.trialDays} giorni dalla registrazione. Fino ad allora non paghi nulla.</li>
           <li>La fatturazione è mensile, anticipata, dal giorno in cui inizia l’abbonamento.</li>
-          <li>Il tuo piano dipende da quanti pazienti sono collegati a te contemporaneamente. Se superi il limite del tuo piano, ti chiederemo di passare al piano successivo dal prossimo mese di fatturazione. Non addebitiamo mai mesi passati.</li>
-          <li>Il passaggio a un piano più grande ha effetto subito; il nuovo prezzo parte dal prossimo mese di fatturazione. Il passaggio a un piano più piccolo ha effetto dal prossimo mese di fatturazione, purché i tuoi pazienti rientrino nel limite.</li>
+          <li>Il cambio di piano vale subito. Puoi passare a un piano più piccolo solo se i tuoi pazienti attuali ci rientrano. Il nuovo prezzo si applica dal tuo prossimo pagamento; il mese già pagato non viene riaddebitato né rimborsato.</li>
           <li>Non puoi collegare più pazienti di quanti ne consenta il tuo piano; scegli prima un piano più grande in Piano e fatturazione.</li>
         </ul>
 
@@ -234,7 +245,7 @@ export default {
         <p>Scrivi a {mailto(B.email)} entro {P.refundRequestDays} giorni dal pagamento, indicando il tuo nome e la data del pagamento. Rispondiamo entro {P.refundReplyDays} giorni lavorativi e paghiamo i rimborsi approvati entro {P.refundPayDays} giorni, se possibile con lo stesso metodo usato per pagare.</p>
 
         <h2>Ritardo nei pagamenti</h2>
-        <p>Se una fattura non viene pagata entro {P.latePaymentDays} giorni dalla scadenza, possiamo limitare il tuo account alla sola consultazione finché non viene saldata. Non cancelliamo mai i dati dei pazienti a causa di un ritardo nel pagamento.</p>
+        <p>Se il periodo pagato, o il primo mese gratuito, termina e non paghi entro {P.latePaymentDays} giorni, il tuo account viene messo in pausa fino al pagamento: puoi ancora accedere, vedere i tuoi pazienti e rimuoverli, e i tuoi pazienti continuano gli esercizi attuali, ma non puoi collegare nuovi pazienti né modificare i piani di esercizi. Durante la pausa nessun nuovo paziente può collegarsi a te. Non cancelliamo mai i dati dei pazienti a causa di un ritardo nel pagamento.</p>
 
         <h2>Variazioni di prezzo</h2>
         <p>Ti avviseremo via email almeno {P.priceNoticeDays} giorni prima di una variazione di prezzo. Il nuovo prezzo si applica dal primo mese di fatturazione successivo all’avviso, e puoi disdire prima.</p>
@@ -258,8 +269,10 @@ export default {
             <tr><td><code>appLanguage</code></td><td>La lingua che hai scelto per l’app</td><td>Quando cancelli i dati del browser</td></tr>
             <tr><td><code>coachLanguage</code></td><td>La lingua del coach che hai scelto</td><td>Quando cancelli i dati del browser</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Ricorda che hai chiuso l’avviso sull’archiviazione</td><td>Quando cancelli i dati del browser</td></tr>
+            <tr><td><code>physiosRegion</code></td><td>La regione scelta nella pagina Fisioterapisti</td><td>Quando cancelli i dati del browser</td></tr>
           </tbody>
         </table>
+        <p>Se il tuo fisioterapista aggiunge un video YouTube a un esercizio, viene caricato da youtube-nocookie.com. Quando lo avvii, YouTube può salvare propri elementi nel browser secondo l’informativa privacy di Google; {B.name} non può leggerli né controllarli. Vedi l’<Link to="/privacy">Informativa sulla privacy</Link>.</p>
         <p>Questi elementi sono strettamente necessari per il servizio che hai richiesto, quindi non chiediamo il consenso per usarli. Se mai aggiungeremo cookie o analisi facoltativi, ti chiederemo prima il consenso e potrai rifiutare.</p>
         <p>Puoi eliminare questi elementi in qualsiasi momento dalle impostazioni del browser (per questo sito: cancella i dati del sito). Verrai disconnesso e i risultati non ancora inviati andranno persi.</p>
       </>

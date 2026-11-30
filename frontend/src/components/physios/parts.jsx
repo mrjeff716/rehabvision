@@ -1,13 +1,13 @@
 // =============================================================================
 // parts.jsx — small pieces of the Physiotherapists page, shared by the
 // patient pages, the physio's preview and the admin page: photo/initials,
-// stars, the "4.7 ★ · 23 ratings" / "New" badge, the "Featured" label, the
+// stars, the "4.7 ★ · 23 ratings" / "New" badge, the "Featured" ribbon, the
 // star picker (with its pop animation) and a light confetti burst.
 // All animation respects "reduce motion" (index.css + no confetti at all).
 // =============================================================================
 
 import { useId, useMemo, useState } from 'react'
-import { Megaphone, Star } from 'lucide-react'
+import { Award, Star } from 'lucide-react'
 import { photoUrl } from '../../api'
 import { useLang } from '../../i18n/AppLanguage'
 
@@ -57,10 +57,19 @@ export function RatingBadge({ rating, className = '' }) {
   )
 }
 
-// A paid placement is always labelled, in words and not only by colour
-export function FeaturedBadge() {
+// A paid placement is always labelled, in words and not only by colour.
+// The ribbon across the top of a featured physio's card and profile: says
+// where they are featured and that it is a paid placement, so it can't be
+// mistaken for a recommendation. Its shine runs twice, only without "reduce motion".
+export function FeaturedBanner({ region, className = '' }) {
   const { t } = useLang()
-  return <span className="badge-featured" title={t.featuredAria}><Megaphone aria-hidden className="rtl:-scale-x-100" /> {t.featuredBadge}<span className="sr-only">: {t.featuredAria}</span></span>
+  return (
+    <p className={`featured-banner ${className}`}>
+      <Award aria-hidden />
+      <span className="font-bold">{region && t.regions[region] ? t.featuredIn(t.regions[region]) : t.featuredBadge}</span>
+      <span className="featured-banner-sub">{t.featuredPaid}</span>
+    </p>
+  )
 }
 
 // Star picker: a radio group. Hover/focus previews, choosing pops the stars one

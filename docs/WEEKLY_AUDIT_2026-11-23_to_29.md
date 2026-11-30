@@ -206,7 +206,8 @@ The website is hosted on **Vercel**. `frontend/vercel.json` already rewrites `/(
 so deep links such as password-reset emails work. The leftover Netlify mentions were removed: the
 privacy policy in all 8 languages now names Vercel, and so does the CORS comment in `server.js`.
 
-**H2. Published policies don't match the code.**
+**H2. ~~Published policies don't match the code~~ — Resolved (30 Nov).**
+The Pricing page (all 8 languages) now follows the code: free first month (30 days), soft pause after 7 days with what still works, and plan changes that apply straight away. The Privacy and Cookies pages now list Cloudflare R2, feedback, model videos (and YouTube), physio-made exercises, bans and the admin physio view. The original finding:
 
 | Topic | Policy says | Code does |
 |---|---|---|

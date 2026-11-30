@@ -47,7 +47,7 @@ export default {
         <ul>
           <li><b>Fizyoterapistiniz</b>, ona bağlandığınızda: adınız, e-posta adresiniz, atanan egzersizler, en son 50 egzersiz sonucunuz (bağlanmadan önceki sonuçlar dahil) ve bunlara dayanan haftalık “ilgi gerektirenler” özeti. Fizyoterapistinizi kaldırırsanız {B.name} içindeki hiçbir verinizi artık göremez ve atanan egzersizleriniz silinir.</li>
           <li>Bir fizyoterapistin herkese açık kimliğini giren <b>hastalar</b> o fizyoterapistin adını ve kimliğini görür.</li>
-          <li>Hizmeti bizim için işleten <b>hizmet sağlayıcılar</b>: Vercel (web sitesini barındırır), Render (sunucumuzu çalıştırır), özel MongoDB veritabanımız ve e-posta sağlayıcımız (şifre sıfırlama e-postalarını gönderir). Verileri yalnızca bize hizmet sunmak için kullanabilirler.</li>
+          <li>Hizmeti bizim için işleten <b>hizmet sağlayıcılar</b>: Vercel (web sitesini barındırır), Render (sunucumuzu çalıştırır), özel MongoDB veritabanımız, Cloudflare R2 (yüklenen belgeler, fotoğraflar ve videolar için özel depolama) ve e-posta sağlayıcımız (şifre sıfırlama e-postalarını gönderir). Verileri yalnızca bize hizmet sunmak için kullanabilirler.</li>
           <li>Yetkili makamlar, yalnızca yasanın paylaşmamızı gerektirdiği durumlarda.</li>
           <li><b>İnceleme ekibimiz</b> fizyoterapistlerin doğrulama ve destek belgelerini yalnızca bunlar hakkında karar vermek için görür. Onayınızla bunları Fizyoterapistler Odası (OPTL) veya belgeyi düzenleyen kurumla kontrol edebilir ve onaylanan destek dosyalarının yaklaşık %10’unu her çeyrekte denetleyebiliriz.</li>
           <li><b>Giriş yapmış hastalar</b>, rehberde listelenmeyi seçen fizyoterapistlerin adını, bölgesini, kliniğini, dillerini ve doğrulanmış rozetini görür.</li>
@@ -63,11 +63,22 @@ export default {
           <li><b>Öne çıkarma ödemeleri.</b> Bir öne çıkarma için, plan ödemelerinde olduğu gibi bölgeyi, gün sayısını, tutarı, Whish veya OMT havale referansını ve tarihleri saklarız.</li>
         </ul>
 
+        <h2>Geri bildirim, egzersiz videoları ve inceleme ekibimiz</h2>
+        <ul>
+          <li><b>Geri bildirim.</b> Bize geri bildirim gönderdiğinizde (bir sorun, bir fikir, bir yorum veya yardım isteği) mesajınızı, türünü, hasta mı fizyoterapist mi olduğunuzu, tarihi, ekibimizin yanıtını ve ele alınıp alınmadığını saklarız. İnceleme ekibimiz bunu size yanıt vermek ve {B.name} hizmetini geliştirmek için okur. Hesabınız açık olduğu sürece saklarız.</li>
+          <li><b>Egzersiz videoları.</b> Bir fizyoterapist bir egzersize örnek video ekleyebilir: bir YouTube bağlantısı ya da yüklediği bir klip (en fazla 15 MB). Videoyu yalnızca o fizyoterapistin hastaları görür. Yüklenen klipler özel depolamamızda tutulur ve fizyoterapist onları değiştirdiğinde veya kaldırdığında silinir.</li>
+          <li><b>YouTube.</b> Bir sayfa YouTube videosu gösterdiğinde tarayıcınız onu YouTube’un gelişmiş gizlilik hizmetinden (youtube-nocookie.com) yükler; bu nedenle Google IP adresinizi ve tarayıcı bilgilerinizi alır. Videoyu oynattığınızda YouTube, Google’ın gizlilik politikasına göre tarayıcınıza öğeler kaydedebilir. Yüklenen klipler YouTube kullanmaz.</li>
+          <li><b>Fizyoterapistlerin oluşturduğu egzersizler.</b> Bir fizyoterapist kendi egzersizlerini oluşturabilir (ad, talimatlar, açılar ve vücut modeli pozisyonları). Bunları yalnızca kendisi görebilir ve atayabilir; ortak listeye birini önerirse inceleme ekibimiz karar vermek için onu görür.</li>
+          <li><b>İnceleme ekibimizin fizyoterapist görünümü.</b> Doğrulama, abonelikler, mali destek ve yardım işlemleri için inceleme ekibimiz her fizyoterapistin hesabını tek bir yerde görür: profil, doğrulama, plan ve ödemeler, destek, belgeler ve kaç hastası ile kendi egzersizi olduğu. Yalnızca sayıları gösterir, hasta adlarını veya sonuçlarını asla göstermez.</li>
+          <li><b>Hesap kararları.</b> Ekibimiz bir hesabı yasaklarsa veya bir aboneliği elle değiştirirse tarihi, nedeni ve kararı kimin verdiğini saklarız. Yasaklanan bir fizyoterapist giriş yapamaz ve hastalardan gizlenir.</li>
+        </ul>
+
         <h2>Neden kullanıyoruz (hukuki dayanak)</h2>
         <ul>
           <li>Hesap ve faturalama bilgileri: kaydolduğunuz hizmeti sunmak için.</li>
           <li>Sağlık verileri (egzersiz planları ve sonuçları): hasta hesabı oluştururken verdiğiniz açık rızanızla. Fizyoterapistinizi kaldırarak veya hesabınızı silmemizi isteyerek rızanızı istediğiniz zaman geri çekebilirsiniz. Geri çekme, önceki kullanımı etkilemez.</li>
           <li>İstek sınırlaması için IP adresi: hizmeti güvenli ve erişilebilir tutmak için.</li>
+          <li>Geri bildirim, hesap kararları ve inceleme kayıtları: size yanıt vermek, hizmeti güvende tutmak ve Koşullarımızı uygulamak için.</li>
         </ul>
         <p>Elektronik işlemler ve kişisel veriler hakkındaki 2018 tarihli 81 sayılı Lübnan Kanunu’na ve Avrupa Birliği’ndeki kullanıcılar için Genel Veri Koruma Tüzüğü’ne (GDPR) uyarız.</p>
 
@@ -193,7 +204,7 @@ export default {
         <h2>Yıllık ödeme, pilot ve öneriler</h2>
         <ul>
           <li>12 ayı peşin, 10 ay fiyatına ödeyin.</li>
-          <li>Pilot fizyoterapistler ilk ayı ücretsiz, ardından 12 ay boyunca yarı fiyata kullanır.</li>
+          <li>Pilot fizyoterapistler ayrıca ücretsiz ilk aydan sonra 12 ay boyunca yarı fiyat öder.</li>
           <li>Herkese açık kimliğinizle başka bir fizyoterapisti önerin: o doğrulandığında ikiniz de bir ay ücretsiz kazanırsınız.</li>
         </ul>
 
@@ -207,9 +218,9 @@ export default {
 
         <h2>Faturalama</h2>
         <ul>
+          <li><b>İlk ay ücretsiz:</b> her yeni fizyoterapist hesabı, kayıttan itibaren ilk {P.trialDays} gün boyunca ücretsizdir. O zamana kadar hiçbir ödeme yapmazsınız.</li>
           <li>Aboneliğinizin başladığı günden itibaren her ay peşin olarak faturalandırılırsınız.</li>
-          <li>Planınız, size aynı anda kaç hastanın bağlı olduğuna bağlıdır. Planınızın sınırını aşarsanız, bir sonraki fatura ayınızdan itibaren bir üst plana geçmenizi isteriz. Geçmiş aylar için asla ücret almayız.</li>
-          <li>Daha büyük bir plana geçiş hemen geçerli olur; yeni fiyat bir sonraki fatura ayınızdan başlar. Daha küçük bir plana geçiş, hastalarınız o plana sığdığı sürece bir sonraki fatura ayınızdan itibaren geçerli olur.</li>
+          <li>Plan değişikliği hemen geçerli olur. Daha küçük bir plana ancak mevcut hastalarınız sığıyorsa geçebilirsiniz. Yeni fiyat bir sonraki ödemenizden itibaren uygulanır; zaten ödenmiş ay yeniden ücretlendirilmez ve iade edilmez.</li>
           <li>Planınızın izin verdiğinden fazla hasta bağlayamazsınız; önce Plan ve faturalama bölümünden daha büyük bir plan seçin.</li>
         </ul>
 
@@ -234,7 +245,7 @@ export default {
         <p>Ödemeden sonraki {P.refundRequestDays} gün içinde adınızı ve ödeme tarihini belirterek {mailto(B.email)} adresine yazın. {P.refundReplyDays} iş günü içinde yanıt verir, onaylanan iadeleri mümkünse ödeme yaptığınız yöntemle {P.refundPayDays} gün içinde öderiz.</p>
 
         <h2>Geciken ödeme</h2>
-        <p>Bir fatura vade tarihinden sonraki {P.latePaymentDays} gün içinde ödenmezse, ödenene kadar hesabınızı yalnızca görüntülemeyle sınırlayabiliriz. Geciken bir ödeme nedeniyle hastaların verilerini asla silmeyiz.</p>
+        <p>Ödenmiş döneminiz veya ücretsiz ilk ayınız sona erer ve {P.latePaymentDays} gün içinde ödeme yapmazsanız, hesabınız ödeme yapılana kadar duraklatılır: giriş yapmaya, hastalarınızı görmeye ve kaldırmaya devam edebilirsiniz, hastalarınız da mevcut egzersizlerine devam eder; ancak yeni hasta bağlayamaz ve egzersiz planlarını değiştiremezsiniz. Duraklatma sırasında yeni hastalar size bağlanamaz. Geciken bir ödeme nedeniyle hastaların verilerini asla silmeyiz.</p>
 
         <h2>Fiyat değişiklikleri</h2>
         <p>Bir fiyat değişikliğinden en az {P.priceNoticeDays} gün önce size e-posta göndeririz. Yeni fiyat, bildirimden sonraki ilk fatura ayınızdan itibaren uygulanır ve o tarihten önce iptal edebilirsiniz.</p>
@@ -258,8 +269,10 @@ export default {
             <tr><td><code>appLanguage</code></td><td>Uygulama için seçtiğiniz dil</td><td>Tarayıcı verilerinizi temizlediğinizde</td></tr>
             <tr><td><code>coachLanguage</code></td><td>Seçtiğiniz koç dili</td><td>Tarayıcı verilerinizi temizlediğinizde</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Depolama bildirimini kapattığınızı hatırlar</td><td>Tarayıcı verilerinizi temizlediğinizde</td></tr>
+            <tr><td><code>physiosRegion</code></td><td>Fizyoterapistler sayfasında seçtiğiniz bölge</td><td>Tarayıcı verilerinizi temizlediğinizde</td></tr>
           </tbody>
         </table>
+        <p>Fizyoterapistiniz bir egzersize YouTube videosu eklerse video youtube-nocookie.com adresinden yüklenir. Oynattığınızda YouTube, Google’ın gizlilik politikasına göre tarayıcınıza kendi öğelerini kaydedebilir; {B.name} bunları okuyamaz ve kontrol edemez. Bkz. <Link to="/privacy">Gizlilik politikası</Link>.</p>
         <p>Bu öğeler istediğiniz hizmet için kesinlikle gereklidir, bu nedenle kullanımları için onay istemeyiz. İsteğe bağlı çerez veya analiz eklersek, önce onayınızı isteriz ve reddedebilirsiniz.</p>
         <p>Bu öğeleri istediğiniz zaman tarayıcı ayarlarından silebilirsiniz (bu site için: site verilerini temizle). Bu durumda oturumunuz kapanır ve henüz gönderilmemiş sonuçlar kaybolur.</p>
       </>

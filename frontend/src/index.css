@@ -905,3 +905,72 @@
   .fb-sent { animation: fb-sent-pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
   @keyframes fb-sent-pop { from { opacity: 0; transform: scale(.92); } }
 }
+
+/* "Featured" ribbon on a featured physio's card and profile (parts.jsx FeaturedBanner) */
+@layer components {
+  .featured-banner {
+    @apply flex flex-wrap items-center gap-x-2 gap-y-0.5 bg-amber px-5 py-2 text-sm text-ink;
+    background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .5) 50%, transparent 65%);
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    background-repeat: no-repeat;
+  }
+  .featured-banner svg { @apply h-4 w-4 shrink-0; }
+  .featured-banner-sub { @apply ms-auto rounded-full bg-white/60 px-2 py-0.5 text-xs font-semibold; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .featured-banner { animation: featured-shine 2.2s ease-out .4s 2; }
+  @keyframes featured-shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+}
+
+/* Searchable exercise picker (components/ExercisePicker.jsx) */
+@layer components {
+  .ex-picker-button {
+    @apply flex w-full cursor-pointer items-center gap-2 text-start font-normal normal-case tracking-normal text-ink sm:w-72;
+  }
+  .ex-picker-pop {
+    @apply absolute start-0 top-full z-30 mt-1.5 rounded-2xl bg-white p-2 text-ink shadow-lift;
+    box-shadow: 0 0 0 1px rgb(20 50 58 / 0.08), theme('boxShadow.lift');
+    inline-size: 100%; /* phones: as wide as the field, never past the screen edge */
+    transform-origin: top center;
+    @media (min-width: 640px) {
+      inline-size: min(24rem, calc(100vw - 2rem));
+    }
+  }
+  .ex-list {
+    @apply mt-2 overflow-y-auto overscroll-contain;
+    max-block-size: min(18rem, 50vh);
+    scrollbar-width: thin;
+  }
+  .ex-group-title {
+    @apply px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .ex-option {
+    @apply flex min-h-[2.75rem] cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium normal-case tracking-normal text-ink;
+  }
+  .ex-option-active {
+    @apply bg-accent-tint;
+  }
+  .ex-option[aria-selected="true"] {
+    @apply font-semibold;
+  }
+  .ex-option-joint {
+    @apply shrink-0 rounded-full bg-paper px-2 py-0.5 text-xs font-medium text-muted;
+  }
+  .ex-chip {
+    @apply min-h-[2rem] rounded-full bg-paper px-3 text-xs font-semibold normal-case tracking-normal text-ink transition hover:bg-accent/15;
+  }
+  .ex-chip::first-letter { text-transform: uppercase; } /* joint names are lower-case words */
+  .ex-chip-on {
+    @apply bg-ink text-white hover:bg-ink;
+  }
+  .ex-clear {
+    @apply absolute end-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-paper hover:text-ink;
+  }
+  /* the browser's own clear button would sit next to ours */
+  .ex-picker-pop input[type="search"]::-webkit-search-cancel-button { appearance: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ex-picker-pop { animation: ex-pop .18s cubic-bezier(.2, .9, .3, 1.2); }
+  @keyframes ex-pop { from { opacity: 0; translate: 0 -0.4rem; scale: .97; } }
+}
