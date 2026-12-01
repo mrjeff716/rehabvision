@@ -2,7 +2,7 @@
 // Featuring.js — a paid (or review-team granted) "Featured in <region>"
 // placement on the patients' Physiotherapists page.
 //
-//   pending   -> the physio sent a Whish/OMT reference; the review team checks it
+//   pending   -> the physio sent a Whish reference; the review team checks it
 //   active    -> confirmed: runs from startsAt to endsAt (startsAt can be later
 //                than the confirmation when the region's slots were full)
 //   rejected  -> payment not received
@@ -20,7 +20,7 @@ const featuringSchema = new mongoose.Schema(
     days: { type: Number, required: true, min: 1, max: 365 },
     pricePerDay: { type: Number, default: 0 },
     amount: { type: Number, default: 0 },     // what the physio pays (0 when granted)
-    method: { type: String, enum: ['whish', 'omt'], default: null },
+    method: { type: String, enum: ['whish', 'omt'], default: null }, // Whish only now; 'omt' kept for older records
     reference: { type: String, maxlength: 40, default: null },
     status: { type: String, enum: ['pending', 'active', 'rejected', 'cancelled'], required: true, index: true },
     startsAt: { type: Date, default: null },

@@ -18,6 +18,8 @@ import cors from 'cors'
 
 import connectDB from './config/db.js'
 import { clientOrigins, trustProxySetting } from './config/deploy.js'
+import { securityHeaders } from './config/security.js'
+import { errorHandler } from './config/errorHandler.js'
 import rateLimiter from './middleware/rateLimiter.js'
 import authRoutes from './routes/auth.js'
 import { adminSettingsProblems } from './middleware/auth.js'
@@ -35,11 +37,16 @@ import physioProfileRoutes from './routes/physioProfile.js'
 import photosRoutes from './routes/photos.js'
 import videoRoutes from './routes/videos.js'
 import feedbackRoutes from './routes/feedback.js'
+import supportRoutes from './routes/support.js'
 
 export const app = express()
 const PORT = process.env.PORT || 5001
 
 // --- Middleware: runs on every request before it reaches a route -----------
+
+// Security headers on every response: a strict CSP, no framing, HSTS, no
+// MIME sniffing, no X-Powered-By. See config/security.js.
+app.use(securityHeaders)
 
 // CORS: only allow the website (Vite dev server by default, the Vercel site
 // when hosted; see CLIENT_ORIGIN) to call this API from a browser. Other
@@ -91,20 +98,16 @@ app.use('/api/directory', directoryRoutes) // patient: Physiotherapists page, ra
 app.use('/api/photos', photosRoutes)      // physio profile photos (random keys, cached)
 app.use('/api/docs', docsRoutes)          // physio: verification and aid documents
 app.use('/api/feedback', feedbackRoutes)  // patients and physios write to the team
+app.use('/api/support', supportRoutes)    // AI support assistant in the Feedback area
 app.use('/api/videos', videoRoutes)      // physio: model videos for exercises
 app.use('/api/admin', adminRoutes)        // review team: verification, aid, payments
 
 // Unknown /api route
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }))
 
-// Any unexpected error: log it, and send a generic message (no internals)
-app.use((err, _req, res, _next) => {
-  if (err.type === 'entity.parse.failed') {
-    return res.status(400).json({ error: 'Invalid JSON' })
-  }
-  console.error(err)
-  res.status(500).json({ error: 'Something went wrong on the server' })
-})
+// Any unexpected error: log it, and send a generic message (no internals).
+// Client mistakes (bad JSON, oversized body) get a clean 4xx. See config.
+app.use(errorHandler)
 
 // --- Start -------------------------------------------------------------------
 

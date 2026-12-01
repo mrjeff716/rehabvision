@@ -383,7 +383,7 @@ export const pro = {
   needRegionPhone: 'Önce bölgenizi ve telefon numaranızı ekleyin.',
 
   // Billing
-  billingIntro: 'Hastalar asla ödeme yapmaz. Siz her ay Whish veya OMT ile ya da bir yılı peşin ödeyerek 2 ay ücretsiz alırsınız.',
+  billingIntro: 'Hastalar asla ödeme yapmaz. Siz her ay Whish ile ya da bir yılı peşin ödeyerek 2 ay ücretsiz alırsınız.',
   currentPlan: 'Mevcut plan',
   choosePlan: 'Bu planı seç',
   patientsUsed: (n, max) => `${max} hastadan ${n}`,
@@ -403,7 +403,7 @@ export const pro = {
   notPaidYet: 'Henüz ödeme yok',
   freeMonthsLeft: (n) => `Kullanılacak ${n} ücretsiz ay: inceleme ekibi bunları hesabınıza uygular.`,
   howToPay: 'Nasıl ödenir',
-  payStep1: (amount) => `Whish Money veya OMT ile RehabVision’a ${amount} $ gönderin.`,
+  payStep1: (amount) => `Whish Money ile RehabVision’a ${amount} $ gönderin.`,
   payStep2: 'Transfer açıklamasına herkese açık kimliğinizi yazın.',
   payStep3: 'Makbuzunuzdaki referans numarasını aşağıya girin. 1 iş günü içinde onaylarız.',
   payMethod: 'Ödeme yöntemi',
@@ -511,7 +511,7 @@ export const pro = {
     declarationNeeded: 'Lütfen beyanı ve doğrulama onayını kabul edin',
     planUnknown: 'Bilinmeyen plan',
     planTooSmall: (max, n) => `Bu plan ${max} hastaya izin veriyor; sizin ${n} hastanız var`,
-    chooseMethod: 'Whish veya OMT seçin',
+    chooseMethod: 'Ödemeler yalnızca Whish ile yapılır',
     refInvalid: 'Makbuzunuzdaki transfer referansını girin',
     verifyBeforePay: 'Ödeme yapmadan önce hesabınızın doğrulanması gerekir',
     badFile: 'Bir fotoğraf (JPG, PNG, WebP) veya PDF yükleyin',

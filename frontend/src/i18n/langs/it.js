@@ -383,7 +383,7 @@ export const pro = {
   needRegionPhone: 'Prima aggiungi la tua regione e il numero di telefono.',
 
   // Billing
-  billingIntro: 'I pazienti non pagano mai. Tu paghi ogni mese tramite Whish o OMT, oppure un anno in anticipo con 2 mesi gratis.',
+  billingIntro: 'I pazienti non pagano mai. Tu paghi ogni mese tramite Whish, oppure un anno in anticipo con 2 mesi gratis.',
   currentPlan: 'Piano attuale',
   choosePlan: 'Scegli questo piano',
   patientsUsed: (n, max) => `${n} di ${max} pazienti`,
@@ -403,7 +403,7 @@ export const pro = {
   notPaidYet: 'Nessun pagamento',
   freeMonthsLeft: (n) => `${n} mese/i gratis da usare: il team di revisione li applica al tuo account.`,
   howToPay: 'Come pagare',
-  payStep1: (amount) => `Invia ${amount} $ tramite Whish Money o OMT a RehabVision.`,
+  payStep1: (amount) => `Invia ${amount} $ tramite Whish Money a RehabVision.`,
   payStep2: 'Scrivi il tuo ID pubblico nella causale del trasferimento.',
   payStep3: 'Inserisci qui sotto il numero di riferimento della ricevuta. Confermiamo entro 1 giorno lavorativo.',
   payMethod: 'Pagato con',
@@ -511,7 +511,7 @@ export const pro = {
     declarationNeeded: 'Conferma la dichiarazione e il consenso alla verifica',
     planUnknown: 'Piano sconosciuto',
     planTooSmall: (max, n) => `Questo piano consente ${max} pazienti; ne hai ${n}`,
-    chooseMethod: 'Scegli Whish o OMT',
+    chooseMethod: 'I pagamenti sono solo tramite Whish',
     refInvalid: 'Inserisci il riferimento del trasferimento dalla ricevuta',
     verifyBeforePay: 'Il tuo account deve essere verificato prima di pagare',
     badFile: 'Carica una foto (JPG, PNG, WebP) o un PDF',

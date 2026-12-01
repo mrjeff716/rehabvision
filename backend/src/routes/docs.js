@@ -15,6 +15,7 @@ import Document, { DOC_KINDS } from '../models/Document.js'
 import { isAdmin, requireRole, requireUserOrAdmin } from '../middleware/auth.js'
 import readUpload from '../storage/readUpload.js'
 import { deleteFile, fileStoreEnabled, getFile, putFile } from '../storage/fileStore.js'
+import { lockDownFileResponse } from '../config/security.js'
 
 const router = Router()
 router.use(requireUserOrAdmin) // the admin page opens documents too
@@ -84,12 +85,11 @@ router.get('/:id', async (req, res, next) => {
     const doc = await Document.findById(req.params.id).select('+data +storageKey')
     const allowed = req.admin || (req.user && (doc?.owner.equals(req.user._id) || isAdmin(req.user)))
     if (!doc || !allowed) return res.status(404).json({ error: 'Not found' })
+    lockDownFileResponse(res) // inert: no scripts, no framing, no sniffing
     res.set({
       'Content-Type': doc.mime,
       'Content-Length': String(doc.size),
       'Cache-Control': 'private, no-store',
-      'X-Content-Type-Options': 'nosniff',
-      'Content-Disposition': 'inline',
     })
     if (!doc.storageKey) return res.send(doc.data)
     const body = await getFile(doc.storageKey)

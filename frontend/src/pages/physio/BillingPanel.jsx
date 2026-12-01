@@ -1,6 +1,6 @@
 // =============================================================================
 // BillingPanel.jsx — plan, price and payment for the physio (slides 4–5, 10).
-// Payment is by Whish Money or OMT transfer (no card processor in Lebanon
+// Payment is by Whish Money transfer only (no card processor in Lebanon
 // yet): the physio sends the money, enters the receipt reference, and the
 // review team confirms it, which extends "paid until".
 // =============================================================================
@@ -22,7 +22,6 @@ export default function BillingPanel({ account, reload }) {
   const { t, tr, locale } = useLang()
   const { billing, quote: q, patientCount } = account
   const [busy, setBusy] = useState('')
-  const [method, setMethod] = useState('whish')
   const [reference, setReference] = useState('')
   const [formKey, setFormKey] = useState(0) // fresh form after sending: the emptied box isn't shown as an error
   const [error, setError] = useState('')
@@ -50,7 +49,7 @@ export default function BillingPanel({ account, reload }) {
   const pay = (e) => {
     e.preventDefault()
     run('pay', async () => {
-      await api('/physio/billing/payment', { method: 'POST', body: { method, reference } })
+      await api('/physio/billing/payment', { method: 'POST', body: { method: 'whish', reference } })
       setReference('')
       setFormKey((k) => k + 1)
       toast.success(t.paymentSent)
@@ -135,14 +134,7 @@ export default function BillingPanel({ account, reload }) {
               </ol>
               {/* invalid fields show the translated hint below instead of the browser's popup */}
               <form key={formKey} onSubmit={pay} onInvalidCapture={(e) => { e.preventDefault(); e.currentTarget.querySelector(':invalid')?.focus() }} className="flex flex-col gap-3">
-                <fieldset>
-                  <legend className="mb-2 text-sm font-semibold text-muted">{t.payMethod}</legend>
-                  <div className="segmented max-w-xs">
-                    <span className="segmented-indicator" aria-hidden />
-                    <label><input className="sr-only" type="radio" name="method" checked={method === 'whish'} onChange={() => setMethod('whish')} />Whish</label>
-                    <label><input className="sr-only" type="radio" name="method" checked={method === 'omt'} onChange={() => setMethod('omt')} />OMT</label>
-                  </div>
-                </fieldset>
+                <p className="flex items-center gap-2 text-sm"><span className="font-semibold text-muted">{t.payMethod}</span> <span className="chip bg-accent-tint font-semibold text-accent-hover" dir="ltr">Whish Money</span></p>
                 <label className="field-label">
                   {t.payRef}
                   <input className="field" dir="ltr" required pattern="[A-Za-z0-9\-]{4,40}" value={reference} onChange={(e) => setReference(e.target.value)} />

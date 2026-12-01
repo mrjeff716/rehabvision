@@ -41,6 +41,12 @@ services:
       # Review team emails (verification, aid, payments), comma-separated
       - key: ADMIN_EMAILS
         sync: false
+      # Where Feedback emails go (blank -> ADMIN_EMAILS)
+      - key: FEEDBACK_EMAIL
+        sync: false
+      # AI support assistant in the Feedback area (OpenRouter API key)
+      - key: OPENROUTER_KEY
+        sync: false
       # Admin page (/admin) shared account: username + bcrypt hash of the password (never the password)
       - key: ADMIN_USERNAME
         sync: false

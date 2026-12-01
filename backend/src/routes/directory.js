@@ -80,10 +80,12 @@ router.get('/physios', async (req, res, next) => {
       .filter((p) => isPublic(p, now))
     if (q) list = list.filter((p) => [p.name, p.clinic, p.profile?.area, p.profile?.title].some((s) => fold(s).includes(q)))
 
-    // Featured first only for the chosen region (a paid placement, always labelled)
-    const featured = region ? new Set((await activeFeaturings(region, now)).map((f) => String(f.physio))) : new Set()
+    // Featured first (a paid placement in the physio's own region, always labelled):
+    // with a region chosen, that region's featured physios; with "All regions", every
+    // region's, so patients who haven't picked a region still see them.
+    const featured = new Set((await activeFeaturings(region, now)).map((f) => `${f.physio}:${f.region}`))
     const sorted = sortDirectory(
-      list.map((p) => ({ p, featured: featured.has(String(p._id)), rating: p.rating, years: p.profile?.years, name: p.name })),
+      list.map((p) => ({ p, featured: featured.has(`${p._id}:${p.region}`), rating: p.rating, years: p.profile?.years, name: p.name })),
       { sort },
     )
     res.json({ physios: sorted.map((x) => toCard(x.p, { featured: x.featured })), featuredRegion: region })

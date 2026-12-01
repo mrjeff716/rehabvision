@@ -1,7 +1,7 @@
 // =============================================================================
 // DirectoryAdmin.jsx — the review team's tools for the Physiotherapists page
 // (admin page, /admin, the Featuring and Reported notes tabs):
-//   Featuring: price per day and slots per region; Whish/OMT payments to
+//   Featuring: price per day and slots per region; Whish payments to
 //     confirm; who is featured now (and booked), grouped by region with days
 //     left, to extend or cancel; feature any listed physio for free/sponsored.
 //   Reported notes: keep, hide the note, or remove the rating (abuse), with an

@@ -31,7 +31,7 @@ export default {
           <li><b>Faturalama (yalnızca fizyoterapistler ve kurumlar):</b> size fatura kesmek ve ödemelerinizi kaydetmek için gereken bilgiler. Ödemeler uygulama dışında doğrudan bize yapılır; uygulamada kart numaralarını asla görmeyiz ve saklamayız.</li>
           <li><b>Fizyoterapist doğrulaması:</b> yüklediğiniz kimlik veya pasaport (ön ve arka yüz) fotoğrafları ya da taramaları, kimliğinizle çekilmiş canlı bir selfie, OPTL kartınız (ön ve arka yüz) ve bu yılın aidat makbuzu, diplomanız veya denklik belgeniz ve iş yeri belgeniz; isteğe bağlı olarak sigorta ve eğitim sertifikaları. Ayrıca telefon numaranızı, fiyat bölgenizi, klinik adınızı, tedavi ettiğiniz dilleri ve inceleme kararını saklarız.</li>
           <li><b>Maddi destek (başvuran fizyoterapistler):</b> seçtiğiniz destek yolları ve belgeleri: gelir beyanı ve kanıtı, belediye veya muhtar yazısı, mezuniyet tarihleri, yerinden edilme, hasar veya yaralanma kanıtları, taahhüt veya sponsor yazıları ve karar.</li>
-          <li><b>Ödemeler:</b> seçtiğiniz plan, girdiğiniz Whish Money veya OMT transfer referansı, tutar ve hangi tarihe kadar ödeme yaptığınız.</li>
+          <li><b>Ödemeler:</b> seçtiğiniz plan, girdiğiniz Whish Money transfer referansı, tutar ve hangi tarihe kadar ödeme yaptığınız.</li>
           <li><b>Ağrı ve olaylar:</b> bir seanstan sonra hastalar ağrılarını 0’dan 10’a kadar puanlayabilir ve bir sorunu anlatabilir. Fizyoterapistiniz bunu seansla birlikte görür.</li>
           <li><b>Bölgeniz (hastalar, isteğe bağlı):</b> kayıt olurken hasta bölgesini seçebilir. Bunu yalnızca Fizyoterapistler sayfasında o bölgeyi önce göstermek için kullanırız; fizyoterapistler bunu görmez. Değiştirmek veya silmek için {mailto(B.privacyEmail)} adresine yazın.</li>
         </ul>
@@ -61,7 +61,7 @@ export default {
           <li><b>Değerlendirmeler ve notlar.</b> Bir hasta, bir fizyoterapisti onunla tamamlanan bir seanstan sonra değerlendirebilir. Yıldızlar o fizyoterapistin herkese açık ortalamasına dahil edilir ({P.minRatings} değerlendirmeden itibaren gösterilir). Not, hastanın seçimine göre adı ve soyadının baş harfiyle ya da “Anonim” olarak giriş yapmış hastalara gösterilir ve yalnızca hasta izin verdiyse profilde öne çıkarılır. Bir hastanın e-posta adresini asla göstermez veya göndermeyiz. Hasta daha sonra o fizyoterapisti kaldırsa da değerlendirme kalır; hasta onu istediği zaman düzenleyebilir veya silebilir.</li>
           <li><b>Değerlendirme e-postaları.</b> Fizyoterapist, her yeni veya değişen değerlendirmede yıldızları, notu ve hastanın görünüm seçimini içeren bir e-postayı kullandığı uygulama dilinde alır. Herkese kendi dilinde yazabilmek için bu dili her hesapla birlikte saklarız.</li>
           <li><b>Bildirimler.</b> Biri bir notu bildirdiğinde, inceleme ekibimiz notu, nedeni ve bildiren kişiyi yalnızca notu bırakmaya, gizlemeye veya değerlendirmeyi kaldırmaya karar vermek için görür.</li>
-          <li><b>Öne çıkarma ödemeleri.</b> Bir öne çıkarma için, plan ödemelerinde olduğu gibi bölgeyi, gün sayısını, tutarı, Whish veya OMT havale referansını ve tarihleri saklarız.</li>
+          <li><b>Öne çıkarma ödemeleri.</b> Bir öne çıkarma için, plan ödemelerinde olduğu gibi bölgeyi, gün sayısını, tutarı, Whish havale referansını ve tarihleri saklarız.</li>
         </ul>
 
         <h2>Geri bildirim, egzersiz videoları ve inceleme ekibimiz</h2>
@@ -155,7 +155,7 @@ export default {
         </ul>
 
         <h2>Fiyat</h2>
-        <p>{B.name} hastalar için ücretsizdir. Fizyoterapistler, bizim onayladığımız Whish Money veya OMT transferiyle aylık bir plan öder. Planlar, indirimler, destekler ve iadeler <Link to="/pricing">Fiyatlandırma, iptal ve iade politikasında</Link> açıklanmıştır.</p>
+        <p>{B.name} hastalar için ücretsizdir. Fizyoterapistler, bizim onayladığımız Whish Money transferiyle aylık bir plan öder. Planlar, indirimler, destekler ve iadeler <Link to="/pricing">Fiyatlandırma, iptal ve iade politikasında</Link> açıklanmıştır.</p>
 
         <h2>Kabul edilebilir kullanım</h2>
         <p>Hizmeti kötüye kullanmayın: başkalarının hesaplarına veya verilerine erişmeyin, hizmeti bozmaya veya aşırı yüklemeye çalışmayın ve yasa dışı hiçbir şey yapmayın.</p>
@@ -179,7 +179,7 @@ export default {
     title: 'Fiyatlar, iptal ve iadeler',
     Body: () => (
       <>
-        <p>{B.name} <b>hastalar için ücretsizdir</b>. Her fizyoterapist, aktif hasta sayısına göre aylık bir plan öder. Whish Money veya OMT transferiyle ödeme yapar ve makbuz referansını uygulamaya girersiniz; 1 iş günü içinde onaylarız.</p>
+        <p>{B.name} <b>hastalar için ücretsizdir</b>. Her fizyoterapist, aktif hasta sayısına göre aylık bir plan öder. Whish Money transferiyle ödeme yapar ve makbuz referansını uygulamaya girersiniz; 1 iş günü içinde onaylarız.</p>
 
         <h2>Fiyatlar</h2>
         <table className="data-table">
@@ -213,7 +213,7 @@ export default {
         <ul>
           <li>Herkese açık profili tamamlanmış doğrulanmış bir fizyoterapist, kendi çalışma bölgesinde Fizyoterapistler sayfasının en üstünde {P.featureDays} gün boyunca öne çıkarılabilir.</li>
           <li>Fiyat, ödemeden önce uygulamada gösterilen 1 günlük fiyattan başlar ve daha uzun sürelerde (3, 7, 14 ve 30 gün) günlük olarak daha ucuzdur; ardından bölgesel indiriminiz düşülür (planlardakiyle aynı indirim; finansal yardım uygulanmaz).</li>
-          <li>Whish Money veya OMT havalesiyle ödersiniz. Öne çıkarma, ödemeyi onayladığımızda ya da bir yerin boşaldığı ilk tarihte başlar: her bölgede aynı anda yalnızca birkaç fizyoterapist (şu anda {P.featureSlots}) öne çıkarılır. Uygulama bu tarihi ödemeden önce gösterir.</li>
+          <li>Whish Money havalesiyle ödersiniz. Öne çıkarma, ödemeyi onayladığımızda ya da bir yerin boşaldığı ilk tarihte başlar: her bölgede aynı anda yalnızca birkaç fizyoterapist (şu anda {P.featureSlots}) öne çıkarılır. Uygulama bu tarihi ödemeden önce gösterir.</li>
           <li><b>İadeler:</b> öne çıkarma başladıktan sonra iade edilmez. Başlamadan önce tam iade isteyebilirsiniz. Ödemenizi bulamazsak öne çıkarma başlamaz ve size haber veririz. Siz <Link to="/terms">Koşulları</Link> ihlal etmeden süren bir öne çıkarmayı iptal edersek kullanılmayan günleri iade ederiz.</li>
         </ul>
 

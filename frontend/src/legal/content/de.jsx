@@ -31,7 +31,7 @@ export default {
           <li><b>Abrechnung (nur Physiotherapeuten und Einrichtungen):</b> die Angaben, die nötig sind, um dir Rechnungen zu stellen und deine Zahlungen zu erfassen. Zahlungen gehen direkt an uns, außerhalb der App; Kartennummern sehen oder speichern wir in der App nie.</li>
           <li><b>Verifizierung von Physiotherapeuten:</b> Fotos oder Scans, die du hochlädst, von Ausweis oder Reisepass (Vorder- und Rückseite), ein Live-Selfie mit deinem Ausweis, deine OPTL-Karte (Vorder- und Rückseite) und die aktuelle Beitragsquittung, dein Abschluss oder deine Anerkennung und ein Nachweis deines Arbeitsorts; optional Versicherung und Fortbildungszertifikate. Außerdem speichern wir deine Telefonnummer, Preisregion, den Praxisnamen, die Sprachen, in denen du behandelst, und die Prüfentscheidung.</li>
           <li><b>Finanzielle Hilfe (Physiotherapeuten, die sie beantragen):</b> die gewählten Hilfsprogramme und ihre Dokumente: Einkommenserklärung und -nachweise, Schreiben der Gemeinde oder des Mokhtar, Abschlussdaten, Nachweise zu Vertreibung, Schäden oder Verletzungen, Verpflichtungs- oder Sponsorenschreiben sowie die Entscheidung.</li>
-          <li><b>Zahlungen:</b> der gewählte Tarif, die eingegebene Überweisungsreferenz von Whish Money oder OMT, der Betrag und bis wann du bezahlt hast.</li>
+          <li><b>Zahlungen:</b> der gewählte Tarif, die eingegebene Überweisungsreferenz von Whish Money, der Betrag und bis wann du bezahlt hast.</li>
           <li><b>Schmerzen und Vorfälle:</b> Nach einer Einheit können Patienten ihren Schmerz von 0 bis 10 bewerten und ein Problem beschreiben. Deine Physiotherapie sieht dies zusammen mit der Einheit.</li>
           <li><b>Deine Region (Patienten, freiwillig):</b> Bei der Registrierung können Patienten ihre Region wählen. Wir nutzen sie nur, um diese Region auf der Seite „Physiotherapeuten“ zuerst anzuzeigen; Physiotherapeuten sehen sie nicht. Zum Ändern oder Löschen schreib an {mailto(B.privacyEmail)}.</li>
         </ul>
@@ -61,7 +61,7 @@ export default {
           <li><b>Bewertungen und Kommentare.</b> Ein Patient kann einen Physiotherapeuten nach einer abgeschlossenen Einheit bei ihm bewerten. Die Sterne zählen in dessen öffentlicher Durchschnittsbewertung (angezeigt ab {P.minRatings} Bewertungen). Ein Kommentar wird angemeldeten Patienten mit Vornamen und Initiale des Patienten oder als „Anonym“ gezeigt, wie der Patient wählt, und nur mit seiner Zustimmung auf dem Profil hervorgehoben. Wir zeigen oder senden niemals die E-Mail-Adresse eines Patienten. Eine Bewertung bleibt bestehen, wenn der Patient den Physiotherapeuten später entfernt; der Patient kann sie jederzeit bearbeiten oder löschen.</li>
           <li><b>Bewertungs-E-Mails.</b> Der Physiotherapeut erhält bei jeder neuen oder geänderten Bewertung eine E-Mail mit den Sternen, dem Kommentar und der Anzeigewahl des Patienten, in der App-Sprache, die er nutzt. Wir speichern diese Sprache mit jedem Konto, um alle in ihrer Sprache anzuschreiben.</li>
           <li><b>Meldungen.</b> Wenn jemand einen Kommentar meldet, sieht unser Prüfteam den Kommentar, den Grund und wer ihn gemeldet hat, nur um zu entscheiden, ob er bleibt, ausgeblendet oder die Bewertung entfernt wird.</li>
-          <li><b>Zahlungen für Hervorhebungen.</b> Für eine Hervorhebung speichern wir die Region, die Anzahl der Tage, den Betrag, die Referenz der Whish- oder OMT-Überweisung und die Daten, wie bei Abo-Zahlungen.</li>
+          <li><b>Zahlungen für Hervorhebungen.</b> Für eine Hervorhebung speichern wir die Region, die Anzahl der Tage, den Betrag, die Referenz der Whish-Überweisung und die Daten, wie bei Abo-Zahlungen.</li>
         </ul>
 
         <h2>Feedback, Übungsvideos und unser Prüfteam</h2>
@@ -155,7 +155,7 @@ export default {
         </ul>
 
         <h2>Preis</h2>
-        <p>{B.name} ist für Patienten kostenlos. Physiotherapeuten zahlen einen Monatstarif per Überweisung über Whish Money oder OMT, die wir bestätigen. Tarife, Rabatte, Hilfen und Erstattungen sind in der <Link to="/pricing">Richtlinie zu Preisen, Kündigung und Erstattungen</Link> erklärt.</p>
+        <p>{B.name} ist für Patienten kostenlos. Physiotherapeuten zahlen einen Monatstarif per Überweisung über Whish Money, die wir bestätigen. Tarife, Rabatte, Hilfen und Erstattungen sind in der <Link to="/pricing">Richtlinie zu Preisen, Kündigung und Erstattungen</Link> erklärt.</p>
 
         <h2>Zulässige Nutzung</h2>
         <p>Missbrauche den Dienst nicht: kein Zugriff auf Konten oder Daten anderer, keine Versuche, ihn zu beschädigen oder zu überlasten, und nichts Rechtswidriges.</p>
@@ -179,7 +179,7 @@ export default {
     title: 'Preise, Kündigung und Erstattungen',
     Body: () => (
       <>
-        <p>{B.name} ist <b>für Patienten kostenlos</b>. Jede Physiotherapeutin und jeder Physiotherapeut zahlt einen Monatstarif, der sich nach der Zahl der aktiven Patienten richtet. Du zahlst per Überweisung über Whish Money oder OMT und gibst die Belegreferenz in der App ein; wir bestätigen sie innerhalb von 1 Werktag.</p>
+        <p>{B.name} ist <b>für Patienten kostenlos</b>. Jede Physiotherapeutin und jeder Physiotherapeut zahlt einen Monatstarif, der sich nach der Zahl der aktiven Patienten richtet. Du zahlst per Überweisung über Whish Money und gibst die Belegreferenz in der App ein; wir bestätigen sie innerhalb von 1 Werktag.</p>
 
         <h2>Preise</h2>
         <table className="data-table">
@@ -213,7 +213,7 @@ export default {
         <ul>
           <li>Ein verifizierter Physiotherapeut mit vollständigem öffentlichem Profil kann oben auf der Seite „Physiotherapeuten“ in seiner eigenen Praxisregion für {P.featureDays} Tage hervorgehoben werden.</li>
           <li>Der Preis geht vom Preis für 1 Tag aus, der vor dem Bezahlen in der App angezeigt wird, und ist für längere Zeiträume (3, 7, 14 und 30 Tage) pro Tag günstiger; danach wird dein regionaler Rabatt abgezogen (derselbe wie bei den Abos; finanzielle Hilfe gilt nicht).</li>
-          <li>Sie zahlen per Whish-Money- oder OMT-Überweisung. Die Hervorhebung beginnt, wenn wir die Zahlung bestätigen, oder am ersten Tag, an dem ein Platz frei ist: Pro Region werden nur wenige Physiotherapeuten (derzeit {P.featureSlots}) gleichzeitig hervorgehoben. Die App zeigt dieses Datum vor dem Bezahlen.</li>
+          <li>Sie zahlen per Whish-Money-Überweisung. Die Hervorhebung beginnt, wenn wir die Zahlung bestätigen, oder am ersten Tag, an dem ein Platz frei ist: Pro Region werden nur wenige Physiotherapeuten (derzeit {P.featureSlots}) gleichzeitig hervorgehoben. Die App zeigt dieses Datum vor dem Bezahlen.</li>
           <li><b>Erstattungen:</b> Eine Hervorhebung wird nicht erstattet, sobald sie begonnen hat. Vor dem Beginn können Sie eine volle Erstattung verlangen. Finden wir Ihre Zahlung nicht, beginnt die Hervorhebung nicht und wir informieren Sie. Stornieren wir eine laufende Hervorhebung, ohne dass Sie gegen die <Link to="/terms">Nutzungsbedingungen</Link> verstoßen haben, erstatten wir die ungenutzten Tage.</li>
         </ul>
 

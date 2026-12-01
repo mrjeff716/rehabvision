@@ -699,6 +699,7 @@ import { PRO as PRO_BASE } from './pro'
 import { CUSTOM } from './custom' // physio-made exercises, all 8 languages
 import { ADMIN } from './admin'   // the review team's admin page, all 8 languages
 import { DIRECTORY } from './directory' // Physiotherapists page, public profiles, ratings, featuring, all 8 languages
+import { SUPPORT } from './support'     // AI support assistant in the Feedback area, all 8 languages
 import * as hyw from './langs/hyw'
 import * as es from './langs/es'
 import * as de from './langs/de'
@@ -719,9 +720,10 @@ export const uiStrings = (lang) => {
   const cx = CUSTOM[lang] ?? CUSTOM.en
   const ad = ADMIN[lang] ?? ADMIN.en
   const dir = DIRECTORY[lang] ?? DIRECTORY.en
+  const sup = SUPPORT[lang] ?? SUPPORT.en
   return {
-    ...en, ...PRO.en, ...CUSTOM.en, ...ADMIN.en, ...DIRECTORY.en, ...chosen, ...pro, ...cx, ...ad, ...dir,
+    ...en, ...PRO.en, ...CUSTOM.en, ...ADMIN.en, ...DIRECTORY.en, ...SUPPORT.en, ...chosen, ...pro, ...cx, ...ad, ...dir, ...sup,
     titles: { ...en.titles, ...PRO.en.titlesPro, ...ADMIN.en.titles, ...DIRECTORY.en.titles, ...chosen.titles, ...pro.titlesPro, ...ad.titles, ...dir.titles },
-    err: { ...en.err, ...PRO.en.errPro, ...CUSTOM.en.err, ...ADMIN.en.err, ...DIRECTORY.en.err, ...chosen.err, ...pro.errPro, ...cx.err, ...ad.err, ...dir.err },
+    err: { ...en.err, ...PRO.en.errPro, ...CUSTOM.en.err, ...ADMIN.en.err, ...DIRECTORY.en.err, ...SUPPORT.en.err, ...chosen.err, ...pro.errPro, ...cx.err, ...ad.err, ...dir.err, ...sup.err },
   }
 }

@@ -5,7 +5,7 @@
 //   POST /api/physio/verification            { consent: true } -> send documents for review
 //   POST /api/physio/aid                     { tracks, declaration, consent } -> apply for aid
 //   PUT  /api/physio/billing/plan            { plan, annual }
-//   POST /api/physio/billing/payment         { method: 'whish'|'omt', reference }
+//   POST /api/physio/billing/payment         { method: 'whish', reference } (Whish only)
 // =============================================================================
 
 import { Router } from 'express'
@@ -177,7 +177,7 @@ router.put('/billing/plan', async (req, res, next) => {
 router.post('/billing/payment', async (req, res, next) => {
   try {
     const { method, reference } = req.body ?? {}
-    if (!['whish', 'omt'].includes(method)) return res.status(400).json({ error: 'Choose Whish or OMT' })
+    if (method !== undefined && method !== 'whish') return res.status(400).json({ error: 'Payments are by Whish only' })
     if (typeof reference !== 'string' || !/^[A-Za-z0-9-]{4,40}$/.test(reference.trim())) {
       return res.status(400).json({ error: 'Enter the transfer reference from your receipt' })
     }
@@ -186,7 +186,7 @@ router.post('/billing/payment', async (req, res, next) => {
     const q = currentQuote(me)
     me.billing = {
       ...me.toJSON().billing,
-      pending: { method, reference: reference.trim(), amount: q.dueNow, months: q.months, submittedAt: new Date() },
+      pending: { method: 'whish', reference: reference.trim(), amount: q.dueNow, months: q.months, submittedAt: new Date() },
     }
     await me.save()
     res.json({ ok: true })

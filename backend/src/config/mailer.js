@@ -32,7 +32,7 @@ function getTransporter() {
   return transporter
 }
 
-export async function sendMail({ to, subject, text, html }) {
+export async function sendMail({ to, subject, text, html, replyTo }) {
   if (!isConfigured()) {
     console.log(`\n[mailer] SMTP not configured. Email to ${to} not sent:\n--- ${subject} ---\n${text}\n`)
     return
@@ -40,6 +40,7 @@ export async function sendMail({ to, subject, text, html }) {
   await getTransporter().sendMail({
     from: process.env.MAIL_FROM || process.env.SMTP_USER,
     to,
+    replyTo,
     subject,
     text,
     html,

@@ -3,7 +3,8 @@
 // Verified, listed physios only (the server decides). Search by name/clinic,
 // filter by region (remembered on this device), language, specialty, minimum
 // rating and home visits; sort by best match, rating or experience.
-// Featured physios for the chosen region come first, always labelled.
+// Featured physios come first, always labelled: those of the chosen region, or
+// of every region when "All regions" is chosen.
 // Filters live in the URL, so Back from a profile keeps them.
 // =============================================================================
 

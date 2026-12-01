@@ -108,8 +108,8 @@ const userSchema = new mongoose.Schema(
       firstPaidAt: Date,     // first confirmed payment: "subscribed since"
       freeMonths: Number,    // referral / pilot credits, applied by a reviewer
       pilotUntil: Date,      // pilot physios pay half until this date
-      pending: {             // a Whish/OMT transfer waiting to be confirmed
-        method: { type: String, enum: ['whish', 'omt'] },
+      pending: {             // a Whish transfer waiting to be confirmed
+        method: { type: String, enum: ['whish', 'omt'] }, // Whish only now; 'omt' kept for older records
         reference: String,
         amount: Number,
         months: Number,

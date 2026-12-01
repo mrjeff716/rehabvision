@@ -31,7 +31,7 @@ export default {
           <li><b>Facturación (solo fisioterapeutas e instituciones):</b> los datos necesarios para facturarte y registrar tus pagos. Los pagos se nos hacen directamente, fuera de la aplicación; nunca vemos ni guardamos números de tarjeta en la aplicación.</li>
           <li><b>Verificación de fisioterapeutas:</b> las fotos o escaneos que subes de tu documento de identidad o pasaporte (anverso y reverso), un selfi en directo con tu documento, tu carné de la OPTL (anverso y reverso) y el recibo de la cuota del año, tu título o convalidación, y la prueba de tu lugar de trabajo; opcionalmente, el seguro y los certificados de formación. También guardamos tu número de teléfono, tu región de precios, el nombre de tu consulta, los idiomas en los que atiendes y la decisión de la revisión.</li>
           <li><b>Ayuda económica (fisioterapeutas que la solicitan):</b> las vías de ayuda que eliges y sus documentos: declaración y justificantes de ingresos, carta del municipio o del mokhtar, fechas de graduación, pruebas de desplazamiento, daños o lesiones, cartas de compromiso o de patrocinio, y la decisión.</li>
-          <li><b>Pagos:</b> el plan que eliges, la referencia de transferencia de Whish Money u OMT que introduces, el importe y hasta cuándo has pagado.</li>
+          <li><b>Pagos:</b> el plan que eliges, la referencia de transferencia de Whish Money que introduces, el importe y hasta cuándo has pagado.</li>
           <li><b>Dolor e incidentes:</b> después de una sesión, los pacientes pueden valorar su dolor de 0 a 10 y describir un problema. Tu fisioterapeuta lo ve junto con la sesión.</li>
           <li><b>Tu región (pacientes, opcional):</b> al registrarse, un paciente puede elegir su región. Solo la usamos para mostrar primero esa región en la página de Fisioterapeutas; los fisioterapeutas no la ven. Para cambiarla o borrarla, escribe a {mailto(B.privacyEmail)}.</li>
         </ul>
@@ -61,7 +61,7 @@ export default {
           <li><b>Valoraciones y comentarios.</b> Un paciente puede valorar a un fisioterapeuta tras una sesión completada con él. Las estrellas cuentan en la valoración media pública de ese fisioterapeuta (visible a partir de {P.minRatings} valoraciones). Un comentario se muestra a los pacientes con sesión iniciada con el nombre y la inicial del apellido del paciente, o como «Anónimo», según elija, y solo se destaca en el perfil si el paciente lo aceptó. Nunca mostramos ni enviamos la dirección de correo de un paciente. La valoración se mantiene si el paciente quita después a ese fisioterapeuta; el paciente puede editarla o eliminarla cuando quiera.</li>
           <li><b>Correos de valoraciones.</b> El fisioterapeuta recibe un correo por cada valoración nueva o modificada con las estrellas, el comentario y la opción de visualización del paciente, en el idioma de la aplicación que usa. Guardamos ese idioma con cada cuenta para escribir a cada persona en su idioma.</li>
           <li><b>Denuncias.</b> Cuando alguien denuncia un comentario, nuestro equipo de revisión ve el comentario, el motivo y quién lo denunció, solo para decidir si mantenerlo, ocultarlo o eliminar la valoración.</li>
-          <li><b>Pagos de destacado.</b> Para un destacado guardamos la región, el número de días, el importe, la referencia de la transferencia de Whish u OMT y las fechas, como en los pagos de los planes.</li>
+          <li><b>Pagos de destacado.</b> Para un destacado guardamos la región, el número de días, el importe, la referencia de la transferencia de Whish y las fechas, como en los pagos de los planes.</li>
         </ul>
 
         <h2>Comentarios, vídeos de ejercicios y nuestro equipo de revisión</h2>
@@ -155,7 +155,7 @@ export default {
         </ul>
 
         <h2>Precio</h2>
-        <p>{B.name} es gratis para los pacientes. Los fisioterapeutas pagan un plan mensual, por transferencia de Whish Money u OMT, que nosotros confirmamos. Los planes, descuentos, ayudas y reembolsos se explican en la <Link to="/pricing">Política de precios, cancelación y reembolsos</Link>.</p>
+        <p>{B.name} es gratis para los pacientes. Los fisioterapeutas pagan un plan mensual, por transferencia de Whish Money, que nosotros confirmamos. Los planes, descuentos, ayudas y reembolsos se explican en la <Link to="/pricing">Política de precios, cancelación y reembolsos</Link>.</p>
 
         <h2>Uso aceptable</h2>
         <p>No hagas un mal uso del servicio: no accedas a cuentas ni datos de otras personas, no intentes romperlo ni sobrecargarlo y no hagas nada ilegal.</p>
@@ -179,7 +179,7 @@ export default {
     title: 'Precios, cancelación y reembolsos',
     Body: () => (
       <>
-        <p>{B.name} es <b>gratis para los pacientes</b>. Cada fisioterapeuta paga un plan mensual según cuántos pacientes activos tiene. Pagas por transferencia de Whish Money u OMT e introduces la referencia del recibo en la aplicación; la confirmamos en 1 día laborable.</p>
+        <p>{B.name} es <b>gratis para los pacientes</b>. Cada fisioterapeuta paga un plan mensual según cuántos pacientes activos tiene. Pagas por transferencia de Whish Money e introduces la referencia del recibo en la aplicación; la confirmamos en 1 día laborable.</p>
 
         <h2>Precios</h2>
         <table className="data-table">
@@ -213,7 +213,7 @@ export default {
         <ul>
           <li>Un fisioterapeuta verificado con el perfil público completo puede aparecer destacado al principio de la página de Fisioterapeutas, en su propia región de trabajo, durante {P.featureDays} días.</li>
           <li>El precio parte del precio de 1 día que se muestra en la app antes de pagar, y es más barato por día en periodos más largos (3, 7, 14 y 30 días); después se descuenta tu descuento regional (el mismo que en los planes; la ayuda económica no se aplica).</li>
-          <li>Pagas por transferencia de Whish Money u OMT. El destacado empieza cuando confirmamos el pago, o en la primera fecha en que quede un hueco libre: solo unos pocos fisioterapeutas (ahora {P.featureSlots}) están destacados por región a la vez. La aplicación muestra esa fecha antes de pagar.</li>
+          <li>Pagas por transferencia de Whish Money. El destacado empieza cuando confirmamos el pago, o en la primera fecha en que quede un hueco libre: solo unos pocos fisioterapeutas (ahora {P.featureSlots}) están destacados por región a la vez. La aplicación muestra esa fecha antes de pagar.</li>
           <li><b>Reembolsos:</b> un destacado no se reembolsa una vez que ha empezado. Antes de que empiece puedes pedir el reembolso completo. Si no encontramos tu pago, el destacado no empieza y te avisamos. Si cancelamos un destacado en curso sin que hayas incumplido las <Link to="/terms">Condiciones</Link>, te devolvemos los días no usados.</li>
         </ul>
 

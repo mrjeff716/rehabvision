@@ -331,7 +331,7 @@ Paid coverage starts when your first payment is confirmed.
 months, as applied by the Review Team.
 
 9.7 **How to pay.**
-- You pay by **Whish Money** or **OMT** transfer, then enter the transfer reference in the app.
+- You pay by **Whish Money** transfer, then enter the transfer reference in the app.
 - Your account must be verified before you can submit a payment.
 - The amount due is fixed when you submit the reference.
 - Coverage is extended only once the Review Team confirms the transfer, normally within 1 working

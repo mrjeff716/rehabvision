@@ -384,7 +384,7 @@ export const pro = {
   needRegionPhone: 'Նախ աւելցուցէք ձեր շրջանն ու հեռաձայնի թիւը։',
 
   // Billing
-  billingIntro: 'Հիւանդները երբեք չեն վճարեր։ Դուք ամսական կը վճարէք Whish-ով կամ OMT-ով, կամ տարի մը կանխիկ՝ 2 ամիս անվճար։',
+  billingIntro: 'Հիւանդները երբեք չեն վճարեր։ Դուք ամսական կը վճարէք Whish-ով, կամ տարի մը կանխիկ՝ 2 ամիս անվճար։',
   currentPlan: 'Ներկայ փաթեթ',
   choosePlan: 'Ընտրել այս փաթեթը',
   patientsUsed: (n, max) => `${max} հիւանդէն ${n}`,
@@ -404,7 +404,7 @@ export const pro = {
   notPaidYet: 'Տակաւին վճարում չկայ',
   freeMonthsLeft: (n) => `Գործածելու ${n} անվճար ամիս. քննիչ խումբը զանոնք կը կիրարկէ ձեր հաշիւին։`,
   howToPay: 'Ինչպէ՛ս վճարել',
-  payStep1: (amount) => `Whish Money-ով կամ OMT-ով RehabVision-ին ղրկեցէք ${amount} $։`,
+  payStep1: (amount) => `Whish Money-ով RehabVision-ին ղրկեցէք ${amount} $։`,
   payStep2: 'Փոխանցումի նօթին մէջ գրեցէք ձեր հանրային թիւը։',
   payStep3: 'Ստորեւ գրեցէք ձեր անդորրագիրի յղման թիւը։ 1 աշխատանքային օրուան մէջ կը հաստատենք։',
   payMethod: 'Վճարուած է',
@@ -512,7 +512,7 @@ export const pro = {
     declarationNeeded: 'Խնդրեմ հաստատեցէք յայտարարութիւնը եւ համաձայնութիւնը ստուգման',
     planUnknown: 'Անծանօթ փաթեթ',
     planTooSmall: (max, n) => `Այս փաթեթը կը թոյլատրէ ${max} հիւանդ. դուք ունիք ${n}`,
-    chooseMethod: 'Ընտրեցէք Whish կամ OMT',
+    chooseMethod: 'Վճարումները միայն Whish-ով են',
     refInvalid: 'Գրեցէք ձեր անդորրագիրի փոխանցումի յղման թիւը',
     verifyBeforePay: 'Վճարելէ առաջ ձեր հաշիւը պէտք է վաւերացուած ըլլայ',
     badFile: 'Վերբեռնեցէք նկար մը (JPG, PNG, WebP) կամ PDF մը',

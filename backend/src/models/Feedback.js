@@ -15,6 +15,7 @@ const feedbackSchema = new mongoose.Schema(
     kind: { type: String, enum: FEEDBACK_KINDS, required: true },
     message: { type: String, required: true, maxlength: 2000 },
     status: { type: String, enum: ['new', 'done'], default: 'new', index: true },
+    fromAssistant: { type: Boolean, default: false }, // passed on from the AI assistant chat
     reply: { type: String, maxlength: 2000, default: '' }, // shown to the sender
     repliedAt: Date,
     handledBy: String,

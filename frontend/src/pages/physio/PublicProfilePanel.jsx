@@ -4,7 +4,7 @@
 // title, area, clinic address and map link, years, up to 5 specialties, bio,
 // home visits / online, opt-in WhatsApp, the listing consent, a live preview
 // of their card with a checklist of what is missing, the up-to-3 patient
-// notes they feature, and paid featuring in their region (Whish/OMT, confirmed
+// notes they feature, and paid featuring in their region (Whish, confirmed
 // by the review team, like the plan payment in BillingPanel).
 // =============================================================================
 
@@ -51,7 +51,6 @@ function Featuring({ data, base, reload }) {
   const { t, tr, locale } = useLang()
   const f = data.featuring
   const [days, setDays] = useState(f.days[0])
-  const [method, setMethod] = useState('whish')
   const [reference, setReference] = useState('')
   const [formKey, setFormKey] = useState(0) // fresh form after sending: the emptied box isn't shown as an error
   const [busy, setBusy] = useState('')
@@ -70,7 +69,7 @@ function Featuring({ data, base, reload }) {
   const send = (e) => {
     e.preventDefault()
     run('send', async () => {
-      await api('/physio/featuring', { method: 'POST', body: { days, method, reference } })
+      await api('/physio/featuring', { method: 'POST', body: { days, method: 'whish', reference } })
       setReference('')
       setFormKey((k) => k + 1)
       toast.success(t.ftSent)
@@ -116,14 +115,7 @@ function Featuring({ data, base, reload }) {
                 <li>{t.ftPayStep2} <code dir="ltr" className="rounded bg-paper px-1.5 font-semibold">{user.publicId}</code></li>
                 <li>{t.ftPayStep3}</li>
               </ol>
-              <fieldset>
-                <legend className="mb-2 text-sm font-semibold text-muted">{t.payMethod}</legend>
-                <div className="segmented max-w-xs">
-                  <span className="segmented-indicator" aria-hidden />
-                  <label><input className="sr-only" type="radio" name="ft-method" checked={method === 'whish'} onChange={() => setMethod('whish')} />Whish</label>
-                  <label><input className="sr-only" type="radio" name="ft-method" checked={method === 'omt'} onChange={() => setMethod('omt')} />OMT</label>
-                </div>
-              </fieldset>
+              <p className="flex items-center gap-2 text-sm"><span className="font-semibold text-muted">{t.payMethod}</span> <span className="chip bg-accent-tint font-semibold text-accent-hover" dir="ltr">Whish Money</span></p>
               <label className="field-label">
                 {t.payRef}
                 <input className="field" dir="ltr" required pattern="[A-Za-z0-9\-]{4,40}" value={reference} onChange={(e) => setReference(e.target.value)} />

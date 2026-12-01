@@ -35,7 +35,7 @@ export default {
           <li><b>Billing (physiotherapists and institutions only):</b> the details needed to invoice you and record your payments. Payments are made directly to us, outside the app; we never see or store card numbers in the app.</li>
           <li><b>Physiotherapist verification:</b> photos or scans you upload of your ID or passport (front and back), a live selfie holding your ID, your OPTL card (front and back) and current dues receipt, your degree or equivalence, and proof of your workplace; optionally insurance and training certificates. We also store your phone number, pricing region, clinic name, the languages you treat in, and the review decision.</li>
           <li><b>Financial aid (physiotherapists who apply):</b> the aid tracks you choose and their documents: income declaration and proof, municipality or mokhtar letter, graduation dates, displacement, damage or injury evidence, pledge or sponsor letters, and the decision.</li>
-          <li><b>Payments:</b> the plan you choose, the Whish Money or OMT transfer reference you enter, the amount, and until when you have paid.</li>
+          <li><b>Payments:</b> the plan you choose, the Whish Money transfer reference you enter, the amount, and until when you have paid.</li>
           <li><b>Pain and incidents:</b> after a session, patients can rate their pain from 0 to 10 and describe a problem. Your physiotherapist sees it with the session.</li>
           <li><b>Your region (patients, optional):</b> when signing up, a patient can choose their region. We use it only to show that region first on the Physiotherapists page; physiotherapists do not see it. To change or remove it, email {mailto(B.privacyEmail)}.</li>
         </ul>
@@ -65,7 +65,7 @@ export default {
           <li><b>Ratings and notes.</b> A patient can rate a physiotherapist after a completed session with them. The stars count in that physiotherapist&rsquo;s public average (shown from {P.minRatings} ratings). A note is shown to logged-in patients with the patient&rsquo;s first name and initial, or as &ldquo;Anonymous&rdquo;, as the patient chooses, and is featured on the profile only if the patient agreed. We never show or send a patient&rsquo;s email address. A rating stays if the patient later removes that physiotherapist; the patient can edit or delete it at any time.</li>
           <li><b>Rating emails.</b> The physiotherapist gets an email for each new or changed rating with the stars, the note and the patient&rsquo;s display choice, in the app language they use. We store that language with each account so emails reach people in their language.</li>
           <li><b>Reports.</b> When someone reports a note, our review team sees the note, the reason and who reported it, only to decide whether to keep it, hide it or remove the rating.</li>
-          <li><b>Featuring payments.</b> For a featured listing we keep the region, the number of days, the amount, the Whish or OMT transfer reference and the dates, like plan payments.</li>
+          <li><b>Featuring payments.</b> For a featured listing we keep the region, the number of days, the amount, the Whish transfer reference and the dates, like plan payments.</li>
         </ul>
 
         <h2>Feedback, exercise videos and our review team</h2>
@@ -159,7 +159,7 @@ export default {
         </ul>
 
         <h2>Price</h2>
-        <p>{B.name} is free for patients. Physiotherapists pay a monthly plan, by Whish Money or OMT transfer, which we confirm. Plans, discounts, aid and refunds are explained in the <Link to="/pricing">Pricing, cancellation and refund policy</Link>.</p>
+        <p>{B.name} is free for patients. Physiotherapists pay a monthly plan, by Whish Money transfer, which we confirm. Plans, discounts, aid and refunds are explained in the <Link to="/pricing">Pricing, cancellation and refund policy</Link>.</p>
 
         <h2>Acceptable use</h2>
         <p>Do not misuse the service: no access to other people&rsquo;s accounts or data, no attempts to break or overload it, and nothing unlawful.</p>
@@ -183,7 +183,7 @@ export default {
     title: 'Pricing, cancellation and refunds',
     Body: () => (
       <>
-        <p>{B.name} is <b>free for patients</b>. Each physiotherapist pays a monthly plan based on how many active patients they have. You pay by Whish Money or OMT transfer and enter the receipt reference in the app; we confirm it within 1 working day.</p>
+        <p>{B.name} is <b>free for patients</b>. Each physiotherapist pays a monthly plan based on how many active patients they have. You pay by Whish Money transfer and enter the receipt reference in the app; we confirm it within 1 working day.</p>
 
         <h2>Prices</h2>
         <table className="data-table">
@@ -217,7 +217,7 @@ export default {
         <ul>
           <li>A verified physiotherapist with a complete public profile can be featured at the top of the Physiotherapists page in their own practice region for {P.featureDays} days.</li>
           <li>The price starts from the price of 1 day shown in the app before you pay, and is lower per day for longer periods (3, 7, 14 and 30 days); then your regional discount comes off (the same discount as the plans; financial aid does not apply).</li>
-          <li>You pay by Whish Money or OMT transfer. Featuring starts when we confirm the payment, or on the first date a place is free: only a few physiotherapists (currently {P.featureSlots}) are featured per region at the same time. The app shows that date before you pay.</li>
+          <li>You pay by Whish Money transfer. Featuring starts when we confirm the payment, or on the first date a place is free: only a few physiotherapists (currently {P.featureSlots}) are featured per region at the same time. The app shows that date before you pay.</li>
           <li><b>Refunds:</b> a featured listing is not refunded once it has started. Before it starts you can ask for a full refund. If we cannot find your payment, the listing does not start and we tell you. If we cancel a running listing without you breaking the <Link to="/terms">Terms</Link>, we refund the days not used.</li>
         </ul>
 

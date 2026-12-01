@@ -31,7 +31,7 @@ export default {
           <li><b>Facturation (physiothérapeutes et établissements uniquement) :</b> les informations nécessaires pour vous facturer et enregistrer vos paiements. Les paiements nous sont faits directement, en dehors de l’application ; nous ne voyons ni ne stockons jamais de numéro de carte dans l’application.</li>
           <li><b>Vérification des kinésithérapeutes :</b> les photos ou scans que vous envoyez de votre pièce d’identité ou passeport (recto et verso), un selfie en direct avec votre pièce d’identité, votre carte OPTL (recto et verso) et le reçu de cotisation de l’année, votre diplôme ou équivalence, et un justificatif de lieu de travail ; en option, assurance et certificats de formation. Nous conservons aussi votre téléphone, votre région tarifaire, le nom du cabinet, les langues dans lesquelles vous soignez, et la décision d’examen.</li>
           <li><b>Aide financière (kinésithérapeutes qui la demandent) :</b> les volets choisis et leurs justificatifs : déclaration et justificatifs de revenus, lettre de la municipalité ou du moukhtar, dates de diplôme, preuves de déplacement, de dégâts ou de blessure, lettres d’engagement ou de parrainage, et la décision.</li>
-          <li><b>Paiements :</b> la formule choisie, la référence du transfert Whish Money ou OMT que vous saisissez, le montant et la date jusqu’à laquelle vous avez payé.</li>
+          <li><b>Paiements :</b> la formule choisie, la référence du transfert Whish Money que vous saisissez, le montant et la date jusqu’à laquelle vous avez payé.</li>
           <li><b>Douleur et incidents :</b> après une séance, le patient peut noter sa douleur de 0 à 10 et décrire un problème. Votre kinésithérapeute le voit avec la séance.</li>
           <li><b>Votre région (patients, facultatif) :</b> à l’inscription, un patient peut choisir sa région. Nous l’utilisons uniquement pour afficher d’abord cette région sur la page Kinésithérapeutes ; les kinésithérapeutes ne la voient pas. Pour la modifier ou la supprimer, écrivez à {mailto(B.privacyEmail)}.</li>
         </ul>
@@ -61,7 +61,7 @@ export default {
           <li><b>Notes et avis.</b> Un patient peut noter un kinésithérapeute après une séance terminée avec lui. Les étoiles comptent dans la note moyenne publique de ce kinésithérapeute (affichée à partir de {P.minRatings} notes). Un avis est montré aux patients connectés avec le prénom et l’initiale du patient, ou comme « Anonyme », selon son choix, et n’est mis en avant sur le profil que si le patient l’a accepté. Nous n’affichons ni n’envoyons jamais l’adresse e-mail d’un patient. Une note reste si le patient retire ensuite ce kinésithérapeute ; le patient peut la modifier ou la supprimer à tout moment.</li>
           <li><b>E-mails de notes.</b> Le kinésithérapeute reçoit un e-mail pour chaque note nouvelle ou modifiée, avec les étoiles, l’avis et le choix d’affichage du patient, dans la langue de l’application qu’il utilise. Nous enregistrons cette langue avec chaque compte pour écrire à chacun dans sa langue.</li>
           <li><b>Signalements.</b> Quand quelqu’un signale un avis, notre équipe de vérification voit l’avis, la raison et l’auteur du signalement, uniquement pour décider de le conserver, de le masquer ou de supprimer la note.</li>
-          <li><b>Paiements de mise en avant.</b> Pour une mise en avant, nous conservons la région, le nombre de jours, le montant, la référence du virement Whish ou OMT et les dates, comme pour les paiements d’abonnement.</li>
+          <li><b>Paiements de mise en avant.</b> Pour une mise en avant, nous conservons la région, le nombre de jours, le montant, la référence du virement Whish et les dates, comme pour les paiements d’abonnement.</li>
         </ul>
 
         <h2>Retours, vidéos d’exercices et notre équipe d’examen</h2>
@@ -155,7 +155,7 @@ export default {
         </ul>
 
         <h2>Prix</h2>
-        <p>{B.name} est gratuit pour les patients. Les kinésithérapeutes paient une formule mensuelle, par transfert Whish Money ou OMT, que nous confirmons. Formules, remises, aide et remboursements sont expliqués dans la <Link to="/pricing">politique de tarifs, résiliation et remboursement</Link>.</p>
+        <p>{B.name} est gratuit pour les patients. Les kinésithérapeutes paient une formule mensuelle, par transfert Whish Money, que nous confirmons. Formules, remises, aide et remboursements sont expliqués dans la <Link to="/pricing">politique de tarifs, résiliation et remboursement</Link>.</p>
 
         <h2>Utilisation acceptable</h2>
         <p>N’utilisez pas le service de manière abusive : pas d’accès aux comptes ou données d’autrui, pas de tentative de le casser ou de le surcharger, rien d’illégal.</p>
@@ -179,7 +179,7 @@ export default {
     title: 'Tarifs, résiliation et remboursements',
     Body: () => (
       <>
-        <p>{B.name} est <b>gratuit pour les patients</b>. Chaque kinésithérapeute paie une formule mensuelle selon son nombre de patients actifs. Vous payez par transfert Whish Money ou OMT et saisissez la référence du reçu dans l’application ; nous la confirmons sous 1 jour ouvré.</p>
+        <p>{B.name} est <b>gratuit pour les patients</b>. Chaque kinésithérapeute paie une formule mensuelle selon son nombre de patients actifs. Vous payez par transfert Whish Money et saisissez la référence du reçu dans l’application ; nous la confirmons sous 1 jour ouvré.</p>
 
         <h2>Tarifs</h2>
         <table className="data-table">
@@ -213,7 +213,7 @@ export default {
         <ul>
           <li>Un kinésithérapeute vérifié dont le profil public est complet peut être mis en avant en haut de la page Kinésithérapeutes, dans sa propre région d’exercice, pendant {P.featureDays} jours.</li>
           <li>Le prix part du tarif d’1 jour affiché dans l’application avant de payer, et baisse par jour pour les durées plus longues (3, 7, 14 et 30 jours) ; votre remise régionale est ensuite déduite (la même que pour les forfaits ; l’aide financière ne s’applique pas).</li>
-          <li>Vous payez par virement Whish Money ou OMT. La mise en avant commence quand nous confirmons le paiement, ou à la première date où une place est libre : seuls quelques kinésithérapeutes (actuellement {P.featureSlots}) sont mis en avant par région en même temps. L’application indique cette date avant le paiement.</li>
+          <li>Vous payez par virement Whish Money. La mise en avant commence quand nous confirmons le paiement, ou à la première date où une place est libre : seuls quelques kinésithérapeutes (actuellement {P.featureSlots}) sont mis en avant par région en même temps. L’application indique cette date avant le paiement.</li>
           <li><b>Remboursements :</b> une mise en avant n’est pas remboursée une fois commencée. Avant son début, vous pouvez demander un remboursement complet. Si nous ne trouvons pas votre paiement, la mise en avant ne commence pas et nous vous prévenons. Si nous annulons une mise en avant en cours sans que vous ayez enfreint les <Link to="/terms">Conditions</Link>, nous remboursons les jours non utilisés.</li>
         </ul>
 

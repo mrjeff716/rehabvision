@@ -2,7 +2,7 @@
 // ReviewPanel.jsx — the review team's tools on the admin page, one tab at a
 // time (tab = verification | aid | payments | free | catalog | physios):
 // verify physios, decide financial aid (a second reviewer above 50% total) and
-// lift aid bans, confirm Whish/OMT payments, apply free months, catalog
+// lift aid bans, confirm Whish payments, apply free months, catalog
 // suggestions, and every physio's full record (PhysioTracker).
 // =============================================================================
 

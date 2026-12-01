@@ -7,6 +7,7 @@ import assert from 'node:assert/strict'
 import { DIRECTORY } from './directory.js'
 import { CUSTOM } from './custom.js'
 import { ADMIN } from './admin.js'
+import { SUPPORT } from './support.js'
 
 const LANGS = ['en', 'fr', 'ar', 'hyw', 'es', 'de', 'it', 'tr'] // AppLanguage.jsx APP_LANGS
 
@@ -16,7 +17,7 @@ const shape = (obj, prefix = '') => Object.entries(obj).flatMap(([k, v]) => {
   return [`${prefix}${k}:${typeof v}`]
 }).sort()
 
-for (const [name, table] of Object.entries({ DIRECTORY, CUSTOM, ADMIN })) {
+for (const [name, table] of Object.entries({ DIRECTORY, CUSTOM, ADMIN, SUPPORT })) {
   test(`${name}: all 8 languages, no more, no less`, () => {
     assert.deepEqual(Object.keys(table).sort(), [...LANGS].sort())
   })
@@ -73,4 +74,19 @@ test('DIRECTORY: every new server message is translated (errors.js)', async () =
 test('DIRECTORY: every specialty from the server has a name in every language', async () => {
   const { SPECIALTIES } = await import('../../../backend/src/data/directory.js')
   for (const lang of LANGS) assert.deepEqual(Object.keys(DIRECTORY[lang].specialtyNames).sort(), [...SPECIALTIES].sort(), lang)
+})
+
+test('SUPPORT: no empty text, and the assistant server messages are translated', async () => {
+  const { translateError } = await import('./errors.js')
+  for (const lang of LANGS) {
+    const t = SUPPORT[lang]
+    for (const [k, v] of Object.entries(t)) if (typeof v === 'string') assert.ok(v.trim(), `${lang}.${k} is empty`)
+    for (const k of ['aiSuggestPatient', 'aiSuggestPhysio']) assert.equal(t[k].length, 4, `${lang}.${k}`)
+    assert.ok(!t.aiHello('').includes('undefined') && t.aiHello('Maria').includes('Maria'), lang)
+    assert.ok(t.aiOpen('X').includes('X'), lang)
+    for (const m of ['The assistant is not available right now', 'Invalid conversation', 'Write a message of 1 to 1000 characters']) {
+      const out = translateError(m, { err: t.err })
+      assert.ok(typeof out === 'string' && out !== m, `${lang}: "${m}" -> ${out}`)
+    }
+  }
 })

@@ -15,6 +15,7 @@ import multer from 'multer'
 import ExerciseVideo from '../models/ExerciseVideo.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { deleteFile, fileStoreEnabled, getFile, putFile } from '../storage/fileStore.js'
+import { lockDownFileResponse } from '../config/security.js'
 
 const router = Router()
 router.use(requireAuth)
@@ -132,7 +133,8 @@ router.get('/file/:id', async (req, res, next) => {
     const me = req.user
     const allowed = v?.mime && (v.owner.equals(me._id) || (me.role === 'patient' && me.physio?.equals(v.owner)))
     if (!allowed) return res.status(404).json({ error: 'Not found' })
-    res.set({ 'Content-Type': v.mime, 'Content-Length': String(v.size), 'Cache-Control': 'private, max-age=3600', 'X-Content-Type-Options': 'nosniff' })
+    lockDownFileResponse(res) // inert: no scripts, no framing, no sniffing
+    res.set({ 'Content-Type': v.mime, 'Content-Length': String(v.size), 'Cache-Control': 'private, max-age=3600' })
     if (!v.storageKey) return res.send(v.data)
     const body = await getFile(v.storageKey)
     body.on('error', (e) => res.destroy(e))

@@ -187,7 +187,7 @@ router.post('/featuring', ...physioOnly, async (req, res, next) => {
     const { days, method, reference } = req.body ?? {}
     if (!isPublic(me)) return res.status(403).json({ error: 'Complete your public profile first' })
     if (!FEATURE_DAYS.includes(days)) return res.status(400).json({ error: 'Choose 1, 3, 7, 14 or 30 days' })
-    if (!['whish', 'omt'].includes(method)) return res.status(400).json({ error: 'Choose Whish or OMT' })
+    if (method !== undefined && method !== 'whish') return res.status(400).json({ error: 'Payments are by Whish only' })
     if (typeof reference !== 'string' || !REF_RE.test(reference.trim())) {
       return res.status(400).json({ error: 'Enter the transfer reference from your receipt' })
     }
@@ -198,7 +198,7 @@ router.post('/featuring', ...physioOnly, async (req, res, next) => {
     const q = featuringQuote({ days, pricePerDay, region: me.region })
     const f = await Featuring.create({
       physio: me._id, region: me.region, days, pricePerDay, amount: q.amount,
-      method, reference: reference.trim(), status: 'pending',
+      method: 'whish', reference: reference.trim(), status: 'pending',
     })
     res.status(201).json({ featuring: f, nextFree: await nextFreeDate(me.region, days) })
   } catch (e) {
