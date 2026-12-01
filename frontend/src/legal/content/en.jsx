@@ -52,7 +52,7 @@ export default {
         <ul>
           <li><b>Your physiotherapist</b>, once you link to them: your name, email address, assigned exercises, your 50 most recent exercise results (including results from before you linked to them), and a weekly &ldquo;needs attention&rdquo; summary based on them. If you remove your physiotherapist, they can no longer see any of your data in {B.name}, and your assigned exercises are cleared.</li>
           <li><b>Patients</b> who enter a physiotherapist&rsquo;s public ID see that physiotherapist&rsquo;s name and ID.</li>
-          <li><b>Service providers</b> that run the service for us: Vercel (hosts the website), Render (runs our server), our private MongoDB database, Cloudflare R2 (private storage for uploaded documents, photos and videos), and our email provider (sends password-reset emails). They may only use the data to provide their service to us.</li>
+          <li><b>Service providers</b> that run the service for us: Vercel (hosts the website), Render (runs our server), our private MongoDB database, OpenRouter (runs the AI assistant, see below), Cloudflare R2 (private storage for uploaded documents, photos and videos), and our email provider (sends the app’s emails, such as password resets, and forwards feedback messages to our team). They may only use the data to provide their service to us.</li>
           <li>Authorities, only where the law requires us to share it.</li>
           <li><b>Our review team</b> sees physiotherapists&rsquo; verification and aid documents, only to decide on them. With your consent we may check them with the Order of Physiotherapists (OPTL) or the issuer, and audit about 10% of approved aid files each quarter.</li>
           <li><b>Logged-in patients</b> see the name, region, clinic, languages and verified badge of physiotherapists who choose to be listed in the directory.</li>
@@ -70,7 +70,8 @@ export default {
 
         <h2>Feedback, exercise videos and our review team</h2>
         <ul>
-          <li><b>Feedback.</b> When you send us feedback (a problem, an idea, a comment or a request for help), we keep your message, its type, whether you are a patient or a physiotherapist, the date, our team&rsquo;s reply and whether it is handled. Our review team reads it to answer you and improve {B.name}. We keep it while your account is open.</li>
+          <li><b>Feedback.</b> When you send us feedback (a problem, an idea, a comment or a request for help), we keep your message, its type, whether you are a patient or a physiotherapist, the date, our team&rsquo;s reply and whether it is handled. Our review team reads it to answer you and improve {B.name}. We keep it while your account is open. We also email your message, with your name, email address and account type, to our team’s inbox so they can answer you.</li>
+          <li><b>AI assistant.</b> The assistant in the Feedback area is optional. When you use it, your messages, your first name, whether you are a patient or a physiotherapist, and your app language are sent through OpenRouter to an AI model provider (the model can change), which may be outside your country. Free models may keep what you type or use it to improve their models, so please do not type health details, passwords or other personal information. We do not store the conversation on our server; your browser keeps it only until you close the tab. Answers are written by AI and can be wrong. If you pass a question to our team, it is handled as feedback.</li>
           <li><b>Exercise videos.</b> A physiotherapist can add a model video to an exercise: a YouTube link or a clip they upload (up to 15 MB). Only that physiotherapist&rsquo;s patients see it. Uploaded clips are kept in our private storage and deleted when the physiotherapist replaces or removes them.</li>
           <li><b>YouTube.</b> When a page shows a YouTube video, your browser loads it from YouTube&rsquo;s privacy-enhanced service (youtube-nocookie.com), so Google receives your IP address and browser details. Once you play it, YouTube may store items in your browser under Google&rsquo;s own privacy policy. Uploaded clips do not use YouTube.</li>
           <li><b>Exercises made by physiotherapists.</b> A physiotherapist can create their own exercises (name, instructions, angles and body-model positions). Only they can see and assign them, unless they suggest one for the shared list; our review team then sees it to decide.</li>
@@ -84,6 +85,7 @@ export default {
           <li>Health data (exercise plans and results): with your explicit consent, given when you create a patient account. You can withdraw it at any time by removing your physiotherapist or asking us to delete your account. Withdrawing does not affect use before that.</li>
           <li>IP address for rate limiting: to keep the service secure and available.</li>
           <li>Feedback, account decisions and review records: to answer you, keep the service safe and apply our Terms.</li>
+          <li>AI assistant: to answer the questions you choose to ask it (optional; you can always message our team instead).</li>
         </ul>
         <p>We follow Lebanon&rsquo;s Law No. 81 of 2018 on electronic transactions and personal data, and, for users in the European Union, the General Data Protection Regulation (GDPR).</p>
 
