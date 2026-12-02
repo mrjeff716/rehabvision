@@ -24,7 +24,7 @@ export default {
         <ul>
           <li><b>Il tuo account:</b> nome, indirizzo email, se sei paziente o fisioterapista, e la tua password. Conserviamo la password solo come hash irreversibile, mai la password stessa.</li>
           <li><b>Reimpostazione della password:</b> se usi «Password dimenticata», ti inviamo via email un link monouso. Conserviamo solo una versione cifrata (hash) del suo codice, e il link scade dopo 30 minuti.</li>
-          <li><b>Fisioterapisti:</b> un ID pubblico (come PT-ABC234) che creiamo perché i pazienti possano trovarti.</li>
+          <li><b>Fisioterapisti:</b> un ID pubblico (come PT-ABC234) che creiamo per identificarti; lo scrivi anche nella nota dei tuoi pagamenti Whish. I pazienti si uniscono a te con un invito, non con questo ID.</li>
           <li><b>Pazienti:</b> a quale fisioterapista sei collegato e gli esercizi che ti assegna: esercizio, lato, angoli, intervallo sicuro, numero di ripetizioni, quando fermarsi e la sua conferma che sei idoneo all’esercizio.</li>
           <li><b>Risultati degli esercizi:</b> per ogni sessione, l’esercizio e il lato, il piano in quel momento, l’angolo massimo raggiunto in ogni ripetizione e se ha raggiunto l’obiettivo, il numero di ripetizioni, un punteggio facoltativo del dolore, la data e l’ora.</li>
           <li><b>Dati tecnici:</b> il tuo indirizzo IP viene tenuto brevemente nella memoria del server per limitare quante richieste può fare una connessione. Non viene salvato nel nostro database. I nostri fornitori di hosting possono conservare i propri log.</li>

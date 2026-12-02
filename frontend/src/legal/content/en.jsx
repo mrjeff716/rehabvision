@@ -28,7 +28,7 @@ export default {
         <ul>
           <li><b>Your account:</b> name, email address, whether you are a patient or a physiotherapist, and your password. We store the password only as a one-way hash, never the password itself.</li>
           <li><b>Password reset:</b> if you use &ldquo;Forgot password&rdquo;, we email you a one-time link. We store only a scrambled (hashed) version of its code, and the link expires after 30 minutes.</li>
-          <li><b>Physiotherapists:</b> a public ID (like PT-ABC234) that we create so patients can find you.</li>
+          <li><b>Physiotherapists:</b> a public ID (like PT-ABC234) that we create to identify you; you also write it in the note of your Whish payments. Patients join you with an invite, not with this ID.</li>
           <li><b>Patients:</b> which physiotherapist you have linked to, and the exercises they assign you: exercise, side, angles, safe range, number of repetitions, when to stop, and their confirmation that you are cleared for the exercise.</li>
           <li><b>Exercise results:</b> for each session, the exercise and side, the plan at that time, the highest angle reached in each repetition and whether it reached the target, the number of repetitions, an optional pain score, and the date and time.</li>
           <li><b>Technical data:</b> your IP address is held briefly in the server&rsquo;s memory to limit how many requests one connection can make. It is not saved in our database. Our hosting providers may keep their own server logs.</li>

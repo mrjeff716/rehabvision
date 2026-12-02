@@ -13,9 +13,7 @@ export const PATIENT_TEXT = {
     ui: {
       myPhysio: "My physiotherapist",
       remove: "Remove",
-      askForId: "Ask your physiotherapist for their ID (it looks like PT-ABC234).",
       find: "Find",
-      idHint: "Type your physiotherapist's ID first. It looks like PT-ABC234.",
       isThisYourPhysio: "Is this your physiotherapist?",
       yesAdd: "Yes, add",
       no: "No",
@@ -51,9 +49,7 @@ export const PATIENT_TEXT = {
     ui: {
       myPhysio: "معالجي الفيزيائي",
       remove: "إزالة",
-      askForId: "اطلب من معالجك الفيزيائي رقم التعريف الخاص به (يشبه PT-ABC234).",
       find: "بحث",
-      idHint: "اكتب أولاً رقم تعريف معالجك الفيزيائي. يشبه PT-ABC234.",
       isThisYourPhysio: "هل هذا معالجك الفيزيائي؟",
       yesAdd: "نعم، أضِفه",
       no: "لا",
@@ -254,9 +250,7 @@ export const PATIENT_TEXT = {
     ui: {
       myPhysio: "Ֆիզիոթերապիստս",
       remove: "Հեռացնել",
-      askForId: "Ֆիզիոթերապիստէդ խնդրէ իր ինքնութեան թիւը (PT-ABC234-ի նման է)։",
       find: "Գտնել",
-      idHint: "Նախ գրէ ֆիզիոթերապիստիդ ինքնութեան թիւը։ PT-ABC234-ի նման է։",
       isThisYourPhysio: "Ասիկա՞ է ֆիզիոթերապիստդ։",
       yesAdd: "Այո, աւելցնել",
       no: "Ոչ",
@@ -457,9 +451,7 @@ export const PATIENT_TEXT = {
     ui: {
       myPhysio: "Mon kinésithérapeute",
       remove: "Retirer",
-      askForId: "Demandez à votre kinésithérapeute son identifiant (il ressemble à PT-ABC234).",
       find: "Rechercher",
-      idHint: "Saisissez d'abord l'identifiant de votre kinésithérapeute. Il ressemble à PT-ABC234.",
       isThisYourPhysio: "Est-ce votre kinésithérapeute ?",
       yesAdd: "Oui, ajouter",
       no: "Non",
@@ -660,9 +652,7 @@ export const PATIENT_TEXT = {
     ui: {
       myPhysio: "Mi fisioterapeuta",
       remove: "Quitar",
-      askForId: "Pide a tu fisioterapeuta su ID (se parece a PT-ABC234).",
       find: "Buscar",
-      idHint: "Escribe primero el ID de tu fisioterapeuta. Se parece a PT-ABC234.",
       isThisYourPhysio: "¿Es este tu fisioterapeuta?",
       yesAdd: "Sí, añadir",
       no: "No",
@@ -863,9 +853,7 @@ export const PATIENT_TEXT = {
     ui: {
       myPhysio: "Meine Physiotherapeut/in",
       remove: "Entfernen",
-      askForId: "Frag deine Physiotherapeut/in nach der ID (sie sieht aus wie PT-ABC234).",
       find: "Suchen",
-      idHint: "Gib zuerst die ID deiner Physiotherapeut/in ein. Sie sieht aus wie PT-ABC234.",
       isThisYourPhysio: "Ist das deine Physiotherapeut/in?",
       yesAdd: "Ja, hinzufügen",
       no: "Nein",
@@ -1066,9 +1054,7 @@ export const PATIENT_TEXT = {
     ui: {
       myPhysio: "Il mio fisioterapista",
       remove: "Rimuovi",
-      askForId: "Chiedi al tuo fisioterapista il suo ID (somiglia a PT-ABC234).",
       find: "Cerca",
-      idHint: "Scrivi prima l'ID del tuo fisioterapista. Somiglia a PT-ABC234.",
       isThisYourPhysio: "È questo il tuo fisioterapista?",
       yesAdd: "Sì, aggiungi",
       no: "No",
@@ -1269,9 +1255,7 @@ export const PATIENT_TEXT = {
     ui: {
       myPhysio: "Fizyoterapistim",
       remove: "Kaldır",
-      askForId: "Fizyoterapistinden kimlik numarasını iste (PT-ABC234 gibi görünür).",
       find: "Bul",
-      idHint: "Önce fizyoterapistinin kimlik numarasını yaz. PT-ABC234 gibi görünür.",
       isThisYourPhysio: "Fizyoterapistin bu mu?",
       yesAdd: "Evet, ekle",
       no: "Hayır",

@@ -24,7 +24,7 @@ export default {
         <ul>
           <li><b>Votre compte :</b> nom, adresse e-mail, si vous êtes patient ou physiothérapeute, et votre mot de passe. Nous ne conservons le mot de passe que sous forme de hachage irréversible, jamais le mot de passe lui-même.</li>
           <li><b>Réinitialisation du mot de passe :</b> si vous utilisez « Mot de passe oublié », nous vous envoyons par e-mail un lien à usage unique. Nous ne conservons qu’une version brouillée (hachée) de son code, et le lien expire après 30 minutes.</li>
-          <li><b>Kinésithérapeutes :</b> un identifiant public (comme PT-ABC234) que nous créons pour que les patients puissent vous trouver.</li>
+          <li><b>Kinésithérapeutes :</b> un identifiant public (comme PT-ABC234) que nous créons pour vous identifier ; vous l’écrivez aussi dans la note de vos paiements Whish. Les patients vous rejoignent avec une invitation, pas avec cet identifiant.</li>
           <li><b>Patients :</b> le physiothérapeute auquel vous êtes lié, et les exercices qu’il vous attribue : exercice, côté, angles, amplitude sûre, nombre de répétitions, quand s’arrêter, et sa confirmation que vous êtes apte à faire l’exercice.</li>
           <li><b>Résultats des exercices :</b> pour chaque séance, l’exercice et le côté, le programme à ce moment-là, l’angle maximal atteint à chaque répétition et si l’objectif a été atteint, le nombre de répétitions, un score de douleur facultatif, ainsi que la date et l’heure.</li>
           <li><b>Données techniques :</b> votre adresse IP est gardée brièvement dans la mémoire du serveur pour limiter le nombre de requêtes par connexion. Elle n’est pas enregistrée dans notre base de données. Nos hébergeurs peuvent conserver leurs propres journaux.</li>

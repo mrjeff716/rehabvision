@@ -24,7 +24,7 @@ export default {
         <ul>
           <li><b>Dein Konto:</b> Name, E-Mail-Adresse, ob du Patient/in oder Physiotherapeut/in bist, und dein Passwort. Das Passwort speichern wir nur als Einweg-Hash, nie das Passwort selbst.</li>
           <li><b>Passwort zurücksetzen:</b> Wenn du „Passwort vergessen“ nutzt, schicken wir dir per E-Mail einen einmaligen Link. Wir speichern nur eine verschlüsselte (gehashte) Version seines Codes, und der Link läuft nach 30 Minuten ab.</li>
-          <li><b>Physiotherapeuten:</b> eine öffentliche ID (wie PT-ABC234), die wir erstellen, damit Patienten dich finden können.</li>
+          <li><b>Physiotherapeuten:</b> eine öffentliche ID (wie PT-ABC234), die wir erstellen, um dich zu erkennen; du schreibst sie auch in die Notiz deiner Whish-Zahlungen. Patienten treten dir mit einer Einladung bei, nicht mit dieser ID.</li>
           <li><b>Patienten:</b> mit welcher Physiotherapie du verbunden bist und welche Übungen sie dir zuweist: Übung, Seite, Winkel, sicherer Bereich, Anzahl der Wiederholungen, wann aufzuhören ist, und ihre Bestätigung, dass du für die Übung freigegeben bist.</li>
           <li><b>Übungsergebnisse:</b> für jede Einheit die Übung und Seite, der damalige Plan, der höchste erreichte Winkel jeder Wiederholung und ob er das Ziel erreichte, die Anzahl der Wiederholungen, ein optionaler Schmerzwert sowie Datum und Uhrzeit.</li>
           <li><b>Technische Daten:</b> Deine IP-Adresse wird kurz im Arbeitsspeicher des Servers gehalten, um zu begrenzen, wie viele Anfragen eine Verbindung stellen kann. Sie wird nicht in unserer Datenbank gespeichert. Unsere Hosting-Anbieter können eigene Server-Logs führen.</li>

@@ -24,7 +24,7 @@ export default {
         <ul>
           <li><b>Hesabınız:</b> adınız, e-posta adresiniz, hasta mı yoksa fizyoterapist mi olduğunuz ve şifreniz. Şifreyi yalnızca tek yönlü bir özet (hash) olarak saklarız, şifrenin kendisini asla saklamayız.</li>
           <li><b>Şifre sıfırlama:</b> “Şifremi unuttum” özelliğini kullanırsanız size tek kullanımlık bir bağlantı e-postalarız. Kodun yalnızca karıştırılmış (hash) bir sürümünü saklarız ve bağlantı 30 dakika sonra geçerliliğini yitirir.</li>
-          <li><b>Fizyoterapistler:</b> hastaların sizi bulabilmesi için oluşturduğumuz herkese açık bir kimlik (PT-ABC234 gibi).</li>
+          <li><b>Fizyoterapistler:</b> sizi tanımlamak için oluşturduğumuz herkese açık bir kimlik (PT-ABC234 gibi); bunu Whish ödemelerinizin notuna da yazarsınız. Hastalar size bu kimlikle değil, davetle katılır.</li>
           <li><b>Hastalar:</b> bağlandığınız fizyoterapist ve size atadığı egzersizler: egzersiz, taraf, açılar, güvenli aralık, tekrar sayısı, ne zaman durulacağı ve egzersiz için uygun olduğunuza dair onayı.</li>
           <li><b>Egzersiz sonuçları:</b> her seans için egzersiz ve taraf, o andaki plan, her tekrarda ulaşılan en yüksek açı ve hedefe ulaşılıp ulaşılmadığı, tekrar sayısı, isteğe bağlı bir ağrı puanı ile tarih ve saat.</li>
           <li><b>Teknik veriler:</b> IP adresiniz, bir bağlantının yapabileceği istek sayısını sınırlamak için sunucunun belleğinde kısa süre tutulur. Veritabanımıza kaydedilmez. Barındırma sağlayıcılarımız kendi sunucu kayıtlarını tutabilir.</li>
