@@ -91,8 +91,8 @@ export default function LandingPage() {
       <a href="#content" className="skip-link">{t.skip}</a>
       <header className="app-header">
         <nav aria-label="RehabVision" className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight" dir="ltr">
-            <img src="/logo-mark.png" alt="" className="h-9 w-9" /> RehabVision
+          <Link to="/" className="flex min-w-0 items-center gap-2.5 text-lg font-semibold tracking-tight" dir="ltr">
+            <img src="/logo-mark.png" alt="" className="h-9 w-9 shrink-0" /> <span className="max-[380px]:sr-only">RehabVision</span>
           </Link>
           <div className="hidden items-center gap-1 xl:flex">
             <a className="btn-ghost" href="#features">{t.navFeatures}</a>
@@ -103,25 +103,26 @@ export default function LandingPage() {
           <div className="flex shrink-0 items-center gap-2">
             <LanguagePicker />
             <Link to="/login" className="btn-ghost hidden sm:inline-flex">{t.logIn}</Link>
-            <Link to="/register" className="btn-primary">{t.getStarted}</Link>
+            <Link to="/register" className="btn-primary whitespace-nowrap max-sm:px-4">{t.getStarted}</Link>
           </div>
         </nav>
       </header>
 
       <main id="content">
         {/* Hero: the moving dial is the one showpiece */}
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
-          <div className="stagger flex flex-col items-start gap-6">
+        <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
+          {/* grid-cols-1 (minmax(0,1fr)): on phones the column is the screen width, so long words wrap */}
+          <div className="stagger flex min-w-0 flex-col items-start gap-6">
             <p className="pill-ok">{t.heroEyebrow}</p>
-            <h1 className="text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl lg:text-[4.25rem]">{t.heroTitle}</h1>
+            <h1 className="w-full break-words text-[2.6rem] font-semibold leading-[1.05] [hyphens:auto] sm:text-6xl lg:text-[4.25rem]">{t.heroTitle}</h1>
             <p className="max-w-[52ch] text-lg text-muted">{t.heroText}</p>
             <div className="flex flex-wrap gap-3">
               <Link to="/register?role=physio" className="btn-primary btn-lg">{t.ctaPhysio}</Link>
               <Link to="/register?role=patient" className="btn-secondary btn-lg">{t.ctaPatient}</Link>
             </div>
           </div>
-          <div className="relative animate-fade-in [animation-delay:200ms]">
-            <div aria-hidden className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-accent-tint via-white to-amber-tint" />
+          <div className="relative min-w-0 animate-fade-in [animation-delay:200ms]">
+            <div aria-hidden className="absolute -inset-x-3 -inset-y-6 -z-10 rounded-[3rem] sm:-inset-6 bg-gradient-to-br from-accent-tint via-white to-amber-tint" />
             <div className="panel animate-float px-6 pb-8 pt-10 shadow-lift sm:px-10">
               <RangeArc angleLabel={t.demoAngle} repsLabel={t.demoReps} safeLabel={t.demoSafe} className="pb-2" />
             </div>
@@ -146,7 +147,7 @@ export default function LandingPage() {
         </section>
 
         <section id="features" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-24 sm:px-6">
-          <h2 className="max-w-2xl text-3xl font-semibold sm:text-5xl">{t.featuresTitle}</h2>
+          <h2 className="max-w-2xl min-w-0 break-words text-3xl font-semibold [hyphens:auto] sm:text-5xl">{t.featuresTitle}</h2>
           <p className="mt-3 max-w-xl text-lg text-muted">{t.featuresSub}</p>
           {/* Uneven grid: the tracking feature, the product's core, gets the wide tile */}
           <ul className="mt-10 grid gap-4 md:grid-cols-6">
@@ -174,7 +175,7 @@ export default function LandingPage() {
         </section>
 
         <section id="how" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-24 sm:px-6">
-          <h2 className="text-3xl font-semibold sm:text-5xl">{t.howTitle}</h2>
+          <h2 className="min-w-0 break-words text-3xl font-semibold [hyphens:auto] sm:text-5xl">{t.howTitle}</h2>
           {/* A real sequence, so the steps are numbered */}
           <ol className="mt-10 grid gap-4 md:grid-cols-3">
             {t.howSteps.map(([title, text], i) => (
@@ -188,7 +189,7 @@ export default function LandingPage() {
         </section>
 
         <section id="pricing" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-24 sm:px-6">
-          <h2 className="text-3xl font-semibold sm:text-5xl">{t.pricingTitle}</h2>
+          <h2 className="min-w-0 break-words text-3xl font-semibold [hyphens:auto] sm:text-5xl">{t.pricingTitle}</h2>
           <p className="mt-3 max-w-2xl text-lg text-muted">{t.pricingSub}</p>
           <div className="mt-10 grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
             <ul className="grid gap-4 sm:grid-cols-3">
@@ -214,7 +215,7 @@ export default function LandingPage() {
           <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
             <div>
               <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent text-white shadow-soft"><BadgeCheck aria-hidden className="h-7 w-7" /></span>
-              <h2 className="mt-5 text-3xl font-semibold sm:text-5xl">{t.trustTitle}</h2>
+              <h2 className="mt-5 min-w-0 break-words text-3xl font-semibold [hyphens:auto] sm:text-5xl">{t.trustTitle}</h2>
               <p className="mt-3 text-lg text-muted">{t.trustSub}</p>
             </div>
             <ol className="relative flex flex-col gap-3 before:absolute before:inset-y-6 before:start-[1.45rem] before:w-0.5 before:rounded-full before:bg-accent/25">
@@ -233,8 +234,8 @@ export default function LandingPage() {
 
         <section data-reveal className="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
           <div className="flex items-center gap-3">
-            <HandHeart aria-hidden className="h-8 w-8 text-accent" />
-            <h2 className="text-3xl font-semibold sm:text-4xl">{t.aidTitle}</h2>
+            <HandHeart aria-hidden className="h-8 w-8 shrink-0 text-accent" />
+            <h2 className="min-w-0 break-words text-3xl font-semibold [hyphens:auto] sm:text-4xl">{t.aidTitle}</h2>
           </div>
           <p className="mt-3 max-w-2xl text-lg text-muted">{t.aidSub}</p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -252,7 +253,7 @@ export default function LandingPage() {
           <div className="grid items-center gap-8 overflow-hidden rounded-[2.5rem] bg-ink p-8 text-white sm:p-12 lg:grid-cols-[auto_1fr]">
             <ShieldCheck aria-hidden className="h-16 w-16 text-accent-soft" />
             <div>
-              <h2 className="text-3xl font-semibold text-white">{t.privacyTitle}</h2>
+              <h2 className="min-w-0 break-words text-3xl font-semibold [hyphens:auto] text-white">{t.privacyTitle}</h2>
               <p className="mt-3 max-w-2xl text-lg text-white/80">{t.privacyText}</p>
             </div>
           </div>
@@ -260,7 +261,7 @@ export default function LandingPage() {
 
         <section data-reveal className="mx-auto max-w-3xl px-4 pt-24 text-center sm:px-6">
           <Globe2 aria-hidden className="mx-auto h-10 w-10 text-accent" />
-          <h2 className="mt-4 text-3xl font-semibold sm:text-5xl">{t.finalTitle}</h2>
+          <h2 className="mt-4 min-w-0 break-words text-3xl font-semibold [hyphens:auto] sm:text-5xl">{t.finalTitle}</h2>
           <p className="mt-3 text-lg text-muted">{t.finalText}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/register?role=physio" className="btn-primary btn-lg">{t.ctaPhysio}</Link>

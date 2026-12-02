@@ -8,6 +8,7 @@
 // =============================================================================
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { ChevronDown, Globe } from 'lucide-react'
 import { uiStrings } from './ui'
 import { translateError } from './errors'
 
@@ -63,15 +64,24 @@ export function LanguageProvider({ children }) {
 
 export const useLang = () => useContext(LangContext)
 
-// The language picker shown in headers
+// The language picker shown in headers. On phones it shrinks to a globe and
+// a 2-letter code (EN, FR, AR…) so the header fits; the real dropdown lies
+// invisibly on top, so a tap still opens the full list of language names.
 export function LanguagePicker() {
   const { lang, setLang, t } = useLang()
   return (
-    <label className="flex items-center gap-2 text-sm font-medium">
+    <label className="relative flex shrink-0 items-center gap-2 text-sm font-medium max-sm:overflow-hidden max-sm:rounded-xl">
       <span className="sr-only">{t.language}</span>
-      <select className="field-sm w-auto cursor-pointer" value={lang} onChange={(e) => setLang(e.target.value)}>
+      <select className="field-sm peer w-auto cursor-pointer max-sm:absolute max-sm:inset-0 max-sm:z-10 max-sm:min-h-0 max-sm:opacity-0"
+        value={lang} onChange={(e) => setLang(e.target.value)}>
         {APP_LANGS.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.label}</option>)}
       </select>
+      <span aria-hidden dir="ltr"
+        className="flex h-10 items-center gap-1 rounded-xl bg-white px-2.5 text-xs font-bold tracking-wide text-ink ring-1 ring-inset ring-ink/15 transition peer-hover:ring-ink/30 peer-focus-visible:ring-2 peer-focus-visible:ring-accent sm:hidden">
+        <Globe className="h-4 w-4 text-muted" />
+        {lang.slice(0, 2).toUpperCase()}
+        <ChevronDown className="h-3.5 w-3.5 text-muted" />
+      </span>
     </label>
   )
 }

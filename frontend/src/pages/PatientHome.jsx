@@ -227,7 +227,7 @@ const PatientHome = () => {
       {!user.physio && (
         <Link to="/physios" className="card card-hover flex items-center gap-4 p-5 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent-tint text-accent"><UsersRound aria-hidden className="h-6 w-6" /></span>
-          <span className="flex-1">
+          <span className="min-w-0 flex-1 break-words [hyphens:auto]">
             <span className="block text-lg font-semibold">{t.browsePhysios}</span>
             <span className="block text-sm text-muted">{t.browsePhysiosHelp}</span>
           </span>

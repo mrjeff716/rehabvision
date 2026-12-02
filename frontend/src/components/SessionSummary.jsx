@@ -15,9 +15,10 @@ import PainReport from './PainReport'
 // One big number with its label underneath
 export function Stat({ label, value, sub, tone }) {
   return (
-    <div className={`flex flex-col gap-0.5 rounded-2xl px-4 py-3 ${tone ?? 'bg-paper text-ink'}`}>
-      <dt className="text-xs font-semibold uppercase tracking-wide opacity-80">{label}</dt>
-      <dd className="text-3xl font-bold leading-tight tabular-nums"><bdi dir="ltr">{value}</bdi></dd>
+    <div className={`flex min-w-0 flex-col gap-0.5 rounded-2xl px-3 py-3 sm:px-4 ${tone ?? 'bg-paper text-ink'}`}>
+      {/* long words (German, Armenian) wrap instead of pushing the page wider on phones */}
+      <dt className="break-words text-[0.7rem] font-semibold uppercase tracking-wide opacity-80 [hyphens:auto] sm:text-xs">{label}</dt>
+      <dd className="text-2xl font-bold leading-tight tabular-nums sm:text-3xl"><bdi dir="ltr">{value}</bdi></dd>
       {sub && <dd className="text-xs font-medium opacity-80">{sub}</dd>}
     </div>
   )

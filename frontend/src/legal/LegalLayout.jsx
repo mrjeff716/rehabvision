@@ -29,7 +29,7 @@ const LegalLayout = ({ title, children }) => {
         </div>
       </header>
       <main id="content" className="mx-auto max-w-3xl animate-fade-up px-4 pt-10 sm:px-6 sm:pt-14">
-        <h1 className="mb-2 text-4xl font-semibold sm:text-5xl">{title}</h1>
+        <h1 className="mb-2 break-words text-4xl font-semibold [hyphens:auto] sm:text-5xl">{title}</h1>
         <p className="mb-8 text-sm text-muted">{t.lastUpdated} {date}</p>
         <div className="prose-legal">{children}</div>
       </main>

@@ -54,15 +54,15 @@ const HomePage = ({ section = 'home' }) => {
       <a href="#content" className="skip-link">{t.skip}</a>
       <header className="app-header" data-hidden={headerHidden}>
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight" dir="ltr">
-            <img src="/logo-mark.png" alt="" className="h-9 w-9" />
+          <Link to="/" className="flex shrink-0 items-center gap-2.5 text-lg font-semibold tracking-tight" dir="ltr">
+            <img src="/logo-mark.png" alt="" className="h-9 w-9 shrink-0" />
             <span className="sr-only sm:not-sr-only">RehabVision</span>
           </Link>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span className="flex items-center gap-2.5">
-              <span title={user.name} aria-hidden className="grid h-9 w-9 place-items-center rounded-full bg-accent text-sm font-semibold text-white">{initials}</span>
-              <span className="hidden flex-col leading-tight sm:flex">
-                <span className="text-sm font-semibold">{user.name}</span>
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+            <span className="flex min-w-0 items-center gap-2.5">
+              <span title={user.name} aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-white">{initials}</span>
+              <span className="hidden min-w-0 flex-col leading-tight sm:flex">
+                <span className="max-w-[14rem] truncate text-sm font-semibold">{user.name}</span>
                 <span className="flex items-center gap-1 text-xs text-muted">
                   {isPhysio ? t.physio : t.patient}
                   {isPhysio && user.verification?.status === 'approved' && <BadgeCheck aria-label={t.vStatus.approved} className="h-3.5 w-3.5 text-accent" />}
@@ -70,7 +70,7 @@ const HomePage = ({ section = 'home' }) => {
               </span>
             </span>
             <LanguagePicker />
-            <button className="btn-ghost" onClick={logout}>
+            <button className="btn-ghost shrink-0 max-sm:px-2.5" onClick={logout} title={t.logout}>
               <LogOut aria-hidden className="rtl:-scale-x-100" /> <span className="sr-only sm:not-sr-only">{t.logout}</span>
             </button>
           </div>
