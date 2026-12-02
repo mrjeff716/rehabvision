@@ -129,7 +129,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
     let lastTime = -1;  // video time of the last frame we processed
 
     // Say one of the coach's messages ("tooFar", "good", ...) in the current
-    // language. Warnings repeat at most every 5 seconds, and messages keep a
+    // language. Warnings repeat at most every 7.5 seconds, and messages keep a
     // 2.5 second gap, unless `force` is true (see speechGate.js)
     const maySpeak = makeSpeechGate();
     const say = (key, force = false) => {

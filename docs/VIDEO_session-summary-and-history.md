@@ -59,7 +59,7 @@ can't see the whole limb ("step back so I can see all of you"), or they bend
 past the safe limit, the coach used to repeat the warning every 2.5 seconds
 for as long as the problem lasted. Now:
 
-- Each warning is spoken **at most once every 5 seconds**, however long the
+- Each warning is spoken **at most once every 7.5 seconds**, however long the
   problem lasts. The written warning stays on screen the whole time.
 - Different messages still keep a 2.5-second gap, so they never talk over
   each other.
