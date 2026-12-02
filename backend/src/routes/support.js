@@ -37,7 +37,8 @@ export function validateChat(b = {}) {
   }
   if (recent.at(-1).role !== 'user') return { error: 'Invalid conversation' }
   const lang = Object.hasOwn(SUPPORT_LANGS, b.lang) ? b.lang : 'en'
-  return { value: { messages: recent.map((m) => ({ role: m.role, content: m.content.trim() })), lang } }
+  const clean = (s) => s.replace(/\[\[|\]\]/g, '').trim()
+  return { value: { messages: recent.map((m) => ({ role: m.role, content: m.role === 'user' ? clean(m.content) : m.content.trim() })), lang } }
 }
 
 // Per account: 20 questions per 10 minutes and 150 a day (the model is shared and rate-limited)
@@ -56,6 +57,12 @@ setInterval(() => { // forget old counters
   for (const [k, list] of usage) if (!list.some((t) => now - t < WINDOWS.at(-1)[0])) usage.delete(k)
 }, 3600 * 1000).unref()
 
+// Tried in order. Small free models are easily talked into repeating anything,
+// so the default list starts with models that held up against prompt injection.
+export const DEFAULT_MODELS = ['nvidia/nemotron-3.5-super-vl:free', 'recursive/flint-v1.0:free', 'openrouter/free']
+export const models = (env = process.env) =>
+  env.OPENROUTER_MODEL?.trim() ? env.OPENROUTER_MODEL.split(',').map((m) => m.trim()).filter(Boolean).slice(0, 3) : DEFAULT_MODELS
+
 async function askModel(system, messages) {
   const response = await fetch(OPENROUTER_URL, {
     method: 'POST',
@@ -65,7 +72,7 @@ async function askModel(system, messages) {
       'X-Title': 'RehabVision support',
     },
     body: JSON.stringify({
-      model: process.env.OPENROUTER_MODEL || 'openrouter/free',
+      models: models(),
       messages: [{ role: 'system', content: system }, ...messages],
       reasoning: { enabled: true },
     }),
