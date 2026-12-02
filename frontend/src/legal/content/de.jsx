@@ -24,7 +24,7 @@ export default {
         <ul>
           <li><b>Dein Konto:</b> Name, E-Mail-Adresse, ob du Patient/in oder Physiotherapeut/in bist, und dein Passwort. Das Passwort speichern wir nur als Einweg-Hash, nie das Passwort selbst.</li>
           <li><b>Passwort zurücksetzen:</b> Wenn du „Passwort vergessen“ nutzt, schicken wir dir per E-Mail einen einmaligen Link. Wir speichern nur eine verschlüsselte (gehashte) Version seines Codes, und der Link läuft nach 30 Minuten ab.</li>
-          <li><b>Physiotherapeuten:</b> eine öffentliche ID (wie PT-ABC234), die wir erstellen, damit Patienten dich finden können.</li>
+          <li><b>Physiotherapeuten:</b> eine öffentliche ID (wie PT-ABC234), die wir erstellen, um dich zu erkennen; du schreibst sie auch in die Notiz deiner Whish-Zahlungen. Patienten treten dir mit einer Einladung bei, nicht mit dieser ID.</li>
           <li><b>Patienten:</b> mit welcher Physiotherapie du verbunden bist und welche Übungen sie dir zuweist: Übung, Seite, Winkel, sicherer Bereich, Anzahl der Wiederholungen, wann aufzuhören ist, und ihre Bestätigung, dass du für die Übung freigegeben bist.</li>
           <li><b>Übungsergebnisse:</b> für jede Einheit die Übung und Seite, der damalige Plan, der höchste erreichte Winkel jeder Wiederholung und ob er das Ziel erreichte, die Anzahl der Wiederholungen, ein optionaler Schmerzwert sowie Datum und Uhrzeit.</li>
           <li><b>Technische Daten:</b> Deine IP-Adresse wird kurz im Arbeitsspeicher des Servers gehalten, um zu begrenzen, wie viele Anfragen eine Verbindung stellen kann. Sie wird nicht in unserer Datenbank gespeichert. Unsere Hosting-Anbieter können eigene Server-Logs führen.</li>
@@ -47,7 +47,7 @@ export default {
         <h2>Wer deine Daten sehen kann</h2>
         <ul>
           <li><b>Deine Physiotherapie</b>, sobald du dich mit ihr verbindest: dein Name, deine E-Mail-Adresse, die zugewiesenen Übungen, deine 50 neuesten Übungsergebnisse (auch solche von vor der Verbindung) und eine wöchentliche Übersicht „brauchen Aufmerksamkeit“, die darauf beruht. Wenn du deine Physiotherapie entfernst, kann sie keine deiner Daten in {B.name} mehr sehen, und deine zugewiesenen Übungen werden gelöscht.</li>
-          <li><b>Patienten</b>, die die öffentliche ID einer Physiotherapie eingeben, sehen deren Namen und ID.</li>
+          <li><b>Patienten</b>, die die Einladung einer Physiotherapeutin oder eines Physiotherapeuten öffnen, sehen deren Namen und ID.</li>
           <li><b>Dienstleister</b>, die den Dienst für uns betreiben: Vercel (hostet die Website), Render (betreibt unseren Server), unsere private MongoDB-Datenbank, OpenRouter (betreibt den KI-Assistenten, siehe unten), Cloudflare R2 (privater Speicher für hochgeladene Dokumente, Fotos und Videos) und unser E-Mail-Anbieter (versendet die E-Mails der App, etwa zum Zurücksetzen des Passworts, und leitet Feedback-Nachrichten an unser Team weiter). Sie dürfen die Daten nur nutzen, um uns ihren Dienst zu erbringen.</li>
           <li>Behörden, nur soweit das Gesetz uns zur Weitergabe verpflichtet.</li>
           <li><b>Unser Prüfteam</b> sieht die Verifizierungs- und Hilfedokumente der Physiotherapeuten, nur um darüber zu entscheiden. Mit deiner Einwilligung können wir sie bei der Physiotherapeutenkammer (OPTL) oder der ausstellenden Stelle prüfen und jedes Quartal etwa 10 % der bewilligten Hilfeanträge kontrollieren.</li>

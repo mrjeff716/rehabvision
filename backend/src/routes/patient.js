@@ -1,68 +1,73 @@
 // =============================================================================
 // patient.js — things only a logged-in PATIENT can do.
-//   GET    /api/patient/lookup/:publicId  -> find a physio by public ID (shows their name)
-//   PUT    /api/patient/physio  { publicId } -> link to that physio
-//   DELETE /api/patient/physio             -> unlink from current physio
-// Finding physios (search, filters, profiles, ratings): routes/directory.js
-// Only verified physios can be found or linked (business plan slide 9).
+//   GET    /api/patient/invite/:code      -> who sent this invite (shows their name)
+//   PUT    /api/patient/physio  { code }  -> link to that physio (uses the invite up)
+//   DELETE /api/patient/physio            -> unlink from current physio
+// Patients can only link with a one-time invite from the physio (data/invites.js),
+// so a physio never gets patients they didn't agree to. Finding physios (search,
+// profiles, contact details): routes/directory.js.
 // The patient's assigned exercises come with GET /api/auth/me.
 // =============================================================================
 
 import { Router } from 'express'
 import User from '../models/User.js'
+import Invite from '../models/Invite.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { publicUser } from './auth.js'
 import { isPaused, isVerified, maxPatients } from '../data/physioStatus.js'
+import { inviteState, normalizeInvite } from '../data/invites.js'
 
 const router = Router()
 router.use(requireAuth, requireRole('patient'))
 
-const PUBLIC_ID_RE = /^PT-[A-HJ-NP-Z2-9]{6}$/
+const BAD_INVITE = 'This invite code is not valid. Ask your physiotherapist for a new one.'
 
-// Accepts " pt-7k3q9x " and returns "PT-7K3Q9X" (or null if it can't be valid)
-function normalizePublicId(value) {
-  if (typeof value !== 'string') return null
-  const id = value.trim().toUpperCase()
-  return PUBLIC_ID_RE.test(id) ? id : null
+// An open invite and its (verified) physio, or an error message
+async function openInvite(value) {
+  const code = normalizeInvite(value)
+  if (!code) return { error: 'Invite codes look like K7QM-29XH' }
+  const invite = await Invite.findOne({ code })
+  if (!invite || inviteState(invite) !== 'open') return { error: BAD_INVITE }
+  const physio = await User.findOne({ _id: invite.physio, role: 'physio' })
+  if (!physio || !isVerified(physio)) return { error: BAD_INVITE }
+  return { invite, physio }
 }
 
-// Step 1: the patient types the ID, and we show who it belongs to, so they
-// can confirm it's really their physiotherapist before linking.
-router.get('/lookup/:publicId', async (req, res, next) => {
+// Step 1: the patient opens the link or types the code, and sees who sent it
+router.get('/invite/:code', async (req, res, next) => {
   try {
-    const publicId = normalizePublicId(req.params.publicId)
-    if (!publicId) return res.status(400).json({ error: 'IDs look like PT-ABC234' })
-
-    const physio = await User.findOne({ publicId, role: 'physio' }, 'name publicId verification')
-    if (!physio || !isVerified(physio)) return res.status(404).json({ error: 'No physiotherapist found with that ID' })
-
+    const { physio, error } = await openInvite(req.params.code)
+    if (error) return res.status(404).json({ error })
     res.json({ physio: { name: physio.name, publicId: physio.publicId } })
   } catch (e) {
     next(e)
   }
 })
 
-// Step 2: the patient confirms, and we link them
+// Step 2: the patient confirms; the invite is used up
 router.put('/physio', async (req, res, next) => {
   try {
-    const publicId = normalizePublicId(req.body?.publicId)
-    if (!publicId) return res.status(400).json({ error: 'IDs look like PT-ABC234' })
-
-    const physio = await User.findOne({ publicId, role: 'physio' })
-    if (!physio || !isVerified(physio)) return res.status(404).json({ error: 'No physiotherapist found with that ID' })
-
+    const { invite, physio, error } = await openInvite(req.body?.code)
+    if (error) return res.status(404).json({ error })
     const patient = req.user
-    if (!patient.physio || !patient.physio.equals(physio._id)) {
-      // The physio's plan caps how many patients they can have
-      const count = await User.countDocuments({ role: 'patient', physio: physio._id })
-      if (count >= maxPatients(physio) || isPaused(physio)) {
-        return res.status(409).json({ error: "This physiotherapist can't take new patients right now" })
-      }
-      // Switching to a new physio: the old physio's exercise plan no longer applies
-      patient.physio = physio._id
-      patient.exercises = []
-      await patient.save()
+    if (patient.physio?.equals(physio._id)) return res.json({ user: await publicUser(patient) })
+
+    // The physio's plan caps how many patients they can have
+    const count = await User.countDocuments({ role: 'patient', physio: physio._id })
+    if (count >= maxPatients(physio) || isPaused(physio)) {
+      return res.status(409).json({ error: "This physiotherapist can't take new patients right now" })
     }
+    // One use only, even if two people try the same code at once
+    const used = await Invite.findOneAndUpdate(
+      { _id: invite._id, usedBy: null, revokedAt: null, expiresAt: { $gt: new Date() } },
+      { $set: { usedBy: patient._id, usedAt: new Date() } },
+    )
+    if (!used) return res.status(404).json({ error: BAD_INVITE })
+
+    // Switching to a new physio: the old physio's exercise plan no longer applies
+    patient.physio = physio._id
+    patient.exercises = []
+    await patient.save()
     res.json({ user: await publicUser(patient) })
   } catch (e) {
     next(e)

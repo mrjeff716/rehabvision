@@ -128,8 +128,8 @@ export default function BillingPanel({ account, reload }) {
           ) : (
             <>
               <ol className="flex list-decimal flex-col gap-1.5 ps-5 text-sm marker:font-semibold marker:text-accent">
-                <li>{t.payStep1(amount(q.dueNow))}</li>
-                <li>{t.payStep2} <code dir="ltr" className="rounded bg-paper px-1.5 font-semibold">{user.publicId}</code></li>
+                <li>{t.paySend(amount(q.dueNow), !!account.whishNumber)}{account.whishNumber && <> <bdi dir="ltr" className="whitespace-nowrap rounded bg-paper px-1.5 font-semibold tabular-nums select-all">{account.whishNumber}</bdi></>}</li>
+                <li>{t.payNoteId} <code dir="ltr" className="rounded bg-paper px-1.5 font-semibold">{user.publicId}</code></li>
                 <li>{t.payStep3}</li>
               </ol>
               {/* invalid fields show the translated hint below instead of the browser's popup */}

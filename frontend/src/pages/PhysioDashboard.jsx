@@ -9,6 +9,7 @@ import { useSearchParams } from 'react-router'
 import { BadgeCheck, CreditCard, Dumbbell, HandHeart, IdCard, MessagesSquare, ShieldAlert, UsersRound } from 'lucide-react'
 import FeedbackPanel from '../components/FeedbackPanel'
 import Tabs from '../components/Tabs'
+import InvitePanel from './physio/InvitePanel'
 import PhysioHome from './PhysioHome'
 import VerificationPanel from './physio/VerificationPanel'
 import BillingPanel from './physio/BillingPanel'
@@ -76,7 +77,10 @@ export default function PhysioDashboard() {
                 <button className="btn-dark" onClick={() => go('billing')}>{t.payRenew}</button>
               </div>
             )}
-            <PhysioHome />
+            <div className="flex flex-col gap-8">
+              {account?.verification.verified && <InvitePanel />}
+              <PhysioHome />
+            </div>
           </>
         )}
         {tab === 'custom' && <CustomExercisesPanel />}

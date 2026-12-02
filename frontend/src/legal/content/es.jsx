@@ -24,7 +24,7 @@ export default {
         <ul>
           <li><b>Tu cuenta:</b> nombre, dirección de correo, si eres paciente o fisioterapeuta, y tu contraseña. Guardamos la contraseña solo como un hash irreversible, nunca la contraseña en sí.</li>
           <li><b>Restablecimiento de contraseña:</b> si usas «Contraseña olvidada», te enviamos por correo un enlace de un solo uso. Solo guardamos una versión cifrada (hash) de su código, y el enlace caduca a los 30 minutos.</li>
-          <li><b>Fisioterapeutas:</b> un ID público (como PT-ABC234) que creamos para que los pacientes puedan encontrarte.</li>
+          <li><b>Fisioterapeutas:</b> un ID público (como PT-ABC234) que creamos para identificarte; también lo escribes en la nota de tus pagos por Whish. Los pacientes se unen a ti con una invitación, no con este ID.</li>
           <li><b>Pacientes:</b> a qué fisioterapeuta te has vinculado y los ejercicios que te asigna: ejercicio, lado, ángulos, rango seguro, número de repeticiones, cuándo parar y su confirmación de que tienes autorización para el ejercicio.</li>
           <li><b>Resultados de los ejercicios:</b> en cada sesión, el ejercicio y el lado, el plan en ese momento, el ángulo máximo alcanzado en cada repetición y si llegó al objetivo, el número de repeticiones, una puntuación de dolor opcional, y la fecha y la hora.</li>
           <li><b>Datos técnicos:</b> tu dirección IP se guarda brevemente en la memoria del servidor para limitar cuántas solicitudes puede hacer una conexión. No se guarda en nuestra base de datos. Nuestros proveedores de alojamiento pueden conservar sus propios registros.</li>
@@ -47,7 +47,7 @@ export default {
         <h2>Quién puede ver tus datos</h2>
         <ul>
           <li><b>Tu fisioterapeuta</b>, cuando te vinculas a él: tu nombre, tu correo, los ejercicios asignados, tus 50 resultados más recientes (incluidos los anteriores a la vinculación) y un resumen semanal de «necesitan atención» basado en ellos. Si quitas a tu fisioterapeuta, ya no podrá ver ninguno de tus datos en {B.name} y se borrarán los ejercicios que te asignó.</li>
-          <li><b>Los pacientes</b> que introducen el ID público de un fisioterapeuta ven su nombre y su ID.</li>
+          <li><b>Los pacientes</b> que abren la invitación de un fisioterapeuta ven su nombre y su ID.</li>
           <li><b>Los proveedores de servicios</b> que hacen funcionar el servicio para nosotros: Vercel (aloja el sitio web), Render (ejecuta nuestro servidor), nuestra base de datos privada MongoDB, OpenRouter (hace funcionar el asistente de IA, ver más abajo), Cloudflare R2 (almacenamiento privado de los documentos, fotos y vídeos subidos) y nuestro proveedor de correo (envía los correos de la aplicación, como el restablecimiento de contraseña, y reenvía los mensajes de comentarios a nuestro equipo). Solo pueden usar los datos para prestarnos su servicio.</li>
           <li>Las autoridades, solo cuando la ley nos obligue a compartirlos.</li>
           <li><b>Nuestro equipo de revisión</b> ve los documentos de verificación y de ayuda de los fisioterapeutas, solo para decidir sobre ellos. Con tu consentimiento podemos comprobarlos con el Colegio de Fisioterapeutas (OPTL) o con quien los emitió, y auditar cada trimestre alrededor del 10 % de los expedientes de ayuda aprobados.</li>

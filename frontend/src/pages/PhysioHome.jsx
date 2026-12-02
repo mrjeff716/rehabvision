@@ -8,7 +8,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'react-hot-toast'
-import { Check, Copy, LoaderCircle, Plus, RefreshCw, Search } from 'lucide-react'
+import { Check, Copy, IdCard, LoaderCircle, Plus, RefreshCw, Search } from 'lucide-react'
 import useConfirm from '../components/useConfirm'
 import { useAuth } from '../auth/authContext'
 import { api } from '../api'
@@ -103,18 +103,18 @@ const PhysioHome = () => {
 
   return (
     <div className="stagger flex flex-col gap-8">
-      <section className="relative overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-lift sm:p-8">
-        <div aria-hidden className="absolute -end-16 -top-20 h-64 w-64 rounded-full bg-accent/50 blur-3xl" />
-        <p className="relative flex flex-col gap-2 text-sm font-semibold text-white/70">
-          {t.yourPublicId}
-          <code dir="ltr" className="self-start text-4xl tracking-[0.06em] text-white sm:text-6xl">{user.publicId}</code>
-        </p>
-        <div className="relative mt-5 flex flex-wrap items-center gap-4">
-          <button className="btn bg-white text-ink hover:bg-accent-tint" onClick={copyId}>
-            {copied ? <Check key="done" aria-hidden className="animate-icon-in text-success" /> : <Copy key="copy" aria-hidden className="animate-icon-in" />}
-            {copied ? t.copied : t.copyId}
+      {/* the physio's payment ID: written in the Whish transfer note (patients join with invites) */}
+      <section className="panel flex flex-col gap-4 sm:flex-row sm:items-center">
+        <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent-tint text-accent"><IdCard className="h-5 w-5" /></span>
+        <div className="min-w-0 flex-1">
+          <h2 className="font-semibold">{t.payIdLabel}</h2>
+          <p className="text-sm text-muted">{t.payIdHelp}</p>
+        </div>
+        <div className="flex items-center gap-1 self-start rounded-full bg-paper py-1 ps-4 pe-1 ring-1 ring-ink/10 sm:self-center">
+          <code dir="ltr" className="text-base font-semibold tracking-[0.08em] text-ink">{user.publicId}</code>
+          <button type="button" className="grid h-9 w-9 place-items-center rounded-full text-muted transition hover:bg-white hover:text-ink" onClick={copyId} aria-label={copied ? t.copied : t.copyId} title={t.copyId}>
+            {copied ? <Check key="done" aria-hidden className="h-4 w-4 animate-icon-in text-success" /> : <Copy key="copy" aria-hidden className="h-4 w-4 animate-icon-in" />}
           </button>
-          <p className="text-sm text-white/75">{t.giveIdToPatients}</p>
         </div>
         <p className="sr-only" role="status">{copied ? t.idCopied : ''}</p>
       </section>

@@ -10,3 +10,13 @@ test('soft pause: free first month, then paid-until, each with 7 grace days', ()
   assert.equal(isPaused({ createdAt: new Date('2025-01-01'), billing: { paidUntil: new Date('2026-05-28') } }, now), false)
   assert.equal(isPaused({ createdAt: new Date('2025-01-01'), billing: { paidUntil: new Date('2026-05-20') } }, now), true)
 })
+
+test('the Whish number is only given to verified physios', async () => {
+  const { whishNumberFor } = await import('./physioStatus.js')
+  const now = new Date('2026-06-01')
+  const verified = { verification: { status: 'approved', verifiedUntil: new Date('2027-01-01') } }
+  assert.equal(whishNumberFor(verified, now, {}), '+961 03 746 421')
+  assert.equal(whishNumberFor({ verification: { status: 'pending' } }, now, {}), null)
+  assert.equal(whishNumberFor({}, now, {}), null)
+  assert.equal(whishNumberFor(verified, now, { WHISH_NUMBER: '+961 1 111 111' }), '+961 1 111 111')
+})

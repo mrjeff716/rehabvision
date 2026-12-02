@@ -111,8 +111,8 @@ function Featuring({ data, base, reload }) {
                 {full ? <><TriangleAlert aria-hidden /> {t.ftNextFree(date(f.nextFree))}</> : t.ftFreeNow}
               </p>
               <ol className="flex list-decimal flex-col gap-1.5 ps-5 text-sm marker:font-semibold marker:text-accent">
-                <li>{t.ftPayStep1(amount(quote?.amount ?? 0))}</li>
-                <li>{t.ftPayStep2} <code dir="ltr" className="rounded bg-paper px-1.5 font-semibold">{user.publicId}</code></li>
+                <li>{t.paySend(amount(quote?.amount ?? 0), !!f.whishNumber)}{f.whishNumber && <> <bdi dir="ltr" className="whitespace-nowrap rounded bg-paper px-1.5 font-semibold tabular-nums select-all">{f.whishNumber}</bdi></>}</li>
+                <li>{t.payNoteId} <code dir="ltr" className="rounded bg-paper px-1.5 font-semibold">{user.publicId}</code></li>
                 <li>{t.ftPayStep3}</li>
               </ol>
               <p className="flex items-center gap-2 text-sm"><span className="font-semibold text-muted">{t.payMethod}</span> <span className="chip bg-accent-tint font-semibold text-accent-hover" dir="ltr">Whish Money</span></p>

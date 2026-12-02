@@ -24,7 +24,7 @@ export default {
         <ul>
           <li><b>Votre compte :</b> nom, adresse e-mail, si vous êtes patient ou physiothérapeute, et votre mot de passe. Nous ne conservons le mot de passe que sous forme de hachage irréversible, jamais le mot de passe lui-même.</li>
           <li><b>Réinitialisation du mot de passe :</b> si vous utilisez « Mot de passe oublié », nous vous envoyons par e-mail un lien à usage unique. Nous ne conservons qu’une version brouillée (hachée) de son code, et le lien expire après 30 minutes.</li>
-          <li><b>Kinésithérapeutes :</b> un identifiant public (comme PT-ABC234) que nous créons pour que les patients puissent vous trouver.</li>
+          <li><b>Kinésithérapeutes :</b> un identifiant public (comme PT-ABC234) que nous créons pour vous identifier ; vous l’écrivez aussi dans la note de vos paiements Whish. Les patients vous rejoignent avec une invitation, pas avec cet identifiant.</li>
           <li><b>Patients :</b> le physiothérapeute auquel vous êtes lié, et les exercices qu’il vous attribue : exercice, côté, angles, amplitude sûre, nombre de répétitions, quand s’arrêter, et sa confirmation que vous êtes apte à faire l’exercice.</li>
           <li><b>Résultats des exercices :</b> pour chaque séance, l’exercice et le côté, le programme à ce moment-là, l’angle maximal atteint à chaque répétition et si l’objectif a été atteint, le nombre de répétitions, un score de douleur facultatif, ainsi que la date et l’heure.</li>
           <li><b>Données techniques :</b> votre adresse IP est gardée brièvement dans la mémoire du serveur pour limiter le nombre de requêtes par connexion. Elle n’est pas enregistrée dans notre base de données. Nos hébergeurs peuvent conserver leurs propres journaux.</li>
@@ -47,7 +47,7 @@ export default {
         <h2>Qui peut voir vos données</h2>
         <ul>
           <li><b>Votre physiothérapeute</b>, une fois que vous êtes lié à lui : votre nom, votre adresse e-mail, les exercices attribués, vos 50 résultats les plus récents (y compris ceux antérieurs à votre lien avec lui), et un résumé hebdomadaire « à surveiller » basé sur ces résultats. Si vous retirez votre physiothérapeute, il ne peut plus voir aucune de vos données dans {B.name}, et vos exercices attribués sont supprimés.</li>
-          <li><b>Les patients</b> qui saisissent l’identifiant public d’un physiothérapeute voient son nom et son identifiant.</li>
+          <li><b>Les patients</b> qui ouvrent l’invitation d’un physiothérapeute voient son nom et son identifiant.</li>
           <li><b>Les prestataires</b> qui font fonctionner le service pour nous : Vercel (héberge le site), Render (fait fonctionner notre serveur), notre base de données MongoDB privée, OpenRouter (fait fonctionner l’assistant IA, voir plus bas), Cloudflare R2 (stockage privé des documents, photos et vidéos envoyés) et notre fournisseur d’e-mail (envoie les e-mails de l’application, comme la réinitialisation du mot de passe, et transmet les messages d’avis à notre équipe). Ils ne peuvent utiliser les données que pour nous fournir leur service.</li>
           <li>Les autorités, uniquement lorsque la loi nous y oblige.</li>
           <li><b>Notre équipe d’examen</b> voit les documents de vérification et d’aide des kinésithérapeutes, uniquement pour décider. Avec votre accord, nous pouvons les vérifier auprès de l’Ordre des physiothérapeutes (OPTL) ou de l’émetteur, et auditer environ 10 % des dossiers d’aide acceptés chaque trimestre.</li>

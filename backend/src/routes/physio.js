@@ -5,6 +5,9 @@
 //   DELETE /api/physio/patients/:id                -> remove a patient from my list
 //   GET    /api/physio/patients/:id/sessions       -> a patient's recent sessions
 //   GET    /api/physio/flags                       -> my patients who need attention
+//   GET    /api/physio/invites                     -> my invites (open, used, expired, revoked)
+//   POST   /api/physio/invites  { label }          -> a new one-time invite for a patient
+//   DELETE /api/physio/invites/:id                 -> cancel an unused invite
 // A physio can only ever see or change patients linked to them.
 // =============================================================================
 
@@ -14,10 +17,12 @@ import User from '../models/User.js'
 import Session from '../models/Session.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { isValidExerciseId, SIDES, MAX_EXERCISES_PER_PATIENT } from '../data/exercises.js'
-import { maxExercises, isPaused } from '../data/physioStatus.js'
+import { maxExercises, isPaused, isVerified } from '../data/physioStatus.js'
 import CustomExercise from '../models/CustomExercise.js'
 import { customId } from '../data/customExercises.js'
 import { FLAG_DAYS, flagPatients, weeklyStatsPipeline } from '../data/flags.js'
+import Invite from '../models/Invite.js'
+import { INVITE_DAYS, MAX_OPEN_INVITES, inviteState, makeInviteCode } from '../data/invites.js'
 
 const router = Router()
 router.use(requireAuth, requireRole('physio'))
@@ -168,6 +173,59 @@ router.get('/flags', async (req, res, next) => {
     const patients = await User.find({ role: 'patient', physio: req.user._id }).select('name').lean()
     const stats = await Session.aggregate(weeklyStatsPipeline(patients.map((p) => p._id), since))
     res.json({ flagged: flagPatients(patients, stats) })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// ---- Invites: the only way a patient can link to me ----------------------------
+const toInvite = (inv, now) => ({
+  _id: inv._id, code: inv.code, label: inv.label, state: inviteState(inv, now),
+  expiresAt: inv.expiresAt, createdAt: inv.createdAt, usedAt: inv.usedAt, usedBy: inv.usedBy?.name ?? null,
+})
+
+router.get('/invites', async (req, res, next) => {
+  try {
+    const now = new Date()
+    const list = await Invite.find({ physio: req.user._id }).sort({ createdAt: -1 }).limit(100).populate('usedBy', 'name')
+    res.json({ invites: list.map((i) => toInvite(i, now)) })
+  } catch (e) {
+    next(e)
+  }
+})
+
+router.post('/invites', async (req, res, next) => {
+  try {
+    const me = req.user
+    if (!isVerified(me)) return res.status(403).json({ error: 'Get verified to invite patients' })
+    const label = typeof req.body?.label === 'string' ? req.body.label.trim().slice(0, 60) : ''
+    const now = new Date()
+    const open = await Invite.countDocuments({ physio: me._id, usedBy: null, revokedAt: null, expiresAt: { $gt: now } })
+    if (open >= MAX_OPEN_INVITES) return res.status(409).json({ error: 'Too many unused invites: cancel some first' })
+    const expiresAt = new Date(now.getTime() + INVITE_DAYS * 24 * 3600 * 1000)
+    for (let i = 0; i < 5; i++) { // a clash between random codes is very unlikely; just pick again
+      try {
+        const inv = await Invite.create({ code: makeInviteCode(), physio: me._id, label, expiresAt })
+        return res.status(201).json({ invite: toInvite(inv, now) })
+      } catch (e) {
+        if (e.code !== 11000) throw e
+      }
+    }
+    throw new Error('Could not create a unique invite code')
+  } catch (e) {
+    next(e)
+  }
+})
+
+router.delete('/invites/:id', async (req, res, next) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) return res.status(404).json({ error: 'Not found' })
+    const inv = await Invite.findOneAndUpdate(
+      { _id: req.params.id, physio: req.user._id, usedBy: null, revokedAt: null },
+      { $set: { revokedAt: new Date() } }, { new: true },
+    )
+    if (!inv) return res.status(404).json({ error: 'Not found' })
+    res.json({ invite: toInvite(inv, new Date()) })
   } catch (e) {
     next(e)
   }

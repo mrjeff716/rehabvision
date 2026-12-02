@@ -28,7 +28,7 @@ export default {
         <ul>
           <li><b>Your account:</b> name, email address, whether you are a patient or a physiotherapist, and your password. We store the password only as a one-way hash, never the password itself.</li>
           <li><b>Password reset:</b> if you use &ldquo;Forgot password&rdquo;, we email you a one-time link. We store only a scrambled (hashed) version of its code, and the link expires after 30 minutes.</li>
-          <li><b>Physiotherapists:</b> a public ID (like PT-ABC234) that we create so patients can find you.</li>
+          <li><b>Physiotherapists:</b> a public ID (like PT-ABC234) that we create to identify you; you also write it in the note of your Whish payments. Patients join you with an invite, not with this ID.</li>
           <li><b>Patients:</b> which physiotherapist you have linked to, and the exercises they assign you: exercise, side, angles, safe range, number of repetitions, when to stop, and their confirmation that you are cleared for the exercise.</li>
           <li><b>Exercise results:</b> for each session, the exercise and side, the plan at that time, the highest angle reached in each repetition and whether it reached the target, the number of repetitions, an optional pain score, and the date and time.</li>
           <li><b>Technical data:</b> your IP address is held briefly in the server&rsquo;s memory to limit how many requests one connection can make. It is not saved in our database. Our hosting providers may keep their own server logs.</li>
@@ -51,7 +51,7 @@ export default {
         <h2>Who can see your data</h2>
         <ul>
           <li><b>Your physiotherapist</b>, once you link to them: your name, email address, assigned exercises, your 50 most recent exercise results (including results from before you linked to them), and a weekly &ldquo;needs attention&rdquo; summary based on them. If you remove your physiotherapist, they can no longer see any of your data in {B.name}, and your assigned exercises are cleared.</li>
-          <li><b>Patients</b> who enter a physiotherapist&rsquo;s public ID see that physiotherapist&rsquo;s name and ID.</li>
+          <li><b>Patients</b> who open a physiotherapist&rsquo;s invite see that physiotherapist&rsquo;s name and ID.</li>
           <li><b>Service providers</b> that run the service for us: Vercel (hosts the website), Render (runs our server), our private MongoDB database, OpenRouter (runs the AI assistant, see below), Cloudflare R2 (private storage for uploaded documents, photos and videos), and our email provider (sends the app’s emails, such as password resets, and forwards feedback messages to our team). They may only use the data to provide their service to us.</li>
           <li>Authorities, only where the law requires us to share it.</li>
           <li><b>Our review team</b> sees physiotherapists&rsquo; verification and aid documents, only to decide on them. With your consent we may check them with the Order of Physiotherapists (OPTL) or the issuer, and audit about 10% of approved aid files each quarter.</li>

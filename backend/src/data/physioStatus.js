@@ -56,3 +56,9 @@ export const isPaused = (physio, now = new Date()) => pausedFrom(physio) <= now
 export const maxPatients = (physio) => PLANS[planOf(physio)].maxPatients
 // Exercises one patient can have at once on this physio's plan (null = no plan limit)
 export const maxExercises = (physio) => PLANS[planOf(physio)].maxExercises
+
+// RehabVision's Whish number, given only to verified physios (who are the only
+// ones allowed to pay). WHISH_NUMBER in the environment overrides it.
+export const WHISH_NUMBER = '+961 03 746 421'
+export const whishNumberFor = (physio, now = new Date(), env = process.env) =>
+  isVerified(physio, now) ? env.WHISH_NUMBER?.trim() || WHISH_NUMBER : null

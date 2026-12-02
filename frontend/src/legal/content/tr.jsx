@@ -24,7 +24,7 @@ export default {
         <ul>
           <li><b>Hesabınız:</b> adınız, e-posta adresiniz, hasta mı yoksa fizyoterapist mi olduğunuz ve şifreniz. Şifreyi yalnızca tek yönlü bir özet (hash) olarak saklarız, şifrenin kendisini asla saklamayız.</li>
           <li><b>Şifre sıfırlama:</b> “Şifremi unuttum” özelliğini kullanırsanız size tek kullanımlık bir bağlantı e-postalarız. Kodun yalnızca karıştırılmış (hash) bir sürümünü saklarız ve bağlantı 30 dakika sonra geçerliliğini yitirir.</li>
-          <li><b>Fizyoterapistler:</b> hastaların sizi bulabilmesi için oluşturduğumuz herkese açık bir kimlik (PT-ABC234 gibi).</li>
+          <li><b>Fizyoterapistler:</b> sizi tanımlamak için oluşturduğumuz herkese açık bir kimlik (PT-ABC234 gibi); bunu Whish ödemelerinizin notuna da yazarsınız. Hastalar size bu kimlikle değil, davetle katılır.</li>
           <li><b>Hastalar:</b> bağlandığınız fizyoterapist ve size atadığı egzersizler: egzersiz, taraf, açılar, güvenli aralık, tekrar sayısı, ne zaman durulacağı ve egzersiz için uygun olduğunuza dair onayı.</li>
           <li><b>Egzersiz sonuçları:</b> her seans için egzersiz ve taraf, o andaki plan, her tekrarda ulaşılan en yüksek açı ve hedefe ulaşılıp ulaşılmadığı, tekrar sayısı, isteğe bağlı bir ağrı puanı ile tarih ve saat.</li>
           <li><b>Teknik veriler:</b> IP adresiniz, bir bağlantının yapabileceği istek sayısını sınırlamak için sunucunun belleğinde kısa süre tutulur. Veritabanımıza kaydedilmez. Barındırma sağlayıcılarımız kendi sunucu kayıtlarını tutabilir.</li>
@@ -47,7 +47,7 @@ export default {
         <h2>Verilerinizi kimler görebilir</h2>
         <ul>
           <li><b>Fizyoterapistiniz</b>, ona bağlandığınızda: adınız, e-posta adresiniz, atanan egzersizler, en son 50 egzersiz sonucunuz (bağlanmadan önceki sonuçlar dahil) ve bunlara dayanan haftalık “ilgi gerektirenler” özeti. Fizyoterapistinizi kaldırırsanız {B.name} içindeki hiçbir verinizi artık göremez ve atanan egzersizleriniz silinir.</li>
-          <li>Bir fizyoterapistin herkese açık kimliğini giren <b>hastalar</b> o fizyoterapistin adını ve kimliğini görür.</li>
+          <li>Bir fizyoterapistin davetini açan <b>hastalar</b> o fizyoterapistin adını ve kimliğini görür.</li>
           <li>Hizmeti bizim için işleten <b>hizmet sağlayıcılar</b>: Vercel (web sitesini barındırır), Render (sunucumuzu çalıştırır), özel MongoDB veritabanımız, OpenRouter (yapay zekâ asistanını çalıştırır, aşağıya bakın), Cloudflare R2 (yüklenen belgeler, fotoğraflar ve videolar için özel depolama) ve e-posta sağlayıcımız (şifre sıfırlama gibi uygulama e-postalarını gönderir ve geri bildirim mesajlarını ekibimize iletir). Verileri yalnızca bize hizmet sunmak için kullanabilirler.</li>
           <li>Yetkili makamlar, yalnızca yasanın paylaşmamızı gerektirdiği durumlarda.</li>
           <li><b>İnceleme ekibimiz</b> fizyoterapistlerin doğrulama ve destek belgelerini yalnızca bunlar hakkında karar vermek için görür. Onayınızla bunları Fizyoterapistler Odası (OPTL) veya belgeyi düzenleyen kurumla kontrol edebilir ve onaylanan destek dosyalarının yaklaşık %10’unu her çeyrekte denetleyebiliriz.</li>
