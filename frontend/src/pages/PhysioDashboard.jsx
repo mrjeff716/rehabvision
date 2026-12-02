@@ -77,8 +77,10 @@ export default function PhysioDashboard() {
                 <button className="btn-dark" onClick={() => go('billing')}>{t.payRenew}</button>
               </div>
             )}
-            {account?.verification.verified && <InvitePanel />}
-            <PhysioHome />
+            <div className="flex flex-col gap-8">
+              {account?.verification.verified && <InvitePanel />}
+              <PhysioHome />
+            </div>
           </>
         )}
         {tab === 'custom' && <CustomExercisesPanel />}

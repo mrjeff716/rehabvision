@@ -67,7 +67,7 @@ export default function InvitePanel() {
         <p className="text-sm text-muted">{t.invIntro}</p>
       </div>
       <form onSubmit={create} className="flex flex-wrap items-end gap-2">
-        <label className="field-label min-w-0 flex-1">
+        <label className="field-label min-w-0 basis-full sm:basis-auto sm:flex-1">
           {t.invLabel}
           <input className="field" maxLength={60} value={label} placeholder={t.invLabelPh} onChange={(e) => setLabel(e.target.value)} dir="auto" />
         </label>
