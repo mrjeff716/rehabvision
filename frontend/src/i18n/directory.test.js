@@ -8,6 +8,7 @@ import { DIRECTORY } from './directory.js'
 import { CUSTOM } from './custom.js'
 import { ADMIN } from './admin.js'
 import { SUPPORT } from './support.js'
+import { HISTORY } from './history.js'
 
 const LANGS = ['en', 'fr', 'ar', 'hyw', 'es', 'de', 'it', 'tr'] // AppLanguage.jsx APP_LANGS
 
@@ -17,7 +18,7 @@ const shape = (obj, prefix = '') => Object.entries(obj).flatMap(([k, v]) => {
   return [`${prefix}${k}:${typeof v}`]
 }).sort()
 
-for (const [name, table] of Object.entries({ DIRECTORY, CUSTOM, ADMIN, SUPPORT })) {
+for (const [name, table] of Object.entries({ DIRECTORY, CUSTOM, ADMIN, SUPPORT, HISTORY })) {
   test(`${name}: all 8 languages, no more, no less`, () => {
     assert.deepEqual(Object.keys(table).sort(), [...LANGS].sort())
   })

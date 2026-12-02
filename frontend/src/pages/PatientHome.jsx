@@ -4,7 +4,9 @@
 //      comes back, then confirm.
 //   2. See the (up to 3) exercises the physio assigned, and start one.
 //   3. When an exercise is finished, save the results (or keep them on the
-//      device if offline, and send them next time).
+//      device if offline, and send them next time), then show a summary of
+//      the session with the pain report underneath.
+//   4. The patient's session history, with the rep statistics of each session.
 // Page text follows the app language; the exercise coach follows it too,
 // unless the patient picks a different coach language.
 // =============================================================================
@@ -19,7 +21,8 @@ import { api, addSessionReport, saveSession, flushPendingSessions } from '../api
 import ExerciseCoach from '../pose/ExerciseCoach'
 import { VideoPlayer } from '../components/ExerciseVideo'
 import { loadCatalog } from '../pose/catalog'
-import PainReport from '../components/PainReport'
+import SessionSummary from '../components/SessionSummary'
+import SessionHistory from '../components/SessionHistory'
 import RateCard from '../components/physios/RateCard'
 import FeedbackPanel from '../components/FeedbackPanel'
 import { LANGUAGES, getStrings, loadLang, saveLang } from '../i18n/messages'
@@ -33,14 +36,13 @@ const PatientHome = () => {
   const [catalog, setCatalog] = useState(null) // exercise instructions
   const [videos, setVideos] = useState({}) // my physio's model videos, by exercise
   const [active, setActive] = useState(null)   // the exercise being done now
-  const [finished, setFinished] = useState(null) // a finished session waiting for its pain report
+  const [finished, setFinished] = useState(null) // a finished session: its summary + pain report
   const [lookupId, setLookupId] = useState('')
   const [found, setFound] = useState(null)     // physio found by public ID, not yet linked
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [sessionsDone, setSessionsDone] = useState(0) // refreshes the rating card after each session
   const [confirm, confirmDialog] = useConfirm()
-  const coach = getStrings(coachLang)                 // coach language (save message)
   const { exercises: exerciseNames, howTo, ui: pageUi } = getStrings(appLang) // page language
   const tRef = useRef(t) // current text for the one-time effect below
   tRef.current = t
@@ -119,13 +121,11 @@ const PatientHome = () => {
   // Called by ExerciseCoach when the patient presses "Finish session".
   // The session is saved first (so it's never lost), then we ask about pain.
   const handleFinish = async (summary) => {
+    const exercise = active
     setActive(null)
-    const good = summary.reps.filter((r) => r.reachedTarget).length
     try {
       const id = await saveSession(user._id, summary)
-      if (id) toast.success(coach.ui.saved(good, summary.reps.length))
-      else toast(t.offlineKept)
-      setFinished({ id })
+      setFinished({ id, summary, name: nameOf(exercise.exerciseId) })
     } catch (err) {
       toast.error(t.couldNotSave(tr(err.message)))
     }
@@ -141,6 +141,9 @@ const PatientHome = () => {
     setSessionsDone((n) => n + 1)
   }
 
+  // Exercise name in the page language, else the catalog's (physio-made exercises)
+  const nameOf = (id) => exerciseNames[id] ?? catalog?.exercises.find((e) => e.id === id)?.name ?? id
+
   // Doing an exercise: show only the coach
   if (active) {
     return (
@@ -155,7 +158,9 @@ const PatientHome = () => {
     )
   }
 
-  if (finished) return <PainReport onSave={saveFinished} />
+  if (finished) {
+    return <SessionSummary summary={finished.summary} saved={Boolean(finished.id)} name={finished.name} onSave={saveFinished} />
+  }
 
   const exercises = user.exercises ?? []
   const catalogById = Object.fromEntries((catalog?.exercises ?? []).map((ex) => [ex.id, ex]))
@@ -283,6 +288,9 @@ const PatientHome = () => {
           </>
         )}
       </section>
+
+      {/* Past sessions, with each one's rep statistics from the pose model */}
+      <SessionHistory refreshKey={sessionsDone} nameOf={nameOf} />
 
       <RateCard refreshKey={sessionsDone} />
 

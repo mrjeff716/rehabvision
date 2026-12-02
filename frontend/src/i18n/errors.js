@@ -37,6 +37,7 @@ const PATTERNS = [
   [/^Your password was changed, please log in again$/, 'passwordChanged'],
   [/^Too many password reset requests/, 'tooManyResets'],
   [/^A session needs at least one rep$/, 'needOneRep'],
+  [/^Invalid history page$/, 'histInvalidPage'],
   [/^Unknown region$/, 'regionUnknown'],
   [/^Enter a valid phone number$/, 'phoneInvalid'],
   [/^Clinic name is too long$/, 'clinicLong'],

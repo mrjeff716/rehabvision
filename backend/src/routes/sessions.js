@@ -121,10 +121,56 @@ router.patch('/:id/report', async (req, res, next) => {
   }
 })
 
+// GET /api/sessions/mine?before=<ISO date>&limit=<1-50>
+// The patient's history, newest first, a page at a time: `before` is the
+// performedAt of the last session already shown. `more` says if older ones exist.
+export const HISTORY_PAGE = 20
+export function parseHistoryQuery(query = {}) {
+  const { before, limit } = query
+  let pageSize = HISTORY_PAGE
+  if (limit !== undefined) {
+    const n = typeof limit === 'string' && /^\d{1,2}$/.test(limit) ? Number(limit) : NaN
+    if (!(n >= 1 && n <= 50)) return { error: 'Invalid history page' }
+    pageSize = n
+  }
+  let beforeDate = null
+  if (before !== undefined) {
+    const d = typeof before === 'string' && before.length <= 40 ? new Date(before) : null
+    if (!d || Number.isNaN(d.getTime())) return { error: 'Invalid history page' }
+    beforeDate = d
+  }
+  return { pageSize, before: beforeDate }
+}
+
 router.get('/mine', async (req, res, next) => {
   try {
-    const sessions = await Session.find({ patient: req.user._id }).sort({ performedAt: -1 }).limit(50)
-    res.json({ sessions })
+    const q = parseHistoryQuery(req.query)
+    if (q.error) return res.status(400).json({ error: q.error })
+    const filter = { patient: req.user._id }
+    if (q.before) filter.performedAt = { $lt: q.before }
+    // One extra tells us whether there is another page
+    const found = await Session.find(filter)
+      .sort({ performedAt: -1 })
+      .limit(q.pageSize + 1)
+      .select('exerciseId side plan reps totalReps goodReps painScore incident performedAt')
+      .lean()
+    const body = { sessions: found.slice(0, q.pageSize), more: found.length > q.pageSize }
+    // First page: totals over ALL the patient's sessions, for the overview tiles
+    if (!q.before) {
+      const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+      const [totals] = await Session.aggregate([
+        { $match: { patient: req.user._id } },
+        { $group: {
+          _id: null,
+          sessions: { $sum: 1 },
+          goodReps: { $sum: '$goodReps' },
+          totalReps: { $sum: '$totalReps' },
+          thisWeek: { $sum: { $cond: [{ $gte: ['$performedAt', weekAgo] }, 1, 0] } },
+        } },
+      ])
+      body.totals = { sessions: 0, goodReps: 0, totalReps: 0, thisWeek: 0, ...totals, _id: undefined }
+    }
+    res.json(body)
   } catch (e) {
     next(e)
   }

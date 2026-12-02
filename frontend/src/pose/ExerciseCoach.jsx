@@ -19,6 +19,7 @@ import { usePoseLandmarker } from "./usePoseLandmarker";
 import {
   landmarksFor, measureAngle, visibleEnough, makeSmoother, makeRepCounter, outsideSafeRange,
 } from "./angles";
+import { makeSpeechGate } from "./speechGate";
 import { getStrings, DEFAULT_LANG } from "../i18n/messages";
 import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
 import useConfirm from "../components/useConfirm";
@@ -77,7 +78,6 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
 
   // Values kept between frames without re-rendering
   const repLogRef = useRef([]);     // details of every finished rep
-  const lastSpokenRef = useRef(0);  // when we last spoke (to avoid talking non-stop)
 
   // Which body points this exercise needs on this side (null = unknown exercise)
   const points = landmarksFor(assignment.exerciseId, assignment.side);
@@ -129,14 +129,12 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
     let lastTime = -1;  // video time of the last frame we processed
 
     // Say one of the coach's messages ("tooFar", "good", ...) in the current
-    // language — at most once every 2.5 seconds, unless `force` is true
+    // language. Warnings repeat at most every 5 seconds, and messages keep a
+    // 2.5 second gap, unless `force` is true (see speechGate.js)
+    const maySpeak = makeSpeechGate();
     const say = (key, force = false) => {
-      const now = performance.now();
       if (!voiceOnRef.current) return;                    // patient turned the voice off
-      if (force || now - lastSpokenRef.current > 2500) { // don't spam the patient
-        speak(tRef.current.speech[key], tRef.current.speechLang);
-        lastSpokenRef.current = now;
-      }
+      if (maySpeak(key, performance.now(), force)) speak(tRef.current.speech[key], tRef.current.speechLang);
     };
 
     // Runs on every screen refresh (~30–60 times per second)
