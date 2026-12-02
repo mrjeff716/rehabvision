@@ -270,6 +270,7 @@ export default {
             <tr><td><code>authToken</code></td><td>Mantiene tu sesión iniciada</td><td>Cuando cierras sesión o cuando caduca el inicio de sesión</td></tr>
             <tr><td><code>pendingSessions</code></td><td>Resultados de ejercicios guardados sin conexión, para enviarlos más tarde</td><td>En cuanto se envían</td></tr>
             <tr><td><code>appLanguage</code></td><td>El idioma que elegiste para la aplicación</td><td>Cuando borras los datos del navegador</td></tr>
+            <tr><td><code>sessionHistoryHidden</code></td><td>Si elegiste mostrar u ocultar tu historial de sesiones</td><td>Cuando borras los datos del navegador</td></tr>
             <tr><td><code>coachLanguage</code></td><td>El idioma del entrenador que elegiste</td><td>Cuando borras los datos del navegador</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Recuerda que cerraste el aviso de almacenamiento</td><td>Cuando borras los datos del navegador</td></tr>
             <tr><td><code>physiosRegion</code></td><td>La región que elegiste en la página de Fisioterapeutas</td><td>Cuando borras los datos del navegador</td></tr>

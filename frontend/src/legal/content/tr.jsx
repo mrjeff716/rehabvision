@@ -270,6 +270,7 @@ export default {
             <tr><td><code>authToken</code></td><td>Oturumunuzu açık tutar</td><td>Çıkış yaptığınızda veya oturumun süresi dolduğunda</td></tr>
             <tr><td><code>pendingSessions</code></td><td>Çevrimdışıyken kaydedilen egzersiz sonuçları, daha sonra gönderilebilmeleri için</td><td>Gönderilir gönderilmez</td></tr>
             <tr><td><code>appLanguage</code></td><td>Uygulama için seçtiğiniz dil</td><td>Tarayıcı verilerinizi temizlediğinizde</td></tr>
+            <tr><td><code>sessionHistoryHidden</code></td><td>Seans geçmişinizi göstermeyi mi gizlemeyi mi seçtiğiniz</td><td>Tarayıcı verilerinizi temizlediğinizde</td></tr>
             <tr><td><code>coachLanguage</code></td><td>Seçtiğiniz koç dili</td><td>Tarayıcı verilerinizi temizlediğinizde</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Depolama bildirimini kapattığınızı hatırlar</td><td>Tarayıcı verilerinizi temizlediğinizde</td></tr>
             <tr><td><code>physiosRegion</code></td><td>Fizyoterapistler sayfasında seçtiğiniz bölge</td><td>Tarayıcı verilerinizi temizlediğinizde</td></tr>

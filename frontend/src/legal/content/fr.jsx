@@ -270,6 +270,7 @@ export default {
             <tr><td><code>authToken</code></td><td>Vous garde connecté</td><td>À la déconnexion, ou quand la connexion expire</td></tr>
             <tr><td><code>pendingSessions</code></td><td>Résultats enregistrés hors ligne, pour les envoyer plus tard</td><td>Dès qu’ils sont envoyés</td></tr>
             <tr><td><code>appLanguage</code></td><td>La langue choisie pour l’application</td><td>Quand vous effacez les données du navigateur</td></tr>
+            <tr><td><code>sessionHistoryHidden</code></td><td>Si vous avez choisi d’afficher ou de masquer l’historique de vos séances</td><td>Quand vous effacez les données du navigateur</td></tr>
             <tr><td><code>coachLanguage</code></td><td>La langue du coach que vous avez choisie</td><td>Quand vous effacez les données du navigateur</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Retient que vous avez fermé l’avis sur le stockage</td><td>Quand vous effacez les données du navigateur</td></tr>
             <tr><td><code>physiosRegion</code></td><td>La région choisie sur la page Kinésithérapeutes</td><td>Quand vous effacez les données du navigateur</td></tr>

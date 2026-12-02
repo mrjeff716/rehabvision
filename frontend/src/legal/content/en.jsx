@@ -274,6 +274,7 @@ export default {
             <tr><td><code>authToken</code></td><td>Keeps you logged in</td><td>When you log out, or when the login expires</td></tr>
             <tr><td><code>pendingSessions</code></td><td>Exercise results saved while you were offline, so they can be sent later</td><td>As soon as they are sent</td></tr>
             <tr><td><code>appLanguage</code></td><td>The language you chose for the app</td><td>When you clear your browser data</td></tr>
+            <tr><td><code>sessionHistoryHidden</code></td><td>Whether you chose to show or hide your session history</td><td>When you clear your browser data</td></tr>
             <tr><td><code>coachLanguage</code></td><td>The coach language you chose</td><td>When you clear your browser data</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Remembers that you closed the storage notice</td><td>When you clear your browser data</td></tr>
             <tr><td><code>physiosRegion</code></td><td>The region you chose on the Physiotherapists page</td><td>When you clear your browser data</td></tr>

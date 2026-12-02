@@ -270,6 +270,7 @@ export default {
             <tr><td><code>authToken</code></td><td>Ti mantiene connesso</td><td>Quando esci o quando l’accesso scade</td></tr>
             <tr><td><code>pendingSessions</code></td><td>Risultati degli esercizi salvati offline, da inviare più tardi</td><td>Appena vengono inviati</td></tr>
             <tr><td><code>appLanguage</code></td><td>La lingua che hai scelto per l’app</td><td>Quando cancelli i dati del browser</td></tr>
+            <tr><td><code>sessionHistoryHidden</code></td><td>Se hai scelto di mostrare o nascondere lo storico delle tue sessioni</td><td>Quando cancelli i dati del browser</td></tr>
             <tr><td><code>coachLanguage</code></td><td>La lingua del coach che hai scelto</td><td>Quando cancelli i dati del browser</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Ricorda che hai chiuso l’avviso sull’archiviazione</td><td>Quando cancelli i dati del browser</td></tr>
             <tr><td><code>physiosRegion</code></td><td>La regione scelta nella pagina Fisioterapisti</td><td>Quando cancelli i dati del browser</td></tr>

@@ -8,6 +8,9 @@
 
 export const HISTORY = {
   en: {
+    histShow: 'Show sessions',
+    histHide: 'Hide sessions',
+    histHidden: 'Your session history is hidden.',
     sumTitle: 'Session complete',
     sumSaved: 'Saved. Your physiotherapist can see these results.',
     sumOffline: 'Saved on this phone. It will be sent when you are back online.',
@@ -47,6 +50,9 @@ export const HISTORY = {
   },
 
   fr: {
+    histShow: 'Afficher les séances',
+    histHide: 'Masquer les séances',
+    histHidden: 'L’historique de vos séances est masqué.',
     sumTitle: 'Séance terminée',
     sumSaved: 'Enregistrée. Votre kinésithérapeute peut voir ces résultats.',
     sumOffline: 'Enregistrée sur ce téléphone. Elle sera envoyée dès votre retour en ligne.',
@@ -86,6 +92,9 @@ export const HISTORY = {
   },
 
   ar: {
+    histShow: 'إظهار الجلسات',
+    histHide: 'إخفاء الجلسات',
+    histHidden: 'سجل جلساتك مخفي.',
     sumTitle: 'انتهت الجلسة',
     sumSaved: 'تم الحفظ. يمكن لأخصائي العلاج الطبيعي رؤية هذه النتائج.',
     sumOffline: 'تم الحفظ على هذا الهاتف. ستُرسل عند عودة الاتصال بالإنترنت.',
@@ -125,6 +134,9 @@ export const HISTORY = {
   },
 
   hyw: {
+    histShow: 'Ցոյց տալ նիստերը',
+    histHide: 'Պահել նիստերը',
+    histHidden: 'Ձեր նիստերու պատմութիւնը պահուած է։',
     sumTitle: 'Նիստը աւարտեցաւ',
     sumSaved: 'Պահուեցաւ։ Ձեր ֆիզիոթերապեւտը կրնայ տեսնել այս արդիւնքները։',
     sumOffline: 'Պահուեցաւ այս հեռախօսին վրայ։ Պիտի ղրկուի, երբ նորէն կապուիք համացանցին։',
@@ -164,6 +176,9 @@ export const HISTORY = {
   },
 
   es: {
+    histShow: 'Mostrar sesiones',
+    histHide: 'Ocultar sesiones',
+    histHidden: 'Tu historial de sesiones está oculto.',
     sumTitle: 'Sesión completada',
     sumSaved: 'Guardada. Tu fisioterapeuta puede ver estos resultados.',
     sumOffline: 'Guardada en este teléfono. Se enviará cuando vuelvas a tener conexión.',
@@ -203,6 +218,9 @@ export const HISTORY = {
   },
 
   de: {
+    histShow: 'Einheiten anzeigen',
+    histHide: 'Einheiten ausblenden',
+    histHidden: 'Dein Trainingsverlauf ist ausgeblendet.',
     sumTitle: 'Einheit abgeschlossen',
     sumSaved: 'Gespeichert. Deine Physiotherapeutin bzw. dein Physiotherapeut sieht diese Ergebnisse.',
     sumOffline: 'Auf diesem Handy gespeichert. Wird gesendet, sobald du wieder online bist.',
@@ -242,6 +260,9 @@ export const HISTORY = {
   },
 
   it: {
+    histShow: 'Mostra sessioni',
+    histHide: 'Nascondi sessioni',
+    histHidden: 'Lo storico delle tue sessioni è nascosto.',
     sumTitle: 'Sessione completata',
     sumSaved: 'Salvata. Il tuo fisioterapista può vedere questi risultati.',
     sumOffline: 'Salvata su questo telefono. Verrà inviata quando tornerai online.',
@@ -281,6 +302,9 @@ export const HISTORY = {
   },
 
   tr: {
+    histShow: 'Seansları göster',
+    histHide: 'Seansları gizle',
+    histHidden: 'Seans geçmişiniz gizli.',
     sumTitle: 'Seans tamamlandı',
     sumSaved: 'Kaydedildi. Fizyoterapistiniz bu sonuçları görebilir.',
     sumOffline: 'Bu telefona kaydedildi. Tekrar çevrimiçi olduğunuzda gönderilecek.',

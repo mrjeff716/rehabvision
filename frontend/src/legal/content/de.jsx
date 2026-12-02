@@ -270,6 +270,7 @@ export default {
             <tr><td><code>authToken</code></td><td>Hält dich angemeldet</td><td>Wenn du dich abmeldest oder die Anmeldung abläuft</td></tr>
             <tr><td><code>pendingSessions</code></td><td>Offline gespeicherte Übungsergebnisse, damit sie später gesendet werden können</td><td>Sobald sie gesendet sind</td></tr>
             <tr><td><code>appLanguage</code></td><td>Die Sprache, die du für die App gewählt hast</td><td>Wenn du deine Browserdaten löschst</td></tr>
+            <tr><td><code>sessionHistoryHidden</code></td><td>Ob du deinen Trainingsverlauf ein- oder ausgeblendet hast</td><td>Wenn du deine Browserdaten löschst</td></tr>
             <tr><td><code>coachLanguage</code></td><td>Die Sprache, die du für den Coach gewählt hast</td><td>Wenn du deine Browserdaten löschst</td></tr>
             <tr><td><code>storageNoticeSeen</code></td><td>Merkt sich, dass du den Speicherhinweis geschlossen hast</td><td>Wenn du deine Browserdaten löschst</td></tr>
             <tr><td><code>physiosRegion</code></td><td>Die Region, die du auf der Seite „Physiotherapeuten“ gewählt hast</td><td>Wenn du deine Browserdaten löschst</td></tr>

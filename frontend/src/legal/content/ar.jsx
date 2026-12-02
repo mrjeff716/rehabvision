@@ -274,6 +274,7 @@ export default {
             <tr><td>{ltr(<code>authToken</code>)}</td><td>يُبقيك مسجّل الدخول</td><td>عند تسجيل الخروج، أو عند انتهاء صلاحية تسجيل الدخول</td></tr>
             <tr><td>{ltr(<code>pendingSessions</code>)}</td><td>نتائج تمارين حُفظت أثناء انقطاع الاتصال، لإرسالها لاحقاً</td><td>فور إرسالها</td></tr>
             <tr><td>{ltr(<code>appLanguage</code>)}</td><td>اللغة التي اخترتها للتطبيق</td><td>عند مسح بيانات المتصفح</td></tr>
+            <tr><td>{ltr(<code>sessionHistoryHidden</code>)}</td><td>ما إذا اخترت إظهار سجل جلساتك أو إخفاءه</td><td>عند مسح بيانات المتصفح</td></tr>
             <tr><td>{ltr(<code>coachLanguage</code>)}</td><td>لغة المدرّب التي اخترتها</td><td>عند مسح بيانات المتصفح</td></tr>
             <tr><td>{ltr(<code>storageNoticeSeen</code>)}</td><td>يتذكر أنك أغلقت إشعار التخزين</td><td>عند مسح بيانات المتصفح</td></tr>
             <tr><td>{ltr(<code>physiosRegion</code>)}</td><td>المنطقة التي اخترتها في صفحة المعالجين الفيزيائيين</td><td>عند مسح بيانات المتصفح</td></tr>
