@@ -117,7 +117,7 @@ The dashboard has tabs: Patients ("patients"), My exercises ("custom"), Public p
 ### Plan and billing tab
 ${pricingFacts()}
 - Change plan with "Choose this plan" (a plan that allows fewer patients than you already have can't be chosen). The breakdown shows plan price, regional discount, aid, pilot or sponsor and the monthly price, and "Due now".
-- How to pay (Whish only — RehabVision accepts Whish Money transfers and no other payment method): 1) send the amount due by Whish Money to RehabVision, 2) write your public ID in the transfer note, 3) enter the reference number from the Whish receipt and press "I have paid". The team confirms within 1 working day and "Paid until" moves forward. You can pay once your account is verified.
+- How to pay (Whish only — RehabVision accepts Whish Money transfers and no other payment method): 1) send the amount due by Whish Money to RehabVision, 2) write your payment ID (shown on the Patients tab, looks like PT-ABC234; keep it private) in the transfer note, 3) enter the reference number from the Whish receipt and press "I have paid". The team confirms within 1 working day and "Paid until" moves forward. You can pay once your account is verified.
 
 ### Financial aid tab
 - Aid is added on top of the regional discount; choose every track that applies and add the documents; the team decides within 5 working days; aid lasts 6 months, then renew with fresh proof. Send verification documents first.

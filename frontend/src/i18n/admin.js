@@ -6,6 +6,7 @@
 
 export const ADMIN = {
   en: {
+    payIdLabel: "Your payment ID (private)", payIdHelp: "Write it in the Whish transfer note when you pay, so we can match your payment. Keep it to yourself: patients join with an invite.", paySend: (a, n) => `Open Whish Money and send $${a} to RehabVision${n ? ' at' : '.'}`, payNoteId: "In the transfer note, write your payment ID:",
     invTitle: "Invite a patient",
     invIntro: "Patients can only join your list with an invite from you. Each invite works once and expires after 14 days.",
     invLabel: "Reminder for you (optional)",
@@ -91,6 +92,7 @@ export const ADMIN = {
     err: { invFormat: "Invite codes look like K7QM-29XH", invBad: "This invite code is not valid. Ask your physiotherapist for a new one.", invNeedVerified: "Get verified to invite patients", invTooMany: "Too many unused invites: cancel some first", fbNeedKind: "Choose what your message is about.", fbNeedMessage: "Write a message of 5 to 2000 characters.", regionConfirmed: "Your region was confirmed during verification. Contact the RehabVision team to change it.", subEnded: "Your subscription has ended. Renew it in the Billing tab to make changes.", accountSuspended: "This account has been suspended. Contact the RehabVision team.", invalidSub: "Check the subscription details.", adminInvalid: 'Invalid username or password', aidOverCap: (n) => `Regional discount plus aid can be at most ${n}%` },
   },
   fr: {
+    payIdLabel: "Votre identifiant de paiement (privé)", payIdHelp: "Inscrivez-le dans la note du virement Whish quand vous payez, pour que nous retrouvions votre paiement. Gardez-le pour vous : les patients rejoignent avec une invitation.", paySend: (a, n) => `Ouvrez Whish Money et envoyez ${a} $ à RehabVision${n ? ' au' : '.'}`, payNoteId: "Dans la note du virement, écrivez votre identifiant de paiement :",
     invTitle: "Inviter un patient",
     invIntro: "Les patients ne peuvent rejoindre votre liste qu’avec une invitation de votre part. Chaque invitation ne sert qu’une fois et expire après 14 jours.",
     invLabel: "Rappel pour vous (facultatif)",
@@ -176,6 +178,7 @@ export const ADMIN = {
     err: { invFormat: "Les codes d’invitation ressemblent à K7QM-29XH", invBad: "Ce code d’invitation n’est pas valide. Demandez-en un nouveau à votre kinésithérapeute.", invNeedVerified: "Faites-vous vérifier pour inviter des patients", invTooMany: "Trop d’invitations non utilisées : annulez-en d’abord quelques-unes", fbNeedKind: "Choisissez le sujet de votre message.", fbNeedMessage: "Écrivez un message de 5 à 2000 caractères.", regionConfirmed: "Votre région a été confirmée lors de la vérification. Contactez l’équipe RehabVision pour la changer.", subEnded: "Votre abonnement a pris fin. Renouvelez-le dans l’onglet Facturation pour faire des modifications.", accountSuspended: "Ce compte a été suspendu. Contactez l’équipe RehabVision.", invalidSub: "Vérifiez les détails de l’abonnement.", adminInvalid: 'Nom d’utilisateur ou mot de passe incorrect', aidOverCap: (n) => `La remise régionale et l’aide ne peuvent pas dépasser ${n} % au total` },
   },
   ar: {
+    payIdLabel: "رمز الدفع الخاص بك (خاص)", payIdHelp: "اكتبه في ملاحظة تحويل Whish عند الدفع لنتمكن من مطابقة دفعتك. احتفظ به لنفسك: ينضم المرضى عبر دعوة.", paySend: (a, n) => `افتح Whish Money وأرسل ${a}$ إلى RehabVision${n ? ' على الرقم' : '.'}`, payNoteId: "في ملاحظة التحويل، اكتب رمز الدفع الخاص بك:",
     invTitle: "دعوة مريض",
     invIntro: "لا يمكن للمرضى الانضمام إلى قائمتك إلا بدعوة منك. كل دعوة تُستخدم مرة واحدة وتنتهي بعد 14 يوماً.",
     invLabel: "تذكير لك (اختياري)",
@@ -261,6 +264,7 @@ export const ADMIN = {
     err: { invFormat: "رموز الدعوة تشبه K7QM-29XH", invBad: "رمز الدعوة هذا غير صالح. اطلب رمزاً جديداً من معالجك الفيزيائي.", invNeedVerified: "أكمل التحقق من حسابك لدعوة المرضى", invTooMany: "لديك دعوات غير مستخدمة كثيرة: ألغِ بعضها أولاً", fbNeedKind: "اختر موضوع رسالتك.", fbNeedMessage: "اكتب رسالة من 5 إلى 2000 حرف.", regionConfirmed: "تم تأكيد منطقتك أثناء التحقق. تواصل مع فريق RehabVision لتغييرها.", subEnded: "انتهى اشتراكك. جدّده من تبويب الفوترة لإجراء التغييرات.", accountSuspended: "تم تعليق هذا الحساب. تواصل مع فريق RehabVision.", invalidSub: "تحقق من تفاصيل الاشتراك.", adminInvalid: 'اسم المستخدم أو كلمة المرور غير صحيحة', aidOverCap: (n) => `لا يمكن أن يتجاوز مجموع الخصم الإقليمي والمساعدة ${n}%` },
   },
   hyw: {
+    payIdLabel: "Ձեր վճարման թիւը (անձնական)", payIdHelp: "Վճարելու ատեն գրեցէք զայն Whish-ի փոխանցման նշումին մէջ, որ ձեր վճարումը գտնենք։ Պահեցէք ձեզի. հիւանդները կը միանան հրաւէրով։", paySend: (a, n) => `Բացէք Whish Money-ն եւ ղրկեցէք $${a} RehabVision-ին${n ? '՝' : '։'}`, payNoteId: "Փոխանցման նշումին մէջ գրեցէք ձեր վճարման թիւը՝",
     invTitle: "Հրաւիրել հիւանդ մը",
     invIntro: "Հիւանդները կրնան ձեր ցանկին միանալ միայն ձեր հրաւէրով։ Իւրաքանչիւր հրաւէր մէկ անգամ կը գործէ եւ 14 օրէն կը սպառի։",
     invLabel: "Յիշեցում ձեզի համար (կամընտրական)",
@@ -346,6 +350,7 @@ export const ADMIN = {
     err: { invFormat: "Հրաւէրի կոդերը այսպէս են՝ K7QM-29XH", invBad: "Այս հրաւէրի կոդը վաւեր չէ։ Ձեր ֆիզիոթերափիսթէն նորը խնդրեցէք։", invNeedVerified: "Հիւանդներ հրաւիրելու համար նախ վաւերացուեցէք", invTooMany: "Չգործածուած հրաւէրները շատ են. նախ քանի մը հատ չեղարկեցէք", fbNeedKind: "Ընտրեցէք ձեր նամակին նիւթը։", fbNeedMessage: "Գրեցէք 5-էն 2000 նիշէ նամակ մը։", regionConfirmed: "Ձեր շրջանը հաստատուեցաւ ստուգման ընթացքին։ Փոխելու համար կապուեցէք RehabVision-ի խումբին հետ։", subEnded: "Ձեր բաժանորդագրութիւնը աւարտեցաւ։ Փոփոխութիւններ ընելու համար նորոգեցէք զայն Վճարում բաժինէն։", accountSuspended: "Այս հաշիւը կասեցուած է։ Կապուեցէք RehabVision-ի խումբին հետ։", invalidSub: "Ստուգեցէք բաժանորդագրութեան մանրամասնութիւնները։", adminInvalid: 'Սխալ օգտանուն կամ գաղտնաբառ', aidOverCap: (n) => `Շրջանային զեղչն ու օժանդակութիւնը միասին առաւելագոյնը ${n}% կրնան ըլլալ` },
   },
   es: {
+    payIdLabel: "Tu ID de pago (privado)", payIdHelp: "Escríbelo en la nota de la transferencia de Whish al pagar, para que podamos identificar tu pago. Guárdalo para ti: los pacientes se unen con una invitación.", paySend: (a, n) => `Abre Whish Money y envía ${a} $ a RehabVision${n ? ' al' : '.'}`, payNoteId: "En la nota de la transferencia, escribe tu ID de pago:",
     invTitle: "Invitar a un paciente",
     invIntro: "Los pacientes solo pueden unirse a tu lista con una invitación tuya. Cada invitación sirve una vez y caduca a los 14 días.",
     invLabel: "Recordatorio para ti (opcional)",
@@ -431,6 +436,7 @@ export const ADMIN = {
     err: { invFormat: "Los códigos de invitación son así: K7QM-29XH", invBad: "Este código de invitación no es válido. Pide uno nuevo a tu fisioterapeuta.", invNeedVerified: "Verifica tu cuenta para invitar pacientes", invTooMany: "Demasiadas invitaciones sin usar: cancela algunas primero", fbNeedKind: "Elige de qué trata tu mensaje.", fbNeedMessage: "Escribe un mensaje de 5 a 2000 caracteres.", regionConfirmed: "Tu región se confirmó durante la verificación. Contacta con el equipo de RehabVision para cambiarla.", subEnded: "Tu suscripción ha terminado. Renuévala en la pestaña Facturación para hacer cambios.", accountSuspended: "Esta cuenta ha sido suspendida. Contacta con el equipo de RehabVision.", invalidSub: "Revisa los datos de la suscripción.", adminInvalid: 'Usuario o contraseña incorrectos', aidOverCap: (n) => `El descuento regional más la ayuda no pueden superar el ${n} %` },
   },
   de: {
+    payIdLabel: "Deine Zahlungs-ID (privat)", payIdHelp: "Schreib sie beim Bezahlen in die Notiz der Whish-Überweisung, damit wir deine Zahlung zuordnen können. Behalte sie für dich: Patienten treten mit einer Einladung bei.", paySend: (a, n) => `Öffne Whish Money und sende ${a} $ an RehabVision${n ? ' unter' : '.'}`, payNoteId: "Schreib in die Überweisungsnotiz deine Zahlungs-ID:",
     invTitle: "Patienten einladen",
     invIntro: "Patienten können deiner Liste nur mit einer Einladung von dir beitreten. Jede Einladung gilt einmal und läuft nach 14 Tagen ab.",
     invLabel: "Notiz für dich (optional)",
@@ -516,6 +522,7 @@ export const ADMIN = {
     err: { invFormat: "Einladungscodes sehen so aus: K7QM-29XH", invBad: "Dieser Einladungscode ist ungültig. Bitte um einen neuen.", invNeedVerified: "Lass dich verifizieren, um Patienten einzuladen", invTooMany: "Zu viele unbenutzte Einladungen: zieh zuerst einige zurück", fbNeedKind: "Wähle, worum es in deiner Nachricht geht.", fbNeedMessage: "Schreibe eine Nachricht mit 5 bis 2000 Zeichen.", regionConfirmed: "Deine Region wurde bei der Verifizierung bestätigt. Wende dich an das RehabVision-Team, um sie zu ändern.", subEnded: "Dein Abo ist abgelaufen. Verlängere es im Tab Abrechnung, um Änderungen vorzunehmen.", accountSuspended: "Dieses Konto wurde gesperrt. Wende dich an das RehabVision-Team.", invalidSub: "Prüfe die Abo-Angaben.", adminInvalid: 'Benutzername oder Passwort ist falsch', aidOverCap: (n) => `Regionaler Rabatt und Hilfe zusammen dürfen höchstens ${n} % betragen` },
   },
   it: {
+    payIdLabel: "Il tuo ID di pagamento (privato)", payIdHelp: "Scrivilo nella nota del trasferimento Whish quando paghi, così possiamo riconoscere il tuo pagamento. Tienilo per te: i pazienti si uniscono con un invito.", paySend: (a, n) => `Apri Whish Money e invia ${a} $ a RehabVision${n ? ' al numero' : '.'}`, payNoteId: "Nella nota del trasferimento, scrivi il tuo ID di pagamento:",
     invTitle: "Invita un paziente",
     invIntro: "I pazienti possono entrare nella tua lista solo con un tuo invito. Ogni invito vale una volta e scade dopo 14 giorni.",
     invLabel: "Promemoria per te (facoltativo)",
@@ -601,6 +608,7 @@ export const ADMIN = {
     err: { invFormat: "I codici invito sono così: K7QM-29XH", invBad: "Questo codice invito non è valido. Chiedine uno nuovo al tuo fisioterapista.", invNeedVerified: "Fatti verificare per invitare pazienti", invTooMany: "Troppi inviti non usati: annullane qualcuno prima", fbNeedKind: "Scegli l’argomento del messaggio.", fbNeedMessage: "Scrivi un messaggio da 5 a 2000 caratteri.", regionConfirmed: "La tua regione è stata confermata durante la verifica. Contatta il team di RehabVision per cambiarla.", subEnded: "Il tuo abbonamento è scaduto. Rinnovalo nella scheda Fatturazione per apportare modifiche.", accountSuspended: "Questo account è stato sospeso. Contatta il team di RehabVision.", invalidSub: "Controlla i dati dell’abbonamento.", adminInvalid: 'Nome utente o password non validi', aidOverCap: (n) => `Sconto regionale e aiuto insieme non possono superare il ${n} %` },
   },
   tr: {
+    payIdLabel: "Ödeme kimliğiniz (özel)", payIdHelp: "Ödeme yaparken Whish transfer notuna yazın; böylece ödemenizi eşleştirebiliriz. Kendinize saklayın: hastalar davetle katılır.", paySend: (a, n) => `Whish Money’i açın ve RehabVision’a ${a} $ gönderin${n ? ':' : '.'}`, payNoteId: "Transfer notuna ödeme kimliğinizi yazın:",
     invTitle: "Hasta davet et",
     invIntro: "Hastalar listenize yalnızca sizin davetinizle katılabilir. Her davet bir kez kullanılır ve 14 gün sonra sona erer.",
     invLabel: "Kendiniz için not (isteğe bağlı)",

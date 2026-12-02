@@ -8,7 +8,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'react-hot-toast'
-import { Check, Copy, LoaderCircle, Plus, RefreshCw, Search } from 'lucide-react'
+import { Check, Copy, LoaderCircle, Plus, RefreshCw, Search, Lock } from 'lucide-react'
 import useConfirm from '../components/useConfirm'
 import { useAuth } from '../auth/authContext'
 import { api } from '../api'
@@ -103,19 +103,17 @@ const PhysioHome = () => {
 
   return (
     <div className="stagger flex flex-col gap-8">
-      <section className="relative overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-lift sm:p-8">
-        <div aria-hidden className="absolute -end-16 -top-20 h-64 w-64 rounded-full bg-accent/50 blur-3xl" />
-        <p className="relative flex flex-col gap-2 text-sm font-semibold text-white/70">
-          {t.yourPublicId}
-          <code dir="ltr" className="self-start text-4xl tracking-[0.06em] text-white sm:text-6xl">{user.publicId}</code>
+      {/* the physio's payment ID: written in the Whish transfer note (patients join with invites) */}
+      <section className="card flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
+        <p className="flex flex-col">
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-muted"><Lock aria-hidden className="h-3.5 w-3.5" /> {t.payIdLabel}</span>
+          <code dir="ltr" className="text-lg font-semibold tracking-[0.06em] text-ink">{user.publicId}</code>
         </p>
-        <div className="relative mt-5 flex flex-wrap items-center gap-4">
-          <button className="btn bg-white text-ink hover:bg-accent-tint" onClick={copyId}>
-            {copied ? <Check key="done" aria-hidden className="animate-icon-in text-success" /> : <Copy key="copy" aria-hidden className="animate-icon-in" />}
-            {copied ? t.copied : t.copyId}
-          </button>
-          <p className="text-sm text-white/75">{t.giveIdToPatients}</p>
-        </div>
+        <button className="btn-secondary" onClick={copyId}>
+          {copied ? <Check key="done" aria-hidden className="animate-icon-in text-success" /> : <Copy key="copy" aria-hidden className="animate-icon-in" />}
+          {copied ? t.copied : t.copyId}
+        </button>
+        <p className="basis-full text-xs text-muted sm:basis-auto sm:flex-1">{t.payIdHelp}</p>
         <p className="sr-only" role="status">{copied ? t.idCopied : ''}</p>
       </section>
 
