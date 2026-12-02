@@ -129,6 +129,7 @@ export default function BillingPanel({ account, reload }) {
             <>
               <ol className="flex list-decimal flex-col gap-1.5 ps-5 text-sm marker:font-semibold marker:text-accent">
                 <li>{t.payStep1(amount(q.dueNow))}</li>
+                {account.whishNumber && <li className="list-none -ms-5 flex flex-wrap items-center gap-2"><span>{t.payWhishNumber}</span> <bdi dir="ltr" className="rounded bg-paper px-2 py-0.5 font-semibold tabular-nums select-all">{account.whishNumber}</bdi></li>}
                 <li>{t.payStep2} <code dir="ltr" className="rounded bg-paper px-1.5 font-semibold">{user.publicId}</code></li>
                 <li>{t.payStep3}</li>
               </ol>

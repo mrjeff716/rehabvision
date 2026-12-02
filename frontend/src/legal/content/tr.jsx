@@ -47,7 +47,7 @@ export default {
         <h2>Verilerinizi kimler görebilir</h2>
         <ul>
           <li><b>Fizyoterapistiniz</b>, ona bağlandığınızda: adınız, e-posta adresiniz, atanan egzersizler, en son 50 egzersiz sonucunuz (bağlanmadan önceki sonuçlar dahil) ve bunlara dayanan haftalık “ilgi gerektirenler” özeti. Fizyoterapistinizi kaldırırsanız {B.name} içindeki hiçbir verinizi artık göremez ve atanan egzersizleriniz silinir.</li>
-          <li>Bir fizyoterapistin herkese açık kimliğini giren <b>hastalar</b> o fizyoterapistin adını ve kimliğini görür.</li>
+          <li>Bir fizyoterapistin davetini açan <b>hastalar</b> o fizyoterapistin adını ve kimliğini görür.</li>
           <li>Hizmeti bizim için işleten <b>hizmet sağlayıcılar</b>: Vercel (web sitesini barındırır), Render (sunucumuzu çalıştırır), özel MongoDB veritabanımız, OpenRouter (yapay zekâ asistanını çalıştırır, aşağıya bakın), Cloudflare R2 (yüklenen belgeler, fotoğraflar ve videolar için özel depolama) ve e-posta sağlayıcımız (şifre sıfırlama gibi uygulama e-postalarını gönderir ve geri bildirim mesajlarını ekibimize iletir). Verileri yalnızca bize hizmet sunmak için kullanabilirler.</li>
           <li>Yetkili makamlar, yalnızca yasanın paylaşmamızı gerektirdiği durumlarda.</li>
           <li><b>İnceleme ekibimiz</b> fizyoterapistlerin doğrulama ve destek belgelerini yalnızca bunlar hakkında karar vermek için görür. Onayınızla bunları Fizyoterapistler Odası (OPTL) veya belgeyi düzenleyen kurumla kontrol edebilir ve onaylanan destek dosyalarının yaklaşık %10’unu her çeyrekte denetleyebiliriz.</li>

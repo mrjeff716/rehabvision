@@ -3,35 +3,30 @@
 // for patients: photo, title, verified badge, rating, region/area, experience,
 // languages, specialties, bio, practice (clinic, address, map, WhatsApp if
 // they opted in), the up-to-3 notes they chose, every public note (paged,
-// reportable), and "Add as my physiotherapist" (the same link as typing their
-// ID, including the "this physio is full" check).
+// reportable). Patients can't add a physio here: they contact them (WhatsApp,
+// clinic) and the physio sends an invite link or code (physio/InvitePanel.jsx).
 // =============================================================================
 
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
-import { toast } from 'react-hot-toast'
+import { Link, useParams } from 'react-router'
 import {
-  ArrowLeft, BadgeCheck, Building2, Check, ExternalLink, Home, Languages, LoaderCircle, MapPin, MessageCircle, Star, UserPlus, Video,
+  ArrowLeft, BadgeCheck, Building2, Check, ExternalLink, Home, Languages, MapPin, MessageCircle, Star, Video,
 } from 'lucide-react'
 import { Avatar, FeaturedBanner, RatingBadge } from '../components/physios/parts'
 import NoteItem from '../components/physios/NoteItem'
 import useReport from '../components/physios/ReportDialog'
-import useConfirm from '../components/useConfirm'
 import { api } from '../api'
 import { useAuth } from '../auth/authContext'
 import { useLang } from '../i18n/AppLanguage'
 
 export default function PhysioProfilePage() {
   const { publicId } = useParams()
-  const { user, setUser, logout } = useAuth()
+  const { logout } = useAuth()
   const { t, tr } = useLang()
-  const navigate = useNavigate()
   const [data, setData] = useState(null)
   const [notes, setNotes] = useState(null)
   const [error, setError] = useState('')
   const [missing, setMissing] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [confirm, confirmDialog] = useConfirm()
   const [openReport, reportDialog] = useReport('/directory/notes')
 
   const fail = useCallback((e) => (e.status === 401 ? logout() : e.status === 404 ? setMissing(true) : setError(e.message)), [logout])
@@ -55,28 +50,6 @@ export default function PhysioProfilePage() {
       setNotes(await api(`/directory/physios/${encodeURIComponent(publicId)}/notes?page=${n}`))
     } catch (e) {
       fail(e)
-    }
-  }
-
-  const add = async () => {
-    const p = data.physio
-    const ok = await confirm({
-      title: t.addConfirmTitle(p.name),
-      message: user.physio ? `${t.addConfirmMsg} ${t.addConfirmSwitch(user.physio.name)}` : t.addConfirmMsg,
-      confirmLabel: t.addConfirmYes,
-    })
-    if (!ok) return
-    setBusy(true)
-    setError('')
-    try {
-      const res = await api('/patient/physio', { method: 'PUT', body: { publicId: p.publicId } })
-      setUser(res.user)
-      toast.success(t.nowYourPhysio(res.user.physio.name))
-      navigate('/')
-    } catch (e) {
-      fail(e)
-    } finally {
-      setBusy(false)
     }
   }
 
@@ -131,12 +104,9 @@ export default function PhysioProfilePage() {
             {data.isMyPhysio ? (
               <span className="pill-ok"><Check aria-hidden /> {t.alreadyMyPhysio}</span>
             ) : (
-              <>
-                <button className="btn-primary btn-lg" onClick={add} disabled={busy || data.full}>
-                  {busy ? <LoaderCircle aria-hidden className="animate-spin" /> : <UserPlus aria-hidden />} {t.addAsMyPhysio}
-                </button>
-                {data.full && <p className="max-w-xs text-sm text-muted">{t.physioFullNote}</p>}
-              </>
+              <p className="max-w-xs rounded-2xl bg-accent-tint px-4 py-3 text-sm text-accent-hover">
+                {data.full ? t.physioFullNote : p.whatsapp ? t.invHowToJoin : t.invHowToJoinNoContact}
+              </p>
             )}
           </div>
         </div>
@@ -225,7 +195,6 @@ export default function PhysioProfilePage() {
         )}
       </section>
 
-      {confirmDialog}
       {reportDialog}
     </div>
   )

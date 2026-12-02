@@ -47,7 +47,7 @@ export default {
         <h2>Chi può vedere i tuoi dati</h2>
         <ul>
           <li><b>Il tuo fisioterapista</b>, una volta collegato: nome, email, esercizi assegnati, i tuoi 50 risultati più recenti (compresi quelli precedenti al collegamento) e un riepilogo settimanale «richiedono attenzione» basato su di essi. Se rimuovi il tuo fisioterapista, non potrà più vedere nessuno dei tuoi dati in {B.name} e gli esercizi assegnati verranno cancellati.</li>
-          <li><b>I pazienti</b> che inseriscono l’ID pubblico di un fisioterapista vedono il suo nome e il suo ID.</li>
+          <li><b>I pazienti</b> che aprono l’invito di un fisioterapista vedono il suo nome e il suo ID.</li>
           <li><b>I fornitori di servizi</b> che gestiscono il servizio per noi: Vercel (ospita il sito), Render (esegue il nostro server), il nostro database privato MongoDB, OpenRouter (gestisce l’assistente IA, vedi sotto), Cloudflare R2 (archivio privato per documenti, foto e video caricati) e il nostro fornitore di email (invia le email dell’app, come la reimpostazione della password, e inoltra i messaggi di feedback al nostro team). Possono usare i dati solo per fornirci il loro servizio.</li>
           <li>Le autorità, solo quando la legge ci obbliga a condividerli.</li>
           <li><b>Il nostro team di revisione</b> vede i documenti di verifica e di aiuto dei fisioterapisti, solo per decidere su di essi. Con il tuo consenso possiamo verificarli presso l’Ordine dei fisioterapisti (OPTL) o chi li ha emessi, e controllare ogni trimestre circa il 10 % delle pratiche di aiuto approvate.</li>

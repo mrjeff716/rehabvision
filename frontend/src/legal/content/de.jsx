@@ -47,7 +47,7 @@ export default {
         <h2>Wer deine Daten sehen kann</h2>
         <ul>
           <li><b>Deine Physiotherapie</b>, sobald du dich mit ihr verbindest: dein Name, deine E-Mail-Adresse, die zugewiesenen Übungen, deine 50 neuesten Übungsergebnisse (auch solche von vor der Verbindung) und eine wöchentliche Übersicht „brauchen Aufmerksamkeit“, die darauf beruht. Wenn du deine Physiotherapie entfernst, kann sie keine deiner Daten in {B.name} mehr sehen, und deine zugewiesenen Übungen werden gelöscht.</li>
-          <li><b>Patienten</b>, die die öffentliche ID einer Physiotherapie eingeben, sehen deren Namen und ID.</li>
+          <li><b>Patienten</b>, die die Einladung einer Physiotherapeutin oder eines Physiotherapeuten öffnen, sehen deren Namen und ID.</li>
           <li><b>Dienstleister</b>, die den Dienst für uns betreiben: Vercel (hostet die Website), Render (betreibt unseren Server), unsere private MongoDB-Datenbank, OpenRouter (betreibt den KI-Assistenten, siehe unten), Cloudflare R2 (privater Speicher für hochgeladene Dokumente, Fotos und Videos) und unser E-Mail-Anbieter (versendet die E-Mails der App, etwa zum Zurücksetzen des Passworts, und leitet Feedback-Nachrichten an unser Team weiter). Sie dürfen die Daten nur nutzen, um uns ihren Dienst zu erbringen.</li>
           <li>Behörden, nur soweit das Gesetz uns zur Weitergabe verpflichtet.</li>
           <li><b>Unser Prüfteam</b> sieht die Verifizierungs- und Hilfedokumente der Physiotherapeuten, nur um darüber zu entscheiden. Mit deiner Einwilligung können wir sie bei der Physiotherapeutenkammer (OPTL) oder der ausstellenden Stelle prüfen und jedes Quartal etwa 10 % der bewilligten Hilfeanträge kontrollieren.</li>

@@ -6,6 +6,10 @@
 // =============================================================================
 
 const PATTERNS = [
+  [/^Invite codes look like/, 'invFormat'],
+  [/^This invite code is not valid/, 'invBad'],
+  [/^Get verified to invite patients$/, 'invNeedVerified'],
+  [/^Too many unused invites/, 'invTooMany'],
   [/^This account has been suspended$/, 'accountSuspended'],
   [/^Invalid subscription details$/, 'invalidSub'],
   [/^Paste a YouTube link$/, 'vidNeedYoutube'],

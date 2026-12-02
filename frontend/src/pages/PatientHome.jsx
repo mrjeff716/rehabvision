@@ -22,6 +22,7 @@ import { loadCatalog } from '../pose/catalog'
 import PainReport from '../components/PainReport'
 import RateCard from '../components/physios/RateCard'
 import FeedbackPanel from '../components/FeedbackPanel'
+import { INVITE_KEY } from '../components/JoinInvite'
 import { LANGUAGES, getStrings, loadLang, saveLang } from '../i18n/messages'
 import { useLang } from '../i18n/AppLanguage'
 
@@ -35,7 +36,7 @@ const PatientHome = () => {
   const [active, setActive] = useState(null)   // the exercise being done now
   const [finished, setFinished] = useState(null) // a finished session waiting for its pain report
   const [lookupId, setLookupId] = useState('')
-  const [found, setFound] = useState(null)     // physio found by public ID, not yet linked
+  const [found, setFound] = useState(null)     // physio who sent the invite, not yet linked
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [sessionsDone, setSessionsDone] = useState(0) // refreshes the rating card after each session
@@ -67,14 +68,13 @@ const PatientHome = () => {
   // Opening or closing an exercise swaps the whole page, so start at the top
   useEffect(() => { window.scrollTo(0, 0) }, [active, finished])
 
-  // Step 1 of linking: find the physio and show their name
-  const findPhysio = async (e) => {
-    e.preventDefault()
+  // Step 1 of linking: check the invite code and show who sent it
+  const checkInvite = async (code) => {
     setError('')
     setFound(null)
     setBusy(true)
     try {
-      const data = await api(`/patient/lookup/${encodeURIComponent(lookupId.trim())}`)
+      const data = await api(`/patient/invite/${encodeURIComponent(code.trim())}`)
       setFound(data.physio)
     } catch (err) {
       handleError(err)
@@ -88,10 +88,11 @@ const PatientHome = () => {
     setError('')
     setBusy(true)
     try {
-      const data = await api('/patient/physio', { method: 'PUT', body: { publicId: found.publicId } })
+      const data = await api('/patient/physio', { method: 'PUT', body: { code: lookupId } })
       setUser(data.user)
       setFound(null)
       setLookupId('')
+      try { sessionStorage.removeItem(INVITE_KEY) } catch { /* ignore */ }
       toast.success(t.nowYourPhysio(data.user.physio.name))
     } catch (err) {
       handleError(err)
@@ -99,6 +100,17 @@ const PatientHome = () => {
       setBusy(false)
     }
   }
+
+  const findPhysio = (e) => { e.preventDefault(); checkInvite(lookupId) }
+
+  // Opened with an invite link (/join/CODE): fill the code in and check it once
+  useEffect(() => {
+    let code = null
+    try { code = sessionStorage.getItem(INVITE_KEY) } catch { /* ignore */ }
+    if (!code) return
+    setLookupId(code)
+    checkInvite(code)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const unlinkPhysio = async () => {
     const ok = await confirm({
@@ -184,22 +196,22 @@ const PatientHome = () => {
           </div>
         ) : (
           <>
-            <label htmlFor="physio-id" className="mb-1 block font-semibold">{t.physioId}</label>
-            <p className="mb-3 text-sm text-muted">{t.physioIdHelp}</p>
+            <label htmlFor="physio-id" className="mb-1 block font-semibold">{t.invCodeLabel}</label>
+            <p className="mb-3 text-sm text-muted">{t.invCodeHelp}</p>
             <form onSubmit={findPhysio} onInvalidCapture={(e) => { e.preventDefault(); e.currentTarget.querySelector(':invalid')?.focus() }} className="flex flex-wrap gap-2">
               {/* invalid fields show the styled hints below instead of the browser's popup */}
-              <input id="physio-id" className="field min-w-0 max-w-xs flex-1 font-mono uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal" placeholder="PT-XXXXXX" value={lookupId}
+              <input id="physio-id" className="field min-w-0 max-w-xs flex-1 font-mono uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal" placeholder="XXXX-XXXX" value={lookupId}
                 onChange={(e) => setLookupId(e.target.value)} required />
-              <p className="field-hint hint-empty order-last basis-full [--gap:0.5rem]">{t.hintPhysioIdEmpty}</p>
+              <p className="field-hint hint-empty order-last basis-full [--gap:0.5rem]">{t.invCodeEmpty}</p>
               <button className="btn-primary" disabled={busy}>
                 {busy && !found ? <LoaderCircle aria-hidden className="animate-spin" /> : null} {t.findPhysio}
               </button>
             </form>
             {found && (
               <div role="status" className="mt-4 flex animate-alert-in flex-wrap items-center gap-3 rounded-2xl bg-accent-tint px-4 py-3 text-sm ring-2 ring-accent/40">
-                <span className="me-auto text-ink">{t.isThisYourPhysio} <b>{found.name}</b> <bdi dir="ltr">({found.publicId})</bdi></span>
+                <span className="me-auto text-ink">{t.invJoin} <b>{found.name}</b> <bdi dir="ltr">({found.publicId})</bdi></span>
                 <button className="btn-primary" onClick={linkPhysio} disabled={busy}>{t.yesThatsThem}</button>
-                <button className="btn-secondary" onClick={() => setFound(null)}>{t.noSearchAgain}</button>
+                <button className="btn-secondary" onClick={() => { setFound(null); try { sessionStorage.removeItem(INVITE_KEY) } catch { /* ignore */ } }}>{t.cancel}</button>
               </div>
             )}
           </>

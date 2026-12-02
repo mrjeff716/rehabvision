@@ -62,12 +62,13 @@ const PATIENT_GUIDE = `
 Pages: "My exercises" (the home page, place "exercises") and "Physiotherapists" (place "physios"), as two tabs at the top. The Feedback area (this chat and the form to message the team) is at the bottom of "My exercises".
 
 ### Linking to a physiotherapist
-- A patient needs a physiotherapist on RehabVision; the physio chooses the exercises. Two ways to add one:
-  1. On "My exercises", type the physio's ID (looks like PT-ABC234, ask the physio for it) and press "Find physiotherapist", check the name, then "Yes, that's them".
-  2. On "Physiotherapists", browse verified physios, open a profile and press "Add as my physiotherapist".
+- A patient needs a physiotherapist on RehabVision; the physio chooses the exercises. Patients can't add a physio themselves: the physio sends them a personal invite.
+  1. To find one, browse "Physiotherapists", open a profile and contact them (WhatsApp button or clinic details on the profile), and ask for an invite.
+  2. Open the invite link the physio sent (it opens RehabVision and fills in the code; sign up first if needed), or type the invite code (looks like K7QM-29XH) on "My exercises" and press "Find physiotherapist", check the name, then "Yes, that's them".
+- Each invite works once and expires after 14 days; if it says the code is not valid, ask the physio for a new one.
 - A patient has one physiotherapist at a time. Adding another replaces the current one and clears the current exercise plan. "Remove physiotherapist" removes them; they then no longer see the patient's results and the exercises are cleared.
 - If a physio "can't take new patients right now", their plan is full or their account is paused: choose another physio or ask them.
-- Only verified physiotherapists can be found and added.
+- Only verified physiotherapists can be found or send invites.
 
 ### Doing exercises
 - The physio assigns each exercise with a side (left/right), a number of repetitions, a start angle, a target angle and a safe range, plus "Stop if" warnings (e.g. sharp pain). Follow the physio's instructions; "Stop if" always wins.
@@ -93,7 +94,7 @@ The dashboard has tabs: Patients ("patients"), My exercises ("custom"), Public p
 ### Getting started
 1. Create an account as "Physiotherapist" (optional: the referral ID of the physio who invited you; you both get one free month once you're verified).
 2. Verification tab: fill practice details (region, phone/WhatsApp, optional clinic, languages you treat in) and photograph or upload the documents: government ID or passport (front and back), a live selfie holding the ID, OPTL card (front and back), current-year OPTL dues receipt, degree/Colloquium result/equivalence, workplace proof or municipality letter. Optional: professional insurance and training certificates (they earn the "Verified specialist" badge). Files: JPG, PNG, WebP or PDF up to 4 MB. Tick the consent and "Send for review". The team decides within 48 hours. If rejected, read the reviewer's note, fix the documents and send again. Verification is renewed every year (there are ${GRACE_DAYS} days of grace after "verified until").
-3. Patients can only find and add verified physios. Give patients your public ID (shown on the Patients tab, "Copy ID", looks like PT-ABC234).
+3. Patients can only link to you with an invite: on the Patients tab, "Invite a patient", optionally write a reminder (e.g. their name), press "Create invite", then copy the link or send it on WhatsApp. Each invite works once and expires after 14 days; cancel unused ones there. Only verified physios can create invites.
 
 ### Patients tab
 - Patients appear after they add your ID. Search by name or email, "Refresh list".
@@ -166,7 +167,7 @@ export function supportSystemPrompt({ role, name, lang = 'en' }) {
     `You are the 24/7 customer support assistant inside RehabVision. You are talking with ${who}${first ? ` named ${first}` : ''}, in the Feedback area of the app.`,
     '# RehabVision documentation',
     role === 'physio' ? PHYSIO_GUIDE : PATIENT_GUIDE,
-    role === 'physio' ? '(Patients use "My exercises" to do exercises and "Physiotherapists" to find a physio; they add a physio with the physio\'s public ID.)' : '(Physiotherapists have their own dashboard: they assign exercises, get verified, and pay a monthly plan; patients never pay.)',
+    role === 'physio' ? '(Patients use "My exercises" to do exercises and "Physiotherapists" to find a physio; a physio sends them a one-time invite link or code to link them.)' : '(Physiotherapists have their own dashboard: they assign exercises, get verified, and pay a monthly plan; patients never pay.)',
     ALL_GUIDE,
     rules,
   ].join('\n')

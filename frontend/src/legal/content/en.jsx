@@ -51,7 +51,7 @@ export default {
         <h2>Who can see your data</h2>
         <ul>
           <li><b>Your physiotherapist</b>, once you link to them: your name, email address, assigned exercises, your 50 most recent exercise results (including results from before you linked to them), and a weekly &ldquo;needs attention&rdquo; summary based on them. If you remove your physiotherapist, they can no longer see any of your data in {B.name}, and your assigned exercises are cleared.</li>
-          <li><b>Patients</b> who enter a physiotherapist&rsquo;s public ID see that physiotherapist&rsquo;s name and ID.</li>
+          <li><b>Patients</b> who open a physiotherapist&rsquo;s invite see that physiotherapist&rsquo;s name and ID.</li>
           <li><b>Service providers</b> that run the service for us: Vercel (hosts the website), Render (runs our server), our private MongoDB database, OpenRouter (runs the AI assistant, see below), Cloudflare R2 (private storage for uploaded documents, photos and videos), and our email provider (sends the app’s emails, such as password resets, and forwards feedback messages to our team). They may only use the data to provide their service to us.</li>
           <li>Authorities, only where the law requires us to share it.</li>
           <li><b>Our review team</b> sees physiotherapists&rsquo; verification and aid documents, only to decide on them. With your consent we may check them with the Order of Physiotherapists (OPTL) or the issuer, and audit about 10% of approved aid files each quarter.</li>

@@ -12,6 +12,7 @@
 
 import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
+import JoinInvite from './components/JoinInvite'
 import { LoaderCircle } from 'lucide-react'
 import { useAuth } from './auth/authContext'
 import LoginPage from './pages/LoginPage'
@@ -64,6 +65,7 @@ const App = () => {
         {/* Patients: the Physiotherapists page and each physio's own profile page */}
         <Route path="/physios" element={!user ? <Navigate to="/login" replace /> : user.role === 'patient' ? <HomePage section="physios" /> : <Navigate to="/" replace />} />
         <Route path="/physios/:publicId" element={!user ? <Navigate to="/login" replace /> : user.role === 'patient' ? <HomePage section="physio" /> : <Navigate to="/" replace />} />
+        <Route path="/join/:code" element={<JoinInvite />} />
         <Route path="/login" element={user ? <Navigate to="/" replace /> : <LoginPage />} />
         <Route path="/register" element={user ? <Navigate to="/" replace /> : <RegisterPage />} />
         <Route path="/forgot-password" element={user ? <Navigate to="/" replace /> : <ForgotPasswordPage />} />

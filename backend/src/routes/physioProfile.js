@@ -29,7 +29,7 @@ import {
 import {
   featuredNotes, nextFreeDate, physioFeaturings, sweepFeaturing, toNote, toProfile,
 } from '../data/directoryStore.js'
-import { isVerified } from '../data/physioStatus.js'
+import { isVerified, whishNumberFor } from '../data/physioStatus.js'
 
 const router = Router()
 const physioOnly = [requireAuth, requireRole('physio')]
@@ -84,6 +84,7 @@ router.get('/public-profile', ...physioOnly, async (req, res, next) => {
         settings,
         quotes: FEATURE_DAYS.map((days) => featuringQuote({ days, pricePerDay: settings.pricePerDay, region: me.region })),
         nextFree: me.region ? await nextFreeDate(me.region, FEATURE_DAYS[0], now) : null,
+        whishNumber: whishNumberFor(me, now),
         list: featurings,
       },
     })

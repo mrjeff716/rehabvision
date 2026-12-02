@@ -47,7 +47,7 @@ export default {
         <h2>Quién puede ver tus datos</h2>
         <ul>
           <li><b>Tu fisioterapeuta</b>, cuando te vinculas a él: tu nombre, tu correo, los ejercicios asignados, tus 50 resultados más recientes (incluidos los anteriores a la vinculación) y un resumen semanal de «necesitan atención» basado en ellos. Si quitas a tu fisioterapeuta, ya no podrá ver ninguno de tus datos en {B.name} y se borrarán los ejercicios que te asignó.</li>
-          <li><b>Los pacientes</b> que introducen el ID público de un fisioterapeuta ven su nombre y su ID.</li>
+          <li><b>Los pacientes</b> que abren la invitación de un fisioterapeuta ven su nombre y su ID.</li>
           <li><b>Los proveedores de servicios</b> que hacen funcionar el servicio para nosotros: Vercel (aloja el sitio web), Render (ejecuta nuestro servidor), nuestra base de datos privada MongoDB, OpenRouter (hace funcionar el asistente de IA, ver más abajo), Cloudflare R2 (almacenamiento privado de los documentos, fotos y vídeos subidos) y nuestro proveedor de correo (envía los correos de la aplicación, como el restablecimiento de contraseña, y reenvía los mensajes de comentarios a nuestro equipo). Solo pueden usar los datos para prestarnos su servicio.</li>
           <li>Las autoridades, solo cuando la ley nos obligue a compartirlos.</li>
           <li><b>Nuestro equipo de revisión</b> ve los documentos de verificación y de ayuda de los fisioterapeutas, solo para decidir sobre ellos. Con tu consentimiento podemos comprobarlos con el Colegio de Fisioterapeutas (OPTL) o con quien los emitió, y auditar cada trimestre alrededor del 10 % de los expedientes de ayuda aprobados.</li>

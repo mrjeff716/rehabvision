@@ -13,7 +13,7 @@ import User from '../models/User.js'
 import Document from '../models/Document.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { AID_TRACKS, PLANS, REGIONS, regionalDiscount, suggestedAid } from '../data/pricing.js'
-import { currentQuote, isVerified, maxPatients, coveredUntil, isPaused, pausedFrom } from '../data/physioStatus.js'
+import { currentQuote, isVerified, maxPatients, coveredUntil, isPaused, pausedFrom, whishNumberFor } from '../data/physioStatus.js'
 
 const router = Router()
 router.use(requireAuth, requireRole('physio'))
@@ -45,6 +45,7 @@ router.get('/account', async (req, res, next) => {
       quote: currentQuote(me),
       patientCount,
       maxPatients: maxPatients(me),
+      whishNumber: whishNumberFor(me),
       access: { coveredUntil: coveredUntil(me), pausedFrom: pausedFrom(me), paused: isPaused(me) },
       docs,
     })

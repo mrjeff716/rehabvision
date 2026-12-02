@@ -112,6 +112,7 @@ function Featuring({ data, base, reload }) {
               </p>
               <ol className="flex list-decimal flex-col gap-1.5 ps-5 text-sm marker:font-semibold marker:text-accent">
                 <li>{t.ftPayStep1(amount(quote?.amount ?? 0))}</li>
+                {f.whishNumber && <li className="list-none -ms-5 flex flex-wrap items-center gap-2"><span>{t.payWhishNumber}</span> <bdi dir="ltr" className="rounded bg-paper px-2 py-0.5 font-semibold tabular-nums select-all">{f.whishNumber}</bdi></li>}
                 <li>{t.ftPayStep2} <code dir="ltr" className="rounded bg-paper px-1.5 font-semibold">{user.publicId}</code></li>
                 <li>{t.ftPayStep3}</li>
               </ol>
