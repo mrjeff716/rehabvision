@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Public pages only: /physios and profiles need a login. Keep in step with SEO_PAGES in vite.config.js -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.rehabvision.org/</loc></url>
+  <url><loc>https://www.rehabvision.org/pricing</loc></url>
+  <url><loc>https://www.rehabvision.org/privacy</loc></url>
+  <url><loc>https://www.rehabvision.org/terms</loc></url>
+  <url><loc>https://www.rehabvision.org/cookies</loc></url>
+  <url><loc>https://www.rehabvision.org/accessibility</loc></url>
+</urlset>

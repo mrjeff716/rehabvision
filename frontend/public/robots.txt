@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /join/
+Disallow: /physios
+
+Sitemap: https://www.rehabvision.org/sitemap.xml

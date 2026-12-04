@@ -5,10 +5,50 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="RehabVision: home exercises assigned by your physiotherapist, with camera-based feedback that runs on your device." />
+    <!-- Title, description, canonical and og:title/description/url are rewritten per public page by the seoPages plugin in vite.config.js -->
+    <title>Physio home exercises with camera feedback · RehabVision</title>
+    <meta name="description" content="Do the home exercises your physiotherapist assigns, with your phone camera counting good reps and checking your range of motion. Free for patients." />
+    <link rel="canonical" href="https://www.rehabvision.org/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>RehabVision</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RehabVision" />
+    <meta property="og:title" content="Physio home exercises with camera feedback · RehabVision" />
+    <meta property="og:description" content="Do the home exercises your physiotherapist assigns, with your phone camera counting good reps and checking your range of motion. Free for patients." />
+    <meta property="og:url" content="https://www.rehabvision.org/" />
+    <meta property="og:image" content="https://www.rehabvision.org/feature-tracking.jpg" />
+    <meta property="og:image:width" content="1146" />
+    <meta property="og:image:height" content="1048" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.rehabvision.org/#org",
+            "name": "RehabVision",
+            "url": "https://www.rehabvision.org/",
+            "logo": "https://www.rehabvision.org/logo-mark.png"
+          },
+          {
+            "@type": "WebSite",
+            "name": "RehabVision",
+            "url": "https://www.rehabvision.org/",
+            "publisher": { "@id": "https://www.rehabvision.org/#org" }
+          },
+          {
+            "@type": "WebApplication",
+            "name": "RehabVision",
+            "url": "https://www.rehabvision.org/",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Any (web browser)",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free for patients" },
+            "publisher": { "@id": "https://www.rehabvision.org/#org" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
