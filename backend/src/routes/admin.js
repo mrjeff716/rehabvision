@@ -29,6 +29,7 @@ import { catalogBrief, toCatalogEntry } from '../data/customExercises.js'
 import Featuring from '../models/Featuring.js'
 import Rating from '../models/Rating.js'
 import { sendBillingEmail } from '../config/billingMail.js'
+import Invoice, { nextInvoiceNumber } from '../models/Invoice.js'
 import directoryAdminRoutes from './adminDirectory.js'
 import Session from '../models/Session.js'
 
@@ -189,19 +190,44 @@ router.post('/aid/:id', async (req, res, next) => {
   }
 })
 
+// The price as quoted when the physio paid; older pending payments didn't keep
+// it, so fall back to today's price (only the total is certain for those).
+async function issueInvoice(physio, pending, periodFrom, periodTo) {
+  const q = pending.plan ? pending : currentQuote(physio)
+  const now = new Date()
+  return Invoice.create({
+    number: await nextInvoiceNumber(now),
+    physio: physio._id,
+    issuedAt: now,
+    billedTo: { name: physio.name, email: physio.email, publicId: physio.publicId, clinic: physio.clinic ?? undefined },
+    plan: q.plan ?? physio.billing?.plan ?? 'starter',
+    months: pending.months || 1,
+    periodFrom,
+    periodTo,
+    list: q.list,
+    discountPct: q.discountPct,
+    monthly: q.monthly,
+    total: pending.amount,
+    method: pending.method || 'whish',
+    reference: pending.reference,
+  })
+}
+
 router.post('/payment/:id', async (req, res, next) => {
   try {
     const physio = await findPhysio(req, res)
     if (!physio) return
     const { decision } = req.body ?? {}
-    const pending = physio.billing?.pending
+    // A plain copy: the live sub-document is emptied once billing.pending is removed and saved
+    const pending = physio.toJSON().billing?.pending
     if (!pending?.reference) return res.status(409).json({ error: 'Nothing to review' })
     if (!['confirm', 'reject'].includes(decision)) return res.status(400).json({ error: 'Invalid decision' })
 
     const billing = physio.toJSON().billing
     delete billing.pending
+    let from
     if (decision === 'confirm') {
-      const from = billing.paidUntil && new Date(billing.paidUntil) > new Date() ? billing.paidUntil : new Date()
+      from = billing.paidUntil && new Date(billing.paidUntil) > new Date() ? billing.paidUntil : new Date()
       billing.paidUntil = addMonths(from, pending.months || 1)
       billing.firstPaidAt ??= new Date()
       // Paying again means they're staying: undo an earlier cancellation
@@ -210,10 +236,22 @@ router.post('/payment/:id', async (req, res, next) => {
     }
     physio.billing = billing
     await physio.save()
-    sendBillingEmail(physio, decision === 'confirm' ? 'confirmed' : 'rejected', {
-      amount: pending.amount, months: pending.months || 1, reference: pending.reference, until: billing.paidUntil,
+    if (decision === 'reject') {
+      sendBillingEmail(physio, 'rejected', { reference: pending.reference })
+      return res.json({ ok: true })
+    }
+    // Confirmed: issue an invoice and email it. The payment is already saved,
+    // so a failure here is logged and the physio still gets a plain receipt.
+    let invoice = null
+    try {
+      invoice = await issueInvoice(physio, pending, from, billing.paidUntil)
+    } catch (e) {
+      console.error('Could not issue invoice:', e.message)
+    }
+    sendBillingEmail(physio, 'confirmed', {
+      amount: pending.amount, months: pending.months || 1, reference: pending.reference, until: billing.paidUntil, invoice,
     })
-    res.json({ ok: true })
+    res.json({ ok: true, invoice: invoice?.number ?? null })
   } catch (e) {
     next(e)
   }

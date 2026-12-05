@@ -111,7 +111,92 @@ const TEXT = {
   },
 }
 
+// The invoice sent with a confirmed payment
+const INVOICE = {
+  en: {
+    subject: (n) => `Your RehabVision invoice ${n}`,
+    title: 'Invoice', paid: 'PAID', number: 'Invoice number', issued: 'Date', seller: 'From', billedTo: 'Billed to',
+    publicId: 'Public ID', description: 'Description', amount: 'Amount', period: 'Period',
+    planLine: (plan, months) => `RehabVision ${plan} plan, ${months === 12 ? '12 months' : '1 month'}`,
+    priceLine: (list, pct, monthly) => `Plan price $${list}/month${pct ? `, discount ${pct}%` : ''}: $${monthly}/month`,
+    total: 'Total paid', method: 'Paid with', whish: 'Whish Money', reference: 'Transfer reference',
+    plans: { starter: 'Starter', growth: 'Growth', practice: 'Practice' },
+    keep: 'Keep this email as your invoice.',
+  },
+  fr: {
+    subject: (n) => `Votre facture RehabVision ${n}`,
+    title: 'Facture', paid: 'PAYÉE', number: 'N° de facture', issued: 'Date', seller: 'Émetteur', billedTo: 'Facturé à',
+    publicId: 'ID public', description: 'Description', amount: 'Montant', period: 'Période',
+    planLine: (plan, months) => `Formule RehabVision ${plan}, ${months === 12 ? '12 mois' : '1 mois'}`,
+    priceLine: (list, pct, monthly) => `Prix de la formule ${list} $/mois${pct ? `, remise ${pct} %` : ''} : ${monthly} $/mois`,
+    total: 'Total payé', method: 'Payé par', whish: 'Whish Money', reference: 'Référence du transfert',
+    plans: { starter: 'Starter', growth: 'Croissance', practice: 'Cabinet' },
+    keep: 'Conservez cet e-mail comme facture.',
+  },
+  ar: {
+    subject: (n) => `فاتورتك من RehabVision رقم ${n}`,
+    title: 'فاتورة', paid: 'مدفوعة', number: 'رقم الفاتورة', issued: 'التاريخ', seller: 'من', billedTo: 'إلى',
+    publicId: 'المعرّف العام', description: 'الوصف', amount: 'المبلغ', period: 'الفترة',
+    planLine: (plan, months) => `خطة RehabVision ${plan}، ${months === 12 ? '12 شهراً' : 'شهر واحد'}`,
+    priceLine: (list, pct, monthly) => `سعر الخطة ${list}$ شهرياً${pct ? `، خصم ${pct}%` : ''}: ${monthly}$ شهرياً`,
+    total: 'المجموع المدفوع', method: 'طريقة الدفع', whish: 'Whish Money', reference: 'الرقم المرجعي للتحويل',
+    plans: { starter: 'الأساسية', growth: 'النمو', practice: 'العيادة' },
+    keep: 'احتفظ بهذه الرسالة كفاتورة.',
+  },
+  hyw: {
+    subject: (n) => `Ձեր RehabVision-ի հաշուեթուղթը ${n}`,
+    title: 'Հաշուեթուղթ', paid: 'ՎՃԱՐՈՒԱԾ', number: 'Հաշուեթուղթի թիւ', issued: 'Թուական', seller: 'Ղրկող', billedTo: 'Ստացող',
+    publicId: 'Հանրային ID', description: 'Նկարագրութիւն', amount: 'Գումար', period: 'Ժամանակաշրջան',
+    planLine: (plan, months) => `RehabVision ${plan} ծրագիր, ${months === 12 ? '12 ամիս' : '1 ամիս'}`,
+    priceLine: (list, pct, monthly) => `Ծրագրի գին՝ ամսական ${list} $${pct ? `, զեղչ ${pct}%` : ''}. ամսական ${monthly} $`,
+    total: 'Ընդհանուր վճարուած', method: 'Վճարուած է', whish: 'Whish Money', reference: 'Փոխանցման թիւ',
+    plans: { starter: 'Սկսնակ', growth: 'Աճ', practice: 'Կլինիք' },
+    keep: 'Պահեցէք այս նամակը որպէս հաշուեթուղթ։',
+  },
+  es: {
+    subject: (n) => `Tu factura de RehabVision ${n}`,
+    title: 'Factura', paid: 'PAGADA', number: 'N.º de factura', issued: 'Fecha', seller: 'Emisor', billedTo: 'Facturado a',
+    publicId: 'ID público', description: 'Descripción', amount: 'Importe', period: 'Periodo',
+    planLine: (plan, months) => `Plan RehabVision ${plan}, ${months === 12 ? '12 meses' : '1 mes'}`,
+    priceLine: (list, pct, monthly) => `Precio del plan ${list} $/mes${pct ? `, descuento ${pct} %` : ''}: ${monthly} $/mes`,
+    total: 'Total pagado', method: 'Pagado con', whish: 'Whish Money', reference: 'Referencia de la transferencia',
+    plans: { starter: 'Inicial', growth: 'Crecimiento', practice: 'Consulta' },
+    keep: 'Guarda este correo como tu factura.',
+  },
+  de: {
+    subject: (n) => `Deine RehabVision-Rechnung ${n}`,
+    title: 'Rechnung', paid: 'BEZAHLT', number: 'Rechnungsnummer', issued: 'Datum', seller: 'Von', billedTo: 'Rechnung an',
+    publicId: 'Öffentliche ID', description: 'Beschreibung', amount: 'Betrag', period: 'Zeitraum',
+    planLine: (plan, months) => `RehabVision-Tarif ${plan}, ${months === 12 ? '12 Monate' : '1 Monat'}`,
+    priceLine: (list, pct, monthly) => `Tarifpreis ${list} $/Monat${pct ? `, Rabatt ${pct} %` : ''}: ${monthly} $/Monat`,
+    total: 'Bezahlt gesamt', method: 'Bezahlt mit', whish: 'Whish Money', reference: 'Überweisungsreferenz',
+    plans: { starter: 'Starter', growth: 'Wachstum', practice: 'Praxis' },
+    keep: 'Bewahre diese E-Mail als Rechnung auf.',
+  },
+  it: {
+    subject: (n) => `La tua fattura RehabVision ${n}`,
+    title: 'Fattura', paid: 'PAGATA', number: 'N. fattura', issued: 'Data', seller: 'Emittente', billedTo: 'Intestata a',
+    publicId: 'ID pubblico', description: 'Descrizione', amount: 'Importo', period: 'Periodo',
+    planLine: (plan, months) => `Piano RehabVision ${plan}, ${months === 12 ? '12 mesi' : '1 mese'}`,
+    priceLine: (list, pct, monthly) => `Prezzo del piano ${list} $/mese${pct ? `, sconto ${pct}%` : ''}: ${monthly} $/mese`,
+    total: 'Totale pagato', method: 'Pagato con', whish: 'Whish Money', reference: 'Riferimento del trasferimento',
+    plans: { starter: 'Base', growth: 'Crescita', practice: 'Studio' },
+    keep: 'Conserva questa email come fattura.',
+  },
+  tr: {
+    subject: (n) => `RehabVision faturanız ${n}`,
+    title: 'Fatura', paid: 'ÖDENDİ', number: 'Fatura no', issued: 'Tarih', seller: 'Düzenleyen', billedTo: 'Fatura edilen',
+    publicId: 'Genel kimlik', description: 'Açıklama', amount: 'Tutar', period: 'Dönem',
+    planLine: (plan, months) => `RehabVision ${plan} planı, ${months === 12 ? '12 ay' : '1 ay'}`,
+    priceLine: (list, pct, monthly) => `Plan fiyatı aylık ${list} $${pct ? `, %${pct} indirim` : ''}: aylık ${monthly} $`,
+    total: 'Toplam ödenen', method: 'Ödeme yöntemi', whish: 'Whish Money', reference: 'Transfer referansı',
+    plans: { starter: 'Başlangıç', growth: 'Büyüme', practice: 'Klinik' },
+    keep: 'Bu e-postayı faturanız olarak saklayın.',
+  },
+}
+
 export const BILLING_EMAIL_LANGS = Object.keys(TEXT)
 
 // Only the table's own keys count ("constructor", "__proto__" etc. -> English)
-export const billingEmailText = (lang) => (typeof lang === 'string' && Object.hasOwn(TEXT, lang) ? TEXT[lang] : TEXT.en)
+const pick = (table, lang) => (typeof lang === 'string' && Object.hasOwn(table, lang) ? table[lang] : table.en)
+export const billingEmailText = (lang) => ({ ...pick(TEXT, lang), invoice: pick(INVOICE, lang) })

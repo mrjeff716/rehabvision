@@ -190,7 +190,10 @@ router.post('/billing/payment', async (req, res, next) => {
     const q = currentQuote(me)
     me.billing = {
       ...me.toJSON().billing,
-      pending: { method: 'whish', reference: reference.trim(), amount: q.dueNow, months: q.months, submittedAt: new Date() },
+      pending: {
+        method: 'whish', reference: reference.trim(), amount: q.dueNow, months: q.months, submittedAt: new Date(),
+        plan: q.plan, list: q.list, discountPct: q.discountPct, monthly: q.monthly,
+      },
     }
     await me.save()
     res.json({ ok: true })

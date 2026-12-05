@@ -116,6 +116,11 @@ const userSchema = new mongoose.Schema(
         amount: Number,
         months: Number,
         submittedAt: Date,
+        // the price as quoted when they paid, for the invoice
+        plan: String,
+        list: Number,
+        discountPct: Number,
+        monthly: Number,
       },
     },
 

@@ -28,7 +28,43 @@ test('amount, months and dates are written out; names are escaped in HTML', () =
   assert.throws(() => composeBillingEmail(physio('en'), 'nope', info))
 })
 
+const invoice = {
+  number: 'RV-2026-0007', issuedAt: new Date('2026-12-05'), plan: 'growth', months: 1,
+  periodFrom: new Date('2026-12-05'), periodTo: new Date('2027-01-05'),
+  list: 35, discountPct: 30, monthly: 24.5, total: 24.5, method: 'whish', reference: 'WH-1234',
+  billedTo: { name: 'Rita <b>', email: 'rita@example.com', publicId: 'PT-ABC234', clinic: 'Rita Physio' },
+}
+
+test('a confirmed payment with an invoice: number in the subject, every detail in the body', () => {
+  for (const l of BILLING_EMAIL_LANGS) {
+    const m = composeBillingEmail(physio(l), 'confirmed', { ...info, invoice })
+    assert.ok(m.subject.includes('RV-2026-0007'), l)
+    for (const part of ['RV-2026-0007', 'WH-1234', 'PT-ABC234', 'rehabvisionofficial@gmail.com', 'Rita Physio']) {
+      assert.ok(m.text.includes(part) && m.html.includes(part), `${l}: ${part}`)
+    }
+  }
+  const en = composeBillingEmail(physio('en'), 'confirmed', { ...info, invoice })
+  assert.match(en.text, /RehabVision Growth plan, 1 month/)
+  assert.match(en.text, /Period: 5 December 2026 – 5 January 2027/)
+  assert.match(en.text, /Plan price \$35\/month, discount 30%: \$24\.50\/month/)
+  assert.match(en.text, /Total paid: \$24\.50/)
+  assert.doesNotMatch(en.html, /<b>/)
+  // older payments without the price breakdown still get an invoice
+  const bare = composeBillingEmail(physio('en'), 'confirmed', { ...info, invoice: { ...invoice, list: undefined, monthly: undefined } })
+  assert.doesNotMatch(bare.text, /Plan price/)
+  assert.match(bare.text, /Total paid: \$24\.50/)
+  // no invoice (it could not be issued): the plain receipt
+  assert.equal(composeBillingEmail(physio('en'), 'confirmed', info).subject, 'Your RehabVision payment was confirmed')
+})
+
+test('invoice numbers run per year with 4 digits', async () => {
+  const { formatInvoiceNumber } = await import('../models/Invoice.js')
+  assert.equal(formatInvoiceNumber(2026, 7), 'RV-2026-0007')
+  assert.equal(formatInvoiceNumber(2027, 12345), 'RV-2027-12345')
+})
+
 test('unknown languages fall back to English', () => {
-  assert.equal(billingEmailText('constructor'), billingEmailText('en'))
+  assert.equal(billingEmailText('constructor').confirmedSubject, billingEmailText('en').confirmedSubject)
+  assert.equal(billingEmailText('__proto__').invoice.title, 'Invoice')
   assert.equal(composeBillingEmail(physio('xx'), 'cancelled', info).subject, 'Your RehabVision subscription is cancelled')
 })
