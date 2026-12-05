@@ -411,6 +411,28 @@ export const pro = {
   verifyBeforePaying: 'Hesabınız doğrulandığında ödeme yapabilirsiniz.',
   planChanged: 'Plan güncellendi',
 
+  cancelTitle: 'Aboneliği iptal et',
+
+  cancelIntro: (date) => `Otomatik olarak hiçbir ücret alınmaz. İptal ederseniz ${date} tarihine kadar tam erişiminiz devam eder. Sonra hesabınız duraklatılır: hastalarınız egzersizlerine devam eder, ancak hasta ekleyemez veya programları değiştiremezsiniz.`,
+
+  cancelReason: 'Neden ayrılıyorsunuz? (isteğe bağlı)',
+
+  cancelConfirm: 'Evet, iptal et',
+
+  cancelKeep: 'Aboneliğimi koru',
+
+  cancelledNotice: (date) => `Abonelik iptal edildi. ${date} tarihine kadar tam erişiminiz var.`,
+
+  cancelledPaused: 'Abonelik iptal edildi. Hesabınız duraklatıldı.',
+
+  resumeSub: 'Aboneliği sürdür',
+
+  subCancelled: 'Abonelik iptal edildi. Size bir onay e-postası gönderdik.',
+
+  subResumed: 'Abonelik sürdürüldü',
+
+  cancelAfterReview: 'Ödemeniz incelendikten sonra iptal edebilirsiniz.',
+
   // Aid
   aidIntro: 'Destek bölgesel indiriminize eklenir. Size uyan tüm yolları seçin, belgeleri ekleyin; 5 iş günü içinde karar veririz. Destek 6 ay sürer, ardından yeni belgelerle yenilersiniz.',
   aidStatus: {

@@ -11,6 +11,13 @@ test('soft pause: free first month, then paid-until, each with 7 grace days', ()
   assert.equal(isPaused({ createdAt: new Date('2025-01-01'), billing: { paidUntil: new Date('2026-05-20') } }, now), true)
 })
 
+test('a cancelled subscription pauses when the paid time ends, with no grace days', () => {
+  const now = new Date('2026-06-01')
+  const billing = { paidUntil: new Date('2026-05-28'), cancelledAt: new Date('2026-05-01') }
+  assert.equal(isPaused({ createdAt: new Date('2025-01-01'), billing }, now), true)
+  assert.equal(isPaused({ createdAt: new Date('2025-01-01'), billing: { ...billing, paidUntil: new Date('2026-06-10') } }, now), false)
+})
+
 test('the Whish number is only given to verified physios', async () => {
   const { whishNumberFor } = await import('./physioStatus.js')
   const now = new Date('2026-06-01')

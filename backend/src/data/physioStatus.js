@@ -50,7 +50,9 @@ export function currentQuote(physio, now = new Date()) {
 export const TRIAL_DAYS = 30
 export const PAY_GRACE_DAYS = 7
 export const coveredUntil = (physio) => physio?.billing?.paidUntil ?? addDays(physio?.createdAt ?? new Date(), TRIAL_DAYS)
-export const pausedFrom = (physio) => addDays(coveredUntil(physio), PAY_GRACE_DAYS)
+// A cancelled subscription gets no grace period: it pauses the day the paid time ends
+export const isCancelled = (physio) => !!physio?.billing?.cancelledAt
+export const pausedFrom = (physio) => addDays(coveredUntil(physio), isCancelled(physio) ? 0 : PAY_GRACE_DAYS)
 export const isPaused = (physio, now = new Date()) => pausedFrom(physio) <= now
 
 export const maxPatients = (physio) => PLANS[planOf(physio)].maxPatients

@@ -32,13 +32,19 @@ function getTransporter() {
   return transporter
 }
 
+// Every email RehabVision sends comes from the official address. Gmail only
+// sends "from" the account it signs in with, so SMTP_USER must be that account
+// too. MAIL_FROM can override it (e.g. after moving to a domain address).
+export const OFFICIAL_SENDER = 'RehabVision <rehabvisionofficial@gmail.com>'
+export const mailFrom = (env = process.env) => env.MAIL_FROM?.trim() || OFFICIAL_SENDER
+
 export async function sendMail({ to, subject, text, html, replyTo }) {
   if (!isConfigured()) {
     console.log(`\n[mailer] SMTP not configured. Email to ${to} not sent:\n--- ${subject} ---\n${text}\n`)
     return
   }
   await getTransporter().sendMail({
-    from: process.env.MAIL_FROM || process.env.SMTP_USER,
+    from: mailFrom(),
     to,
     replyTo,
     subject,

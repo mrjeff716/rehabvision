@@ -411,6 +411,28 @@ export const pro = {
   verifyBeforePaying: 'Podrás pagar cuando tu cuenta esté verificada.',
   planChanged: 'Plan actualizado',
 
+  cancelTitle: 'Cancelar suscripción',
+
+  cancelIntro: (date) => `No se cobra nada automáticamente. Si cancelas, mantienes acceso completo hasta el ${date}. Después tu cuenta queda en pausa: tus pacientes siguen con sus ejercicios, pero no puedes añadir pacientes ni cambiar programas.`,
+
+  cancelReason: '¿Por qué te vas? (opcional)',
+
+  cancelConfirm: 'Sí, cancelar',
+
+  cancelKeep: 'Mantener mi suscripción',
+
+  cancelledNotice: (date) => `Suscripción cancelada. Mantienes acceso completo hasta el ${date}.`,
+
+  cancelledPaused: 'Suscripción cancelada. Tu cuenta está en pausa.',
+
+  resumeSub: 'Reanudar suscripción',
+
+  subCancelled: 'Suscripción cancelada. Te hemos enviado un correo de confirmación.',
+
+  subResumed: 'Suscripción reanudada',
+
+  cancelAfterReview: 'Podrás cancelar cuando se haya revisado tu pago.',
+
   // Aid
   aidIntro: 'La ayuda se suma a tu descuento regional. Elige todas las vías que te correspondan, añade los documentos y decidimos en 5 días laborables. La ayuda dura 6 meses; después se renueva con justificantes nuevos.',
   aidStatus: {

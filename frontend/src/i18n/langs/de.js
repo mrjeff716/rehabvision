@@ -411,6 +411,28 @@ export const pro = {
   verifyBeforePaying: 'Du kannst zahlen, sobald dein Konto verifiziert ist.',
   planChanged: 'Tarif aktualisiert',
 
+  cancelTitle: 'Abo kündigen',
+
+  cancelIntro: (date) => `Es wird nichts automatisch abgebucht. Wenn du kündigst, behältst du vollen Zugang bis zum ${date}. Danach wird dein Konto pausiert: Deine Patienten trainieren weiter, aber du kannst keine Patienten hinzufügen oder Pläne ändern.`,
+
+  cancelReason: 'Warum gehst du? (optional)',
+
+  cancelConfirm: 'Ja, kündigen',
+
+  cancelKeep: 'Abo behalten',
+
+  cancelledNotice: (date) => `Abo gekündigt. Du hast vollen Zugang bis zum ${date}.`,
+
+  cancelledPaused: 'Abo gekündigt. Dein Konto ist pausiert.',
+
+  resumeSub: 'Abo fortsetzen',
+
+  subCancelled: 'Abo gekündigt. Wir haben dir eine Bestätigung per E-Mail geschickt.',
+
+  subResumed: 'Abo fortgesetzt',
+
+  cancelAfterReview: 'Du kannst kündigen, sobald deine Zahlung geprüft ist.',
+
   // Aid
   aidIntro: 'Die Hilfe kommt zu deinem regionalen Rabatt hinzu. Wähle alle passenden Programme, füge die Dokumente hinzu, und wir entscheiden innerhalb von 5 Werktagen. Die Hilfe gilt 6 Monate, danach verlängerst du mit neuen Nachweisen.',
   aidStatus: {

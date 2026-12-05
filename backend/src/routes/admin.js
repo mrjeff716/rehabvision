@@ -28,6 +28,7 @@ import Feedback, { FEEDBACK_KINDS } from '../models/Feedback.js'
 import { catalogBrief, toCatalogEntry } from '../data/customExercises.js'
 import Featuring from '../models/Featuring.js'
 import Rating from '../models/Rating.js'
+import { sendBillingEmail } from '../config/billingMail.js'
 import directoryAdminRoutes from './adminDirectory.js'
 import Session from '../models/Session.js'
 
@@ -203,9 +204,15 @@ router.post('/payment/:id', async (req, res, next) => {
       const from = billing.paidUntil && new Date(billing.paidUntil) > new Date() ? billing.paidUntil : new Date()
       billing.paidUntil = addMonths(from, pending.months || 1)
       billing.firstPaidAt ??= new Date()
+      // Paying again means they're staying: undo an earlier cancellation
+      delete billing.cancelledAt
+      delete billing.cancelReason
     }
     physio.billing = billing
     await physio.save()
+    sendBillingEmail(physio, decision === 'confirm' ? 'confirmed' : 'rejected', {
+      amount: pending.amount, months: pending.months || 1, reference: pending.reference, until: billing.paidUntil,
+    })
     res.json({ ok: true })
   } catch (e) {
     next(e)

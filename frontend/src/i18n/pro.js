@@ -202,6 +202,28 @@ const en = {
   verifyBeforePaying: 'You can pay once your account is verified.',
   planChanged: 'Plan updated',
 
+  cancelTitle: 'Cancel subscription',
+
+  cancelIntro: (date) => `Nothing is charged automatically. If you cancel, you keep full access until ${date}. Then your account is paused: your patients keep exercising, but you can’t add patients or change plans.`,
+
+  cancelReason: 'Why are you leaving? (optional)',
+
+  cancelConfirm: 'Yes, cancel',
+
+  cancelKeep: 'Keep my subscription',
+
+  cancelledNotice: (date) => `Subscription cancelled. You keep full access until ${date}.`,
+
+  cancelledPaused: 'Subscription cancelled. Your account is paused.',
+
+  resumeSub: 'Resume subscription',
+
+  subCancelled: 'Subscription cancelled. We sent you a confirmation email.',
+
+  subResumed: 'Subscription resumed',
+
+  cancelAfterReview: 'You can cancel once your payment has been reviewed.',
+
   // Aid
   aidIntro: 'Aid is added to your regional discount. Choose every track that applies, add the documents and we decide within 5 working days. Aid lasts 6 months, then you renew with fresh proof.',
   aidStatus: {
@@ -484,6 +506,28 @@ const fr = {
   verifyBeforePaying: 'Vous pourrez payer une fois votre compte vérifié.',
   planChanged: 'Formule mise à jour',
 
+  cancelTitle: 'Résilier l’abonnement',
+
+  cancelIntro: (date) => `Rien n’est prélevé automatiquement. Si vous résiliez, vous gardez un accès complet jusqu’au ${date}. Ensuite, votre compte est mis en pause : vos patients continuent leurs exercices, mais vous ne pouvez plus ajouter de patients ni modifier les programmes.`,
+
+  cancelReason: 'Pourquoi partez-vous ? (facultatif)',
+
+  cancelConfirm: 'Oui, résilier',
+
+  cancelKeep: 'Garder mon abonnement',
+
+  cancelledNotice: (date) => `Abonnement résilié. Vous gardez un accès complet jusqu’au ${date}.`,
+
+  cancelledPaused: 'Abonnement résilié. Votre compte est en pause.',
+
+  resumeSub: 'Reprendre l’abonnement',
+
+  subCancelled: 'Abonnement résilié. Nous vous avons envoyé un e-mail de confirmation.',
+
+  subResumed: 'Abonnement repris',
+
+  cancelAfterReview: 'Vous pourrez résilier une fois votre paiement vérifié.',
+
   aidIntro: 'L’aide s’ajoute à votre remise régionale. Choisissez tous les volets qui s’appliquent, ajoutez les documents, et nous décidons sous 5 jours ouvrés. L’aide dure 6 mois, puis se renouvelle avec de nouveaux justificatifs.',
   aidStatus: {
     none: 'Aucune demande pour l’instant',
@@ -759,6 +803,28 @@ const ar = {
   paymentPending: (amount, ref) => `دفعة بقيمة ${amount} $ (المرجع ${ref}) بانتظار التأكيد.`,
   verifyBeforePaying: 'يمكنك الدفع بعد التحقق من حسابك.',
   planChanged: 'تم تحديث الباقة',
+
+  cancelTitle: 'إلغاء الاشتراك',
+
+  cancelIntro: (date) => `لا يتم خصم أي مبلغ تلقائياً. إذا ألغيت، يبقى لديك وصول كامل حتى ${date}. بعدها يتوقف حسابك مؤقتاً: يتابع مرضاك تمارينهم، لكن لا يمكنك إضافة مرضى أو تعديل البرامج.`,
+
+  cancelReason: 'لماذا تغادر؟ (اختياري)',
+
+  cancelConfirm: 'نعم، ألغِ الاشتراك',
+
+  cancelKeep: 'إبقاء اشتراكي',
+
+  cancelledNotice: (date) => `تم إلغاء الاشتراك. يبقى لديك وصول كامل حتى ${date}.`,
+
+  cancelledPaused: 'تم إلغاء الاشتراك. حسابك متوقف مؤقتاً.',
+
+  resumeSub: 'استئناف الاشتراك',
+
+  subCancelled: 'تم إلغاء الاشتراك. أرسلنا لك رسالة تأكيد.',
+
+  subResumed: 'تم استئناف الاشتراك',
+
+  cancelAfterReview: 'يمكنك الإلغاء بعد مراجعة دفعتك.',
 
   aidIntro: 'تُضاف المساعدة إلى خصمك المناطقي. اختر كل المسارات التي تنطبق عليك، وأضف المستندات، ونقرّر خلال 5 أيام عمل. تستمر المساعدة 6 أشهر، ثم تجدّدها بإثباتات جديدة.',
   aidStatus: {

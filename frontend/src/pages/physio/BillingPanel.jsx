@@ -7,7 +7,7 @@
 
 import { useState } from 'react'
 import { toast } from 'react-hot-toast'
-import { Check, Clock, Gift, LoaderCircle, Wallet } from 'lucide-react'
+import { Check, CircleSlash, Clock, Gift, LoaderCircle, Wallet } from 'lucide-react'
 import { api } from '../../api'
 import { useAuth } from '../../auth/authContext'
 import { useLang } from '../../i18n/AppLanguage'
@@ -27,6 +27,10 @@ export default function BillingPanel({ account, reload }) {
   const [error, setError] = useState('')
   const date = (d) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(d))
   const paidActive = billing.paidUntil && new Date(billing.paidUntil) > new Date()
+  const cancelled = !!billing.cancelledAt
+  const coverEnded = new Date(account.access.coveredUntil) <= new Date()
+  const [confirming, setConfirming] = useState(false)
+  const [reason, setReason] = useState('')
 
   const run = async (key, fn) => {
     setError('')
@@ -55,6 +59,21 @@ export default function BillingPanel({ account, reload }) {
       toast.success(t.paymentSent)
     })
   }
+
+  const cancel = (e) => {
+    e.preventDefault()
+    run('cancel', async () => {
+      await api('/physio/billing/cancel', { method: 'POST', body: { reason: reason.trim() || null } })
+      setConfirming(false)
+      setReason('')
+      toast.success(t.subCancelled)
+    })
+  }
+
+  const resume = () => run('resume', async () => {
+    await api('/physio/billing/resume', { method: 'POST' })
+    toast.success(t.subResumed)
+  })
 
   const row = (label, value, strong) => (
     <div className={`flex items-baseline justify-between gap-4 py-2 ${strong ? 'text-lg font-semibold' : 'text-sm'}`}>
@@ -148,6 +167,41 @@ export default function BillingPanel({ account, reload }) {
           )}
         </section>
       </div>
+
+      <section className="panel flex flex-col gap-3">
+        <h2 className="section-title mb-0">{t.cancelTitle}</h2>
+        {cancelled ? (
+          <>
+            <p className="notice bg-amber-tint text-amber-ink" role="status">
+              <CircleSlash aria-hidden /> {coverEnded ? t.cancelledPaused : t.cancelledNotice(date(account.access.coveredUntil))}
+            </p>
+            <button className="btn-primary self-start" disabled={!!busy} onClick={resume}>
+              {busy === 'resume' && <LoaderCircle aria-hidden className="animate-spin" />} {t.resumeSub}
+            </button>
+          </>
+        ) : billing.pending?.reference ? (
+          <p className="text-sm text-muted">{t.cancelAfterReview}</p>
+        ) : !confirming ? (
+          <>
+            <p className="text-sm text-muted">{t.cancelIntro(date(account.access.coveredUntil))}</p>
+            <button className="btn-ghost self-start text-danger" disabled={!!busy} onClick={() => setConfirming(true)}>{t.cancelTitle}</button>
+          </>
+        ) : (
+          <form onSubmit={cancel} className="flex flex-col gap-3">
+            <p className="text-sm">{t.cancelIntro(date(account.access.coveredUntil))}</p>
+            <label className="field-label">
+              {t.cancelReason}
+              <textarea className="field" rows={2} maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} />
+            </label>
+            <div className="flex flex-wrap gap-2">
+              <button className="btn-danger" disabled={!!busy}>
+                {busy === 'cancel' && <LoaderCircle aria-hidden className="animate-spin" />} {t.cancelConfirm}
+              </button>
+              <button type="button" className="btn-secondary" disabled={!!busy} onClick={() => { setConfirming(false); setReason('') }}>{t.cancelKeep}</button>
+            </div>
+          </form>
+        )}
+      </section>
     </div>
   )
 }

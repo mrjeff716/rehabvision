@@ -6,6 +6,8 @@
 //   POST /api/physio/aid                     { tracks, declaration, consent } -> apply for aid
 //   PUT  /api/physio/billing/plan            { plan, annual }
 //   POST /api/physio/billing/payment         { method: 'whish', reference } (Whish only)
+//   POST /api/physio/billing/cancel          { reason? } -> runs to the end of the paid time, then pauses
+//   POST /api/physio/billing/resume          undo a cancellation
 // =============================================================================
 
 import { Router } from 'express'
@@ -14,6 +16,7 @@ import Document from '../models/Document.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { AID_TRACKS, PLANS, REGIONS, regionalDiscount, suggestedAid } from '../data/pricing.js'
 import { currentQuote, isVerified, maxPatients, coveredUntil, isPaused, pausedFrom, whishNumberFor } from '../data/physioStatus.js'
+import { sendBillingEmail } from '../config/billingMail.js'
 
 const router = Router()
 router.use(requireAuth, requireRole('physio'))
@@ -189,6 +192,44 @@ router.post('/billing/payment', async (req, res, next) => {
       ...me.toJSON().billing,
       pending: { method: 'whish', reference: reference.trim(), amount: q.dueNow, months: q.months, submittedAt: new Date() },
     }
+    await me.save()
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// Cancel: nothing renews automatically (Whish is paid by hand), so cancelling
+// means "I won't pay again". Access runs to the end of the paid time (or the
+// free month), then pauses with no grace period. Resume undoes it.
+router.post('/billing/cancel', async (req, res, next) => {
+  try {
+    const me = req.user
+    const { reason } = req.body ?? {}
+    if (reason !== undefined && reason !== null && (typeof reason !== 'string' || reason.length > 300)) {
+      return res.status(400).json({ error: 'Reason is too long' })
+    }
+    if (me.billing?.cancelledAt) return res.status(409).json({ error: 'Your subscription is already cancelled' })
+    if (me.billing?.pending?.reference) {
+      return res.status(409).json({ error: 'A payment is waiting for confirmation. You can cancel once it is reviewed.' })
+    }
+    me.billing = { ...me.toJSON().billing, cancelledAt: new Date(), cancelReason: reason?.trim() || undefined }
+    await me.save()
+    sendBillingEmail(me, 'cancelled', { until: coveredUntil(me) })
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+router.post('/billing/resume', async (req, res, next) => {
+  try {
+    const me = req.user
+    if (!me.billing?.cancelledAt) return res.status(409).json({ error: 'Your subscription is not cancelled' })
+    const billing = me.toJSON().billing
+    delete billing.cancelledAt
+    delete billing.cancelReason
+    me.billing = billing
     await me.save()
     res.json({ ok: true })
   } catch (e) {

@@ -411,6 +411,28 @@ export const pro = {
   verifyBeforePaying: 'Potrai pagare quando il tuo account sarà verificato.',
   planChanged: 'Piano aggiornato',
 
+  cancelTitle: 'Annulla abbonamento',
+
+  cancelIntro: (date) => `Non viene addebitato nulla automaticamente. Se annulli, mantieni l’accesso completo fino al ${date}. Poi il tuo account viene messo in pausa: i tuoi pazienti continuano gli esercizi, ma non puoi aggiungere pazienti né modificare i programmi.`,
+
+  cancelReason: 'Perché te ne vai? (facoltativo)',
+
+  cancelConfirm: 'Sì, annulla',
+
+  cancelKeep: 'Mantieni il mio abbonamento',
+
+  cancelledNotice: (date) => `Abbonamento annullato. Mantieni l’accesso completo fino al ${date}.`,
+
+  cancelledPaused: 'Abbonamento annullato. Il tuo account è in pausa.',
+
+  resumeSub: 'Riprendi abbonamento',
+
+  subCancelled: 'Abbonamento annullato. Ti abbiamo inviato un’email di conferma.',
+
+  subResumed: 'Abbonamento ripreso',
+
+  cancelAfterReview: 'Potrai annullare dopo la verifica del pagamento.',
+
   // Aid
   aidIntro: 'L’aiuto si aggiunge al tuo sconto regionale. Scegli tutti i percorsi pertinenti, aggiungi i documenti e decidiamo entro 5 giorni lavorativi. L’aiuto dura 6 mesi, poi si rinnova con nuove prove.',
   aidStatus: {

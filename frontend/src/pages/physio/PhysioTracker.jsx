@@ -142,7 +142,11 @@ function Detail({ id, onBack, onChanged }) {
       <Section title={t.adminSubscription}>
         <Row label={t.currentPlan}>{t.plans[plan]} · {t.patientsUsed(p.patientCount, p.maxPatients)}</Row>
         <Row label={t.adminSubscribedSince}>{b.firstPaidAt ? date(b.firstPaidAt) : t.notPaidYet}</Row>
-        <Row label={t.adminRenewal}>{b.paidUntil ? date(b.paidUntil) : null}</Row>
+        <Row label={t.adminRenewal}>
+          {b.paidUntil ? date(b.paidUntil) : null}
+          {b.cancelledAt && <span className="chip ms-1 bg-danger-tint text-danger">{t.adminCancelledOn(date(b.cancelledAt))}</span>}
+        </Row>
+        {b.cancelReason && <Row label={t.cancelReason}><span dir="auto">{b.cancelReason}</span></Row>}
         <Row label={t.adminOnApp}>{since(p.createdAt)}</Row>
         <Row label={t.adminPatientsCount}>{t.adminPatientsNowAll(p.patientCount, p.maxPatients, p.patientsAllTime)}</Row>
         <Row label={t.listPrice}>{money(q.list)}{t.perMonth}</Row>
@@ -262,6 +266,7 @@ export default function PhysioTracker({ physios, onChanged }) {
                     <span className="font-semibold">{p.name}</span> <bdi dir="ltr" className="text-sm text-muted">{p.publicId}</bdi>
                     <span className="block text-sm text-muted">
                       {t.plans[plan]} · {p.billing?.paidUntil ? t.paidUntil(date(p.billing.paidUntil)) : t.notPaidYet}
+                      {p.billing?.cancelledAt && <> · <span className="text-danger">{t.adminCancelledOn(date(p.billing.cancelledAt))}</span></>}
                       {p.region && <> · {t.regions[p.region]}</>}
                     </span>
                   </span>
