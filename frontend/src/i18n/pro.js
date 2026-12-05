@@ -301,7 +301,7 @@ const en = {
   thPain: 'Pain / incident',
 
   titlesPro: {
-    '/': 'Rehab coaching at home',
+    '/': 'Physio home exercises with camera feedback', // Google shows this in results: keep it in step with <title> in index.html
   },
   errPro: {
     regionUnknown: 'Unknown region',
