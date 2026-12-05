@@ -48,6 +48,13 @@
       "cwd": "frontend",
       "port": 5180,
       "env": { "VITE_API_URL": "http://localhost:5002" }
+    },
+    {
+      "name": "rehabvision-lm",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["server.py"],
+      "cwd": "rehabvision-lm",
+      "port": 8765
     }
   ]
 }

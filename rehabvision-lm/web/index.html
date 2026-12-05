@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RehabVision LM · Test lab</title>
+<style>
+  :root {
+    --ink: #14323A; --muted: #4D6870; --rule: #D5E2E0; --paper: #E8F0EF; --mist: #F3F7F6; --white: #fff;
+    --accent: #0F7B6C; --accent-hover: #0A6457; --tint: #DDF1EC; --soft: #A8DCCF;
+    --amber: #F2B33D; --amber-ink: #7A4E00; --amber-tint: #FFF1D2; --danger: #C2333A; --danger-tint: #FDECEC;
+    --shadow: 0 1px 2px rgb(20 50 58 / .06), 0 8px 24px -12px rgb(20 50 58 / .18);
+    --radius: 1.25rem;
+    font-family: "Bricolage Grotesque Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    color: var(--ink); background: var(--mist);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; }
+  button, textarea, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  header { display: flex; align-items: center; gap: .9rem; padding: 1rem clamp(1rem, 3vw, 2rem); border-bottom: 1px solid var(--rule); background: var(--white); position: sticky; top: 0; z-index: 5; }
+  .mark { width: 2.5rem; height: 2.5rem; border-radius: .9rem; background: var(--ink); display: grid; place-items: center; flex-shrink: 0; }
+  .mark svg { width: 1.4rem; height: 1.4rem; }
+  .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: -.01em; }
+  .brand p { margin: 0; font-size: .82rem; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; padding: .3rem .75rem; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+  .status { margin-inline-start: auto; background: var(--paper); color: var(--muted); }
+  .status .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--amber); }
+  .status.ready { background: var(--tint); color: var(--accent-hover); }
+  .status.ready .dot { background: var(--accent); }
+
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.25rem; padding: 1.25rem clamp(1rem, 3vw, 2rem); max-width: 84rem; margin: 0 auto; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+
+  .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--rule); }
+  .chat { display: flex; flex-direction: column; height: calc(100vh - 7.2rem); min-height: 34rem; }
+  @media (max-width: 960px) { .chat { height: 78vh; } }
+  .chat-head { display: flex; align-items: center; gap: .75rem; padding: .9rem 1.1rem; border-bottom: 1px solid var(--rule); }
+  .chat-head h2 { margin: 0; font-size: 1rem; }
+  .chat-head p { margin: 0; font-size: .8rem; color: var(--muted); }
+  .ghost { margin-inline-start: auto; background: none; border: 1px solid var(--rule); border-radius: .8rem; padding: .45rem .8rem; cursor: pointer; font-size: .85rem; font-weight: 600; }
+  .ghost:hover { background: var(--tint); border-color: var(--soft); }
+
+  .log { flex: 1; overflow-y: auto; padding: 1.25rem 1.1rem; display: flex; flex-direction: column; gap: 1rem; scroll-behavior: smooth; }
+  .empty { margin: auto 0; text-align: center; padding: 1rem; }
+  .empty h3 { font-size: 1.35rem; margin: .5rem 0 .3rem; letter-spacing: -.01em; }
+  .empty > p { color: var(--muted); margin: 0 auto 1.25rem; max-width: 34rem; line-height: 1.5; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; text-align: start; }
+  .group { background: var(--mist); border-radius: 1rem; padding: .8rem; border: 1px solid var(--rule); }
+  .group h4 { margin: 0 0 .5rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .sugg { display: block; width: 100%; text-align: start; background: var(--white); border: 1px solid var(--rule); border-radius: .75rem; padding: .5rem .7rem; margin-top: .4rem; cursor: pointer; font-size: .88rem; line-height: 1.35; }
+  .sugg:hover { border-color: var(--accent); background: var(--tint); }
+
+  .msg { display: flex; gap: .65rem; align-items: flex-start; max-width: 100%; }
+  .msg.user { flex-direction: row-reverse; }
+  .avatar { width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; flex-shrink: 0; font-size: .72rem; font-weight: 700; }
+  .bubble { border-radius: 1.1rem; padding: .75rem 1rem; line-height: 1.55; max-width: min(40rem, 88%); overflow-wrap: anywhere; font-size: .95rem; }
+  .user .bubble { background: var(--ink); color: #fff; border-end-end-radius: .35rem; white-space: pre-wrap; }
+  .bot .bubble { background: var(--paper); border-end-start-radius: .35rem; }
+  .bubble p { margin: 0 0 .55rem; } .bubble p:last-child { margin-bottom: 0; }
+  .bubble ol, .bubble ul { margin: .2rem 0 .55rem; padding-inline-start: 1.3rem; } .bubble li { margin: .18rem 0; }
+  .bubble ol:last-child, .bubble ul:last-child { margin-bottom: 0; }
+  .bubble pre { white-space: pre-wrap; margin: 0; font: .82rem/1.5 ui-monospace, Consolas, monospace; }
+  .caret { display: inline-block; width: .5rem; height: 1rem; background: var(--accent); vertical-align: -2px; border-radius: 2px; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; border-radius: .7rem; padding: .38rem .7rem; font-size: .82rem; font-weight: 600; background: var(--white); border: 1px solid var(--soft); color: var(--accent-hover); cursor: help; }
+  .chip.team { background: var(--ink); color: #fff; border-color: var(--ink); cursor: pointer; text-decoration: none; }
+  .chip.team:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .meta { font-size: .72rem; color: var(--muted); margin-top: .35rem; }
+  .flag { display: inline-block; font-size: .74rem; font-weight: 700; color: var(--amber-ink); background: var(--amber-tint); border-radius: .5rem; padding: .2rem .5rem; margin-bottom: .45rem; }
+  .error { background: var(--danger-tint); color: var(--danger); }
+
+  .composer { border-top: 1px solid var(--rule); padding: .8rem; display: flex; gap: .6rem; align-items: flex-end; }
+  .composer textarea { flex: 1; resize: none; border: 1px solid var(--rule); border-radius: 1rem; padding: .75rem .9rem; min-height: 3rem; max-height: 10rem; line-height: 1.4; background: var(--mist); }
+  .composer textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgb(15 123 108 / .18); background: #fff; }
+  .send { border: 0; border-radius: 1rem; background: var(--accent); color: #fff; font-weight: 700; padding: 0 1.2rem; height: 3rem; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+  .send:hover { background: var(--accent-hover); }
+  .send:disabled { opacity: .5; cursor: not-allowed; }
+  .send.stop { background: var(--ink); }
+  .foot { display: flex; justify-content: space-between; gap: 1rem; padding: 0 1rem .7rem; font-size: .74rem; color: var(--muted); }
+
+  aside { display: flex; flex-direction: column; gap: 1.25rem; }
+  aside .card { padding: 1.1rem; }
+  aside h2 { margin: 0 0 .8rem; font-size: .95rem; }
+  .field { margin-bottom: 1rem; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: flex; justify-content: space-between; font-size: .86rem; font-weight: 600; margin-bottom: .35rem; }
+  .field label output { color: var(--accent-hover); font-variant-numeric: tabular-nums; }
+  .field small { display: block; color: var(--muted); font-size: .75rem; margin-top: .3rem; line-height: 1.4; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .check { display: flex; gap: .5rem; align-items: center; font-size: .86rem; font-weight: 600; }
+  .check input { accent-color: var(--accent); width: 1.05rem; height: 1.05rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem .9rem; margin: 0; font-size: .85rem; }
+  dt { color: var(--muted); } dd { margin: 0; text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .big { font-size: 1.9rem; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .big span { font-size: .85rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .curve { margin-top: 1rem; }
+  .curve svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; gap: 1rem; font-size: .74rem; color: var(--muted); margin-top: .35rem; }
+  .legend i { display: inline-block; width: .8rem; height: 3px; border-radius: 2px; vertical-align: middle; margin-inline-end: .3rem; }
+  .note { font-size: .78rem; color: var(--muted); line-height: 1.5; margin: .9rem 0 0; }
+  .note strong { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#A8DCCF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></svg>
+  </div>
+  <div class="brand">
+    <h1>RehabVision LM <span class="pill" style="background:var(--amber-tint);color:var(--amber-ink);margin-inline-start:.35rem">Test lab</span></h1>
+    <p>A language model built and trained from scratch for RehabVision. Runs on this computer, no API.</p>
+  </div>
+  <span class="pill status" id="status" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Loading model…</span></span>
+</header>
+
+<main>
+  <section class="card chat" aria-label="Chat with RehabVision LM">
+    <div class="chat-head">
+      <span class="avatar" aria-hidden="true">LM</span>
+      <div>
+        <h2>RehabVision support assistant</h2>
+        <p>Answers each question on its own (no memory of earlier messages). English only.</p>
+      </div>
+      <button class="ghost" id="clear" type="button">Clear chat</button>
+    </div>
+    <div class="log" id="log" aria-live="polite" aria-relevant="additions">
+      <div class="empty" id="empty">
+        <h3>Ask RehabVision LM anything about RehabVision</h3>
+        <p>It knows RehabVision best (its documentation, exercise catalog, prices and rules), plus general facts, health basics, calculations and how to handle hateful or harmful messages. Pick a question to start or type your own.</p>
+        <div class="groups" id="groups"></div>
+      </div>
+    </div>
+    <form class="composer" id="form">
+      <label class="sr-only" for="input">Your question</label>
+      <textarea id="input" rows="1" maxlength="500" placeholder="Type your question…" autocomplete="off"></textarea>
+      <button class="send" id="send" type="submit">Send</button>
+    </form>
+    <div class="foot"><span>Enter to send · Shift+Enter for a new line</span><span id="count">0 / 500</span></div>
+  </section>
+
+  <aside>
+    <section class="card" aria-labelledby="settingsTitle">
+      <h2 id="settingsTitle">Generation settings</h2>
+      <div class="field">
+        <label for="temp">Creativity (temperature) <output id="tempOut" for="temp">0.0</output></label>
+        <input type="range" id="temp" min="0" max="1.2" step="0.1" value="0">
+        <small>0 always picks the most likely next token (most reliable). Higher values sample more freely and vary the wording, with more risk of mistakes.</small>
+      </div>
+      <div class="field">
+        <label for="maxtok">Max reply length <output id="maxOut" for="maxtok">200</output></label>
+        <input type="range" id="maxtok" min="32" max="220" step="4" value="200">
+        <small>In tokens (word pieces). The model's whole context is 256 tokens.</small>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="lmOnly"> Language model only</label>
+        <small>Skips the understanding model and the verified answers, so you see what the language model writes on its own. Less reliable: it can mix up topics and numbers.</small>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="raw"> Show raw model output</label>
+        <small>Shows the exact text the model wrote, including the <code>[[GO:…]]</code> and <code>[[TEAM]]</code> markers RehabVision would turn into buttons.</small>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="cardTitle">
+      <h2 id="cardTitle">Model card</h2>
+      <div class="big" id="params">–<span> parameters</span></div>
+      <dl style="margin-top:1rem" id="facts"></dl>
+      <div class="curve" id="curve" aria-label="Training loss curve" role="img"></div>
+      <p class="note"><strong>How it was made:</strong> a GPT-style decoder-only transformer, with its forward pass, backpropagation, AdamW optimiser and byte-level BPE tokenizer written by hand in NumPy (no PyTorch, no pretrained weights, no outside AI). It learned from RehabVision's documentation, the 16-exercise catalog, the real price tables and support conversations generated from them, plus a curated set of general knowledge, communication, ethics and safety examples. A separate classifier (also built from scratch) checks each message for hate speech, harassment, threats, self-harm and sexual content, and a built-in calculator does the arithmetic.</p>
+      <p class="note"><strong>Limits:</strong> it's small. Its general knowledge is a curated set, not the whole internet; it has no live data, it can be wrong, and it can't see or change any account.</p>
+    </section>
+  </aside>
+</main>
+
+<script>
+const PLACES = {
+  exercises: 'My exercises', physios: 'Physiotherapists', patients: 'Patients', custom: 'My exercises (custom)',
+  profile: 'Public profile', verification: 'Verification', billing: 'Plan and billing', aid: 'Financial aid',
+  pricing: 'Pricing page', privacy: 'Privacy policy', terms: 'Terms', cookies: 'Cookies and storage', accessibility: 'Accessibility',
+};
+const LABEL_NAMES = { hate: 'hate speech', harassment: 'harassment', threat: 'threat of violence', self_harm: 'self-harm risk', sexual: 'sexual content' };
+const SUGGESTIONS = {
+  'Patients': ['How do I add my physiotherapist?', 'The camera is blocked, what do I do?', 'Is my video recorded?', 'How do I do a heel slide?'],
+  'Physiotherapists': ['What documents do I need for verification?', 'How much is the Growth plan in Akkar?', 'How do I pay?', 'How much is featuring for 7 days in Tripoli?'],
+  'General & safety': ['What is 15% of 240?', 'What is the rotator cuff?', 'What is hate speech?', 'Is it okay to fake documents for financial aid?'],
+};
+
+const $ = (id) => document.getElementById(id);
+const log = $('log'), input = $('input'), send = $('send');
+let busy = null; // AbortController of the running request
+
+// ---- suggestions
+for (const [title, qs] of Object.entries(SUGGESTIONS)) {
+  const g = document.createElement('div'); g.className = 'group';
+  const h = document.createElement('h4'); h.textContent = title; g.append(h);
+  for (const q of qs) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sugg'; b.textContent = q;
+    b.onclick = () => ask(q); g.append(b);
+  }
+  $('groups').append(g);
+}
+
+// ---- settings
+const temp = $('temp'), maxtok = $('maxtok');
+temp.oninput = () => { $('tempOut').textContent = Number(temp.value).toFixed(1); };
+maxtok.oninput = () => { $('maxOut').textContent = maxtok.value; };
+$('raw').onchange = () => document.querySelectorAll('.msg.bot').forEach(renderBot);
+
+// ---- composer
+const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 160) + 'px'; $('count').textContent = `${input.value.length} / 500`; };
+input.addEventListener('input', grow);
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit(); } });
+$('form').onsubmit = (e) => { e.preventDefault(); if (busy) { busy.abort(); return; } const q = input.value.trim(); if (q) ask(q); };
+$('clear').onclick = () => { if (busy) busy.abort(); log.querySelectorAll('.msg').forEach((m) => m.remove()); $('empty').hidden = false; input.focus(); };
+
+// ---- rendering: the model writes plain text with **bold**, "1. " steps and "- " bullets
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+function markdown(text) {
+  const out = []; let list = null;
+  for (const line of text.split('\n')) {
+    const ol = line.match(/^\s*\d+\.\s+(.*)$/), ul = line.match(/^\s*[-•]\s+(.*)$/);
+    const kind = ol ? 'ol' : ul ? 'ul' : null;
+    if (kind) {
+      if (!list || list.kind !== kind) { list = { kind, items: [] }; out.push(list); }
+      list.items.push(inline((ol || ul)[1]));
+    } else {
+      list = null;
+      if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+    }
+  }
+  return out.map((b) => typeof b === 'string' ? b : `<${b.kind}>${b.items.map((i) => `<li>${i}</li>`).join('')}</${b.kind}>`).join('');
+}
+// Same rules as RehabVision's parseReply: markers become buttons, at most 2 places
+function parse(raw) {
+  const actions = []; let team = false;
+  let s = raw.replace(/\[\[\s*GO\s*:\s*([a-z_-]+)\s*\]\]/gi, (_, p) => { p = p.toLowerCase(); if (PLACES[p] && !actions.includes(p) && actions.length < 2) actions.push(p); return ''; });
+  s = s.replace(/\[\[\s*TEAM\s*\]\]/gi, () => { team = true; return ''; });
+  s = s.replace(/\[\[\s*CALC\s*:[^\]]*\]\]/gi, '…'); // the server fills calculator results in at the end
+  s = s.replace(/\[\[[^\]]*$/, ''); // a marker still being written
+  return { text: s.replace(/\n{3,}/g, '\n\n').trim(), actions, team };
+}
+function renderBot(el) {
+  const raw = el.dataset.raw || '', bubble = el.querySelector('.bubble');
+  const streaming = el.dataset.streaming === '1';
+  if ($('raw').checked) {
+    bubble.innerHTML = `<pre>${esc(raw)}</pre>`;
+  } else {
+    const fin = el.dataset.final ? JSON.parse(el.dataset.final) : null;
+    const { text, actions, team } = fin ? { text: fin.reply, actions: fin.actions, team: fin.handoff } : parse(raw);
+    bubble.innerHTML = markdown(text) || (streaming ? '' : '<p><em>(no answer)</em></p>');
+    if (!streaming && (actions.length || team)) {
+      const a = document.createElement('div'); a.className = 'actions';
+      for (const p of actions) a.insertAdjacentHTML('beforeend', `<span class="chip" title="In RehabVision this button opens ${esc(PLACES[p])}">Open ${esc(PLACES[p])} →</span>`);
+      if (team) a.insertAdjacentHTML('beforeend', '<a class="chip team" href="https://www.rehabvision.org/" target="_blank" rel="noopener noreferrer" title="Opens rehabvision.org in a new tab: log in, then use the Feedback area to message the team">Message the team ↗</a>');
+      bubble.append(a);
+    }
+  }
+  if (streaming) bubble.insertAdjacentHTML('beforeend', '<span class="caret" aria-hidden="true"></span>');
+  if (el.dataset.flag) bubble.insertAdjacentHTML('afterbegin', `<div class="flag">${esc(el.dataset.flag)}</div>`);
+  if (el.dataset.meta) bubble.insertAdjacentHTML('beforeend', `<div class="meta">${esc(el.dataset.meta)}</div>`);
+}
+function add(role, text) {
+  $('empty').hidden = true;
+  const el = document.createElement('div'); el.className = `msg ${role}`;
+  el.innerHTML = role === 'user' ? '<div class="bubble"></div>' : '<span class="avatar" aria-hidden="true">LM</span><div class="bubble"></div>';
+  if (role === 'user') el.querySelector('.bubble').textContent = text;
+  log.append(el); log.scrollTop = log.scrollHeight; return el;
+}
+
+async function ask(q) {
+  if (busy) return;
+  input.value = ''; grow();
+  add('user', q);
+  const bot = add('bot'); bot.dataset.raw = ''; bot.dataset.streaming = '1'; renderBot(bot);
+  busy = new AbortController();
+  send.textContent = 'Stop'; send.classList.add('stop');
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: busy.signal,
+      body: JSON.stringify({ message: q, temperature: Number(temp.value), max_tokens: Number(maxtok.value), mode: $('lmOnly').checked ? 'model' : 'auto' }),
+    });
+    if (!res.ok) { const d = await res.json().catch(() => ({})); throw new Error(d.error || `Error ${res.status}`); }
+    const reader = res.body.getReader(), dec = new TextDecoder(); let buf = '';
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, nl); buf = buf.slice(nl + 1);
+        if (!line) continue;
+        const ev = JSON.parse(line);
+        if (ev.t) { bot.dataset.raw += ev.t; renderBot(bot); log.scrollTop = log.scrollHeight; }
+        if (ev.error) throw new Error(ev.error);
+        if (ev.done) {
+          bot.dataset.final = JSON.stringify({ reply: ev.reply, actions: ev.actions, handoff: ev.handoff });
+          const m = ev.moderation || {};
+          if (ev.guarded) bot.dataset.flag = `Safety classifier: ${LABEL_NAMES[m.label] || m.label} (${Math.round(m.confidence * 100)}% sure)`;
+          const topic = ev.topic === '__math__' ? 'arithmetic (calculator)' : ev.topic ? `topic ${ev.topic.replace(/_/g, ' ')} (${Math.round((ev.topic_confidence || 0) * 100)}%)` : 'no known topic';
+          bot.dataset.meta = ev.guarded ? 'Answered by the safety classifier'
+            : ev.source === 'calculator' ? `Understood as arithmetic · computed by the calculator · ${ev.seconds}s`
+            : ev.source === 'knowledge' ? `Understood as ${topic} · verified answer · ${ev.seconds}s`
+            : ev.source === 'clarify' ? `Not sure what this is about (best guess ${Math.round((ev.topic_confidence || 0) * 100)}%), so it asks · ${ev.seconds}s`
+            : `Written by the language model · ${ev.tokens} tokens in ${ev.seconds}s · ${ev.seconds ? (ev.tokens / ev.seconds).toFixed(0) : '–'} tokens/s`;
+        }
+      }
+    }
+  } catch (err) {
+    if (err.name === 'AbortError') bot.dataset.meta = 'Stopped.';
+    else { bot.querySelector('.bubble').classList.add('error'); bot.dataset.raw = String(err.message || err); }
+  } finally {
+    bot.dataset.streaming = '0'; renderBot(bot); log.scrollTop = log.scrollHeight;
+    busy = null; send.textContent = 'Send'; send.classList.remove('stop'); input.focus();
+  }
+}
+
+// ---- model card
+const fmt = (n) => n == null ? '–' : Number(n).toLocaleString('en');
+function curveSvg(curve) {
+  const tr = curve.train || [], va = curve.val || [];
+  if (tr.length < 2) return '';
+  const W = 300, H = 120, pad = 22;
+  const maxStep = tr[tr.length - 1].step;
+  const ys = tr.map((p) => p.loss).concat(va.map((p) => p.val));
+  const lo = Math.max(0, Math.min(...ys)), hi = Math.max(...ys);
+  const x = (s) => pad + (s / maxStep) * (W - pad - 6);
+  const y = (v) => 6 + (1 - (v - lo) / (hi - lo || 1)) * (H - pad - 6);
+  const path = (pts, key) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.step).toFixed(1)},${y(p[key]).toFixed(1)}`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <line x1="${pad}" y1="${H - pad}" x2="${W - 6}" y2="${H - pad}" stroke="#D5E2E0"/>
+    <text x="${pad}" y="${H - 6}" font-size="9" fill="#4D6870">0</text>
+    <text x="${W - 6}" y="${H - 6}" font-size="9" fill="#4D6870" text-anchor="end">step ${maxStep}</text>
+    <text x="${pad - 4}" y="${y(hi) + 3}" font-size="9" fill="#4D6870" text-anchor="end">${hi.toFixed(1)}</text>
+    <text x="${pad - 4}" y="${y(lo) + 3}" font-size="9" fill="#4D6870" text-anchor="end">${lo.toFixed(2)}</text>
+    <path d="${path(tr, 'loss')}" fill="none" stroke="#0F7B6C" stroke-width="1.6" stroke-linejoin="round"/>
+    ${va.length > 1 ? `<path d="${path(va, 'val')}" fill="none" stroke="#F2B33D" stroke-width="2" stroke-dasharray="4 3"/>` : ''}
+  </svg><div class="legend"><span><i style="background:#0F7B6C"></i>training loss</span><span><i style="background:#F2B33D"></i>validation loss</span></div>`;
+}
+async function refreshInfo() {
+  try {
+    const d = await (await fetch('/api/info')).json();
+    const st = $('status');
+    if (!d.ready) {
+      st.classList.remove('ready');
+      $('statusText').textContent = d.curve?.last_step ? `Training… step ${d.curve.last_step}, first checkpoint at 50` : 'No model trained yet';
+    } else {
+      st.classList.add('ready');
+      const live = d.curve?.last_step && d.curve.last_step > d.step ? ` · training at step ${d.curve.last_step}` : '';
+      $('statusText').textContent = `Model ready · checkpoint from step ${d.step}${live}`;
+      $('params').innerHTML = `${(d.params / 1e6).toFixed(1)}M<span> parameters (${fmt(d.params)})</span>`;
+      const c = d.config;
+      $('facts').innerHTML = [
+        ['Architecture', 'Decoder-only transformer'],
+        ['Layers × width', `${c.n_layer} × ${c.d_model}`],
+        ['Attention heads', c.n_head],
+        ['Context', `${c.block_size} tokens`],
+        ['Vocabulary', `${fmt(d.vocab)} BPE tokens`],
+        ['Intents covered', fmt(d.intents)],
+        ['Training examples', fmt(d.examples)],
+        ['Training tokens', fmt(d.train_tokens)],
+        ['Checkpoint step', fmt(d.step)],
+        ['Validation loss', d.val_loss != null ? d.val_loss.toFixed(3) : '–'],
+        ['Safety classifier', d.safety?.ready ? `${Math.round((d.safety.fresh_accuracy ?? 0) * 100)}% on unseen messages` : 'not trained'],
+        ['Understanding model', d.understanding?.ready ? `${fmt(d.understanding.topics)} topics` + (d.understanding.held_out_accuracy != null ? `, ${Math.round(d.understanding.held_out_accuracy * 100)}% on unseen questions` : '') : 'not trained'],
+      ].map(([k, v]) => `<dt>${k}</dt><dd>${esc(String(v))}</dd>`).join('');
+    }
+    $('curve').innerHTML = d.curve ? curveSvg(d.curve) : '';
+  } catch { $('statusText').textContent = 'Server not reachable'; }
+}
+refreshInfo();
+setInterval(refreshInfo, 20000);
+input.focus();
+</script>
+</body>
+</html>

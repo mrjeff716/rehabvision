@@ -37,3 +37,11 @@ starter-code/
 
 # Vercel CLI link folder
 .vercel
+
+# Outreach contact lists (other people's names, emails, phones): never in the public repo
+outreach/*.csv
+
+# RehabVision LM: trained weights are too big for GitHub; Python caches; training logs
+rehabvision-lm/checkpoints/
+__pycache__/
+*.pyc
