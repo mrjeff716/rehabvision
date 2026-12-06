@@ -1,6 +1,8 @@
 // =============================================================================
-// billingEmailText.js — subscription emails (payment confirmed / not found,
-// subscription cancelled) in the 8 app languages. Unknown -> English.
+// billingEmailText.js — account emails to the physio in the 8 app languages:
+// verification sent / approved / not approved, payment received, payment
+// confirmed (with the invoice) / not found, subscription cancelled.
+// Unknown -> English.
 // Have every translation checked by a native speaker.
 // =============================================================================
 
@@ -195,8 +197,108 @@ const INVOICE = {
   },
 }
 
+// Verification (documents sent / approved / not approved) and "payment received"
+const ACCOUNT = {
+  en: {
+    verifyButton: 'Open verification',
+    noteLabel: 'Note from the review team:',
+    verifySentSubject: 'We received your verification documents',
+    verifySentBody: 'Thank you. The RehabVision review team will check your documents, including with the OPTL, within 48 hours. We will email you as soon as there is a decision.',
+    verifyApprovedSubject: 'Your RehabVision account is verified',
+    verifyApprovedBody: (until) => `Good news: your documents were approved and your account is verified until ${until}. You can now invite patients, appear on the Physiotherapists page if you choose to be listed, and pay your subscription by Whish.`,
+    verifyRejectedSubject: 'Your verification was not approved',
+    verifyRejectedBody: 'The review team could not approve your documents this time. Check the note below, update your documents and send them again from the Verification page.',
+    payReceivedSubject: 'We received your payment details',
+    payReceivedBody: (amount, months, ref) => `Thank you. We received your Whish payment details: $${amount} for ${months === 12 ? '12 months' : '1 month'}, reference ${ref}. We will check the transfer within 1 working day, then email you your invoice.`,
+  },
+  fr: {
+    verifyButton: 'Ouvrir la vérification',
+    noteLabel: 'Note de l’équipe de vérification :',
+    verifySentSubject: 'Nous avons reçu vos documents de vérification',
+    verifySentBody: 'Merci. L’équipe de vérification de RehabVision examinera vos documents, y compris auprès de l’OPTL, sous 48 heures. Nous vous écrirons dès qu’une décision sera prise.',
+    verifyApprovedSubject: 'Votre compte RehabVision est vérifié',
+    verifyApprovedBody: (until) => `Bonne nouvelle : vos documents ont été approuvés et votre compte est vérifié jusqu’au ${until}. Vous pouvez maintenant inviter des patients, apparaître sur la page Physiothérapeutes si vous le souhaitez, et payer votre abonnement par Whish.`,
+    verifyRejectedSubject: 'Votre vérification n’a pas été approuvée',
+    verifyRejectedBody: 'L’équipe de vérification n’a pas pu approuver vos documents cette fois-ci. Lisez la note ci-dessous, mettez vos documents à jour et renvoyez-les depuis la page Vérification.',
+    payReceivedSubject: 'Nous avons reçu les détails de votre paiement',
+    payReceivedBody: (amount, months, ref) => `Merci. Nous avons reçu les détails de votre paiement Whish : ${amount} $ pour ${months === 12 ? '12 mois' : '1 mois'}, référence ${ref}. Nous vérifierons le transfert sous 1 jour ouvré, puis nous vous enverrons votre facture.`,
+  },
+  ar: {
+    verifyButton: 'فتح صفحة التحقق',
+    noteLabel: 'ملاحظة من فريق المراجعة:',
+    verifySentSubject: 'استلمنا مستندات التحقق الخاصة بك',
+    verifySentBody: 'شكراً لك. سيراجع فريق RehabVision مستنداتك، بما في ذلك مع نقابة المعالجين الفيزيائيين، خلال 48 ساعة. سنراسلك فور صدور القرار.',
+    verifyApprovedSubject: 'تم التحقق من حسابك في RehabVision',
+    verifyApprovedBody: (until) => `خبر سار: تمت الموافقة على مستنداتك وحسابك موثّق حتى ${until}. يمكنك الآن دعوة المرضى، والظهور في صفحة المعالجين الفيزيائيين إذا اخترت ذلك، ودفع اشتراكك عبر Whish.`,
+    verifyRejectedSubject: 'لم تتم الموافقة على التحقق',
+    verifyRejectedBody: 'لم يتمكن فريق المراجعة من الموافقة على مستنداتك هذه المرة. اقرأ الملاحظة أدناه، وحدّث مستنداتك وأرسلها مجدداً من صفحة التحقق.',
+    payReceivedSubject: 'استلمنا تفاصيل دفعتك',
+    payReceivedBody: (amount, months, ref) => `شكراً لك. استلمنا تفاصيل دفعتك عبر Whish: ${amount}$ عن ${months === 12 ? '12 شهراً' : 'شهر واحد'}، الرقم المرجعي ${ref}. سنتحقق من التحويل خلال يوم عمل واحد، ثم نرسل لك الفاتورة.`,
+  },
+  hyw: {
+    verifyButton: 'Բանալ ստուգումը',
+    noteLabel: 'Ստուգող խումբին նշումը.',
+    verifySentSubject: 'Ստացանք ձեր ստուգման փաստաթուղթերը',
+    verifySentBody: 'Շնորհակալութիւն։ RehabVision-ի ստուգող խումբը 48 ժամուան ընթացքին պիտի ստուգէ ձեր փաստաթուղթերը, ներառեալ OPTL-ի հետ։ Որոշումը կայացուելուն պէս ձեզի պիտի գրենք։',
+    verifyApprovedSubject: 'Ձեր RehabVision-ի հաշիւը ստուգուած է',
+    verifyApprovedBody: (until) => `Ուրախ լուր. ձեր փաստաթուղթերը հաստատուեցան եւ ձեր հաշիւը ստուգուած է մինչեւ ${until}։ Հիմա կրնաք հիւանդներ հրաւիրել, երեւիլ Ֆիզիոթերապիստներ էջին վրայ եթէ ուզէք, եւ ձեր բաժանորդագրութիւնը վճարել Whish-ով։`,
+    verifyRejectedSubject: 'Ձեր ստուգումը չհաստատուեցաւ',
+    verifyRejectedBody: 'Ստուգող խումբը այս անգամ չկրցաւ հաստատել ձեր փաստաթուղթերը։ Կարդացէք ստորեւ նշումը, թարմացուցէք փաստաթուղթերը եւ կրկին ղրկեցէք Ստուգում էջէն։',
+    payReceivedSubject: 'Ստացանք ձեր վճարման մանրամասնութիւնները',
+    payReceivedBody: (amount, months, ref) => `Շնորհակալութիւն։ Ստացանք ձեր Whish վճարման մանրամասնութիւնները. ${amount} $ ${months === 12 ? '12 ամիսի' : '1 ամիսի'} համար, թիւ ${ref}։ 1 աշխատանքային օրուան ընթացքին պիտի ստուգենք փոխանցումը, ապա ձեզի պիտի ղրկենք հաշուեթուղթը։`,
+  },
+  es: {
+    verifyButton: 'Abrir verificación',
+    noteLabel: 'Nota del equipo de revisión:',
+    verifySentSubject: 'Hemos recibido tus documentos de verificación',
+    verifySentBody: 'Gracias. El equipo de revisión de RehabVision comprobará tus documentos, también con la OPTL, en un plazo de 48 horas. Te escribiremos en cuanto haya una decisión.',
+    verifyApprovedSubject: 'Tu cuenta de RehabVision está verificada',
+    verifyApprovedBody: (until) => `Buenas noticias: tus documentos se han aprobado y tu cuenta está verificada hasta el ${until}. Ya puedes invitar a pacientes, aparecer en la página de Fisioterapeutas si lo deseas y pagar tu suscripción por Whish.`,
+    verifyRejectedSubject: 'Tu verificación no se ha aprobado',
+    verifyRejectedBody: 'El equipo de revisión no ha podido aprobar tus documentos esta vez. Lee la nota de abajo, actualiza tus documentos y envíalos de nuevo desde la página de Verificación.',
+    payReceivedSubject: 'Hemos recibido los datos de tu pago',
+    payReceivedBody: (amount, months, ref) => `Gracias. Hemos recibido los datos de tu pago por Whish: ${amount} $ por ${months === 12 ? '12 meses' : '1 mes'}, referencia ${ref}. Comprobaremos la transferencia en 1 día laborable y después te enviaremos tu factura.`,
+  },
+  de: {
+    verifyButton: 'Verifizierung öffnen',
+    noteLabel: 'Hinweis des Prüfteams:',
+    verifySentSubject: 'Wir haben deine Verifizierungsunterlagen erhalten',
+    verifySentBody: 'Danke. Das RehabVision-Prüfteam prüft deine Unterlagen, auch bei der OPTL, innerhalb von 48 Stunden. Wir schreiben dir, sobald eine Entscheidung vorliegt.',
+    verifyApprovedSubject: 'Dein RehabVision-Konto ist verifiziert',
+    verifyApprovedBody: (until) => `Gute Nachricht: Deine Unterlagen wurden angenommen und dein Konto ist bis zum ${until} verifiziert. Du kannst jetzt Patienten einladen, auf der Seite Physiotherapeuten erscheinen, wenn du möchtest, und dein Abo per Whish bezahlen.`,
+    verifyRejectedSubject: 'Deine Verifizierung wurde nicht angenommen',
+    verifyRejectedBody: 'Das Prüfteam konnte deine Unterlagen diesmal nicht annehmen. Lies den Hinweis unten, aktualisiere deine Unterlagen und sende sie erneut über die Seite Verifizierung.',
+    payReceivedSubject: 'Wir haben deine Zahlungsangaben erhalten',
+    payReceivedBody: (amount, months, ref) => `Danke. Wir haben deine Whish-Zahlungsangaben erhalten: ${amount} $ für ${months === 12 ? '12 Monate' : '1 Monat'}, Referenz ${ref}. Wir prüfen die Überweisung innerhalb von 1 Werktag und schicken dir dann deine Rechnung.`,
+  },
+  it: {
+    verifyButton: 'Apri verifica',
+    noteLabel: 'Nota del team di verifica:',
+    verifySentSubject: 'Abbiamo ricevuto i tuoi documenti di verifica',
+    verifySentBody: 'Grazie. Il team di verifica di RehabVision controllerà i tuoi documenti, anche presso l’OPTL, entro 48 ore. Ti scriveremo appena ci sarà una decisione.',
+    verifyApprovedSubject: 'Il tuo account RehabVision è verificato',
+    verifyApprovedBody: (until) => `Buone notizie: i tuoi documenti sono stati approvati e il tuo account è verificato fino al ${until}. Ora puoi invitare pazienti, comparire nella pagina Fisioterapisti se lo desideri e pagare l’abbonamento con Whish.`,
+    verifyRejectedSubject: 'La tua verifica non è stata approvata',
+    verifyRejectedBody: 'Il team di verifica non ha potuto approvare i tuoi documenti questa volta. Leggi la nota qui sotto, aggiorna i documenti e inviali di nuovo dalla pagina Verifica.',
+    payReceivedSubject: 'Abbiamo ricevuto i dati del tuo pagamento',
+    payReceivedBody: (amount, months, ref) => `Grazie. Abbiamo ricevuto i dati del tuo pagamento Whish: ${amount} $ per ${months === 12 ? '12 mesi' : '1 mese'}, riferimento ${ref}. Controlleremo il trasferimento entro 1 giorno lavorativo e poi ti invieremo la fattura.`,
+  },
+  tr: {
+    verifyButton: 'Doğrulamayı aç',
+    noteLabel: 'İnceleme ekibinin notu:',
+    verifySentSubject: 'Doğrulama belgelerinizi aldık',
+    verifySentBody: 'Teşekkürler. RehabVision inceleme ekibi belgelerinizi OPTL ile birlikte 48 saat içinde kontrol edecek. Karar verilir verilmez size e-posta göndereceğiz.',
+    verifyApprovedSubject: 'RehabVision hesabınız doğrulandı',
+    verifyApprovedBody: (until) => `İyi haber: belgeleriniz onaylandı ve hesabınız ${until} tarihine kadar doğrulandı. Artık hasta davet edebilir, isterseniz Fizyoterapistler sayfasında görünebilir ve aboneliğinizi Whish ile ödeyebilirsiniz.`,
+    verifyRejectedSubject: 'Doğrulamanız onaylanmadı',
+    verifyRejectedBody: 'İnceleme ekibi bu sefer belgelerinizi onaylayamadı. Aşağıdaki notu okuyun, belgelerinizi güncelleyin ve Doğrulama sayfasından yeniden gönderin.',
+    payReceivedSubject: 'Ödeme bilgilerinizi aldık',
+    payReceivedBody: (amount, months, ref) => `Teşekkürler. Whish ödeme bilgilerinizi aldık: ${months === 12 ? '12 aylık' : '1 aylık'} ${amount} $, referans ${ref}. Transferi 1 iş günü içinde kontrol edip faturanızı göndereceğiz.`,
+  },
+}
+
 export const BILLING_EMAIL_LANGS = Object.keys(TEXT)
 
 // Only the table's own keys count ("constructor", "__proto__" etc. -> English)
 const pick = (table, lang) => (typeof lang === 'string' && Object.hasOwn(table, lang) ? table[lang] : table.en)
-export const billingEmailText = (lang) => ({ ...pick(TEXT, lang), invoice: pick(INVOICE, lang) })
+export const billingEmailText = (lang) => ({ ...pick(TEXT, lang), ...pick(ACCOUNT, lang), invoice: pick(INVOICE, lang) })

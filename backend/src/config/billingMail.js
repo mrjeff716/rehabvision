@@ -1,6 +1,8 @@
 // =============================================================================
-// billingMail.js — subscription emails to the physio, in their own app
+// billingMail.js — account emails to the physio, in their own app
 // language (User.lang, unknown -> English):
+//   verificationSent / Approved / Rejected   documents sent, review decision
+//   paymentReceived  they sent Whish payment details (invoice follows on confirm)
 //   confirmed  the review team confirmed a Whish payment (with the invoice)
 //   rejected   the transfer could not be found
 //   cancelled  the physio cancelled their subscription
@@ -84,27 +86,46 @@ function invoiceParts(T, inv, date) {
   return { text, html }
 }
 
-// info: { amount, months, reference, until, invoice? }
+export const verificationLink = () => `${clientUrl()}/?tab=verification`
+
+// kind: verificationSent | verificationApproved | verificationRejected
+//       | paymentReceived | confirmed | rejected | cancelled
+// info: { amount, months, reference, until, invoice?, note? }
 export function composeBillingEmail(physio, kind, info = {}) {
   const T = billingEmailText(physio.lang)
   const date = (d) => new Intl.DateTimeFormat(T.locale, { dateStyle: 'long' }).format(new Date(d))
-  const content = {
-    confirmed: [T.confirmedSubject, T.confirmedBody(amount(info.amount), info.months, date(info.until))],
-    rejected: [T.rejectedSubject, T.rejectedBody(info.reference ?? '')],
-    cancelled: [T.cancelledSubject, T.cancelledBody(date(info.until))],
-  }[kind]
-  if (!content) throw new Error(`Unknown billing email: ${kind}`)
+  // Built only for the kind asked for: other kinds need info (dates) this one may not have
+  const build = {
+    verificationSent: () => [T.verifySentSubject, T.verifySentBody],
+    verificationApproved: () => [T.verifyApprovedSubject, T.verifyApprovedBody(date(info.until))],
+    verificationRejected: () => [T.verifyRejectedSubject, T.verifyRejectedBody],
+    paymentReceived: () => [T.payReceivedSubject, T.payReceivedBody(amount(info.amount), info.months, info.reference ?? '')],
+    confirmed: () => [T.confirmedSubject, T.confirmedBody(amount(info.amount), info.months, date(info.until))],
+    rejected: () => [T.rejectedSubject, T.rejectedBody(info.reference ?? '')],
+    cancelled: () => [T.cancelledSubject, T.cancelledBody(date(info.until))],
+  }
+  if (!Object.hasOwn(build, kind)) throw new Error(`Unknown billing email: ${kind}`)
+  const content = build[kind]()
   const inv = kind === 'confirmed' && info.invoice ? invoiceParts(T, info.invoice, date) : null
   const [subject, body] = inv ? [T.invoice.subject(info.invoice.number), content[1]] : content
-  const link = billingLink()
-  const text = [T.hi(physio.name), '', body, ...(inv ? ['', inv.text] : []), '', link, '', T.footer].join('\n')
+  const verification = kind.startsWith('verification')
+  const link = verification ? verificationLink() : billingLink()
+  const button = verification ? T.verifyButton : T.button
+  const note = kind === 'verificationRejected' && info.note ? info.note : null
+  const text = [
+    T.hi(physio.name), '', body,
+    ...(note ? ['', `${T.noteLabel} ${note}`] : []),
+    ...(inv ? ['', inv.text] : []),
+    '', link, '', T.footer,
+  ].join('\n')
   const html = `
     <div dir="${T.dir}" style="font-family:system-ui,sans-serif;max-width:560px;color:#14323A">
       <h2 style="margin:0 0 16px">${esc(subject)}</h2>
       <p>${esc(T.hi(physio.name))}</p>
       <p>${esc(body)}</p>${inv ? inv.html : ''}
+      ${note ? `<p><b>${esc(T.noteLabel)}</b> <span dir="auto">${esc(note)}</span></p>` : ''}
       <p style="margin:24px 0">
-        <a href="${esc(link)}" style="background:#0F7B6C;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600">${esc(T.button)}</a>
+        <a href="${esc(link)}" style="background:#0F7B6C;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600">${esc(button)}</a>
       </p>
       <p style="font-size:13px;color:#4D6870">${esc(T.paste)}<br><span dir="ltr">${esc(link)}</span></p>
       <p style="font-size:13px;color:#4D6870">${esc(T.footer)}</p>

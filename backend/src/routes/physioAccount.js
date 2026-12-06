@@ -103,6 +103,7 @@ router.post('/verification', async (req, res, next) => {
 
     me.verification = { ...me.toJSON().verification, status: 'pending', submittedAt: new Date(), note: undefined }
     await me.save()
+    sendBillingEmail(me, 'verificationSent')
     res.json({ ok: true })
   } catch (e) {
     next(e)
@@ -196,6 +197,8 @@ router.post('/billing/payment', async (req, res, next) => {
       },
     }
     await me.save()
+    // The invoice follows once the review team has found the transfer (routes/admin.js)
+    sendBillingEmail(me, 'paymentReceived', { amount: q.dueNow, months: q.months, reference: reference.trim() })
     res.json({ ok: true })
   } catch (e) {
     next(e)

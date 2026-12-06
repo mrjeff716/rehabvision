@@ -63,6 +63,38 @@ test('invoice numbers run per year with 4 digits', async () => {
   assert.equal(formatInvoiceNumber(2027, 12345), 'RV-2027-12345')
 })
 
+test('verification emails exist in every language and link to the Verification tab', () => {
+  for (const l of BILLING_EMAIL_LANGS) {
+    for (const kind of ['verificationSent', 'verificationApproved', 'verificationRejected']) {
+      const m = composeBillingEmail(physio(l), kind, { until: info.until, note: 'Selfie is blurry' })
+      assert.ok(m.subject && m.text && m.html, `${l} ${kind}`)
+      assert.match(m.text, /\?tab=verification/)
+      assert.doesNotMatch(m.text, /\?tab=billing/)
+    }
+    // the reviewer's note goes only in the "not approved" email
+    assert.ok(composeBillingEmail(physio(l), 'verificationRejected', { note: 'Selfie is blurry' }).text.includes('Selfie is blurry'), l)
+    assert.ok(!composeBillingEmail(physio(l), 'verificationApproved', { until: info.until, note: 'Selfie is blurry' }).text.includes('Selfie is blurry'), l)
+  }
+  assert.match(composeBillingEmail(physio('en'), 'verificationApproved', { until: info.until }).text, /verified until 17 December 2026/)
+  assert.match(composeBillingEmail(physio('en'), 'verificationRejected', { note: '<script>' }).html, /&#60;script&#62;/)
+  assert.doesNotMatch(composeBillingEmail(physio('en'), 'verificationRejected', {}).text, /Note from the review team/)
+})
+
+test('payment received: amount, months and reference, and says the invoice follows', () => {
+  for (const l of BILLING_EMAIL_LANGS) {
+    const m = composeBillingEmail(physio(l), 'paymentReceived', info)
+    assert.ok(m.text.includes('WH-1234') && m.text.includes('12.50'), l)
+    assert.match(m.text, /\?tab=billing/)
+  }
+  assert.match(composeBillingEmail(physio('en'), 'paymentReceived', info).text, /\$12\.50 for 1 month, reference WH-1234.*invoice/)
+})
+
+test('each email needs only its own details (no date needed for the dateless ones)', () => {
+  for (const kind of ['verificationSent', 'verificationRejected']) assert.ok(composeBillingEmail(physio('en'), kind).subject)
+  assert.ok(composeBillingEmail(physio('en'), 'rejected', { reference: 'WH-1234' }).text.includes('WH-1234'))
+  assert.ok(composeBillingEmail(physio('en'), 'paymentReceived', { amount: 20, months: 1, reference: 'WH-1' }).subject)
+})
+
 test('unknown languages fall back to English', () => {
   assert.equal(billingEmailText('constructor').confirmedSubject, billingEmailText('en').confirmedSubject)
   assert.equal(billingEmailText('__proto__').invoice.title, 'Invoice')

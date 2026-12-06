@@ -132,6 +132,9 @@ router.post('/verification/:id', async (req, res, next) => {
       await User.updateOne({ _id: physio.referredBy, role: 'physio' }, { $inc: { 'billing.freeMonths': 1 } })
     }
     await physio.save()
+    sendBillingEmail(physio, decision === 'approve' ? 'verificationApproved' : 'verificationRejected', {
+      until: physio.verification.verifiedUntil, note: physio.verification.note,
+    })
     res.json({ ok: true })
   } catch (e) {
     next(e)

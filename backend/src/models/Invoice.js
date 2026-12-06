@@ -39,6 +39,6 @@ export const formatInvoiceNumber = (year, seq) => `RV-${year}-${String(seq).padS
 
 export async function nextInvoiceNumber(date = new Date()) {
   const year = date.getUTCFullYear()
-  const c = await Counter.findOneAndUpdate({ _id: `invoice-${year}` }, { $inc: { seq: 1 } }, { upsert: true, new: true })
+  const c = await Counter.findOneAndUpdate({ _id: `invoice-${year}` }, { $inc: { seq: 1 } }, { upsert: true, returnDocument: 'after' })
   return formatInvoiceNumber(year, c.seq)
 }
