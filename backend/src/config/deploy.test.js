@@ -28,6 +28,32 @@ test('emails keep linking to the first address listed', () => {
   assert.equal(clientUrl(), 'https://rehabvision.org')
 })
 
+test('emails never link to a local address: they use rehabvision.org', () => {
+  for (const local of [undefined, 'http://localhost:5173', 'http://127.0.0.1:5173', ' , ']) {
+    withOrigin(local)
+    assert.equal(clientUrl(), 'https://rehabvision.org')
+  }
+})
+
+test('emails skip a local address listed first and use the public one', () => {
+  withOrigin('http://localhost:5173,https://www.rehabvision.org')
+  assert.equal(clientUrl(), 'https://www.rehabvision.org')
+})
+
+test('SITE_URL overrides the email address, but never with a local one', () => {
+  const savedSite = process.env.SITE_URL
+  try {
+    withOrigin('http://localhost:5173')
+    process.env.SITE_URL = 'https://www.rehabvision.org/'
+    assert.equal(clientUrl(), 'https://www.rehabvision.org')
+    process.env.SITE_URL = 'http://localhost:5173'
+    assert.equal(clientUrl(), 'https://rehabvision.org')
+  } finally {
+    if (savedSite === undefined) delete process.env.SITE_URL
+    else process.env.SITE_URL = savedSite
+  }
+})
+
 test('trailing slashes, paths and capitals are tidied like a browser origin', () => {
   assert.deepEqual(withOrigin(' https://RehabVision.org/ '), ['https://rehabvision.org', 'https://www.rehabvision.org'])
   assert.deepEqual(withOrigin('https://www.rehabvision.org/login'), ['https://www.rehabvision.org', 'https://rehabvision.org'])

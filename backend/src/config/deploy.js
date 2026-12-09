@@ -54,10 +54,24 @@ function wwwTwin(origin) {
   return u.origin
 }
 
-// The main website address: the first one in CLIENT_ORIGIN.
-// Used to build links in emails (e.g. the password reset link).
+// The public website, used in email links when nothing better is set.
+export const SITE_URL = 'https://rehabvision.org'
+
+// The address used to build links in emails (invoice, billing, password reset).
+// SITE_URL in the environment wins; otherwise the first public address in
+// CLIENT_ORIGIN. A local address (localhost, 127.0.0.1, any IP) is never put
+// in an email: someone opening it on their own device can't reach it, so it
+// falls back to the public website.
 export function clientUrl() {
-  return clientOrigins()[0]
+  const explicit = normalizeOrigin(process.env.SITE_URL || '')
+  if (explicit && isPublicOrigin(explicit)) return explicit
+  return clientOrigins().find(isPublicOrigin) ?? SITE_URL
+}
+
+function isPublicOrigin(origin) {
+  let host
+  try { host = new URL(origin).hostname } catch { return false }
+  return host !== 'localhost' && !host.endsWith('.localhost') && !/^[\d.]+$/.test(host) && !host.includes(':') && !host.startsWith('[')
 }
 
 // Hosts like Render pass every request through their own proxy, so without
