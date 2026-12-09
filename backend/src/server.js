@@ -32,6 +32,7 @@ import physioAccountRoutes from './routes/physioAccount.js'
 import docsRoutes from './routes/docs.js'
 import { fileStoreEnabled } from './storage/fileStore.js'
 import adminRoutes from './routes/admin.js'
+import { startPaymentReminders } from './data/paymentReminders.js'
 import directoryRoutes from './routes/directory.js'
 import physioProfileRoutes from './routes/physioProfile.js'
 import photosRoutes from './routes/photos.js'
@@ -123,6 +124,8 @@ async function start() {
   }
   // The admin page (/admin): say clearly in the log if its settings look wrong
   for (const problem of adminSettingsProblems()) console.warn('Admin page: ' + problem)
+  // "Your payment is due" emails a few days before a physio's paid time ends
+  startPaymentReminders()
   // Express 5 also calls this when listening FAILS (e.g. port already in use),
   // so check for an error instead of always printing "running"
   app.listen(PORT, (err) => {

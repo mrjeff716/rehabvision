@@ -6,6 +6,8 @@
 //   confirmed  the review team confirmed a Whish payment (with the invoice)
 //   rejected   the transfer could not be found
 //   cancelled  the physio cancelled their subscription
+//   paymentDue  reminder a few days before the paid time ends
+//               (info: { amount, until, pausedFrom }; see data/paymentReminders.js)
 //
 // composeBillingEmail only builds { to, subject, text, html } (tested in
 // billingMail.test.js); sendBillingEmail sends it in the background and never
@@ -103,6 +105,7 @@ export function composeBillingEmail(physio, kind, info = {}) {
     confirmed: () => [T.confirmedSubject, T.confirmedBody(amount(info.amount), info.months, date(info.until))],
     rejected: () => [T.rejectedSubject, T.rejectedBody(info.reference ?? '')],
     cancelled: () => [T.cancelledSubject, T.cancelledBody(date(info.until))],
+    paymentDue: () => [T.dueSubject(date(info.until)), T.dueBody(amount(info.amount), date(info.until), date(info.pausedFrom))],
   }
   if (!Object.hasOwn(build, kind)) throw new Error(`Unknown billing email: ${kind}`)
   const content = build[kind]()

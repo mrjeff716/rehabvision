@@ -297,8 +297,46 @@ const ACCOUNT = {
   },
 }
 
+// Reminder a few days before the paid (or free trial) time ends.
+// dueBody(amount, until, pausedOn): amount is the monthly price, until the
+// last covered day, pausedOn the day the account pauses if still unpaid.
+const DUE = {
+  en: {
+    dueSubject: (until) => `Your RehabVision payment is due on ${until}`,
+    dueBody: (amount, until, pausedOn) => `Your RehabVision subscription is paid until ${until}. To keep full access, renew it from the Billing page ($${amount} a month, paid with Whish). If it is not paid by ${pausedOn}, your account will be paused: your patients can still do their exercises, but you will not be able to add patients or change plans.`,
+  },
+  fr: {
+    dueSubject: (until) => `Votre paiement RehabVision est dû le ${until}`,
+    dueBody: (amount, until, pausedOn) => `Votre abonnement RehabVision est payé jusqu’au ${until}. Pour garder un accès complet, renouvelez-le depuis la page Facturation (${amount} $ par mois, payé avec Whish). S’il n’est pas payé avant le ${pausedOn}, votre compte sera mis en pause : vos patients pourront toujours faire leurs exercices, mais vous ne pourrez plus ajouter de patients ni modifier les programmes.`,
+  },
+  ar: {
+    dueSubject: (until) => `موعد دفع اشتراكك في RehabVision هو ${until}`,
+    dueBody: (amount, until, pausedOn) => `اشتراكك في RehabVision مدفوع حتى ${until}. للحفاظ على الوصول الكامل، جدّد اشتراكك من صفحة الدفع (${amount} $ شهرياً، عبر Whish). إذا لم يتم الدفع قبل ${pausedOn}، سيتم إيقاف حسابك مؤقتاً: يمكن لمرضاك متابعة تمارينهم، لكن لن تتمكن من إضافة مرضى أو تعديل البرامج.`,
+  },
+  hyw: {
+    dueSubject: (until) => `Ձեր RehabVision-ի վճարումը պէտք է կատարուի ${until}-ին`,
+    dueBody: (amount, until, pausedOn) => `Ձեր RehabVision-ի բաժանորդագրութիւնը վճարուած է մինչեւ ${until}։ Լման մուտքը պահելու համար՝ նորոգեցէք զայն Վճարումներու էջէն (ամսական ${amount} $, Whish-ով)։ Եթէ մինչեւ ${pausedOn} չվճարուի, ձեր հաշիւը պիտի դադրեցուի․ ձեր հիւանդները կրնան շարունակել իրենց վարժութիւնները, բայց դուք պիտի չկրնաք հիւանդ աւելցնել կամ ծրագիրներ փոխել։`,
+  },
+  es: {
+    dueSubject: (until) => `Tu pago de RehabVision vence el ${until}`,
+    dueBody: (amount, until, pausedOn) => `Tu suscripción a RehabVision está pagada hasta el ${until}. Para mantener el acceso completo, renuévala desde la página de Facturación (${amount} $ al mes, con Whish). Si no se paga antes del ${pausedOn}, tu cuenta quedará en pausa: tus pacientes podrán seguir haciendo sus ejercicios, pero no podrás añadir pacientes ni cambiar programas.`,
+  },
+  de: {
+    dueSubject: (until) => `Deine RehabVision-Zahlung ist am ${until} fällig`,
+    dueBody: (amount, until, pausedOn) => `Dein RehabVision-Abo ist bis zum ${until} bezahlt. Um vollen Zugang zu behalten, verlängere es über die Seite Abrechnung (${amount} $ pro Monat, mit Whish). Wenn bis zum ${pausedOn} nicht bezahlt ist, wird dein Konto pausiert: Deine Patienten können weiter trainieren, aber du kannst keine Patienten hinzufügen oder Pläne ändern.`,
+  },
+  it: {
+    dueSubject: (until) => `Il pagamento RehabVision scade il ${until}`,
+    dueBody: (amount, until, pausedOn) => `Il tuo abbonamento RehabVision è pagato fino al ${until}. Per mantenere l’accesso completo, rinnovalo dalla pagina Fatturazione (${amount} $ al mese, con Whish). Se non viene pagato entro il ${pausedOn}, il tuo account verrà messo in pausa: i tuoi pazienti potranno continuare gli esercizi, ma non potrai aggiungere pazienti né modificare i programmi.`,
+  },
+  tr: {
+    dueSubject: (until) => `RehabVision ödemenizin son günü ${until}`,
+    dueBody: (amount, until, pausedOn) => `RehabVision aboneliğiniz ${until} tarihine kadar ödenmiş durumda. Tam erişiminizi korumak için Ödemeler sayfasından yenileyin (aylık ${amount} $, Whish ile). ${pausedOn} tarihine kadar ödenmezse hesabınız duraklatılır: hastalarınız egzersizlerine devam edebilir, ancak hasta ekleyemez veya programları değiştiremezsiniz.`,
+  },
+}
+
 export const BILLING_EMAIL_LANGS = Object.keys(TEXT)
 
 // Only the table's own keys count ("constructor", "__proto__" etc. -> English)
 const pick = (table, lang) => (typeof lang === 'string' && Object.hasOwn(table, lang) ? table[lang] : table.en)
-export const billingEmailText = (lang) => ({ ...pick(TEXT, lang), ...pick(ACCOUNT, lang), invoice: pick(INVOICE, lang) })
+export const billingEmailText = (lang) => ({ ...pick(TEXT, lang), ...pick(ACCOUNT, lang), ...pick(DUE, lang), invoice: pick(INVOICE, lang) })
