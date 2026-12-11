@@ -135,7 +135,7 @@ export default function VerificationPanel({ account, reload }) {
         </button>
       </form>
 
-      <section className="flex flex-col gap-4">
+      <section className="flex flex-col gap-4" data-tour="docs">
         <h2 className="section-title mb-0">{t.docsTitle}</h2>
         {/* every claim here matches routes/docs.js and the privacy policy: keep them in step */}
         <aside className="well flex flex-col gap-2 text-sm" aria-labelledby="docs-safe-title">

@@ -583,6 +583,30 @@
     animation: backdrop-in 0.25s ease-out;
   }
 
+  /* ---------- First-login guide (components/Tour.jsx) ---------- */
+  /* the spotlight: a clear hole, the rest of the screen dimmed by its huge shadow */
+  .tour-spot {
+    @apply pointer-events-none fixed rounded-2xl;
+    box-shadow: 0 0 0 9999px rgb(20 50 58 / 0.6);
+  }
+  .tour-spot::after {
+    content: '';
+    @apply absolute inset-0 rounded-2xl ring-2 ring-white/90;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tour-spot::after { animation: tour-pulse 1.6s ease-out infinite; }
+  }
+  .tour-card {
+    @apply fixed rounded-3xl bg-white p-5 text-ink shadow-lift;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tour-card { @apply animate-dialog-in; }
+  }
+  .tour-arrow {
+    @apply absolute h-3.5 w-3.5 bg-white;
+    transform: translate(-50%, -50%) rotate(45deg); /* centred on its point */
+  }
+
   /* ---------- Data table (physio sessions) ---------- */
   .data-table {
     @apply w-full border-collapse overflow-hidden rounded-2xl text-sm tabular-nums;
@@ -853,6 +877,10 @@
   100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); opacity: 0; }
 }
 
+@keyframes tour-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.7); }
+  100% { box-shadow: 0 0 0 14px rgb(255 255 255 / 0); }
+}
 @keyframes backdrop-in {
   from { opacity: 0; }
 }

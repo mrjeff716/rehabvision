@@ -26,7 +26,7 @@ function PatientNav() {
   return (
     <nav aria-label={t.patientNav} className="tabs mb-6 w-fit max-w-full sm:mb-8">
       <NavLink to="/" end className={cls}><Dumbbell aria-hidden /> {t.navExercises}</NavLink>
-      <NavLink to="/physios" className={cls}><UsersRound aria-hidden /> {t.navPhysios}</NavLink>
+      <NavLink to="/physios" className={cls} data-tour="physios"><UsersRound aria-hidden /> {t.navPhysios}</NavLink>
     </nav>
   )
 }
@@ -76,7 +76,7 @@ const HomePage = ({ section = 'home' }) => {
                 </span>
               </span>
             </span>
-            <button className="btn-ghost shrink-0 max-sm:px-2.5" onClick={() => setTourOpen(true)} title={t.tourLabel}>
+            <button className="btn-ghost shrink-0 max-sm:px-2.5" onClick={() => setTourOpen(true)} title={t.tourLabel} data-tour="guide">
               <CircleHelp aria-hidden /> <span className="sr-only sm:not-sr-only">{t.tourOpen}</span>
             </button>
             <LanguagePicker />

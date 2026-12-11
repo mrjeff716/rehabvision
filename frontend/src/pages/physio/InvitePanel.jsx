@@ -61,7 +61,7 @@ export default function InvitePanel() {
   const pill = { used: 'pill-ok', expired: 'pill-quiet', revoked: 'pill-quiet' }
 
   return (
-    <section className="panel flex flex-col gap-4">
+    <section data-tour="invite" className="panel flex flex-col gap-4">
       <div>
         <h2 className="flex items-center gap-2 text-xl font-semibold"><UserPlus aria-hidden className="text-accent" /> {t.invTitle}</h2>
         <p className="text-sm text-muted">{t.invIntro}</p>
