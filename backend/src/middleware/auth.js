@@ -26,7 +26,16 @@ export function signToken(user) {
 }
 
 // Blocks the request unless it carries a valid token for an existing user
-export async function requireAuth(req, res, next) {
+// who has confirmed their email (accounts made before the email check have
+// no emailVerified value and are let through).
+export const requireAuth = (req, res, next) => authenticate(req, res, next, false)
+
+// The same, but also lets in accounts that haven't confirmed their email yet:
+// only for what the "check your inbox" screen needs (who am I, send a new link,
+// language, log out happens in the browser).
+export const requireLogin = (req, res, next) => authenticate(req, res, next, true)
+
+async function authenticate(req, res, next, allowUnconfirmed) {
   const header = req.get('authorization') || ''
   const [scheme, token] = header.split(' ')
   if (scheme !== 'Bearer' || !token) {
@@ -53,6 +62,7 @@ export async function requireAuth(req, res, next) {
       return res.status(401).json({ error: 'Your password was changed, please log in again' })
     }
     if (user.banned?.at) return res.status(403).json({ error: 'This account has been suspended' })
+    if (user.emailVerified === false && !allowUnconfirmed) return res.status(403).json({ error: 'Please confirm your email address first' })
     req.user = user
     next()
   } catch (e) {

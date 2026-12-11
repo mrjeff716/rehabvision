@@ -16,7 +16,7 @@ import { createHash, randomBytes, randomInt } from 'node:crypto'
 import { Router } from 'express'
 import * as bcrypt from '../config/passwords.js'
 import User from '../models/User.js'
-import { isAdmin, requireAuth, signToken } from '../middleware/auth.js'
+import { isAdmin, requireLogin, signToken } from '../middleware/auth.js'
 import { authLimiter, resetLimiter, verifyEmailLimiter } from '../middleware/rateLimiter.js'
 import { sendPasswordResetEmail } from '../config/mailer.js'
 import { sendVerifyEmail } from '../config/verifyMail.js'
@@ -224,7 +224,7 @@ router.post('/reset-password', authLimiter, async (req, res, next) => {
   }
 })
 
-router.get('/me', requireAuth, async (req, res, next) => {
+router.get('/me', requireLogin, async (req, res, next) => {
   try {
     res.json({ user: await publicUser(req.user) })
   } catch (e) {
@@ -254,7 +254,7 @@ router.post('/verify-email', authLimiter, async (req, res, next) => {
 })
 
 // A new confirmation email (the old link stops working). Strict limit: it sends email.
-router.post('/resend-verification', verifyEmailLimiter, requireAuth, async (req, res, next) => {
+router.post('/resend-verification', verifyEmailLimiter, requireLogin, async (req, res, next) => {
   try {
     const user = req.user
     if (user.emailVerified === false) {
@@ -270,7 +270,7 @@ router.post('/resend-verification', verifyEmailLimiter, requireAuth, async (req,
 })
 
 // First-login guide finished or skipped: don't show it again on any device
-router.put('/tour-done', requireAuth, async (req, res, next) => {
+router.put('/tour-done', requireLogin, async (req, res, next) => {
   try {
     if (req.user.showTour) {
       req.user.showTour = undefined
@@ -283,7 +283,7 @@ router.put('/tour-done', requireAuth, async (req, res, next) => {
 })
 
 // The person switched the app language: emails follow it
-router.put('/lang', requireAuth, async (req, res, next) => {
+router.put('/lang', requireLogin, async (req, res, next) => {
   try {
     const lang = appLang(req.body?.lang)
     if (!lang) return res.status(400).json({ error: 'Unknown language' })

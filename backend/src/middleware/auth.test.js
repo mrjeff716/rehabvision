@@ -3,7 +3,8 @@
 import { test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
 import bcrypt from 'bcryptjs'
-import { checkAdminLogin, signAdminToken, requireAdmin, requireAuth, requireUserOrAdmin } from './auth.js'
+import { checkAdminLogin, signAdminToken, requireAdmin, requireAuth, requireLogin, requireUserOrAdmin, signToken } from './auth.js'
+import User from '../models/User.js'
 
 const USER = 'R37@bV151oN'
 const PASS = 'correct horse battery staple'
@@ -78,4 +79,25 @@ test('startup check explains wrong admin settings in plain words', async () => {
   assert.match(adminSettingsProblems({ ADMIN_USERNAME: USER, ADMIN_PASSWORD_HASH: 'myPlainPassword' })[0], /not a bcrypt hash/)
   assert.match(adminSettingsProblems({ ADMIN_USERNAME: USER })[0], /ADMIN_PASSWORD_HASH is empty/)
   assert.match(adminSettingsProblems({})[0], /not set/)
+})
+
+test('a new account must confirm its email before using the app; older accounts are not asked', async () => {
+  const accounts = {
+    '000000000000000000000001': { _id: '1', emailVerified: false }, // signed up, not confirmed
+    '000000000000000000000002': { _id: '2', emailVerified: true },
+    '000000000000000000000003': { _id: '3' },                       // made before the email check
+  }
+  const original = User.findById
+  User.findById = async (id) => accounts[id] ?? null
+  try {
+    const token = (id) => signToken({ id, role: 'patient' })
+    const unconfirmed = await run(requireAuth, token('000000000000000000000001'))
+    assert.deepEqual([unconfirmed.code, unconfirmed.body], [403, { error: 'Please confirm your email address first' }])
+    assert.equal((await run(requireLogin, token('000000000000000000000001'))).code, 'next') // the check-your-inbox screen still works
+    assert.equal((await run(requireAuth, token('000000000000000000000002'))).code, 'next')
+    assert.equal((await run(requireAuth, token('000000000000000000000003'))).code, 'next')
+    assert.equal((await run(requireUserOrAdmin, token('000000000000000000000001'))).code, 403)
+  } finally {
+    User.findById = original
+  }
 })

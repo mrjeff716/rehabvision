@@ -1,6 +1,6 @@
 // =============================================================================
 // onboarding.js — the first-login guide (components/Tour.jsx) and the email
-// check (pages/VerifyEmailPage.jsx, components/EmailBanner.jsx), in all 8 app
+// check (pages/VerifyEmailPage.jsx, components/CheckEmailScreen.jsx), in all 8 app
 // languages. Merged into the app strings by ui.js; `err` holds the server's
 // messages (matched in errors.js). Every language must have every key
 // (directory.test.js checks). Have every translation checked by a native speaker.
@@ -34,12 +34,16 @@ export const ONBOARDING = {
     verifyingEmail: 'Confirming your email…',
     emailConfirmed: 'Your email is confirmed. Thank you!',
     continueToApp: 'Continue to RehabVision',
-    emailBanner: (email) => `Please confirm your email address: we sent a link to ${email}.`,
+    checkInboxTitle: 'Check your inbox',
+    checkInboxText: (email) => `We sent a confirmation link to ${email}. Open it to start using RehabVision. It can take a minute; check your spam folder too.`,
+    confirmedContinue: 'I’ve confirmed it',
+    notConfirmedYet: 'Not confirmed yet. Open the link in the email we sent you.',
     resendEmail: 'Send a new link',
     emailResent: 'A new link is on its way. Check your spam folder too.',
     err: {
       verifyLinkBad: 'This link is invalid or has expired. Log in and ask for a new one.',
       tooManyEmails: 'Too many emails requested. Please wait a few minutes and try again.',
+      confirmFirst: 'Please confirm your email address first.',
     },
   },
   fr: {
@@ -68,12 +72,16 @@ export const ONBOARDING = {
     verifyingEmail: 'Confirmation de votre e-mail…',
     emailConfirmed: 'Votre e-mail est confirmé. Merci !',
     continueToApp: 'Continuer vers RehabVision',
-    emailBanner: (email) => `Confirmez votre adresse e-mail : nous avons envoyé un lien à ${email}.`,
+    checkInboxTitle: 'Vérifiez votre boîte mail',
+    checkInboxText: (email) => `Nous avons envoyé un lien de confirmation à ${email}. Ouvrez-le pour commencer à utiliser RehabVision. Cela peut prendre une minute ; vérifiez aussi vos spams.`,
+    confirmedContinue: 'C’est confirmé',
+    notConfirmedYet: 'Pas encore confirmé. Ouvrez le lien dans l’e-mail que nous vous avons envoyé.',
     resendEmail: 'Envoyer un nouveau lien',
     emailResent: 'Un nouveau lien est en route. Vérifiez aussi vos spams.',
     err: {
       verifyLinkBad: 'Ce lien est invalide ou a expiré. Connectez-vous et demandez-en un nouveau.',
       tooManyEmails: 'Trop d’e-mails demandés. Patientez quelques minutes et réessayez.',
+      confirmFirst: 'Confirmez d’abord votre adresse e-mail.',
     },
   },
   ar: {
@@ -102,12 +110,16 @@ export const ONBOARDING = {
     verifyingEmail: 'جارٍ تأكيد بريدك الإلكتروني…',
     emailConfirmed: 'تم تأكيد بريدك الإلكتروني. شكراً لك!',
     continueToApp: 'المتابعة إلى RehabVision',
-    emailBanner: (email) => `يُرجى تأكيد بريدك الإلكتروني: أرسلنا رابطاً إلى ${email}.`,
+    checkInboxTitle: 'تحقّق من بريدك',
+    checkInboxText: (email) => `أرسلنا رابط تأكيد إلى ${email}. افتحه لتبدأ باستخدام RehabVision. قد يستغرق ذلك دقيقة؛ تحقّق من مجلد الرسائل غير المرغوب فيها أيضاً.`,
+    confirmedContinue: 'لقد أكّدته',
+    notConfirmedYet: 'لم يتم التأكيد بعد. افتح الرابط في الرسالة التي أرسلناها إليك.',
     resendEmail: 'إرسال رابط جديد',
     emailResent: 'الرابط الجديد في الطريق. تحقّق من مجلد الرسائل غير المرغوب فيها أيضاً.',
     err: {
       verifyLinkBad: 'هذا الرابط غير صالح أو منتهي الصلاحية. سجّل الدخول واطلب رابطاً جديداً.',
       tooManyEmails: 'طلبات بريد كثيرة جداً. انتظر بضع دقائق ثم حاول مجدداً.',
+      confirmFirst: 'يُرجى تأكيد بريدك الإلكتروني أولاً.',
     },
   },
   hyw: {
@@ -136,12 +148,16 @@ export const ONBOARDING = {
     verifyingEmail: 'Ձեր ելեկտրոնային հասցէն կը հաստատուի…',
     emailConfirmed: 'Ձեր ելեկտրոնային հասցէն հաստատուեցաւ։ Շնորհակալութիւն։',
     continueToApp: 'Շարունակել դէպի RehabVision',
-    emailBanner: (email) => `Հաստատեցէք ձեր ելեկտրոնային հասցէն․ յղում մը ղրկեցինք ${email}-ին։`,
+    checkInboxTitle: 'Ստուգեցէք ձեր նամակատուփը',
+    checkInboxText: (email) => `Հաստատման յղում մը ղրկեցինք ${email}-ին։ Բացէք զայն՝ RehabVision-ը գործածել սկսելու համար։ Կրնայ մէկ վայրկեան տեւել․ ստուգեցէք նաեւ spam թղթածրարը։`,
+    confirmedContinue: 'Հաստատեցի',
+    notConfirmedYet: 'Տակաւին հաստատուած չէ։ Բացէք մեր ղրկած նամակին յղումը։',
     resendEmail: 'Նոր յղում ղրկել',
     emailResent: 'Նոր յղում մը ճամբան է։ Ստուգեցէք նաեւ աղբամանի (spam) թղթածրարը։',
     err: {
       verifyLinkBad: 'Այս յղումը անվաւեր է կամ ժամկէտը անցած է։ Մուտք գործեցէք ու նորը խնդրեցէք։',
       tooManyEmails: 'Չափազանց շատ նամակ խնդրուեցաւ։ Քանի մը վայրկեան սպասեցէք ու նորէն փորձեցէք։',
+      confirmFirst: 'Նախ հաստատեցէք ձեր ելեկտրոնային հասցէն։',
     },
   },
   es: {
@@ -170,12 +186,16 @@ export const ONBOARDING = {
     verifyingEmail: 'Confirmando tu correo…',
     emailConfirmed: 'Tu correo está confirmado. ¡Gracias!',
     continueToApp: 'Continuar a RehabVision',
-    emailBanner: (email) => `Confirma tu correo electrónico: enviamos un enlace a ${email}.`,
+    checkInboxTitle: 'Revisa tu correo',
+    checkInboxText: (email) => `Enviamos un enlace de confirmación a ${email}. Ábrelo para empezar a usar RehabVision. Puede tardar un minuto; revisa también la carpeta de spam.`,
+    confirmedContinue: 'Ya lo confirmé',
+    notConfirmedYet: 'Aún no está confirmado. Abre el enlace del correo que te enviamos.',
     resendEmail: 'Enviar un enlace nuevo',
     emailResent: 'Hay un enlace nuevo en camino. Revisa también la carpeta de spam.',
     err: {
       verifyLinkBad: 'Este enlace no es válido o ha caducado. Inicia sesión y pide uno nuevo.',
       tooManyEmails: 'Demasiados correos solicitados. Espera unos minutos e inténtalo de nuevo.',
+      confirmFirst: 'Confirma primero tu correo electrónico.',
     },
   },
   de: {
@@ -204,12 +224,16 @@ export const ONBOARDING = {
     verifyingEmail: 'Deine E-Mail-Adresse wird bestätigt…',
     emailConfirmed: 'Deine E-Mail-Adresse ist bestätigt. Danke!',
     continueToApp: 'Weiter zu RehabVision',
-    emailBanner: (email) => `Bitte bestätige deine E-Mail-Adresse: Wir haben einen Link an ${email} geschickt.`,
+    checkInboxTitle: 'Schau in dein Postfach',
+    checkInboxText: (email) => `Wir haben einen Bestätigungslink an ${email} geschickt. Öffne ihn, um RehabVision zu nutzen. Das kann eine Minute dauern; schau auch im Spam-Ordner nach.`,
+    confirmedContinue: 'Ich habe bestätigt',
+    notConfirmedYet: 'Noch nicht bestätigt. Öffne den Link in der E-Mail, die wir dir geschickt haben.',
     resendEmail: 'Neuen Link senden',
     emailResent: 'Ein neuer Link ist unterwegs. Schau auch im Spam-Ordner nach.',
     err: {
       verifyLinkBad: 'Dieser Link ist ungültig oder abgelaufen. Melde dich an und fordere einen neuen an.',
       tooManyEmails: 'Zu viele E-Mails angefordert. Bitte warte ein paar Minuten und versuche es erneut.',
+      confirmFirst: 'Bitte bestätige zuerst deine E-Mail-Adresse.',
     },
   },
   it: {
@@ -238,12 +262,16 @@ export const ONBOARDING = {
     verifyingEmail: 'Conferma della tua email…',
     emailConfirmed: 'La tua email è confermata. Grazie!',
     continueToApp: 'Continua su RehabVision',
-    emailBanner: (email) => `Conferma il tuo indirizzo email: abbiamo inviato un link a ${email}.`,
+    checkInboxTitle: 'Controlla la tua email',
+    checkInboxText: (email) => `Abbiamo inviato un link di conferma a ${email}. Aprilo per iniziare a usare RehabVision. Può richiedere un minuto; controlla anche lo spam.`,
+    confirmedContinue: 'Ho confermato',
+    notConfirmedYet: 'Non ancora confermato. Apri il link nell’email che ti abbiamo inviato.',
     resendEmail: 'Invia un nuovo link',
     emailResent: 'Un nuovo link è in arrivo. Controlla anche lo spam.',
     err: {
       verifyLinkBad: 'Questo link non è valido o è scaduto. Accedi e chiedine uno nuovo.',
       tooManyEmails: 'Troppe email richieste. Attendi qualche minuto e riprova.',
+      confirmFirst: 'Conferma prima il tuo indirizzo email.',
     },
   },
   tr: {
@@ -272,12 +300,16 @@ export const ONBOARDING = {
     verifyingEmail: 'E-postanız onaylanıyor…',
     emailConfirmed: 'E-postanız onaylandı. Teşekkürler!',
     continueToApp: 'RehabVision’a devam et',
-    emailBanner: (email) => `Lütfen e-posta adresinizi onaylayın: ${email} adresine bir bağlantı gönderdik.`,
+    checkInboxTitle: 'Gelen kutunuzu kontrol edin',
+    checkInboxText: (email) => `${email} adresine bir onay bağlantısı gönderdik. RehabVision’ı kullanmaya başlamak için açın. Bir dakika sürebilir; spam klasörünüzü de kontrol edin.`,
+    confirmedContinue: 'Onayladım',
+    notConfirmedYet: 'Henüz onaylanmadı. Size gönderdiğimiz e-postadaki bağlantıyı açın.',
     resendEmail: 'Yeni bağlantı gönder',
     emailResent: 'Yeni bir bağlantı yolda. Spam klasörünüzü de kontrol edin.',
     err: {
       verifyLinkBad: 'Bu bağlantı geçersiz veya süresi dolmuş. Giriş yapıp yenisini isteyin.',
       tooManyEmails: 'Çok fazla e-posta istendi. Birkaç dakika bekleyip tekrar deneyin.',
+      confirmFirst: 'Lütfen önce e-posta adresinizi onaylayın.',
     },
   },
 }

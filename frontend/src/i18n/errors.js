@@ -42,6 +42,7 @@ const PATTERNS = [
   [/^Too many password reset requests/, 'tooManyResets'],
   [/^This confirmation link is invalid or has expired$/, 'verifyLinkBad'],
   [/^Too many emails requested/, 'tooManyEmails'],
+  [/^Please confirm your email address first$/, 'confirmFirst'],
   [/^A session needs at least one rep$/, 'needOneRep'],
   [/^Invalid history page$/, 'histInvalidPage'],
   [/^Unknown region$/, 'regionUnknown'],

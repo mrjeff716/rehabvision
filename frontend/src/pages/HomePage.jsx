@@ -13,7 +13,7 @@ import PhysioDashboard from './PhysioDashboard'
 import PhysiosPage from './PhysiosPage'
 import PhysioProfilePage from './PhysioProfilePage'
 import SiteFooter from '../components/SiteFooter'
-import EmailBanner from '../components/EmailBanner'
+import CheckEmailScreen from '../components/CheckEmailScreen'
 import Tour from '../components/Tour'
 import useHideOnScroll from '../components/useHideOnScroll'
 import { api } from '../api'
@@ -53,6 +53,9 @@ const HomePage = ({ section = 'home' }) => {
   // first-login guide: opens by itself for new accounts, and from the Guide button
   const [tourOpen, setTourOpen] = useState(() => !!user.showTour)
 
+  // New accounts confirm their email before using the app (the server enforces it too)
+  if (user.emailVerified === false) return <CheckEmailScreen />
+
   return (
     <>
       <a href="#content" className="skip-link">{t.skip}</a>
@@ -85,7 +88,6 @@ const HomePage = ({ section = 'home' }) => {
       </header>
       <main id="content" className="mx-auto max-w-5xl animate-fade-in px-4 pb-8 pt-8 sm:px-6 sm:pt-10">
         {/* a profile page has its own h1 (the physio's name) */}
-        <EmailBanner />
         {section !== 'physio' && <h1 className="sr-only">{isPhysio ? t.physioHome : section === 'physios' ? t.physiosTitle : t.patientHome}</h1>}
         {isPhysio ? <PhysioDashboard /> : (
           <>
