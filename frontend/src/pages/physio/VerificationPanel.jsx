@@ -7,11 +7,13 @@
 
 import { useState } from 'react'
 import { toast } from 'react-hot-toast'
-import { BadgeCheck, Clock, LoaderCircle, Send, ShieldAlert } from 'lucide-react'
+import { Link } from 'react-router'
+import { BadgeCheck, Clock, LoaderCircle, LockKeyhole, Send, ShieldAlert } from 'lucide-react'
 import DocCapture from '../../components/DocCapture'
 import { api } from '../../api'
 import { useLang } from '../../i18n/AppLanguage'
 import { REGIONS } from '../../billing/pricing'
+import { POLICY } from '../../legal/business'
 
 // Same list as REQUIRED_VERIFICATION in backend/src/routes/physioAccount.js
 export const REQUIRED = ['id_front', 'id_back', 'selfie_id', 'optl_front', 'optl_back', 'optl_dues', 'degree', 'workplace']
@@ -135,6 +137,19 @@ export default function VerificationPanel({ account, reload }) {
 
       <section className="flex flex-col gap-4">
         <h2 className="section-title mb-0">{t.docsTitle}</h2>
+        {/* every claim here matches routes/docs.js and the privacy policy: keep them in step */}
+        <aside className="well flex flex-col gap-2 text-sm" aria-labelledby="docs-safe-title">
+          <h3 id="docs-safe-title" className="flex items-center gap-2 font-semibold"><LockKeyhole aria-hidden className="h-4 w-4 text-accent" /> {t.docsSafeTitle}</h3>
+          <ul className="flex list-disc flex-col gap-1 ps-5">
+            {t.docsSafe(POLICY.deletionDays).map((line) => <li key={line}>{line}</li>)}
+          </ul>
+          <Link to="/privacy" className="link self-start">{t.titles['/privacy']}</Link>
+        </aside>
+        <div className="flex flex-col gap-1">
+          <p className="font-semibold">{t.docsProgress(REQUIRED.length - missing.length, REQUIRED.length)}</p>
+          <progress className="h-2 w-full accent-accent" max={REQUIRED.length} value={REQUIRED.length - missing.length} aria-hidden />
+          <p className="text-sm text-muted">{t.docsFormats} {t.docsSaved}</p>
+        </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[...REQUIRED, ...OPTIONAL].map((kind) => (
             <DocCapture key={kind} kind={kind} docs={docsOf(kind)} required={REQUIRED.includes(kind)}
