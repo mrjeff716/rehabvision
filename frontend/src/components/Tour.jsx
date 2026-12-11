@@ -8,12 +8,15 @@
 //   - Physios get the full walk-through: every dashboard tab in order. The
 //     guide switches tabs itself, opens the body-model editor, and on "your
 //     turn" steps lets them use the highlighted part (pose the figure, add
-//     positions, play the animation); adding 2 positions moves on by itself.
+//     the start position, move the figure, add the end, play it); each "add"
+//     step moves on by itself once they've done it.
 //   - Patients get a short tour of their one page.
 // Targets are found by id (dashboard tabs) or data-tour="..." on the page; a
 // step whose target isn't on screen shows its bubble in the middle.
-// While a step is shown (except "your turn" steps) the app behind is inert:
-// focus stays in the bubble. Esc or Skip closes it. Finishing or skipping is
+// The page isn't dimmed (it would look unusable); the target gets a teal ring.
+// While the guide is open the page can't scroll, and except on "your turn"
+// steps it can't be clicked either: a click nudges the bubble instead, and
+// focus stays in it. Esc or Skip closes it. Finishing or skipping is
 // saved on the server, so it doesn't open again on another device.
 // =============================================================================
 
@@ -44,7 +47,9 @@ const PHYSIO = [
   { t: ['[data-tour="cx-template"]'], tab: 'custom' },
   { t: [RECORD, '[data-tour="mq-figure"]'], tab: 'custom' },
   { t: ['[data-tour="mq-figure"]'], tab: 'custom', open: RECORD, hands: true },
-  { t: ['[data-tour="mq-add"]'], tab: 'custom', open: RECORD, hands: true, until: () => positions() >= 2 },
+  { t: ['[data-tour="mq-add"]'], tab: 'custom', open: RECORD, hands: true, until: () => positions() >= 1 }, // start
+  { t: ['[data-tour="mq-figure"]'], tab: 'custom', open: RECORD, hands: true },                          // pose the end
+  { t: ['[data-tour="mq-add"]'], tab: 'custom', open: RECORD, hands: true, until: () => positions() >= 2 }, // end
   { t: ['[data-tour="mq-play"]'], tab: 'custom', open: RECORD, hands: true },
   { t: ['[data-tour="cx-detected"]'], tab: 'custom', open: RECORD },
   { t: ['[data-tour="cx-text"]'], tab: 'custom', open: RECORD },
@@ -74,6 +79,7 @@ const MARGIN = 12  // keep the bubble this far from the screen edges
 const visible = (el) => el && el.getClientRects().length > 0
 const findTarget = (selectors) => selectors.map((s) => document.querySelector(s)).find(visible) ?? null
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, Math.max(lo, hi)))
+const TICK_MS = 100 // how often the guide looks for its target (cheap: one lookup)
 const sameBox = (a, b) => a === b || (a && b && ['x', 'y', 'w', 'h'].every((k) => Math.round(a[k]) === Math.round(b[k])))
 const currentTab = () => new URLSearchParams(window.location.search).get('tab') || 'patients'
 
@@ -92,7 +98,7 @@ export default function Tour({ open, onClose }) {
   const config = isPhysio ? PHYSIO : PATIENT
   const cfg = phase === 'steps' ? config[step] : null
   const last = step === steps.length - 1
-  const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [nudge, setNudge] = useState(false)
 
   const close = useCallback((finished) => {
     onClose()
@@ -116,26 +122,32 @@ export default function Tour({ open, onClose }) {
     if (!open) return
     const root = document.getElementById('root')
     root.inert = !cfg?.hands
+    document.documentElement.classList.add('tour-lock') // no scrolling while a step is pinned
     const onKey = (e) => { if (e.key === 'Escape') close(false) }
     document.addEventListener('keydown', onKey)
-    return () => { root.inert = false; document.removeEventListener('keydown', onKey) }
+    return () => {
+      root.inert = false
+      document.documentElement.classList.remove('tour-lock')
+      document.removeEventListener('keydown', onKey)
+    }
   }, [open, cfg, close])
 
   // Each step: show its dashboard tab, then (once its target is there) bring it into view
   const scrolled = useRef({ step: -1, at: 0, tries: 0 })
   const doneAtStart = useRef(false)
+  const stepAt = useRef(0)
   useEffect(() => {
     if (!open || !cfg) return
     scrolled.current = { step: -1, at: 0, tries: 0 }
+    stepAt.current = Date.now()
     doneAtStart.current = !!cfg.until?.() // already done (e.g. came back to it): don't skip ahead
     if (cfg.tab && currentTab() !== cfg.tab) navigate(cfg.tab === 'patients' ? '/' : `/?tab=${cfg.tab}`, { replace: true })
     if (!cfg.hands) primaryRef.current?.focus({ preventScroll: true })
   }, [open, cfg, navigate])
 
-  // Follow the target while the page scrolls, loads or resizes
+  // Find the target and keep the ring on it if the page changes (loads, resizes)
   useEffect(() => {
     if (!open) return
-    let frame
     let advancing
     const tick = () => {
       const el = cfg ? findTarget(cfg.t) : null
@@ -147,12 +159,12 @@ export default function Tour({ open, onClose }) {
       if (el && (s.step !== step || drifted)) {
         scrolled.current = { step, at: Date.now(), tries: s.step === step ? s.tries + 1 : 0 }
         // the header hides while scrolling down: go to the top to show its buttons
-        if (el.closest('header')) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+        if (el.closest('header')) window.scrollTo({ top: 0, behavior: 'instant' })
         // inline: centres a tab inside the sideways-scrolling tab row too;
         // a tall section starts at the top of the screen, so its heading is lit
         else {
           const tall = el.getBoundingClientRect().height > window.innerHeight * 0.6
-          el.scrollIntoView({ block: tall ? 'start' : 'center', inline: 'center', behavior: reduce ? 'auto' : 'smooth' })
+          el.scrollIntoView({ block: tall ? 'start' : 'center', inline: 'center', behavior: 'instant' }) // the site scrolls smoothly by default: laggy here, and stalls under the scroll lock
         }
       }
       if (cfg?.until && !doneAtStart.current && !advancing && cfg.until()) {
@@ -166,11 +178,11 @@ export default function Tour({ open, onClose }) {
       setBox((b) => (sameBox(b, next) ? b : next))
       const h = cardRef.current?.offsetHeight ?? 0
       setCardH((c) => (c === h ? c : h))
-      frame = requestAnimationFrame(tick)
     }
     tick()
-    return () => { cancelAnimationFrame(frame); clearTimeout(advancing) }
-  }, [open, cfg, step, reduce])
+    const timer = setInterval(tick, TICK_MS)
+    return () => { clearInterval(timer); clearTimeout(advancing) }
+  }, [open, cfg, step])
 
   if (!open) return null
 
@@ -202,7 +214,8 @@ export default function Tour({ open, onClose }) {
       arrow = { x: side === 'right' ? 0 : w, y: clamp(box.y + box.h / 2 - top, 24, cardH - 24) }
     }
   }
-  const move = reduce ? undefined : ['top', 'left', 'width', 'height'].map((p) => `${p} .35s cubic-bezier(.22,1,.36,1)`).join(', ')
+  // while a step's target is still loading, wait a moment rather than flash the bubble in the middle
+  const waiting = cfg?.t.length > 0 && !box && Date.now() - stepAt.current < 800
 
   const sectionName = (c) => {
     if (!isPhysio || c.section === 'none') return null
@@ -212,7 +225,8 @@ export default function Tour({ open, onClose }) {
 
   const card = (children) => (
     <div ref={cardRef} role="dialog" aria-modal={!cfg?.hands} aria-labelledby="tour-title" aria-describedby="tour-text"
-      className="tour-card pointer-events-auto" style={{ top, left, width: w, transition: move }}>
+      className={`tour-card pointer-events-auto ${nudge ? 'tour-nudge' : ''}`} onAnimationEnd={() => setNudge(false)}
+      style={{ top, left, width: w, visibility: waiting ? 'hidden' : undefined }}>
       {arrow && <span aria-hidden className="tour-arrow" style={{ left: arrow.x, top: arrow.y }} />}
       {children}
     </div>
@@ -263,11 +277,10 @@ export default function Tour({ open, onClose }) {
   }
 
   return createPortal(
-    // "your turn" steps: clicks go through to the page (only the bubble catches them)
-    <div className={`fixed inset-0 z-[70] ${cfg?.hands ? 'pointer-events-none' : ''}`}>
-      {box && phase === 'steps'
-        ? <div aria-hidden className="tour-spot" style={{ left: box.x, top: box.y, width: box.w, height: box.h, transition: move }} />
-        : <div aria-hidden className="absolute inset-0 bg-[rgb(20_50_58/0.6)]" />}
+    // "your turn" steps: clicks go through to the page (only the bubble catches them);
+    // other steps: a click on the page nudges the bubble
+    <div className={`fixed inset-0 z-[70] ${cfg?.hands ? 'pointer-events-none' : ''}`} onClick={(e) => e.target === e.currentTarget && setNudge(true)}>
+      {box && phase === 'steps' && <div aria-hidden className="tour-spot" style={{ left: box.x, top: box.y, width: box.w, height: box.h }} />}
       {body}
     </div>,
     document.body,

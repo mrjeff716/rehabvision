@@ -585,17 +585,20 @@
 
   /* ---------- First-login guide (components/Tour.jsx) ---------- */
   /* the spotlight: a clear hole, the rest of the screen dimmed by its huge shadow */
+  /* the guide's highlight: a teal ring, no dimming (that made the page look unusable) */
   .tour-spot {
-    @apply pointer-events-none fixed rounded-2xl;
-    box-shadow: 0 0 0 9999px rgb(20 50 58 / 0.6);
+    @apply pointer-events-none fixed rounded-2xl ring-[3px] ring-accent;
   }
   .tour-spot::after {
     content: '';
-    @apply absolute inset-0 rounded-2xl ring-2 ring-white/90;
+    @apply absolute inset-0 rounded-2xl ring-[3px] ring-accent;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .tour-spot::after { animation: tour-pulse 1.6s ease-out infinite; }
+    /* transform and opacity only: cheap for the browser */
+    .tour-spot::after { animation: tour-pulse 1.8s ease-out infinite; }
+    .tour-nudge { animation: tour-nudge .35s ease-in-out; }
   }
+  .tour-lock { overflow: hidden; scrollbar-gutter: stable; }
   .tour-card {
     @apply fixed rounded-3xl bg-white p-5 text-ink shadow-lift;
   }
@@ -878,8 +881,12 @@
 }
 
 @keyframes tour-pulse {
-  0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.7); }
-  100% { box-shadow: 0 0 0 14px rgb(255 255 255 / 0); }
+  0% { transform: scale(1); opacity: .7; }
+  100% { transform: scale(1.06); opacity: 0; }
+}
+@keyframes tour-nudge {
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
 }
 @keyframes backdrop-in {
   from { opacity: 0; }
