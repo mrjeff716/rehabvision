@@ -40,6 +40,8 @@ const PATTERNS = [
   [/^This reset link is invalid or has expired/, 'resetExpired'],
   [/^Your password was changed, please log in again$/, 'passwordChanged'],
   [/^Too many password reset requests/, 'tooManyResets'],
+  [/^This confirmation link is invalid or has expired$/, 'verifyLinkBad'],
+  [/^Too many emails requested/, 'tooManyEmails'],
   [/^A session needs at least one rep$/, 'needOneRep'],
   [/^Invalid history page$/, 'histInvalidPage'],
   [/^Unknown region$/, 'regionUnknown'],

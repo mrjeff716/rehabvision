@@ -692,6 +692,7 @@ import { ADMIN } from './admin'   // the review team's admin page, all 8 languag
 import { DIRECTORY } from './directory' // Physiotherapists page, public profiles, ratings, featuring, all 8 languages
 import { SUPPORT } from './support'     // AI support assistant in the Feedback area, all 8 languages
 import { HISTORY } from './history'     // session summary + the patient's session history, all 8 languages
+import { ONBOARDING } from './onboarding' // first-login guide + email check, all 8 languages
 import * as hyw from './langs/hyw'
 import * as es from './langs/es'
 import * as de from './langs/de'
@@ -714,9 +715,10 @@ export const uiStrings = (lang) => {
   const dir = DIRECTORY[lang] ?? DIRECTORY.en
   const sup = SUPPORT[lang] ?? SUPPORT.en
   const his = HISTORY[lang] ?? HISTORY.en
+  const onb = ONBOARDING[lang] ?? ONBOARDING.en
   return {
-    ...en, ...PRO.en, ...CUSTOM.en, ...ADMIN.en, ...DIRECTORY.en, ...SUPPORT.en, ...HISTORY.en, ...chosen, ...pro, ...cx, ...ad, ...dir, ...sup, ...his,
+    ...en, ...PRO.en, ...CUSTOM.en, ...ADMIN.en, ...DIRECTORY.en, ...SUPPORT.en, ...HISTORY.en, ...ONBOARDING.en, ...chosen, ...pro, ...cx, ...ad, ...dir, ...sup, ...his, ...onb,
     titles: { ...en.titles, ...PRO.en.titlesPro, ...ADMIN.en.titles, ...DIRECTORY.en.titles, ...chosen.titles, ...pro.titlesPro, ...ad.titles, ...dir.titles },
-    err: { ...en.err, ...PRO.en.errPro, ...CUSTOM.en.err, ...ADMIN.en.err, ...DIRECTORY.en.err, ...SUPPORT.en.err, ...HISTORY.en.err, ...chosen.err, ...pro.errPro, ...cx.err, ...ad.err, ...dir.err, ...sup.err, ...his.err },
+    err: { ...en.err, ...PRO.en.errPro, ...CUSTOM.en.err, ...ADMIN.en.err, ...DIRECTORY.en.err, ...SUPPORT.en.err, ...HISTORY.en.err, ...ONBOARDING.en.err, ...chosen.err, ...pro.errPro, ...cx.err, ...ad.err, ...dir.err, ...sup.err, ...his.err, ...onb.err },
   }
 }

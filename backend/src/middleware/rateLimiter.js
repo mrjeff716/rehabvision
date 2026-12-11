@@ -56,3 +56,10 @@ export const resetLimiter = createRateLimiter({
   max: 5,
   message: 'Too many password reset requests, please wait a few minutes and try again.',
 })
+
+// "Send me a new confirmation email" also sends real emails
+export const verifyEmailLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: 'Too many emails requested, please wait a few minutes and try again.',
+})

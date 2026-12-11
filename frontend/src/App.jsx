@@ -5,6 +5,7 @@
 //   /register  -> create an account
 //   /forgot-password -> ask for a password reset email
 //   /reset-password?token=... -> choose a new password (link from that email)
+//   /verify-email?token=...   -> confirm the email address (link from the sign-up email)
 //   /privacy, /terms, /pricing, /cookies, /accessibility -> policy pages (open to everyone)
 //   /physios            -> patients: the Physiotherapists page (search, filters, featured)
 //   /physios/PT-XXXXXX  -> patients: one physiotherapist's profile page
@@ -21,6 +22,7 @@ import HomePage from './pages/HomePage'
 import LandingPage from './pages/LandingPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
+import VerifyEmailPage from './pages/VerifyEmailPage'
 import StorageNotice from './components/StorageNotice'
 import { useLang } from './i18n/AppLanguage'
 
@@ -70,6 +72,7 @@ const App = () => {
         <Route path="/register" element={user ? <Navigate to="/" replace /> : <RegisterPage />} />
         <Route path="/forgot-password" element={user ? <Navigate to="/" replace /> : <ForgotPasswordPage />} />
         <Route path="/reset-password" element={user ? <Navigate to="/" replace /> : <ResetPasswordPage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/pricing" element={<PricingPage />} />
