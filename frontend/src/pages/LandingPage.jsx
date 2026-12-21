@@ -1,6 +1,6 @@
 // =============================================================================
 // LandingPage.jsx — the public website at "/" for visitors who aren't logged in.
-// Product (business plan slide 3), how it works, plans with a live price
+// Product (business plan slide 3), a camera try-out in the hero, the physio demo, how it works, plans with a live price
 // calculator (slides 4–6), physio verification (slide 9), financial aid
 // (slide 7) and privacy. All text in en/fr/ar (i18n/pro.js).
 // =============================================================================
@@ -8,11 +8,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import {
-  Activity, BadgeCheck, ClipboardList, Globe2, HandHeart, Languages, Link2, LockKeyhole,
+  Activity, ArrowRight, BadgeCheck, ClipboardList, FlaskConical, Globe2, HandHeart, Languages, Link2, LockKeyhole,
   ShieldCheck, Stethoscope, UsersRound,
 } from 'lucide-react'
-import RangeArc from '../components/RangeArc'
 import SiteFooter from '../components/SiteFooter'
+import TryItYourself from '../components/TryItYourself'
 import { LanguagePicker, useLang } from '../i18n/AppLanguage'
 import { PLANS, REGIONS, quote } from '../billing/pricing'
 
@@ -95,6 +95,8 @@ export default function LandingPage() {
             <img src="/logo-mark.png" alt="" className="h-9 w-9 shrink-0" /> <span className="max-[380px]:sr-only">RehabVision</span>
           </Link>
           <div className="hidden items-center gap-1 xl:flex">
+            <a className="btn-ghost" href="#demo">{t.navDemo}</a>
+            <Link className="btn-ghost" to="/demo">{t.physioDemoLink}</Link>
             <a className="btn-ghost" href="#features">{t.navFeatures}</a>
             <a className="btn-ghost" href="#how">{t.navHow}</a>
             <a className="btn-ghost" href="#pricing">{t.navPricing}</a>
@@ -109,7 +111,7 @@ export default function LandingPage() {
       </header>
 
       <main id="content">
-        {/* Hero: the moving dial is the one showpiece */}
+        {/* Hero: try the camera coach straight away, before signing up */}
         <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
           {/* grid-cols-1 (minmax(0,1fr)): on phones the column is the screen width, so long words wrap */}
           <div className="stagger flex min-w-0 flex-col items-start gap-6">
@@ -120,12 +122,13 @@ export default function LandingPage() {
               <Link to="/register?role=physio" className="btn-primary btn-lg">{t.ctaPhysio}</Link>
               <Link to="/register?role=patient" className="btn-secondary btn-lg">{t.ctaPatient}</Link>
             </div>
+            <Link to="/demo" className="link inline-flex items-center gap-2 font-semibold">
+              <FlaskConical aria-hidden className="h-5 w-5" /> {t.physioDemoCta}
+            </Link>
           </div>
           <div className="relative min-w-0 animate-fade-in [animation-delay:200ms]">
             <div aria-hidden className="absolute -inset-x-3 -inset-y-6 -z-10 rounded-[3rem] sm:-inset-6 bg-gradient-to-br from-accent-tint via-white to-amber-tint" />
-            <div className="panel animate-float px-6 pb-8 pt-10 shadow-lift sm:px-10">
-              <RangeArc angleLabel={t.demoAngle} repsLabel={t.demoReps} safeLabel={t.demoSafe} className="pb-2" />
-            </div>
+            <TryItYourself />
           </div>
         </section>
 
@@ -144,6 +147,25 @@ export default function LandingPage() {
               </div>
             ))}
           </dl>
+        </section>
+
+        {/* Live demo: the physios' demo with sample patients */}
+        <section id="demo" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-24 sm:px-6">
+          <p className="pill-ok">{t.showEyebrow}</p>
+          <h2 className="mt-4 max-w-2xl min-w-0 break-words text-3xl font-semibold [hyphens:auto] sm:text-5xl">{t.showTitle}</h2>
+          <p className="mt-4 max-w-[60ch] text-lg text-muted">{t.showSub}</p>
+          <div className="mt-10 max-w-2xl">
+            <div className="flex flex-col items-start gap-4 rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-ink/5 sm:p-8">
+              <span aria-hidden className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-tint text-amber-ink">
+                <FlaskConical className="h-6 w-6" />
+              </span>
+              <h3 className="text-2xl font-semibold">{t.physioDemoTitle}</h3>
+              <p className="text-muted">{t.physioDemoText}</p>
+              <Link to="/demo" className="btn-primary btn-lg">
+                {t.physioDemoCta} <ArrowRight aria-hidden className="h-5 w-5 rtl:-scale-x-100" />
+              </Link>
+            </div>
+          </div>
         </section>
 
         <section id="features" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-24 sm:px-6">

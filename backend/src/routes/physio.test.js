@@ -32,3 +32,18 @@ test('the technical ceiling still applies with no plan limit', () => {
   const tooMany = Array.from({ length: MAX_EXERCISES_PER_PATIENT + 1 }, () => ({}))
   assert.equal(validateAssignments(tooMany, null).error, `A patient can have at most ${MAX_EXERCISES_PER_PATIENT} exercises`)
 })
+
+// Every exercise's recommended angles (the defaults in the physio's exercise
+// editor) must be a plan the server accepts as they are.
+test('recommended angles of every catalog exercise pass the assignment checks', () => {
+  for (const ex of CATALOG.exercises) {
+    const r = ex.recommended_angles_deg
+    assert.ok(r, `${ex.id}: no recommended_angles_deg`)
+    const { error } = validateAssignments([{
+      exerciseId: ex.id, side: 'right', startAngle: r.start, targetAngle: r.target,
+      permittedMin: r.permitted_min, permittedMax: r.permitted_max,
+      reps: 10, stopCriteria: 'sharp pain', clinicalClearance: true,
+    }])
+    assert.equal(error, undefined, `${ex.id}: ${error}`)
+  }
+})

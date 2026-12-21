@@ -204,6 +204,43 @@ export const EXERCISES = {
     landmarks: { left: [23, 11, 13], right: [24, 12, 14] },
     measure: ([hip, shoulder, elbow]) => jointAngle(hip, shoulder, elbow),
   },
+  // ---- Home-programme exercises added in catalog v1.2 ----
+  // Shoulder: same shoulder-angle measurement (0° arm at side)
+  standing_shoulder_extension: {
+    landmarks: { left: [23, 11, 13], right: [24, 12, 14] },
+    measure: ([hip, shoulder, elbow]) => jointAngle(hip, shoulder, elbow),
+  },
+  seated_shoulder_flexion: {
+    landmarks: { left: [23, 11, 13], right: [24, 12, 14] },
+    measure: ([hip, shoulder, elbow]) => jointAngle(hip, shoulder, elbow),
+  },
+  supine_shoulder_flexion: {
+    landmarks: { left: [23, 11, 13], right: [24, 12, 14] },
+    measure: ([hip, shoulder, elbow]) => jointAngle(hip, shoulder, elbow),
+  },
+  // Hip: trunk-thigh angle (sitting reads ~90°, lying with knees bent ~45°)
+  seated_marching: {
+    landmarks: { left: [11, 23, 25], right: [12, 24, 26] },
+    measure: ([shoulder, hip, knee]) => flexionAngle(shoulder, hip, knee),
+  },
+  glute_bridge: {
+    landmarks: { left: [11, 23, 25], right: [12, 24, 26] },
+    measure: ([shoulder, hip, knee]) => flexionAngle(shoulder, hip, knee),
+  },
+  // Knee flexion (0° = straight)
+  short_arc_quad: {
+    landmarks: { left: [23, 25, 27], right: [24, 26, 28] },
+    measure: ([hip, knee, ankle]) => flexionAngle(hip, knee, ankle),
+  },
+  wall_squat: {
+    landmarks: { left: [23, 25, 27], right: [24, 26, 28] },
+    measure: ([hip, knee, ankle]) => flexionAngle(hip, knee, ankle),
+  },
+  // Elbow flexion (0° = straight arm)
+  wall_push_up: {
+    landmarks: { left: [11, 13, 15], right: [12, 14, 16] },
+    measure: ([shoulder, elbow, wrist]) => flexionAngle(shoulder, elbow, wrist),
+  },
 };
 
 // Landmark IDs an exercise needs on a given side (or null if unknown)

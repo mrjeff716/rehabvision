@@ -512,7 +512,6 @@
   .mannequin .mq-handle-on { stroke: theme('colors.ink'); stroke-width: 3; }
   .mannequin .mq-readout { font-size: 15px; font-weight: 700; fill: theme('colors.ink'); paint-order: stroke; stroke: white; stroke-width: 5px; }
   .mq-range { accent-color: theme('colors.accent.DEFAULT'); width: 100%; }
-
   .segmented {
     @apply relative grid grid-cols-2 rounded-full bg-paper p-1;
   }

@@ -163,7 +163,7 @@ export const ui = {
   thTarget: 'Hedef',
   left: 'Sol',
   right: 'Sağ',
-  editorIntro: (max) => `Açılar derece cinsindendir, 0° = nötr (ör. düz diz). Varsayılanlar sağlıklı referans değerlerdir, reçete değildir; bu hasta için ayarlayın.${max ? ` En fazla ${max} egzersiz.` : ''}`,
+  editorIntro: (max) => `Açılar derece cinsindendir, 0° = nötr (ör. düz diz). Varsayılanlar egzersizin önerilen açılarıdır; bir başlangıç noktasıdır, reçete değildir. Bu hasta için ayarlayın.${max ? ` En fazla ${max} egzersiz.` : ''}`,
   exercise: 'Egzersiz',
   side: 'Taraf',
   startDeg: 'Başlangıç °',

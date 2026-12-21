@@ -12,6 +12,8 @@
 //   POST /api/admin/physio/:id/aid-ban       { lift: true } -> lift a financial-aid ban early
 //   GET  /api/admin/custom-requests          -> physio-made exercises suggested for the catalog
 //   POST /api/admin/custom-requests/:id      { decision: 'approve'|'reject', note }
+//   GET  /api/admin/demo-requests            -> physios asking for demo access, and those who have it
+//   POST /api/admin/demo-requests/:id        { decision: 'approve'|'reject'|'revoke', note }
 //   ...and the Physiotherapists page tools (featuring, reported notes, photos): routes/adminDirectory.js
 // =============================================================================
 
@@ -32,6 +34,7 @@ import { sendBillingEmail } from '../config/billingMail.js'
 import Invoice, { nextInvoiceNumber } from '../models/Invoice.js'
 import directoryAdminRoutes from './adminDirectory.js'
 import Session from '../models/Session.js'
+import { decide as decideDemo } from '../data/demo.js'
 
 const router = Router()
 // The admin page signs in here (shared admin account or a reviewer's own email).
@@ -50,7 +53,7 @@ router.use(requireAdmin)
 
 router.get('/summary', async (req, res, next) => {
   try {
-    const [verifications, aid, payments, freeMonths, catalog, feedback, featuring, reports] = await Promise.all([
+    const [verifications, aid, payments, freeMonths, catalog, feedback, featuring, reports, demo] = await Promise.all([
       User.countDocuments({ role: 'physio', 'verification.status': 'pending' }),
       User.countDocuments({ role: 'physio', 'aid.status': 'pending' }),
       User.countDocuments({ role: 'physio', 'billing.pending.reference': { $exists: true } }),
@@ -59,8 +62,9 @@ router.get('/summary', async (req, res, next) => {
       Feedback.countDocuments({ status: 'new' }),
       Featuring.countDocuments({ status: 'pending' }),   // featuring payments to confirm
       Rating.countDocuments({ reportState: 'open' }),    // reported patient notes
+      User.countDocuments({ role: 'physio', 'demo.status': 'pending' }), // demo access requests
     ])
-    res.json({ name: req.admin.name, waiting: { verifications, aid, payments, freeMonths, catalog, feedback, featuring, reports } })
+    res.json({ name: req.admin.name, waiting: { verifications, aid, payments, freeMonths, catalog, feedback, featuring, reports, demo } })
   } catch (e) {
     next(e)
   }
@@ -435,6 +439,37 @@ router.post('/custom-requests/:id', async (req, res, next) => {
     }
     await doc.save()
     res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// ---- Demo access (/demo): physios who asked, and those who have it ------------
+router.get('/demo-requests', async (_req, res, next) => {
+  try {
+    const physios = await User.find({ role: 'physio', 'demo.status': { $in: ['pending', 'approved'] } })
+      .select('name email publicId region clinic verification demo createdAt')
+      .sort({ 'demo.requestedAt': 1 })
+    res.json({
+      requests: physios.map((p) => ({
+        _id: p._id, name: p.name, email: p.email, publicId: p.publicId, region: p.region, clinic: p.clinic,
+        verified: isVerified(p), createdAt: p.createdAt, demo: p.demo,
+      })),
+    })
+  } catch (e) {
+    next(e)
+  }
+})
+
+router.post('/demo-requests/:id', async (req, res, next) => {
+  try {
+    const physio = await findPhysio(req, res)
+    if (!physio) return
+    const { error, demo } = decideDemo(physio, req.body?.decision, req.body?.note, req.admin.name)
+    if (error) return res.status(error === 'Invalid decision' ? 400 : 409).json({ error })
+    physio.demo = demo
+    await physio.save()
+    res.json({ ok: true, status: demo.status })
   } catch (e) {
     next(e)
   }

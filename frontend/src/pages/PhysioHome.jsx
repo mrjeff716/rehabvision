@@ -287,11 +287,22 @@ function PatientCard({ patient, catalog, maxExercises, onChanged, onError }) {
   )
 }
 
-// Default values for a newly chosen exercise, from the catalog's reference
-// motion. These are anatomical references, NOT a prescription — the physio
-// must adjust them for the patient.
+// Default values for a newly chosen exercise: the catalog's recommended
+// angles (recommended_angles_deg), else its reference motion (physio-made
+// exercises). A starting point, NOT a prescription — the physio can change
+// every value for the patient.
 function defaultsFor(catalog, exerciseId) {
   const ex = catalog.exercises.find((e) => e.id === exerciseId)
+  const rec = ex.recommended_angles_deg
+  if (rec) {
+    return {
+      exerciseId,
+      startAngle: String(rec.start),
+      targetAngle: String(rec.target),
+      permittedMin: String(rec.permitted_min),
+      permittedMax: String(rec.permitted_max),
+    }
+  }
   const { start, end } = ex.illustrative_motion_deg
   return {
     exerciseId,

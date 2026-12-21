@@ -1,9 +1,9 @@
 {
-  "title": "Sixteen representative rehabilitation exercises for MediaPipe joint-angle tracking",
-  "version": "1.1",
+  "title": "Twenty-four representative rehabilitation exercises for MediaPipe joint-angle tracking",
+  "version": "1.2",
   "date_created": "2026-11-14",
   "units": "degrees",
-  "scope_note": "These are sixteen widely used examples, NOT an evidence-based ranking of the sixteen most common exercises worldwide.",
+  "scope_note": "These are twenty-four widely used home-exercise-programme examples, NOT an evidence-based ranking of the most common exercises worldwide. recommended_angles_deg gives each one a default plan that the physiotherapist adjusts for the patient.",
   "safety_note": "Healthy normative ROM is NOT a rehabilitation prescription, required performance threshold, or safe movement limit. A licensed physiotherapist or physician must set diagnosis-, procedure-, and phase-specific limits and goals for each patient. Stop and seek clinical advice for new or escalating symptoms. The software is intended to assist rather than replace clinical assessment.",
   "measurement_note": "MediaPipe estimates external landmarks; the resulting angles are approximations, not clinically validated goniometry or intra-articular joint motion. Calibrate cameras, align with the relevant motion plane, track 3D / multi-view consistency where feasible, and validate degree error against a clinical reference before clinical deployment.",
   "patient_specific_fields_required_before_use": [
@@ -92,7 +92,18 @@
         "rom_norms",
         "cdc_rom",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 15,
+        "target": 90,
+        "permitted_min": 0,
+        "permitted_max": 90,
+        "included_angle_deg": {
+          "start": 165,
+          "target": 90
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "seated_knee_extension",
@@ -167,7 +178,18 @@
         "rom_norms",
         "cdc_rom",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 90,
+        "target": 15,
+        "permitted_min": 0,
+        "permitted_max": 100,
+        "included_angle_deg": {
+          "start": 90,
+          "target": 165
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "standing_shoulder_forward_flexion",
@@ -239,7 +261,18 @@
         "rom_norms",
         "soucie_2011",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 10,
+        "target": 90,
+        "permitted_min": 0,
+        "permitted_max": 90,
+        "included_angle_deg": {
+          "start": 10,
+          "target": 90
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "seated_elbow_flexion",
@@ -310,7 +343,18 @@
         "rom_norms",
         "soucie_2011",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 20,
+        "target": 130,
+        "permitted_min": 0,
+        "permitted_max": 130,
+        "included_angle_deg": {
+          "start": 160,
+          "target": 50
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "standing_bicep_curl",
@@ -383,7 +427,18 @@
         "rom_norms",
         "soucie_2011",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 20,
+        "target": 130,
+        "permitted_min": 0,
+        "permitted_max": 130,
+        "included_angle_deg": {
+          "start": 160,
+          "target": 50
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "standing_hip_abduction",
@@ -458,7 +513,18 @@
         "nhs_hip",
         "rom_norms",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 10,
+        "target": 30,
+        "permitted_min": 0,
+        "permitted_max": 30,
+        "included_angle_deg": {
+          "start": 170,
+          "target": 150
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "standing_hip_flexion",
@@ -530,7 +596,18 @@
         "rom_norms",
         "physiopedia_rom",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 10,
+        "target": 90,
+        "permitted_min": 0,
+        "permitted_max": 90,
+        "included_angle_deg": {
+          "start": 170,
+          "target": 90
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "supine_straight_leg_raise",
@@ -601,7 +678,18 @@
         "umich_slr",
         "rom_norms",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 10,
+        "target": 45,
+        "permitted_min": 0,
+        "permitted_max": 45,
+        "included_angle_deg": {
+          "start": 170,
+          "target": 135
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "standing_hip_extension",
@@ -673,7 +761,18 @@
         "rom_norms",
         "physiopedia_rom",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 5,
+        "target": 20,
+        "permitted_min": 0,
+        "permitted_max": 20,
+        "included_angle_deg": {
+          "start": 175,
+          "target": 160
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "side_lying_hip_abduction",
@@ -748,7 +847,18 @@
         "ruh_hip_strength",
         "rom_norms",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 10,
+        "target": 35,
+        "permitted_min": 0,
+        "permitted_max": 35,
+        "included_angle_deg": {
+          "start": 170,
+          "target": 145
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "standing_knee_flexion",
@@ -820,7 +930,18 @@
         "rom_norms",
         "cdc_rom",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 15,
+        "target": 90,
+        "permitted_min": 0,
+        "permitted_max": 90,
+        "included_angle_deg": {
+          "start": 165,
+          "target": 90
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "prone_knee_flexion",
@@ -891,7 +1012,18 @@
         "rnoh_tkr",
         "rom_norms",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 15,
+        "target": 90,
+        "permitted_min": 0,
+        "permitted_max": 90,
+        "included_angle_deg": {
+          "start": 165,
+          "target": 90
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "mini_squat",
@@ -962,7 +1094,18 @@
         "fhft_knee",
         "rom_norms",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 15,
+        "target": 45,
+        "permitted_min": 0,
+        "permitted_max": 45,
+        "included_angle_deg": {
+          "start": 165,
+          "target": 135
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "sit_to_stand",
@@ -1033,7 +1176,18 @@
         "whittington_sts",
         "rom_norms",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 90,
+        "target": 15,
+        "permitted_min": 0,
+        "permitted_max": 100,
+        "included_angle_deg": {
+          "start": 90,
+          "target": 165
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "standing_shoulder_abduction",
@@ -1105,7 +1259,18 @@
         "rom_norms",
         "cdc_rom",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 10,
+        "target": 90,
+        "permitted_min": 0,
+        "permitted_max": 90,
+        "included_angle_deg": {
+          "start": 10,
+          "target": 90
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     },
     {
       "id": "standing_shoulder_scaption",
@@ -1176,7 +1341,667 @@
         "cuh_shoulder_rom",
         "rom_norms",
         "mediapipe_landmarks"
-      ]
+      ],
+      "recommended_angles_deg": {
+        "start": 10,
+        "target": 90,
+        "permitted_min": 0,
+        "permitted_max": 90,
+        "included_angle_deg": {
+          "start": 10,
+          "target": 90
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
+    },
+    {
+      "id": "standing_shoulder_extension",
+      "name": "Standing shoulder extension (arm backwards)",
+      "region": "upper_body",
+      "primary_joint": "shoulder",
+      "movement": "shoulder_extension",
+      "purpose": "Restore or monitor moving the arm backwards, e.g. for reaching behind and dressing",
+      "setup": "Stand tall with the arm straight by your side, palm facing in.",
+      "ideal_form": [
+        "Keep the trunk upright; do not lean forward.",
+        "Move the straight arm backwards, keeping the elbow straight.",
+        "Keep the shoulder down; do not shrug or tip the shoulder forward.",
+        "Return slowly to the side.",
+        "Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "shoulder",
+        "motion": "extension",
+        "neutral": 0,
+        "healthy_reference_max": 60,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is the arm at the side; about 60° is a conventional healthy reference for shoulder extension, not a post-injury target."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 30,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "shoulder",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_shoulder",
+            "left_elbow"
+          ],
+          "right": [
+            "right_hip",
+            "right_shoulder",
+            "right_elbow"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            11,
+            13
+          ],
+          "right": [
+            24,
+            12,
+            14
+          ]
+        },
+        "calculation": "Shoulder angle = included angle at the shoulder between shoulder->hip and shoulder->elbow; 0° arm at side. The arm moves behind the trunk line; leaning forward overstates it.",
+        "preferred_camera_view": "True side view of the target arm; shoulder, elbow and hip fully visible.",
+        "output": "peak_shoulder_extension_deg"
+      },
+      "form_flags": [
+        "trunk_leaning_forward",
+        "shoulder_shrug",
+        "elbow_bending"
+      ],
+      "sources": [
+        "cuh_shoulder_rom_active",
+        "rom_norms",
+        "physiopedia_rom",
+        "mediapipe_landmarks"
+      ],
+      "recommended_angles_deg": {
+        "start": 10,
+        "target": 30,
+        "permitted_min": 0,
+        "permitted_max": 30,
+        "included_angle_deg": {
+          "start": 10,
+          "target": 30
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
+    },
+    {
+      "id": "seated_shoulder_flexion",
+      "name": "Seated arm raise (shoulder forward raise in sitting)",
+      "region": "upper_body",
+      "primary_joint": "shoulder",
+      "movement": "shoulder_flexion",
+      "purpose": "Restore or monitor lifting the arm forwards, for people who exercise sitting down",
+      "setup": "Sit tall on a firm chair without leaning on the back rest, feet flat, arm by your side.",
+      "ideal_form": [
+        "Lift the arm forwards with the thumb pointing up.",
+        "Keep the elbow straight and do not shrug.",
+        "Keep the back still; do not lean backwards.",
+        "Lower the arm slowly.",
+        "Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "shoulder_complex",
+        "motion": "flexion",
+        "neutral": 0,
+        "healthy_reference_max": 180,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is the arm at the side; 180° is a conventional healthy reference including shoulder-blade movement, not a post-injury target."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 90,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "shoulder",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_shoulder",
+            "left_elbow"
+          ],
+          "right": [
+            "right_hip",
+            "right_shoulder",
+            "right_elbow"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            11,
+            13
+          ],
+          "right": [
+            24,
+            12,
+            14
+          ]
+        },
+        "calculation": "Shoulder angle = included angle at the shoulder between shoulder->hip and shoulder->elbow; 0° arm at side. 90° is the arm horizontal in front.",
+        "preferred_camera_view": "True side view of the target arm; shoulder, elbow and hip fully visible (chair back must not hide the hip).",
+        "output": "peak_shoulder_forward_elevation_deg"
+      },
+      "form_flags": [
+        "trunk_leaning_back",
+        "shoulder_shrug",
+        "elbow_bending"
+      ],
+      "sources": [
+        "nhs_shoulder",
+        "cuh_shoulder_rom",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ],
+      "recommended_angles_deg": {
+        "start": 10,
+        "target": 90,
+        "permitted_min": 0,
+        "permitted_max": 90,
+        "included_angle_deg": {
+          "start": 10,
+          "target": 90
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
+    },
+    {
+      "id": "seated_marching",
+      "name": "Seated marching (knee lift in sitting)",
+      "region": "lower_body",
+      "primary_joint": "hip",
+      "movement": "hip_flexion",
+      "purpose": "Strengthen the hip and thigh muscles for walking and climbing stairs",
+      "setup": "Sit tall on a firm chair, away from the back rest, holding the sides; feet flat on the floor.",
+      "ideal_form": [
+        "Lift one knee up towards your chest, keeping the knee bent.",
+        "Keep sitting tall; do not lean back.",
+        "Lower the foot to the floor under control, then change legs if asked.",
+        "Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "hip",
+        "motion": "flexion",
+        "neutral": 0,
+        "healthy_reference_max": 120,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "Sitting puts the hip at about 90° of flexion; the lift adds about 20–30°. 120° is a conventional healthy hip-flexion reference, not a target."
+      },
+      "illustrative_motion_deg": {
+        "start": 90,
+        "end": 115,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "hip",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_shoulder",
+            "left_hip",
+            "left_knee"
+          ],
+          "right": [
+            "right_shoulder",
+            "right_hip",
+            "right_knee"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            11,
+            23,
+            25
+          ],
+          "right": [
+            12,
+            24,
+            26
+          ]
+        },
+        "calculation": "Hip flexion = 180 - included angle at the hip formed by shoulder-hip-knee landmarks; 0° is the thigh in line with the trunk. Sitting upright reads about 90°; leaning back reduces it.",
+        "preferred_camera_view": "True side view of the target leg; shoulder, hip and knee fully visible (chair arm must not hide the hip).",
+        "output": "peak_hip_flexion_deg"
+      },
+      "form_flags": [
+        "trunk_leaning_back",
+        "using_hands_to_lift_leg",
+        "pelvic_rotation"
+      ],
+      "sources": [
+        "nhs_sitting",
+        "uhsussex_standing",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ],
+      "recommended_angles_deg": {
+        "start": 90,
+        "target": 110,
+        "permitted_min": 80,
+        "permitted_max": 120,
+        "included_angle_deg": {
+          "start": 90,
+          "target": 70
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
+    },
+    {
+      "id": "short_arc_quad",
+      "name": "Short arc quads (knee straightening over a roll)",
+      "region": "lower_body",
+      "primary_joint": "knee",
+      "movement": "knee_extension",
+      "purpose": "Strengthen the front thigh muscle and regain the last degrees of knee straightening",
+      "setup": "Lie on your back with a rolled towel under the target knee so it is slightly bent; the other knee can be bent.",
+      "ideal_form": [
+        "Keep the back of the knee on the roll.",
+        "Tighten the thigh and straighten the knee, lifting the heel.",
+        "Hold briefly with the knee as straight as is comfortable.",
+        "Lower the heel slowly.",
+        "Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "knee",
+        "motion": "extension",
+        "anatomical_full_extension": 0,
+        "units": "degrees_of_knee_flexion",
+        "clinical_goal_deg": null,
+        "interpretation": "Full extension corresponds to about 0° knee flexion; the roll usually starts the knee at about 30–45°. Hyperextension should not be required."
+      },
+      "illustrative_motion_deg": {
+        "start": 30,
+        "end": 0,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "knee",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_knee",
+            "left_ankle"
+          ],
+          "right": [
+            "right_hip",
+            "right_knee",
+            "right_ankle"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            25,
+            27
+          ],
+          "right": [
+            24,
+            26,
+            28
+          ]
+        },
+        "calculation": "Knee flexion = 180 - included angle at knee formed by hip-knee-ankle landmarks; 0° denotes full extension (straight leg).",
+        "preferred_camera_view": "True side view of the target leg, camera at bed height; hip, knee and ankle fully visible.",
+        "output": "minimum_knee_flexion_deg_at_peak_extension"
+      },
+      "form_flags": [
+        "knee_lifts_off_roll",
+        "hip_rotating_outwards",
+        "contralateral_leg_obscures_landmarks"
+      ],
+      "sources": [
+        "southtees_inner_quads",
+        "cuh_knee",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ],
+      "recommended_angles_deg": {
+        "start": 30,
+        "target": 5,
+        "permitted_min": 0,
+        "permitted_max": 40,
+        "included_angle_deg": {
+          "start": 150,
+          "target": 175
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
+    },
+    {
+      "id": "glute_bridge",
+      "name": "Bridge (lifting the hips lying on your back)",
+      "region": "lower_body",
+      "primary_joint": "hip",
+      "movement": "hip_extension",
+      "purpose": "Strengthen the buttock and back-of-thigh muscles for standing, walking and stairs",
+      "setup": "Lie on your back with both knees bent and feet flat on the floor, arms by your sides.",
+      "ideal_form": [
+        "Tighten your tummy muscles gently.",
+        "Squeeze your buttocks and lift your hips until the body is in line from shoulders to knees.",
+        "Do not arch the lower back or push up with the arms.",
+        "Lower the hips slowly.",
+        "Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "hip",
+        "motion": "extension_from_flexion",
+        "neutral": 0,
+        "healthy_reference_max": 20,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "Lying with knees bent puts the hip at about 45° of flexion; the bridge brings the thigh in line with the trunk (about 0°)."
+      },
+      "illustrative_motion_deg": {
+        "start": 45,
+        "end": 0,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "hip",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_shoulder",
+            "left_hip",
+            "left_knee"
+          ],
+          "right": [
+            "right_shoulder",
+            "right_hip",
+            "right_knee"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            11,
+            23,
+            25
+          ],
+          "right": [
+            12,
+            24,
+            26
+          ]
+        },
+        "calculation": "Hip flexion = 180 - included angle at the hip formed by shoulder-hip-knee landmarks; 0° is the thigh in line with the trunk. Lying with knees bent reads about 45°; in the bridge about 0–10°.",
+        "preferred_camera_view": "True side view at floor level; shoulder, hip and knee of the near side fully visible.",
+        "output": "minimum_hip_flexion_deg_at_top"
+      },
+      "form_flags": [
+        "lower_back_arching",
+        "pelvis_dropping_to_one_side",
+        "pushing_with_arms"
+      ],
+      "sources": [
+        "cuh_hip_strength",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ],
+      "recommended_angles_deg": {
+        "start": 45,
+        "target": 10,
+        "permitted_min": 0,
+        "permitted_max": 55,
+        "included_angle_deg": {
+          "start": 135,
+          "target": 170
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
+    },
+    {
+      "id": "wall_push_up",
+      "name": "Wall push-up",
+      "region": "upper_body",
+      "primary_joint": "elbow",
+      "movement": "elbow_flexion_closed_chain",
+      "purpose": "Strengthen the shoulder, chest and arm muscles with the body weight against a wall",
+      "setup": "Stand an arm’s length from a wall, hands on the wall at shoulder height, a little wider than the shoulders.",
+      "ideal_form": [
+        "Keep the body in a straight line from head to heels.",
+        "Bend the elbows to bring the chest towards the wall, elbows pointing down and back.",
+        "Push back until the arms are straight.",
+        "Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "elbow",
+        "motion": "flexion",
+        "neutral": 0,
+        "healthy_reference_max": 150,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is a straight arm; 150° is a conventional healthy elbow-flexion reference, not a target."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 90,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "elbow",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_shoulder",
+            "left_elbow",
+            "left_wrist"
+          ],
+          "right": [
+            "right_shoulder",
+            "right_elbow",
+            "right_wrist"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            11,
+            13,
+            15
+          ],
+          "right": [
+            12,
+            14,
+            16
+          ]
+        },
+        "calculation": "Elbow flexion = 180 - included angle at the elbow formed by shoulder-elbow-wrist landmarks; 0° is a straight arm.",
+        "preferred_camera_view": "True side view; shoulder, elbow and wrist of the near arm fully visible.",
+        "output": "peak_elbow_flexion_deg"
+      },
+      "form_flags": [
+        "hips_sagging_or_piking",
+        "shoulder_shrug",
+        "elbows_flaring_out"
+      ],
+      "sources": [
+        "cuh_shoulder_strength",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ],
+      "recommended_angles_deg": {
+        "start": 15,
+        "target": 90,
+        "permitted_min": 0,
+        "permitted_max": 90,
+        "included_angle_deg": {
+          "start": 165,
+          "target": 90
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
+    },
+    {
+      "id": "wall_squat",
+      "name": "Wall squat (sliding down a wall)",
+      "region": "lower_body",
+      "primary_joint": "knee",
+      "movement": "knee_flexion_closed_chain",
+      "purpose": "Strengthen the thigh muscles with the back supported",
+      "setup": "Stand with your back against a wall, feet hip-width apart and about a foot-length in front of you.",
+      "ideal_form": [
+        "Slide slowly down the wall by bending the knees.",
+        "Keep the knees in line with the toes; do not let them fall inwards.",
+        "Only go as low as is comfortable, then slide back up.",
+        "Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "knee",
+        "motion": "flexion",
+        "neutral": 0,
+        "healthy_reference_max": 135,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is a straight knee; 135° is a conventional healthy reference, not a target. Wall squats usually stay well below 90°."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 60,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "knee",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_knee",
+            "left_ankle"
+          ],
+          "right": [
+            "right_hip",
+            "right_knee",
+            "right_ankle"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            25,
+            27
+          ],
+          "right": [
+            24,
+            26,
+            28
+          ]
+        },
+        "calculation": "Knee flexion = 180 - included angle at knee formed by hip-knee-ankle landmarks; 0° denotes full extension (straight leg).",
+        "preferred_camera_view": "True side view; hip, knee and ankle of the near leg fully visible.",
+        "output": "peak_knee_flexion_deg"
+      },
+      "form_flags": [
+        "knees_falling_inwards",
+        "knees_past_toes",
+        "weight_shifting_to_one_leg"
+      ],
+      "sources": [
+        "royaldevon_knee",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ],
+      "recommended_angles_deg": {
+        "start": 15,
+        "target": 60,
+        "permitted_min": 0,
+        "permitted_max": 60,
+        "included_angle_deg": {
+          "start": 165,
+          "target": 120
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
+    },
+    {
+      "id": "supine_shoulder_flexion",
+      "name": "Lying arm raise (shoulder flexion on your back)",
+      "region": "upper_body",
+      "primary_joint": "shoulder",
+      "movement": "shoulder_flexion",
+      "purpose": "Restore or monitor lifting the arm overhead with the trunk supported; the other hand or a stick can help",
+      "setup": "Lie on your back with knees bent, arm by your side; hold a stick with both hands if your physio advised it.",
+      "ideal_form": [
+        "Lift the straight arm up towards the ceiling and over your head.",
+        "Keep the shoulder blades and back flat on the bed.",
+        "Use the other arm to help if advised.",
+        "Lower slowly back to your side.",
+        "Use only the motion permitted by the treating clinician; do not push through sharp pain."
+      ],
+      "reference_rom_deg": {
+        "joint": "shoulder_complex",
+        "motion": "flexion",
+        "neutral": 0,
+        "healthy_reference_max": 180,
+        "units": "degrees",
+        "clinical_goal_deg": null,
+        "interpretation": "0° is the arm at the side; 180° is a conventional healthy reference including shoulder-blade movement, not a post-injury target."
+      },
+      "illustrative_motion_deg": {
+        "start": 0,
+        "end": 150,
+        "label": "typical exercise endpoints only; set the patient's own permitted range"
+      },
+      "measurement": {
+        "joint": "shoulder",
+        "mediapipe_landmarks_per_side": {
+          "left": [
+            "left_hip",
+            "left_shoulder",
+            "left_elbow"
+          ],
+          "right": [
+            "right_hip",
+            "right_shoulder",
+            "right_elbow"
+          ]
+        },
+        "mediapipe_ids": {
+          "left": [
+            23,
+            11,
+            13
+          ],
+          "right": [
+            24,
+            12,
+            14
+          ]
+        },
+        "calculation": "Shoulder angle = included angle at the shoulder between shoulder->hip and shoulder->elbow; 0° arm at side. 90° points at the ceiling.",
+        "preferred_camera_view": "True side view at bed height; shoulder, elbow and hip of the near side fully visible.",
+        "output": "peak_shoulder_forward_elevation_deg"
+      },
+      "form_flags": [
+        "lower_back_arching",
+        "elbow_bending",
+        "shoulder_shrug"
+      ],
+      "sources": [
+        "leicspart_shoulder",
+        "cuh_shoulder_rom",
+        "rom_norms",
+        "mediapipe_landmarks"
+      ],
+      "recommended_angles_deg": {
+        "start": 10,
+        "target": 120,
+        "permitted_min": 0,
+        "permitted_max": 120,
+        "included_angle_deg": {
+          "start": 10,
+          "target": 120
+        },
+        "basis": "Default plan when the physiotherapist assigns this exercise, in the app's angle convention (0° = straight joint / limb at the side). included_angle_deg is the same plan as the included angle between the landmark lines (180° = straight). A starting point only: the physiotherapist changes it for each patient."
+      }
     }
   ],
   "sources": [
@@ -1326,6 +2151,48 @@
       "title": "Physiopedia — Range of motion normative values (summary of AAOS and other tables)",
       "type": "clinical_reference_summary",
       "url": "https://www.physio-pedia.com/Range_of_Motion_Normative_Values"
+    },
+    {
+      "id": "cuh_shoulder_rom_active",
+      "title": "Cambridge University Hospitals NHS — Shoulder range of movement exercises (active)",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.cuh.nhs.uk/patient-information/shoulder-range-of-movement-exercises-active/"
+    },
+    {
+      "id": "nhs_sitting",
+      "title": "NHS — Sitting exercises (hip marching)",
+      "type": "public_health_guidance",
+      "url": "https://www.nhs.uk/live-well/exercise/sitting-exercises/"
+    },
+    {
+      "id": "southtees_inner_quads",
+      "title": "South Tees Hospitals NHS — Inner range quads",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.southtees.nhs.uk/resources/inner-range-quads/"
+    },
+    {
+      "id": "cuh_knee",
+      "title": "Cambridge University Hospitals NHS — Knee exercises",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.cuh.nhs.uk/patient-information/knee-exercises/"
+    },
+    {
+      "id": "cuh_hip_strength",
+      "title": "Cambridge University Hospitals NHS — Hip strengthening exercises (bridging)",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.cuh.nhs.uk/patient-information/hip-strengthening-exercises/"
+    },
+    {
+      "id": "cuh_shoulder_strength",
+      "title": "Cambridge University Hospitals NHS — Shoulder strengthening exercises (wall push-ups)",
+      "type": "hospital_exercise_guidance",
+      "url": "https://www.cuh.nhs.uk/patient-information/shoulder-strengthening-exercises"
+    },
+    {
+      "id": "leicspart_shoulder",
+      "title": "Leicestershire Partnership NHS Trust — Shoulder exercises (leaflet 475, shoulder flexion lying on your back)",
+      "type": "hospital_exercise_guidance",
+      "url": "https://leicspart.nhs.uk/wp-content/uploads/2022/07/475-Shoulder-exercises.pdf"
     }
   ]
 }

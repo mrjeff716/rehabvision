@@ -166,7 +166,7 @@ const en = {
   thTarget: 'Target',
   left: 'Left',
   right: 'Right',
-  editorIntro: (max) => `Angles in degrees, 0° = neutral (e.g. straight knee). Defaults are healthy reference values, not a prescription — set them for this patient.${max ? ` Max ${max} exercises.` : ''}`,
+  editorIntro: (max) => `Angles in degrees, 0° = neutral (e.g. straight knee). Defaults are the exercise's recommended angles, a starting point and not a prescription — change them for this patient.${max ? ` Max ${max} exercises.` : ''}`,
   exercise: 'Exercise',
   side: 'Side',
   startDeg: 'Start °',
@@ -392,7 +392,7 @@ const fr = {
   thTarget: 'Objectif',
   left: 'Gauche',
   right: 'Droite',
-  editorIntro: (max) => `Angles en degrés, 0° = position neutre (par ex. genou tendu). Les valeurs par défaut sont des références pour une personne en bonne santé, pas une prescription : adaptez-les à ce patient.${max ? ` ${max} exercices maximum.` : ''}`,
+  editorIntro: (max) => `Angles en degrés, 0° = position neutre (par ex. genou tendu). Les valeurs par défaut sont les angles recommandés pour l'exercice, un point de départ et non une prescription : adaptez-les à ce patient.${max ? ` ${max} exercices maximum.` : ''}`,
   exercise: 'Exercice',
   side: 'Côté',
   startDeg: 'Départ °',
@@ -616,7 +616,7 @@ const ar = {
   thTarget: 'الهدف',
   left: 'اليسار',
   right: 'اليمين',
-  editorIntro: (max) => `الزوايا بالدرجات، 0° = الوضع المحايد (مثل الركبة المستقيمة). القيم الافتراضية مرجعية لشخص سليم وليست وصفة علاجية — حدّدها لهذا المريض.${max ? ` الحد الأقصى لعدد التمارين: ${max}.` : ''}`,
+  editorIntro: (max) => `الزوايا بالدرجات، 0° = الوضع المحايد (مثل الركبة المستقيمة). القيم الافتراضية هي الزوايا الموصى بها للتمرين، نقطة انطلاق وليست وصفة علاجية — عدّلها لهذا المريض.${max ? ` الحد الأقصى لعدد التمارين: ${max}.` : ''}`,
   exercise: 'التمرين',
   side: 'الجهة',
   startDeg: 'البداية °',
@@ -692,6 +692,7 @@ import { ADMIN } from './admin'   // the review team's admin page, all 8 languag
 import { DIRECTORY } from './directory' // Physiotherapists page, public profiles, ratings, featuring, all 8 languages
 import { SUPPORT } from './support'     // AI support assistant in the Feedback area, all 8 languages
 import { HISTORY } from './history'     // session summary + the patient's session history, all 8 languages
+import { DEMO } from './demo'           // demo (/demo), its tips, demo access, home page live demo, 3D body model, all 8 languages
 import { ONBOARDING } from './onboarding' // first-login guide + email check, all 8 languages
 import * as hyw from './langs/hyw'
 import * as es from './langs/es'
@@ -715,10 +716,11 @@ export const uiStrings = (lang) => {
   const dir = DIRECTORY[lang] ?? DIRECTORY.en
   const sup = SUPPORT[lang] ?? SUPPORT.en
   const his = HISTORY[lang] ?? HISTORY.en
+  const dm = DEMO[lang] ?? DEMO.en
   const onb = ONBOARDING[lang] ?? ONBOARDING.en
   return {
-    ...en, ...PRO.en, ...CUSTOM.en, ...ADMIN.en, ...DIRECTORY.en, ...SUPPORT.en, ...HISTORY.en, ...ONBOARDING.en, ...chosen, ...pro, ...cx, ...ad, ...dir, ...sup, ...his, ...onb,
-    titles: { ...en.titles, ...PRO.en.titlesPro, ...ADMIN.en.titles, ...DIRECTORY.en.titles, ...chosen.titles, ...pro.titlesPro, ...ad.titles, ...dir.titles },
-    err: { ...en.err, ...PRO.en.errPro, ...CUSTOM.en.err, ...ADMIN.en.err, ...DIRECTORY.en.err, ...SUPPORT.en.err, ...HISTORY.en.err, ...ONBOARDING.en.err, ...chosen.err, ...pro.errPro, ...cx.err, ...ad.err, ...dir.err, ...sup.err, ...his.err, ...onb.err },
+    ...en, ...PRO.en, ...CUSTOM.en, ...ADMIN.en, ...DIRECTORY.en, ...SUPPORT.en, ...HISTORY.en, ...DEMO.en, ...ONBOARDING.en, ...chosen, ...pro, ...cx, ...ad, ...dir, ...sup, ...his, ...dm, ...onb,
+    titles: { ...en.titles, ...PRO.en.titlesPro, ...ADMIN.en.titles, ...DIRECTORY.en.titles, ...DEMO.en.titles, ...chosen.titles, ...pro.titlesPro, ...ad.titles, ...dir.titles, ...dm.titles },
+    err: { ...en.err, ...PRO.en.errPro, ...CUSTOM.en.err, ...ADMIN.en.err, ...DIRECTORY.en.err, ...SUPPORT.en.err, ...HISTORY.en.err, ...DEMO.en.err, ...ONBOARDING.en.err, ...chosen.err, ...pro.errPro, ...cx.err, ...ad.err, ...dir.err, ...sup.err, ...his.err, ...dm.err, ...onb.err },
   }
 }

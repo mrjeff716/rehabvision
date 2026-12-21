@@ -40,6 +40,7 @@ import resourceRoutes from './routes/resources.js'
 import ExerciseResource from './models/ExerciseResource.js'
 import feedbackRoutes from './routes/feedback.js'
 import supportRoutes from './routes/support.js'
+import demoRoutes from './routes/demo.js'
 
 export const app = express()
 const PORT = process.env.PORT || 5001
@@ -102,6 +103,7 @@ app.use('/api/docs', docsRoutes)          // physio: verification and aid docume
 app.use('/api/feedback', feedbackRoutes)  // patients and physios write to the team
 app.use('/api/support', supportRoutes)    // AI support assistant in the Feedback area
 app.use('/api/resources', resourceRoutes) // physio: videos, photos, PDFs and links on exercises
+app.use('/api/demo', demoRoutes)          // physio: ask for demo access (/demo)
 app.use('/api/admin', adminRoutes)        // review team: verification, aid, payments
 
 // Unknown /api route

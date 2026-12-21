@@ -30,7 +30,7 @@ const RegisterPage = () => {
     setError('')
     setBusy(true)
     try {
-      await register(form) // App.jsx then sends the user to "/"
+      await register(form) // App.jsx then sends the user to "/" (or the demo)
     } catch (err) {
       setError(err.message)
       setBusy(false)
@@ -117,7 +117,7 @@ const RegisterPage = () => {
             {busy ? <><LoaderCircle aria-hidden className="animate-spin" /> {t.creating}</> : t.createAccount}
           </button>
         </form>
-        <p className="mt-6 text-center text-sm text-muted">{t.haveAccount} <Link className="link" to="/login">{t.logIn}</Link></p>
+        <p className="mt-6 text-center text-sm text-muted">{t.haveAccount} <Link className="link" to={params.get('next') === 'demo' ? '/login?next=demo' : '/login'}>{t.logIn}</Link></p>
       </main>
     </AuthLayout>
   )

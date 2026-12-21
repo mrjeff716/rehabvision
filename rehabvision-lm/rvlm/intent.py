@@ -63,6 +63,9 @@ def build(seed=0, per_intent=140, params_text="21 million", hold_out=False, augm
     for q, _ in arithmetic_examples(rng, 1500):
         texts.append(noisy(q, rng))
         labels.append(MATH)
+    # a random re-wording can reproduce a held-out question word for word: keep the test set truly unseen
+    trained = {t.lower() for t in texts}
+    test = [(q, name) for q, name in test if q.lower() not in trained]
     return texts, labels, canonical, test
 
 

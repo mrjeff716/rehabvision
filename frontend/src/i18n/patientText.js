@@ -243,6 +243,83 @@ export const PATIENT_TEXT = {
         ],
         camera: "منظر أمامي مائل قليلاً نحو الذراع المتحرّكة؛ الكتف والمرفق والورك في تلك الجهة ظاهرة.",
       },
+      standing_shoulder_extension: {
+        setup: "قف مستقيماً والذراع مستقيمة بجانبك وراحة اليد نحو الداخل.",
+        form: [
+          "حرّك الذراع المستقيمة إلى الخلف والمرفق مستقيم.",
+          "حافظ على جذعك مستقيماً؛ لا تمِل إلى الأمام.",
+          "لا ترفع كتفك.",
+          "أعد الذراع ببطء إلى جانبك. لا تتجاوز الألم الحاد.",
+        ],
+        camera: "منظر جانبي للذراع المتحرّكة؛ الكتف والمرفق والورك ظاهرة بالكامل.",
+      },
+      seated_shoulder_flexion: {
+        setup: "اجلس مستقيماً على كرسي ثابت من دون الاستناد إلى الظهر، والقدمان على الأرض والذراع بجانبك.",
+        form: [
+          "ارفع الذراع إلى الأمام والإبهام إلى الأعلى.",
+          "أبقِ المرفق مستقيماً ولا ترفع كتفك.",
+          "لا تمِل بظهرك إلى الخلف.",
+          "أنزل الذراع ببطء. لا تتجاوز الألم الحاد.",
+        ],
+        camera: "منظر جانبي للذراع المتحرّكة؛ الكتف والمرفق والورك ظاهرة ولا يغطّيها ظهر الكرسي.",
+      },
+      seated_marching: {
+        setup: "اجلس مستقيماً على كرسي ثابت بعيداً عن ظهره، وامسك جانبيه، والقدمان على الأرض.",
+        form: [
+          "ارفع ركبة واحدة نحو صدرك وهي مثنية.",
+          "ابقَ جالساً مستقيماً؛ لا تمِل إلى الخلف.",
+          "أنزل القدم إلى الأرض بهدوء، ثم بدّل الرجل إذا طُلب منك. لا تتجاوز الألم الحاد.",
+        ],
+        camera: "منظر جانبي للرجل المتحرّكة؛ الكتف والورك والركبة ظاهرة ولا يغطّيها مسند الكرسي.",
+      },
+      short_arc_quad: {
+        setup: "استلقِ على ظهرك ومنشفة ملفوفة تحت الركبة المتحرّكة لتكون مثنية قليلاً؛ يمكن ثني الركبة الأخرى.",
+        form: [
+          "أبقِ خلف الركبة على المنشفة.",
+          "شدّ عضلة الفخذ وافرد الركبة رافعاً الكعب.",
+          "اثبت قليلاً والركبة مفرودة قدر الراحة.",
+          "أنزل الكعب ببطء. لا تتجاوز الألم الحاد.",
+        ],
+        camera: "منظر جانبي للرجل والكاميرا بمستوى السرير؛ الورك والركبة والكاحل ظاهرة بالكامل.",
+      },
+      glute_bridge: {
+        setup: "استلقِ على ظهرك والركبتان مثنيتان والقدمان مسطّحتان على الأرض والذراعان بجانبك.",
+        form: [
+          "شدّ عضلات بطنك بلطف.",
+          "اضغط عضلات المؤخرة وارفع الحوض حتى يصبح جسمك خطاً مستقيماً من الكتفين إلى الركبتين.",
+          "لا تقوّس أسفل ظهرك ولا تدفع بذراعيك.",
+          "أنزل الحوض ببطء. لا تتجاوز الألم الحاد.",
+        ],
+        camera: "منظر جانبي بمستوى الأرض؛ الكتف والورك والركبة في الجهة القريبة ظاهرة بالكامل.",
+      },
+      wall_push_up: {
+        setup: "قف على بُعد ذراع من الحائط، واليدان على الحائط بمستوى الكتفين وأعرض منهما قليلاً.",
+        form: [
+          "أبقِ جسمك خطاً مستقيماً من الرأس إلى الكعبين.",
+          "اثنِ المرفقين لتقرّب صدرك من الحائط، والمرفقان نحو الأسفل والخلف.",
+          "ادفع حتى تستقيم الذراعان. لا تتجاوز الألم الحاد.",
+        ],
+        camera: "منظر جانبي؛ الكتف والمرفق والرسغ للذراع القريبة ظاهرة بالكامل.",
+      },
+      wall_squat: {
+        setup: "قف وظهرك على الحائط، والقدمان بعرض الوركين وعلى بُعد طول قدم تقريباً أمامك.",
+        form: [
+          "انزلق ببطء على الحائط بثني الركبتين.",
+          "أبقِ الركبتين باتجاه أصابع القدمين؛ لا تدعهما تميلان إلى الداخل.",
+          "انزل فقط بقدر ما هو مريح، ثم اصعد. لا تتجاوز الألم الحاد.",
+        ],
+        camera: "منظر جانبي؛ الورك والركبة والكاحل للرجل القريبة ظاهرة بالكامل.",
+      },
+      supine_shoulder_flexion: {
+        setup: "استلقِ على ظهرك والركبتان مثنيتان والذراع بجانبك؛ امسك عصا بيديك إن نصحك معالجك بذلك.",
+        form: [
+          "ارفع الذراع المستقيمة نحو السقف ثم فوق رأسك.",
+          "أبقِ لوحي الكتف وظهرك ملاصقين للسرير.",
+          "استعن بالذراع الأخرى إن نُصحت بذلك.",
+          "أنزلها ببطء إلى جانبك. لا تتجاوز الألم الحاد.",
+        ],
+        camera: "منظر جانبي بمستوى السرير؛ الكتف والمرفق والورك في الجهة القريبة ظاهرة بالكامل.",
+      },
     },
   },
 
@@ -443,6 +520,83 @@ export const PATIENT_TEXT = {
           "Թեւը կամաց իջեցուցէք։ Սուր ցաւի պարագային մի՛ ստիպէք։",
         ],
         camera: "Առջեւէն տեսք՝ քիչ մը դէպի շարժող թեւը դարձած. այդ կողմին ուսը, արմուկը եւ կոնքը երեւին։",
+      },
+      standing_shoulder_extension: {
+        setup: "Ուղիղ կեցէք, ուղիղ թեւը կողքին, ափը դէպի ներս։",
+        form: [
+          "Ուղիղ թեւը ետ տարէք՝ արմուկը ուղիղ։",
+          "Իրանը ուղիղ պահեցէք. առջեւ մի՛ ծռիք։",
+          "Ուսը մի՛ բարձրացնէք։",
+          "Թեւը կամաց կողքը վերադարձուցէք։ Սուր ցաւի պարագային մի՛ ստիպէք։",
+        ],
+        camera: "Շարժող թեւին կողքէն տեսք. ուսը, արմուկը եւ կոնքը ամբողջովին երեւին։",
+      },
+      seated_shoulder_flexion: {
+        setup: "Հաստատ աթոռի մը վրայ ուղիղ նստեցէք՝ առանց կռնակին կռթնելու, ոտքերը գետինին, թեւը կողքին։",
+        form: [
+          "Թեւը առջեւ բարձրացուցէք՝ բութը վեր։",
+          "Արմուկը ուղիղ պահեցէք եւ ուսը մի՛ բարձրացնէք։",
+          "Կռնակով ետ մի՛ ծռիք։",
+          "Թեւը կամաց իջեցուցէք։ Սուր ցաւի պարագային մի՛ ստիպէք։",
+        ],
+        camera: "Շարժող թեւին կողքէն տեսք. ուսը, արմուկը եւ կոնքը երեւին, աթոռին կռնակը չծածկէ։",
+      },
+      seated_marching: {
+        setup: "Հաստատ աթոռի մը վրայ ուղիղ նստեցէք՝ կռնակէն հեռու, կողքերէն բռնելով, ոտքերը գետինին։",
+        form: [
+          "Մէկ ծունկը ծալուած վիճակով դէպի կուրծք բարձրացուցէք։",
+          "Ուղիղ նստած մնացէք. ետ մի՛ ծռիք։",
+          "Ոտքը կամաց գետին դրէք, ապա եթէ ըսուած է՝ ոտքը փոխեցէք։ Սուր ցաւի պարագային մի՛ ստիպէք։",
+        ],
+        camera: "Շարժող ոտքին կողքէն տեսք. ուսը, կոնքը եւ ծունկը երեւին, աթոռին բազկաթոռը չծածկէ։",
+      },
+      short_arc_quad: {
+        setup: "Կռնակի վրայ պառկեցէք, շարժող ծունկին տակ ոլորուած սրբիչ մը՝ որ ծունկը քիչ մը ծալուած ըլլայ. միւս ծունկը կրնաք ծալել։",
+        form: [
+          "Ծունկին ետեւը սրբիչին վրայ պահեցէք։",
+          "Ազդրը պրկեցէք եւ ծունկը երկարեցէք՝ կրունկը բարձրացնելով։",
+          "Քիչ մը պահեցէք՝ ծունկը որքան հանգիստ է՝ ուղիղ։",
+          "Կրունկը կամաց իջեցուցէք։ Սուր ցաւի պարագային մի՛ ստիպէք։",
+        ],
+        camera: "Ոտքին կողքէն տեսք, տեսախցիկը անկողինի բարձրութեան. կոնքը, ծունկը եւ կոճը ամբողջովին երեւին։",
+      },
+      glute_bridge: {
+        setup: "Կռնակի վրայ պառկեցէք, երկու ծունկերը ծալուած, ոտքերը գետինին, թեւերը կողքին։",
+        form: [
+          "Փորի մկանները մեղմօրէն պրկեցէք։",
+          "Յետոյքը սեղմեցէք եւ կոնքը բարձրացուցէք, մինչեւ որ ուսերէն ծունկեր ուղիղ գիծ ըլլայ։",
+          "Կռնակին վարի մասը մի՛ կամարէք եւ թեւերով մի՛ հրէք։",
+          "Կոնքը կամաց իջեցուցէք։ Սուր ցաւի պարագային մի՛ ստիպէք։",
+        ],
+        camera: "Կողքէն տեսք գետինի բարձրութեան. մօտիկ կողմին ուսը, կոնքը եւ ծունկը ամբողջովին երեւին։",
+      },
+      wall_push_up: {
+        setup: "Պատէն թեւի մը երկարութեամբ հեռու կեցէք, ձեռքերը պատին՝ ուսի բարձրութեան, ուսերէն քիչ մը լայն։",
+        form: [
+          "Մարմինը գլուխէն կրունկ ուղիղ գիծ պահեցէք։",
+          "Արմուկները ծալեցէք՝ կուրծքը պատին մօտեցնելով, արմուկները դէպի վար եւ ետ։",
+          "Հրեցէք մինչեւ թեւերը ուղղուին։ Սուր ցաւի պարագային մի՛ ստիպէք։",
+        ],
+        camera: "Կողքէն տեսք. մօտիկ թեւին ուսը, արմուկը եւ դաստակը ամբողջովին երեւին։",
+      },
+      wall_squat: {
+        setup: "Կռնակը պատին կեցէք, ոտքերը կոնքի լայնութեամբ եւ մօտաւորապէս ոտքի մը երկարութեամբ առջեւ։",
+        form: [
+          "Ծունկերը ծալելով կամաց պատէն վար սահեցէք։",
+          "Ծունկերը ոտքի մատներուն ուղղութեամբ պահեցէք. ներս թող չիյնան։",
+          "Միայն որքան հանգիստ է՝ իջէք, ապա վեր ելէք։ Սուր ցաւի պարագային մի՛ ստիպէք։",
+        ],
+        camera: "Կողքէն տեսք. մօտիկ ոտքին կոնքը, ծունկը եւ կոճը ամբողջովին երեւին։",
+      },
+      supine_shoulder_flexion: {
+        setup: "Կռնակի վրայ պառկեցէք, ծունկերը ծալուած, թեւը կողքին. եթէ ձեր ֆիզիոթերափիսթը խորհուրդ տուած է՝ երկու ձեռքով փայտ մը բռնեցէք։",
+        form: [
+          "Ուղիղ թեւը դէպի առաստաղ եւ գլխէն վեր բարձրացուցէք։",
+          "Թիակները եւ կռնակը անկողինին պահեցէք։",
+          "Եթէ խորհուրդ տրուած է՝ միւս թեւով օգնեցէք։",
+          "Կամաց կողքը իջեցուցէք։ Սուր ցաւի պարագային մի՛ ստիպէք։",
+        ],
+        camera: "Կողքէն տեսք անկողինի բարձրութեան. մօտիկ կողմին ուսը, արմուկը եւ կոնքը ամբողջովին երեւին։",
       },
     },
   },
@@ -645,6 +799,83 @@ export const PATIENT_TEXT = {
         ],
         camera: "Vue de face légèrement tournée vers le bras qui bouge ; épaule, coude et hanche de ce côté visibles.",
       },
+      standing_shoulder_extension: {
+        setup: "Debout bien droit, le bras tendu le long du corps, paume vers l'intérieur.",
+        form: [
+          "Amenez le bras tendu vers l'arrière, coude droit.",
+          "Gardez le tronc droit ; ne vous penchez pas en avant.",
+          "Ne haussez pas l'épaule.",
+          "Ramenez lentement le bras le long du corps. Ne forcez pas en cas de douleur vive.",
+        ],
+        camera: "Vue de profil du bras qui bouge ; épaule, coude et hanche entièrement visibles.",
+      },
+      seated_shoulder_flexion: {
+        setup: "Assis bien droit sur une chaise stable sans vous appuyer au dossier, pieds à plat, bras le long du corps.",
+        form: [
+          "Levez le bras vers l'avant, pouce vers le haut.",
+          "Gardez le coude tendu et ne haussez pas l'épaule.",
+          "Ne vous penchez pas en arrière.",
+          "Redescendez le bras lentement. Ne forcez pas en cas de douleur vive.",
+        ],
+        camera: "Vue de profil du bras qui bouge ; épaule, coude et hanche visibles, non cachés par le dossier.",
+      },
+      seated_marching: {
+        setup: "Assis bien droit sur une chaise stable, loin du dossier, en tenant les côtés, pieds à plat.",
+        form: [
+          "Levez un genou plié vers la poitrine.",
+          "Restez assis bien droit ; ne vous penchez pas en arrière.",
+          "Reposez le pied doucement, puis changez de jambe si on vous l'a demandé. Ne forcez pas en cas de douleur vive.",
+        ],
+        camera: "Vue de profil de la jambe qui bouge ; épaule, hanche et genou visibles, non cachés par l'accoudoir.",
+      },
+      short_arc_quad: {
+        setup: "Allongé sur le dos, une serviette roulée sous le genou à travailler pour qu'il soit un peu plié ; l'autre genou peut être plié.",
+        form: [
+          "Gardez l'arrière du genou sur le rouleau.",
+          "Contractez la cuisse et tendez le genou en soulevant le talon.",
+          "Tenez un instant, genou aussi tendu que confortable.",
+          "Reposez le talon lentement. Ne forcez pas en cas de douleur vive.",
+        ],
+        camera: "Vue de profil de la jambe, caméra à hauteur du lit ; hanche, genou et cheville entièrement visibles.",
+      },
+      glute_bridge: {
+        setup: "Allongé sur le dos, genoux pliés, pieds à plat, bras le long du corps.",
+        form: [
+          "Rentrez doucement le ventre.",
+          "Serrez les fesses et soulevez le bassin jusqu'à former une ligne des épaules aux genoux.",
+          "Ne cambrez pas le bas du dos et ne poussez pas avec les bras.",
+          "Redescendez le bassin lentement. Ne forcez pas en cas de douleur vive.",
+        ],
+        camera: "Vue de profil au ras du sol ; épaule, hanche et genou du côté proche entièrement visibles.",
+      },
+      wall_push_up: {
+        setup: "Debout à une longueur de bras du mur, mains au mur à hauteur d'épaule, un peu plus écartées que les épaules.",
+        form: [
+          "Gardez le corps droit de la tête aux talons.",
+          "Pliez les coudes pour approcher la poitrine du mur, coudes vers le bas et l'arrière.",
+          "Poussez jusqu'à tendre les bras. Ne forcez pas en cas de douleur vive.",
+        ],
+        camera: "Vue de profil ; épaule, coude et poignet du bras proche entièrement visibles.",
+      },
+      wall_squat: {
+        setup: "Debout, dos contre le mur, pieds écartés de la largeur des hanches et à environ une longueur de pied devant vous.",
+        form: [
+          "Glissez lentement le long du mur en pliant les genoux.",
+          "Gardez les genoux dans l'axe des orteils ; ne les laissez pas rentrer.",
+          "Descendez seulement tant que c'est confortable, puis remontez. Ne forcez pas en cas de douleur vive.",
+        ],
+        camera: "Vue de profil ; hanche, genou et cheville de la jambe proche entièrement visibles.",
+      },
+      supine_shoulder_flexion: {
+        setup: "Allongé sur le dos, genoux pliés, bras le long du corps ; tenez un bâton à deux mains si votre kiné l'a conseillé.",
+        form: [
+          "Levez le bras tendu vers le plafond puis au-dessus de la tête.",
+          "Gardez les omoplates et le dos à plat sur le lit.",
+          "Aidez-vous de l'autre bras si on vous l'a conseillé.",
+          "Redescendez lentement le long du corps. Ne forcez pas en cas de douleur vive.",
+        ],
+        camera: "Vue de profil à hauteur du lit ; épaule, coude et hanche du côté proche entièrement visibles.",
+      },
     },
   },
 
@@ -845,6 +1076,83 @@ export const PATIENT_TEXT = {
           "Baja el brazo despacio. No fuerces si hay dolor agudo.",
         ],
         camera: "Vista frontal algo girada hacia el brazo que se mueve; hombro, codo y cadera de ese lado visibles.",
+      },
+      standing_shoulder_extension: {
+        setup: "De pie y erguido, con el brazo recto junto al cuerpo y la palma hacia dentro.",
+        form: [
+          "Lleva el brazo recto hacia atrás, con el codo estirado.",
+          "Mantén el tronco recto; no te inclines hacia delante.",
+          "No encojas el hombro.",
+          "Vuelve despacio con el brazo al costado. No fuerces si hay dolor agudo.",
+        ],
+        camera: "Vista lateral del brazo que se mueve; hombro, codo y cadera totalmente visibles.",
+      },
+      seated_shoulder_flexion: {
+        setup: "Siéntate erguido en una silla firme sin apoyarte en el respaldo, pies en el suelo y brazo junto al cuerpo.",
+        form: [
+          "Levanta el brazo hacia delante con el pulgar hacia arriba.",
+          "Mantén el codo recto y no encojas el hombro.",
+          "No te inclines hacia atrás.",
+          "Baja el brazo despacio. No fuerces si hay dolor agudo.",
+        ],
+        camera: "Vista lateral del brazo que se mueve; hombro, codo y cadera visibles, sin que los tape el respaldo.",
+      },
+      seated_marching: {
+        setup: "Siéntate erguido en una silla firme, separado del respaldo, sujetando los lados y con los pies en el suelo.",
+        form: [
+          "Sube una rodilla doblada hacia el pecho.",
+          "Sigue sentado erguido; no te inclines hacia atrás.",
+          "Baja el pie al suelo con control y cambia de pierna si te lo indican. No fuerces si hay dolor agudo.",
+        ],
+        camera: "Vista lateral de la pierna que se mueve; hombro, cadera y rodilla visibles, sin que los tape el reposabrazos.",
+      },
+      short_arc_quad: {
+        setup: "Túmbate boca arriba con una toalla enrollada bajo la rodilla que trabajas, para que quede algo doblada; la otra rodilla puede ir doblada.",
+        form: [
+          "Mantén la parte de atrás de la rodilla sobre el rodillo.",
+          "Contrae el muslo y estira la rodilla levantando el talón.",
+          "Aguanta un momento con la rodilla tan recta como sea cómodo.",
+          "Baja el talón despacio. No fuerces si hay dolor agudo.",
+        ],
+        camera: "Vista lateral de la pierna, cámara a la altura de la cama; cadera, rodilla y tobillo totalmente visibles.",
+      },
+      glute_bridge: {
+        setup: "Túmbate boca arriba con las rodillas dobladas, los pies apoyados y los brazos a los lados.",
+        form: [
+          "Contrae suavemente el abdomen.",
+          "Aprieta los glúteos y sube la cadera hasta formar una línea de los hombros a las rodillas.",
+          "No arquees la zona lumbar ni empujes con los brazos.",
+          "Baja la cadera despacio. No fuerces si hay dolor agudo.",
+        ],
+        camera: "Vista lateral a ras de suelo; hombro, cadera y rodilla del lado cercano totalmente visibles.",
+      },
+      wall_push_up: {
+        setup: "De pie a un brazo de distancia de la pared, con las manos en la pared a la altura de los hombros y algo más separadas que ellos.",
+        form: [
+          "Mantén el cuerpo recto de la cabeza a los talones.",
+          "Dobla los codos para acercar el pecho a la pared, con los codos hacia abajo y atrás.",
+          "Empuja hasta estirar los brazos. No fuerces si hay dolor agudo.",
+        ],
+        camera: "Vista lateral; hombro, codo y muñeca del brazo cercano totalmente visibles.",
+      },
+      wall_squat: {
+        setup: "De pie con la espalda contra la pared, pies a la anchura de las caderas y a un pie de distancia por delante.",
+        form: [
+          "Desliza despacio la espalda por la pared doblando las rodillas.",
+          "Mantén las rodillas alineadas con los dedos; que no se vayan hacia dentro.",
+          "Baja solo lo que sea cómodo y vuelve a subir. No fuerces si hay dolor agudo.",
+        ],
+        camera: "Vista lateral; cadera, rodilla y tobillo de la pierna cercana totalmente visibles.",
+      },
+      supine_shoulder_flexion: {
+        setup: "Túmbate boca arriba con las rodillas dobladas y el brazo junto al cuerpo; sujeta un palo con las dos manos si tu fisioterapeuta lo aconseja.",
+        form: [
+          "Sube el brazo recto hacia el techo y luego por encima de la cabeza.",
+          "Mantén los omóplatos y la espalda apoyados en la cama.",
+          "Ayúdate con el otro brazo si te lo han aconsejado.",
+          "Bájalo despacio hasta el costado. No fuerces si hay dolor agudo.",
+        ],
+        camera: "Vista lateral a la altura de la cama; hombro, codo y cadera del lado cercano totalmente visibles.",
       },
     },
   },
@@ -1047,6 +1355,83 @@ export const PATIENT_TEXT = {
         ],
         camera: "Vorderansicht, leicht zum bewegten Arm gedreht; Schulter, Ellbogen und Hüfte dieser Seite sichtbar.",
       },
+      standing_shoulder_extension: {
+        setup: "Steh aufrecht, der gestreckte Arm hängt seitlich, Handfläche nach innen.",
+        form: [
+          "Führe den gestreckten Arm nach hinten, Ellbogen gerade.",
+          "Halte den Oberkörper aufrecht; lehn dich nicht nach vorn.",
+          "Zieh die Schulter nicht hoch.",
+          "Bring den Arm langsam zurück an die Seite. Bei stechendem Schmerz nicht weitermachen.",
+        ],
+        camera: "Seitenansicht des bewegten Arms; Schulter, Ellbogen und Hüfte vollständig sichtbar.",
+      },
+      seated_shoulder_flexion: {
+        setup: "Sitz aufrecht auf einem festen Stuhl, ohne dich anzulehnen, Füße flach am Boden, Arm seitlich.",
+        form: [
+          "Hebe den Arm nach vorn, Daumen nach oben.",
+          "Halte den Ellbogen gestreckt und zieh die Schulter nicht hoch.",
+          "Lehn dich nicht nach hinten.",
+          "Senke den Arm langsam. Bei stechendem Schmerz nicht weitermachen.",
+        ],
+        camera: "Seitenansicht des bewegten Arms; Schulter, Ellbogen und Hüfte sichtbar, nicht von der Lehne verdeckt.",
+      },
+      seated_marching: {
+        setup: "Sitz aufrecht auf einem festen Stuhl, weg von der Lehne, halte dich seitlich fest, Füße flach am Boden.",
+        form: [
+          "Hebe ein gebeugtes Knie zur Brust.",
+          "Bleib aufrecht sitzen; lehn dich nicht nach hinten.",
+          "Setz den Fuß kontrolliert ab und wechsle das Bein, wenn vorgesehen. Bei stechendem Schmerz nicht weitermachen.",
+        ],
+        camera: "Seitenansicht des bewegten Beins; Schulter, Hüfte und Knie sichtbar, nicht von der Armlehne verdeckt.",
+      },
+      short_arc_quad: {
+        setup: "Leg dich auf den Rücken, ein gerolltes Handtuch unter dem geübten Knie, sodass es leicht gebeugt ist; das andere Knie darf gebeugt sein.",
+        form: [
+          "Lass die Kniekehle auf der Rolle.",
+          "Spann den Oberschenkel an und streck das Knie, die Ferse hebt ab.",
+          "Halte kurz, das Knie so gestreckt wie angenehm.",
+          "Senke die Ferse langsam. Bei stechendem Schmerz nicht weitermachen.",
+        ],
+        camera: "Seitenansicht des Beins, Kamera auf Betthöhe; Hüfte, Knie und Knöchel vollständig sichtbar.",
+      },
+      glute_bridge: {
+        setup: "Leg dich auf den Rücken, Knie gebeugt, Füße flach, Arme neben dem Körper.",
+        form: [
+          "Spann den Bauch sanft an.",
+          "Spann das Gesäß an und heb das Becken, bis Schultern, Hüften und Knie eine Linie bilden.",
+          "Mach kein Hohlkreuz und drück nicht mit den Armen.",
+          "Senke das Becken langsam. Bei stechendem Schmerz nicht weitermachen.",
+        ],
+        camera: "Seitenansicht auf Bodenhöhe; Schulter, Hüfte und Knie der nahen Seite vollständig sichtbar.",
+      },
+      wall_push_up: {
+        setup: "Steh eine Armlänge vor der Wand, Hände auf Schulterhöhe an der Wand, etwas weiter als schulterbreit.",
+        form: [
+          "Halte den Körper von Kopf bis Ferse gerade.",
+          "Beuge die Ellbogen und bring die Brust zur Wand, Ellbogen nach unten hinten.",
+          "Drück dich zurück, bis die Arme gestreckt sind. Bei stechendem Schmerz nicht weitermachen.",
+        ],
+        camera: "Seitenansicht; Schulter, Ellbogen und Handgelenk des nahen Arms vollständig sichtbar.",
+      },
+      wall_squat: {
+        setup: "Steh mit dem Rücken an der Wand, Füße hüftbreit und etwa eine Fußlänge vor dir.",
+        form: [
+          "Rutsch langsam an der Wand nach unten, indem du die Knie beugst.",
+          "Halte die Knie in Richtung der Zehen; lass sie nicht nach innen fallen.",
+          "Geh nur so tief, wie es angenehm ist, dann wieder hoch. Bei stechendem Schmerz nicht weitermachen.",
+        ],
+        camera: "Seitenansicht; Hüfte, Knie und Knöchel des nahen Beins vollständig sichtbar.",
+      },
+      supine_shoulder_flexion: {
+        setup: "Leg dich auf den Rücken, Knie gebeugt, Arm neben dem Körper; halte einen Stab mit beiden Händen, wenn deine Physiotherapie es empfiehlt.",
+        form: [
+          "Hebe den gestreckten Arm zur Decke und weiter über den Kopf.",
+          "Lass Schulterblätter und Rücken flach auf dem Bett.",
+          "Hilf mit dem anderen Arm, wenn empfohlen.",
+          "Senke den Arm langsam zurück an die Seite. Bei stechendem Schmerz nicht weitermachen.",
+        ],
+        camera: "Seitenansicht auf Betthöhe; Schulter, Ellbogen und Hüfte der nahen Seite vollständig sichtbar.",
+      },
     },
   },
 
@@ -1248,6 +1633,83 @@ export const PATIENT_TEXT = {
         ],
         camera: "Vista frontale leggermente ruotata verso il braccio che si muove; spalla, gomito e anca di quel lato visibili.",
       },
+      standing_shoulder_extension: {
+        setup: "In piedi e ben dritto, braccio teso lungo il fianco, palmo verso l’interno.",
+        form: [
+          "Porta il braccio teso all’indietro, gomito dritto.",
+          "Tieni il busto dritto; non piegarti in avanti.",
+          "Non sollevare la spalla.",
+          "Riporta lentamente il braccio lungo il fianco. Non forzare in caso di dolore acuto.",
+        ],
+        camera: "Vista laterale del braccio che si muove; spalla, gomito e anca completamente visibili.",
+      },
+      seated_shoulder_flexion: {
+        setup: "Siediti dritto su una sedia stabile senza appoggiarti allo schienale, piedi a terra, braccio lungo il fianco.",
+        form: [
+          "Solleva il braccio in avanti, pollice in su.",
+          "Tieni il gomito teso e non sollevare la spalla.",
+          "Non piegarti all’indietro.",
+          "Riabbassa il braccio lentamente. Non forzare in caso di dolore acuto.",
+        ],
+        camera: "Vista laterale del braccio che si muove; spalla, gomito e anca visibili, non coperti dallo schienale.",
+      },
+      seated_marching: {
+        setup: "Siediti dritto su una sedia stabile, lontano dallo schienale, tenendo i lati, piedi a terra.",
+        form: [
+          "Solleva un ginocchio piegato verso il petto.",
+          "Resta seduto dritto; non piegarti all’indietro.",
+          "Riappoggia il piede con controllo, poi cambia gamba se previsto. Non forzare in caso di dolore acuto.",
+        ],
+        camera: "Vista laterale della gamba che si muove; spalla, anca e ginocchio visibili, non coperti dal bracciolo.",
+      },
+      short_arc_quad: {
+        setup: "Sdraiati sulla schiena con un asciugamano arrotolato sotto il ginocchio da allenare, così che sia un po’ piegato; l’altro ginocchio può essere piegato.",
+        form: [
+          "Tieni l’incavo del ginocchio sul rotolo.",
+          "Contrai la coscia e distendi il ginocchio sollevando il tallone.",
+          "Mantieni un attimo con il ginocchio dritto quanto è comodo.",
+          "Riabbassa il tallone lentamente. Non forzare in caso di dolore acuto.",
+        ],
+        camera: "Vista laterale della gamba, videocamera all’altezza del letto; anca, ginocchio e caviglia completamente visibili.",
+      },
+      glute_bridge: {
+        setup: "Sdraiati sulla schiena, ginocchia piegate, piedi appoggiati, braccia lungo i fianchi.",
+        form: [
+          "Contrai dolcemente gli addominali.",
+          "Stringi i glutei e solleva il bacino fino a formare una linea dalle spalle alle ginocchia.",
+          "Non inarcare la zona lombare e non spingere con le braccia.",
+          "Riabbassa il bacino lentamente. Non forzare in caso di dolore acuto.",
+        ],
+        camera: "Vista laterale a livello del pavimento; spalla, anca e ginocchio del lato vicino completamente visibili.",
+      },
+      wall_push_up: {
+        setup: "In piedi a un braccio di distanza dal muro, mani sul muro all’altezza delle spalle, un po’ più larghe delle spalle.",
+        form: [
+          "Tieni il corpo dritto dalla testa ai talloni.",
+          "Piega i gomiti per avvicinare il petto al muro, gomiti verso il basso e indietro.",
+          "Spingi finché le braccia sono distese. Non forzare in caso di dolore acuto.",
+        ],
+        camera: "Vista laterale; spalla, gomito e polso del braccio vicino completamente visibili.",
+      },
+      wall_squat: {
+        setup: "In piedi con la schiena al muro, piedi alla larghezza delle anche e circa un piede davanti a te.",
+        form: [
+          "Scivola lentamente lungo il muro piegando le ginocchia.",
+          "Tieni le ginocchia in linea con le dita dei piedi; non lasciarle cadere verso l’interno.",
+          "Scendi solo quanto è comodo, poi risali. Non forzare in caso di dolore acuto.",
+        ],
+        camera: "Vista laterale; anca, ginocchio e caviglia della gamba vicina completamente visibili.",
+      },
+      supine_shoulder_flexion: {
+        setup: "Sdraiati sulla schiena, ginocchia piegate, braccio lungo il fianco; tieni un bastone con entrambe le mani se il fisioterapista lo consiglia.",
+        form: [
+          "Solleva il braccio teso verso il soffitto e poi sopra la testa.",
+          "Tieni scapole e schiena appoggiate al letto.",
+          "Aiutati con l’altro braccio se consigliato.",
+          "Riabbassalo lentamente lungo il fianco. Non forzare in caso di dolore acuto.",
+        ],
+        camera: "Vista laterale all’altezza del letto; spalla, gomito e anca del lato vicino completamente visibili.",
+      },
     },
   },
 
@@ -1448,6 +1910,83 @@ export const PATIENT_TEXT = {
           "Kolu yavaşça indirin. Keskin ağrıda zorlamayın.",
         ],
         camera: "Hareket eden kola doğru hafifçe dönük önden görünüm; o taraftaki omuz, dirsek ve kalça görünür.",
+      },
+      standing_shoulder_extension: {
+        setup: "Dik durun; düz kol yanda, avuç içi içe dönük.",
+        form: [
+          "Düz kolu dirsek düz kalacak şekilde geriye götürün.",
+          "Gövdenizi dik tutun; öne eğilmeyin.",
+          "Omzunuzu yukarı çekmeyin.",
+          "Kolu yavaşça yana geri getirin. Keskin ağrıda zorlamayın.",
+        ],
+        camera: "Hareket eden kolun yandan görünümü; omuz, dirsek ve kalça tamamen görünür.",
+      },
+      seated_shoulder_flexion: {
+        setup: "Sağlam bir sandalyede arkanıza yaslanmadan dik oturun; ayaklar yerde, kol yanda.",
+        form: [
+          "Kolu başparmak yukarı bakacak şekilde öne kaldırın.",
+          "Dirseği düz tutun ve omzunuzu yukarı çekmeyin.",
+          "Geriye yaslanmayın.",
+          "Kolu yavaşça indirin. Keskin ağrıda zorlamayın.",
+        ],
+        camera: "Hareket eden kolun yandan görünümü; omuz, dirsek ve kalça sandalye arkalığıyla kapanmadan görünür.",
+      },
+      seated_marching: {
+        setup: "Sağlam bir sandalyede arkalıktan uzak, yanlardan tutunarak dik oturun; ayaklar yerde.",
+        form: [
+          "Bir dizinizi bükülü olarak göğsünüze doğru kaldırın.",
+          "Dik oturmaya devam edin; geriye yaslanmayın.",
+          "Ayağı kontrollü indirin, istenirse bacak değiştirin. Keskin ağrıda zorlamayın.",
+        ],
+        camera: "Hareket eden bacağın yandan görünümü; omuz, kalça ve diz kolçakla kapanmadan görünür.",
+      },
+      short_arc_quad: {
+        setup: "Sırtüstü uzanın; çalışan dizin altına rulo yapılmış bir havlu koyun ki diz hafif bükülü olsun. Diğer diz bükülebilir.",
+        form: [
+          "Dizin arkasını rulonun üzerinde tutun.",
+          "Uyluğu sıkın ve topuğu kaldırarak dizi düzleştirin.",
+          "Diz rahat olduğu kadar düzken kısa süre tutun.",
+          "Topuğu yavaşça indirin. Keskin ağrıda zorlamayın.",
+        ],
+        camera: "Bacağın yandan görünümü, kamera yatak hizasında; kalça, diz ve ayak bileği tamamen görünür.",
+      },
+      glute_bridge: {
+        setup: "Sırtüstü uzanın; dizler bükülü, ayaklar yerde düz, kollar yanda.",
+        form: [
+          "Karın kaslarınızı hafifçe sıkın.",
+          "Kalçalarınızı sıkın ve omuzlardan dizlere düz bir çizgi oluşana kadar kalçanızı kaldırın.",
+          "Belinizi çukurlaştırmayın ve kollarınızla itmeyin.",
+          "Kalçanızı yavaşça indirin. Keskin ağrıda zorlamayın.",
+        ],
+        camera: "Yer hizasından yandan görünüm; yakın taraftaki omuz, kalça ve diz tamamen görünür.",
+      },
+      wall_push_up: {
+        setup: "Duvardan bir kol boyu uzakta durun; eller omuz hizasında duvarda, omuz genişliğinden biraz açık.",
+        form: [
+          "Vücudunuzu baştan topuğa düz tutun.",
+          "Dirsekleri bükerek göğsünüzü duvara yaklaştırın; dirsekler aşağı ve geriye.",
+          "Kollar düzleşene kadar itin. Keskin ağrıda zorlamayın.",
+        ],
+        camera: "Yandan görünüm; yakın koldaki omuz, dirsek ve bilek tamamen görünür.",
+      },
+      wall_squat: {
+        setup: "Sırtınız duvara dayalı durun; ayaklar kalça genişliğinde ve yaklaşık bir ayak boyu önde.",
+        form: [
+          "Dizlerinizi bükerek duvardan yavaşça aşağı kayın.",
+          "Dizleri ayak parmakları yönünde tutun; içe düşmesin.",
+          "Yalnızca rahat olduğu kadar inin, sonra yukarı çıkın. Keskin ağrıda zorlamayın.",
+        ],
+        camera: "Yandan görünüm; yakın bacaktaki kalça, diz ve ayak bileği tamamen görünür.",
+      },
+      supine_shoulder_flexion: {
+        setup: "Sırtüstü uzanın; dizler bükülü, kol yanda. Fizyoterapistiniz önerdiyse iki elinizle bir sopa tutun.",
+        form: [
+          "Düz kolu tavana doğru ve başınızın üzerine kaldırın.",
+          "Kürek kemiklerinizi ve sırtınızı yatakta düz tutun.",
+          "Önerildiyse diğer kolunuzla yardım edin.",
+          "Yavaşça yana indirin. Keskin ağrıda zorlamayın.",
+        ],
+        camera: "Yatak hizasından yandan görünüm; yakın taraftaki omuz, dirsek ve kalça tamamen görünür.",
       },
     },
   },

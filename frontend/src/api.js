@@ -36,6 +36,13 @@ let adminMode = false;
 export const setAdminMode = (on) => { adminMode = on; };
 const authToken = () => (adminMode ? getAdminToken() : getToken());
 
+// Demo (/demo): while the demo page is open it installs a pretend server
+// (demo/demoBackend.js) that answers instead of the network, so the real pages
+// run on sample patients and nothing reaches the physio's real account.
+let demoHandler = null;
+export const setDemoHandler = (handler) => { demoHandler = handler; };
+export const demoActive = () => demoHandler !== null;
+
 // An error from the API, with the HTTP status (0 = couldn't reach the server)
 export class ApiError extends Error {
   constructor(message, status) {
@@ -56,6 +63,18 @@ const API_BASE = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "")
 // body can also be a FormData (file uploads): it is sent as-is, and the
 // browser sets the multipart Content-Type itself.
 export async function api(path, { method = "GET", body } = {}) {
+  if (demoHandler) {
+    try {
+      return await demoHandler(path, { method, body });
+    } catch (e) {
+      throw e instanceof ApiError ? e : new ApiError(e.message, e.status ?? 500);
+    }
+  }
+  return networkApi(path, { method, body });
+}
+
+// The real request (the demo's pretend server uses it for the few read-only calls it allows)
+export async function networkApi(path, { method = "GET", body } = {}) {
   const headers = {};
   const isForm = body instanceof FormData;
   if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
@@ -93,6 +112,8 @@ function writeQueue(queue) {
 // temporary problem), the session is kept on this device and sent later.
 // Returns the saved session's id, or null if it was queued.
 export async function saveSession(userId, summary) {
+  // never queue a demo session for the real server
+  if (demoHandler) throw new ApiError("Not available in the demo", 403);
   try {
     const data = await api("/sessions", { method: "POST", body: summary });
     return data.session._id;
@@ -152,6 +173,7 @@ export const photoUrl = (key) => (key ? `${API_BASE}/api/photos/${encodeURICompo
 
 // A private file (verification/aid document) as a Blob, sent with the login token
 export async function apiBlob(path) {
+  if (demoHandler) throw new ApiError("Not available in the demo", 403);
   const token = authToken();
   let res;
   try {
