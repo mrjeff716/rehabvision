@@ -16,6 +16,7 @@ import BillingPanel from './physio/BillingPanel'
 import AidPanel from './physio/AidPanel'
 import CustomExercisesPanel from './physio/CustomExercisesPanel'
 import PublicProfilePanel from './physio/PublicProfilePanel'
+import DemoCta from '../demo/DemoCta'
 import { useAuth } from '../auth/authContext'
 import { api } from '../api'
 import { useLang } from '../i18n/AppLanguage'
@@ -80,6 +81,7 @@ export default function PhysioDashboard() {
             <div className="flex flex-col gap-8">
               {account?.verification.verified && <InvitePanel />}
               <PhysioHome />
+              <DemoCta />
             </div>
           </>
         )}

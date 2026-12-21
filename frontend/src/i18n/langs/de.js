@@ -163,7 +163,7 @@ export const ui = {
   thTarget: 'Ziel',
   left: 'Links',
   right: 'Rechts',
-  editorIntro: (max) => `Winkel in Grad, 0° = neutral (z. B. gestrecktes Knie). Die Standardwerte sind Referenzwerte gesunder Menschen, keine Verordnung – passe sie für diese Person an.${max ? ` Höchstens ${max} Übungen.` : ''}`,
+  editorIntro: (max) => `Winkel in Grad, 0° = neutral (z. B. gestrecktes Knie). Die Standardwerte sind die empfohlenen Winkel der Übung, ein Ausgangspunkt und keine Verordnung – passe sie für diese Person an.${max ? ` Höchstens ${max} Übungen.` : ''}`,
   exercise: 'Übung',
   side: 'Seite',
   startDeg: 'Start °',

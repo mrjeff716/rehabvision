@@ -163,7 +163,7 @@ export const ui = {
   thTarget: 'Objetivo',
   left: 'Izquierdo',
   right: 'Derecho',
-  editorIntro: (max) => `Ángulos en grados, 0° = neutro (p. ej. rodilla recta). Los valores por defecto son referencias de personas sanas, no una prescripción: ajústalos para este paciente.${max ? ` Máximo ${max} ejercicios.` : ''}`,
+  editorIntro: (max) => `Ángulos en grados, 0° = neutro (p. ej. rodilla recta). Los valores por defecto son los ángulos recomendados del ejercicio, un punto de partida y no una prescripción: ajústalos para este paciente.${max ? ` Máximo ${max} ejercicios.` : ''}`,
   exercise: 'Ejercicio',
   side: 'Lado',
   startDeg: 'Inicio °',

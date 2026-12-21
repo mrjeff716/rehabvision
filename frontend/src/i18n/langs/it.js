@@ -163,7 +163,7 @@ export const ui = {
   thTarget: 'Obiettivo',
   left: 'Sinistro',
   right: 'Destro',
-  editorIntro: (max) => `Angoli in gradi, 0° = neutro (es. ginocchio dritto). I valori predefiniti sono riferimenti di persone sane, non una prescrizione: impostali per questo paziente.${max ? ` Massimo ${max} esercizi.` : ''}`,
+  editorIntro: (max) => `Angoli in gradi, 0° = neutro (es. ginocchio dritto). I valori predefiniti sono gli angoli consigliati dell'esercizio, un punto di partenza e non una prescrizione: impostali per questo paziente.${max ? ` Massimo ${max} esercizi.` : ''}`,
   exercise: 'Esercizio',
   side: 'Lato',
   startDeg: 'Inizio °',

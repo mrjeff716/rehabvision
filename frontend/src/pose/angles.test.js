@@ -74,7 +74,7 @@ test("measureAngle uses the right landmarks for each exercise and side", () => {
   // Left side points are all at the origin -> no angle
   assert.equal(measureAngle("supine_heel_slide", "left", world), null);
   assert.equal(measureAngle("unknown", "right", world), null);
-  assert.equal(Object.keys(EXERCISES).length, 16);
+  assert.equal(Object.keys(EXERCISES).length, 24);
 });
 
 test("bicep curl: straight arm 0°, elbow bent to a right angle 90°", () => {
@@ -262,5 +262,39 @@ test("every catalog exercise has a name and How-to in all 8 languages", async ()
       const h = PATIENT_TEXT[lang].howTo[e.id];
       assert.ok(h?.setup && h.form?.length && h.camera, `${e.id}: no ${lang} How-to`);
     }
+  }
+});
+
+// ---- Home-programme exercises added in catalog v1.2, read from the 3D body model ----
+test("v1.2 exercises read the expected angles from a posed body", async () => {
+  const { skeleton } = await import("./body3d.js");
+  const { NEUTRAL } = await import("./mannequin.js");
+  const ID = { 11: "lShoulder", 12: "rShoulder", 13: "lElbow", 14: "rElbow", 15: "lWrist", 16: "rWrist", 23: "lHip", 24: "rHip", 25: "lKnee", 26: "rKnee", 27: "lAnkle", 28: "rAnkle" };
+  const world = (pose) => {
+    const sk = skeleton({ ...NEUTRAL, ...pose });
+    const w = [];
+    for (const [i, k] of Object.entries(ID)) w[i] = { x: sk[k][0], y: -sk[k][1], z: sk[k][2] };
+    return w;
+  };
+  close(measureAngle("standing_shoulder_extension", "right", world({ rShoulder: -30 })), 30, 1);
+  close(measureAngle("seated_shoulder_flexion", "left", world({ lShoulder: 90 })), 90, 1);
+  close(measureAngle("supine_shoulder_flexion", "right", world({ rShoulder: 120 })), 120, 1);
+  close(measureAngle("seated_marching", "right", world({ rHip: 110, rKnee: 90 })), 110, 1);
+  close(measureAngle("glute_bridge", "left", world({ lHip: 45, lKnee: 90 })), 45, 1);
+  close(measureAngle("short_arc_quad", "right", world({ rKnee: 30 })), 30, 1);
+  close(measureAngle("wall_squat", "right", world({ rKnee: 60, rHip: 60 })), 60, 1);
+  close(measureAngle("wall_push_up", "left", world({ lShoulder: 90, lElbow: 90 })), 90, 1);
+});
+
+test("every catalog exercise has recommended angles in the app's convention", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../../../backend/src/data/rehabilitation_exercises_mediapipe.json", import.meta.url), "utf8"));
+  // the shoulder angle is itself an included angle; knee, elbow and hip values are 180° − the included angle
+  const flexion = (e) => e.primary_joint !== "shoulder";
+  for (const e of catalog.exercises) {
+    const r = e.recommended_angles_deg;
+    assert.ok(r, e.id);
+    // included angle = 180 − app angle for flexion-type measurements, the same value for the shoulder angle
+    const inc = (v) => (flexion(e) ? 180 - v : v);
+    assert.deepEqual(r.included_angle_deg, { start: inc(r.start), target: inc(r.target) }, e.id);
   }
 });

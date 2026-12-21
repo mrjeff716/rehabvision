@@ -99,14 +99,15 @@ The dashboard has tabs: Patients ("patients"), My exercises ("custom"), Public p
 ### Patients tab
 - Patients appear after they join with one of your invites. Search by name or email, "Refresh list".
 - "Needs attention (last 7 days)" flags patients with few sessions, low quality reps (few reps reached the target), sessions with no completed reps, high pain ratings or reported incidents.
-- "Edit exercises": choose exercises (search by name or joint), side, start angle, target angle, safe min/max (0–180°, 0° = neutral, e.g. straight knee; defaults are healthy reference values, not a prescription), reps (1–100), "Stop if" text (required) and confirm clinical clearance. Start and target must be inside the safe range and far enough apart. The number of exercises per patient depends on the plan.
+- "Edit exercises": choose exercises (search by name or joint), side, start angle, target angle, safe min/max (0–180°, 0° = neutral, e.g. straight knee; defaults are each exercise's recommended angles, a starting point the physio changes for each patient, not a prescription), reps (1–100), "Stop if" text (required) and confirm clinical clearance. Start and target must be inside the safe range and far enough apart. The number of exercises per patient depends on the plan.
 - "Show sessions": date, exercise, side, good/total reps, target, pain/incident. "Remove patient" clears their exercises and you no longer see their results.
 
 ### My exercises tab (custom exercises)
-- Create your own exercise "From a movement template" (pick a movement the camera measures: elbow bend, arm raise, hip forward/back, leg out to the side, knee bend; body position; start/end angles) or "Record on the body model" (pose a figure in front/side/top view, add positions in order; the movement and angles are detected).
+- Create your own exercise "From a movement template" (pick a movement the camera measures: elbow bend, arm raise, hip forward/back, leg out to the side, knee bend; body position; start/end angles) or "Record on the body model" (a 3D figure: drag the background to turn it, drag the coloured dots to move joints, or use the front/side/top buttons; add positions in order; the movement and angles are detected).
 - Write the name, starting position, steps (up to 8), optional camera position, equipment and hold time, in the language you write in (patients see the text as written). Optionally add a model video (YouTube link or an MP4/WebM/MOV clip up to 15 MB).
 - "Try it with my camera" tests it without saving. Saved exercises can be assigned to patients right away and are measured like built-in ones.
 - "Suggest for the catalog" sends it to the team, who check it, translate it into all 8 languages and add it for everyone.
+- Demo (/demo): physios can ask for demo access from the card on the Patients tab; once the RehabVision team approves it (no verification or documents needed), the demo shows the dashboard with made-up sample patients, a "Patient view" to try exercises with the camera, and tips the first time each button is pressed. Nothing done in the demo is saved to the account or sent to anyone; "Reset sample data" starts it again.
 
 ### Public profile tab (the Physiotherapists page)
 - Patients see you only when: you're verified, you agreed "Show me on the Physiotherapists page", your region is chosen (Verification tab) and your years of experience are filled in. A checklist shows what's missing and a preview shows your card.

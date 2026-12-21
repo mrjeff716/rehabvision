@@ -512,6 +512,33 @@
   .mannequin .mq-handle-on { stroke: theme('colors.ink'); stroke-width: 3; }
   .mannequin .mq-readout { font-size: 15px; font-weight: 700; fill: theme('colors.ink'); paint-order: stroke; stroke: white; stroke-width: 5px; }
   .mq-range { accent-color: theme('colors.accent.DEFAULT'); width: 100%; }
+  /* 3D body (Body3D.jsx): shaded tubes, sorted far-to-near; same colours as the 2D figure */
+  .mannequin-3d { background: radial-gradient(120% 90% at 50% 18%, #fff 0%, theme('colors.paper') 62%, theme('colors.mist') 100%); }
+  .mq3-seg { fill: none; stroke-linecap: round; }
+  .mq3-shine { fill: none; stroke: #fff; stroke-opacity: .28; stroke-linecap: round; pointer-events: none; }
+  .mq3-r .mq3-seg { stroke: theme('colors.accent.DEFAULT'); }
+  .mq3-l .mq3-seg { stroke: theme('colors.amber.DEFAULT'); }
+  .mq3-r-fill { fill: theme('colors.accent.DEFAULT'); }
+  .mq3-l-fill { fill: theme('colors.amber.DEFAULT'); }
+  .mq3-hand { stroke: #fff; stroke-width: 2; }
+  .mq3-joint { fill: theme('colors.ink'); stroke: #fff; stroke-width: 2; }
+  .mq3-trunk { fill: theme('colors.ink'); fill-opacity: .86; stroke: theme('colors.ink'); stroke-opacity: .86; stroke-linejoin: round; }
+  .mq3-spine { stroke: theme('colors.ink'); stroke-opacity: .86; stroke-linecap: round; }
+  .mq3-head { fill: theme('colors.ink'); fill-opacity: .9; }
+  .mq3-eye { fill: #fff; }
+  .mq3-floor { fill: theme('colors.ink'); fill-opacity: .05; stroke: theme('colors.ink'); stroke-opacity: .12; stroke-width: 1.5; }
+  .mq3-shadow { fill: theme('colors.ink'); fill-opacity: .1; }
+  .mq3-facing { fill: theme('colors.accent.DEFAULT'); fill-opacity: .45; }
+  .mannequin .mq3-far { fill-opacity: .55; }
+  .mannequin-3d .mq-handle { transition: r .2s cubic-bezier(.34, 1.56, .64, 1), fill-opacity .2s; }
+  .mq3-key { @apply inline-block h-2.5 w-2.5 rounded-full align-middle; }
+  .mq3-key-r { background: theme('colors.accent.DEFAULT'); }
+  .mq3-key-l { background: theme('colors.amber.DEFAULT'); }
+  /* home page demo reel (PoseDemoReel.jsx): the pose model's landmarks over the figure */
+  .reel-bone { stroke: #fff; stroke-opacity: .7; stroke-width: 2; stroke-linecap: round; }
+  .reel-bone-on { stroke: theme('colors.amber.DEFAULT'); stroke-opacity: 1; stroke-width: 3.5; }
+  .reel-dot { fill: #fff; stroke: theme('colors.ink'); stroke-width: 1.5; }
+  .reel-dot-on { fill: theme('colors.amber.DEFAULT'); stroke: #fff; stroke-width: 2; }
 
   .segmented {
     @apply relative grid grid-cols-2 rounded-full bg-paper p-1;

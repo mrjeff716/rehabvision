@@ -511,7 +511,7 @@ EXERCISE_ALIASES = {
     "seated_elbow_flexion": ["elbow flexion", "elbow bend", "elbow bending", "seated elbow flexion"],
     "standing_bicep_curl": ["bicep curl", "bicep curls", "biceps curl", "arm curl"],
     "standing_hip_abduction": ["standing hip abduction", "side leg raise", "standing side leg raise", "hip abduction standing"],
-    "standing_hip_flexion": ["standing hip flexion", "knee raise", "knee raises", "marching"],
+    "standing_hip_flexion": ["standing hip flexion", "knee raise", "knee raises", "standing marching"],
     "supine_straight_leg_raise": ["straight leg raise", "SLR", "straight leg raises", "leg raise lying on my back"],
     "standing_hip_extension": ["standing hip extension", "leg back", "hip extension", "leg back exercise"],
     "side_lying_hip_abduction": ["side-lying hip abduction", "side lying leg raise", "top leg raise", "clam-free side leg lift"],
@@ -521,6 +521,14 @@ EXERCISE_ALIASES = {
     "sit_to_stand": ["sit to stand", "sit-to-stand", "chair stand", "standing up from a chair"],
     "standing_shoulder_abduction": ["shoulder abduction", "arm out to the side", "side arm raise", "standing shoulder abduction"],
     "standing_shoulder_scaption": ["scaption", "scapular plane raise", "arm raise at 30 degrees", "shoulder scaption"],
+    "standing_shoulder_extension": ["shoulder extension", "arm backwards", "arm extension backwards", "standing shoulder extension"],
+    "seated_shoulder_flexion": ["seated arm raise", "arm raise sitting", "seated shoulder flexion", "arm raises"],
+    "seated_marching": ["seated marching", "marching sitting", "seated knee lift", "marching in a chair"],
+    "short_arc_quad": ["short arc quad", "short arc quads", "SAQ", "inner range quads", "knee straightening over a towel"],
+    "glute_bridge": ["bridge", "bridging", "glute bridge", "hip lift lying down"],
+    "wall_push_up": ["wall push-up", "wall push up", "wall push-ups", "wall press-up"],
+    "wall_squat": ["wall squat", "wall slide", "wall squats", "squat against the wall"],
+    "supine_shoulder_flexion": ["lying arm raise", "supine shoulder flexion", "arm raise lying down", "stick raise lying down"],
 }
 
 

@@ -4,16 +4,18 @@
 // reviewer's own email + password (ADMIN_EMAILS). The admin session is
 // separate from any physio/patient login on this device and lasts 8 hours.
 // Inside: what is waiting, then every review tool (verification, aid,
-// payments, free months, pilot, catalog suggestions) from ReviewPanel.
+// payments, free months, pilot, catalog suggestions) from ReviewPanel, and
+// demo access (DemoAdmin).
 // =============================================================================
 
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { BadgeCheck, ClipboardList, CreditCard, Dumbbell, Flag, Gift, HandHeart, LoaderCircle, LogOut, Megaphone, MessagesSquare, ShieldCheck, UsersRound } from 'lucide-react'
+import { BadgeCheck, ClipboardList, CreditCard, Dumbbell, Flag, FlaskConical, Gift, HandHeart, LoaderCircle, LogOut, Megaphone, MessagesSquare, ShieldCheck, UsersRound } from 'lucide-react'
 import AuthLayout from '../components/AuthLayout'
 import PasswordField from '../components/PasswordField'
 import ReviewPanel from './physio/ReviewPanel'
 import DirectoryAdmin from './admin/DirectoryAdmin'
+import DemoAdmin from './admin/DemoAdmin'
 import Tabs from '../components/Tabs'
 import { api, getAdminToken, setAdminMode, setAdminToken } from '../api'
 import { LanguagePicker, useLang } from '../i18n/AppLanguage'
@@ -77,6 +79,7 @@ const TABS = [
   ['feedback', 'feedback', MessagesSquare, 'fbTitle'],
   ['featuring', 'featuring', Megaphone, 'adFeatTitle'], // Physiotherapists page: placements, payments to confirm
   ['reports', 'reports', Flag, 'adModTitle'],            // reported patient notes, profile photos
+  ['demo', 'demo', FlaskConical, 'adDemoTitle'],          // physios asking to try /demo with sample patients
   ['physios', null, UsersRound, 'allPhysios'],
 ]
 
@@ -148,7 +151,8 @@ export default function AdminPage() {
         </section>
 
         <div id="admin-tab-panel" role="tabpanel" aria-labelledby={`admin-tab-${tab}`} key={tab} className="animate-fade-up">
-          {tab === 'featuring' || tab === 'reports'
+          {tab === 'demo' ? <DemoAdmin onChanged={load} />
+            : tab === 'featuring' || tab === 'reports'
             ? <DirectoryAdmin tab={tab} onChanged={load} />
             : <ReviewPanel tab={tab} onChanged={load} />}
         </div>

@@ -8,6 +8,7 @@
 //   /privacy, /terms, /pricing, /cookies, /accessibility -> policy pages (open to everyone)
 //   /physios            -> patients: the Physiotherapists page (search, filters, featured)
 //   /physios/PT-XXXXXX  -> patients: one physiotherapist's profile page
+//   /demo               -> physios: the demo with sample patients (after the review team approves it)
 // =============================================================================
 
 import { lazy, Suspense, useEffect } from 'react'
@@ -33,10 +34,15 @@ const CookiesPage = legal('CookiesPage')
 const AccessibilityPage = legal('AccessibilityPage')
 // The review team's page: separate sign-in, loaded only when opened
 const AdminPage = lazy(() => import('./pages/AdminPage'))
+// The physio's demo (sample patients, tips), loaded only when opened
+const DemoPage = lazy(() => import('./pages/DemoPage'))
 
 const App = () => {
   const { user, loading } = useAuth()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  // "/login?next=demo" (from a demo link): a physio lands on the demo after logging in or signing up.
+  // Only this one place is allowed, so the address can't send people anywhere else.
+  const afterAuth = new URLSearchParams(search).get('next') === 'demo' && user?.role === 'physio' ? '/demo' : '/'
   const { t } = useLang()
 
   // Each page gets its own tab title, and a new page starts at the top
@@ -65,9 +71,10 @@ const App = () => {
         {/* Patients: the Physiotherapists page and each physio's own profile page */}
         <Route path="/physios" element={!user ? <Navigate to="/login" replace /> : user.role === 'patient' ? <HomePage section="physios" /> : <Navigate to="/" replace />} />
         <Route path="/physios/:publicId" element={!user ? <Navigate to="/login" replace /> : user.role === 'patient' ? <HomePage section="physio" /> : <Navigate to="/" replace />} />
+        <Route path="/demo" element={!user ? <Navigate to="/login?next=demo" replace /> : user.role === 'physio' ? <DemoPage /> : <Navigate to="/" replace />} />
         <Route path="/join/:code" element={<JoinInvite />} />
-        <Route path="/login" element={user ? <Navigate to="/" replace /> : <LoginPage />} />
-        <Route path="/register" element={user ? <Navigate to="/" replace /> : <RegisterPage />} />
+        <Route path="/login" element={user ? <Navigate to={afterAuth} replace /> : <LoginPage />} />
+        <Route path="/register" element={user ? <Navigate to={afterAuth} replace /> : <RegisterPage />} />
         <Route path="/forgot-password" element={user ? <Navigate to="/" replace /> : <ForgotPasswordPage />} />
         <Route path="/reset-password" element={user ? <Navigate to="/" replace /> : <ResetPasswordPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />

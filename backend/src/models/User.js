@@ -88,6 +88,15 @@ const userSchema = new mongoose.Schema(
       specialist: Boolean,   // optional insurance/certificates were checked
       note: String,          // reviewer's note to the physio
     },
+    // Demo access (/demo): a sandbox with sample patients, no verification or
+    // documents needed. The physio asks, the review team approves (data/demo.js).
+    demo: {
+      status: { type: String, enum: ['none', 'pending', 'approved', 'rejected'], default: undefined },
+      requestedAt: Date,
+      reviewedAt: Date,
+      reviewedBy: { type: String, maxlength: 100 },
+      note: { type: String, maxlength: 500 },
+    },
     aid: {
       status: { type: String, enum: ['none', 'pending', 'approved', 'rejected'], default: undefined },
       tracks: { type: Object, default: undefined }, // { A: true, B: 'under250', C: 'damaged', D: true, E: 'NGO name' }

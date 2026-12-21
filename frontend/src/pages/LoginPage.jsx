@@ -3,7 +3,7 @@
 // =============================================================================
 
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { LoaderCircle } from 'lucide-react'
 import { useAuth } from '../auth/authContext'
 import PasswordField from '../components/PasswordField'
@@ -17,13 +17,15 @@ const LoginPage = () => {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  // Came from a demo link: say what to do, and keep the way back to the demo through sign-up
+  const forDemo = useSearchParams()[0].get('next') === 'demo'
 
   const submit = async (e) => {
     e.preventDefault() // don't reload the page
     setError('')
     setBusy(true)
     try {
-      await login(email, password) // App.jsx then sends the user to "/"
+      await login(email, password) // App.jsx then sends the user to "/" (or the demo)
     } catch (err) {
       setError(err.message)
       setBusy(false)
@@ -34,6 +36,7 @@ const LoginPage = () => {
     <AuthLayout>
       <main className="auth-card">
         <h1 className="mb-7 text-3xl font-semibold">{t.logIn}</h1>
+        {forDemo && <p role="note" className="-mt-3 mb-6 rounded-2xl bg-amber-tint px-4 py-3 text-sm text-amber-ink">{t.demoLoginNote}</p>}
         <form onSubmit={submit} onInvalidCapture={(e) => { e.preventDefault(); e.currentTarget.querySelector(':invalid')?.focus() }} className="stagger flex flex-col gap-3.5">
           {/* invalid fields show the styled hints below instead of the browser's popup */}
           <label className="form-label" htmlFor="login-email">{t.email}</label>
@@ -51,7 +54,7 @@ const LoginPage = () => {
             {busy ? <><LoaderCircle aria-hidden className="animate-spin" /> {t.loggingIn}</> : t.logIn}
           </button>
         </form>
-        <p className="mt-6 text-center text-sm text-muted">{t.noAccount} <Link className="link" to="/register">{t.createOne}</Link></p>
+        <p className="mt-6 text-center text-sm text-muted">{t.noAccount} <Link className="link" to={forDemo ? '/register?role=physio&next=demo' : '/register'}>{t.createOne}</Link></p>
       </main>
     </AuthLayout>
   )
