@@ -63,3 +63,22 @@ test('standing on pointed toes: the toes stay on the floor and the heel lifts', 
   assert.ok(Math.abs(leg[3].y - FLOOR_Y) < 0.01)
   assert.ok(leg[2].y < FLOOR_Y - 10)
 })
+
+test('a pose built from choices is detected back as the same movement and angles', async () => {
+  const { recordingFor } = await import('./mannequin.js')
+  const cases = [
+    ['sitting', 'knee_flexion', 'right', 90, 0],
+    ['standing', 'elbow_flexion', 'left', 0, 130],
+    ['standing', 'shoulder_elevation', 'right', 0, 150],
+    ['standing', 'hip_abduction', 'left', 0, 30],
+    ['standing', 'hip_flexion_extension', 'right', 0, 90],
+    ['sitting', 'ankle_dorsiflexion', 'right', 0, 20],
+    ['standing', 'ankle_plantarflexion', 'left', 0, 40],
+  ]
+  for (const [position, movement, side, startAngle, endAngle] of cases) {
+    const got = detectMovement(recordingFor({ position, movement, side, startAngle, endAngle }))
+    assert.deepEqual(got, { movement, side, startAngle, endAngle }, movement)
+  }
+  // heel raise poses like pointed toes; the physio's choice of movement is kept by the editor
+  assert.equal(detectMovement(recordingFor({ position: 'standing', movement: 'heel_raise', side: 'right', startAngle: 0, endAngle: 30 })).movement, 'ankle_plantarflexion')
+})

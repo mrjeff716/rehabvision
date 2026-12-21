@@ -1,9 +1,11 @@
 // =============================================================================
-// customExercises.js — exercises a physio makes themself, two ways:
-//   'template'  -> picks a movement from MOVEMENTS and fills in the details
+// customExercises.js — exercises a physio makes themself, on the body model:
 //   'mannequin' -> poses a body figure (start + end pose); the website detects
 //                  the movement and angles, then the physio fills in the details
-// Either way the result is the same record: a movement key, angles and text.
+//   'ai'        -> the same, but drafted by the AI builder from a description
+//                  (data/exerciseDraft.js) and checked by the physio
+//   'template'  -> older ones only (a movement picked from a list); no longer created
+// Every way gives the same record: a movement key, angles and text.
 // No code is written per exercise; the coach measures it through MOVEMENTS.
 //
 // Also turns a record into (a) a catalog-shaped entry the website can use like
@@ -52,7 +54,8 @@ export function validateCustom(b) {
   if (!b || typeof b !== 'object') return { error: 'Invalid exercise details' }
   if (!text(b.name, 80)) return { error: 'Exercise name is required (max 80 characters)' }
   if (!isMovement(b.movement)) return { error: 'Unknown movement' }
-  if (!['template', 'mannequin'].includes(b.source)) return { error: 'Invalid exercise details' }
+  // 'template' (pick a movement, type angles) was retired: old ones stay in the database
+  if (!['mannequin', 'ai'].includes(b.source)) return { error: 'Invalid exercise details' }
   if (!POSITIONS.includes(b.position)) return { error: 'Invalid exercise details' }
   if (!SIDES.includes(b.side)) return { error: 'Invalid exercise details' }
   if (!angle(b.startAngle) || !angle(b.endAngle) || Math.abs(b.endAngle - b.startAngle) < MIN_RANGE_DEG) {

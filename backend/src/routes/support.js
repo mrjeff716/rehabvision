@@ -23,7 +23,7 @@ const MAX_CHARS = 1000         // per message from the person
 const MAX_ASSISTANT_CHARS = 4000
 const TIMEOUT_MS = 100_000     // free models with reasoning can take a minute
 
-const enabled = () => Boolean(process.env.OPENROUTER_KEY && !process.env.OPENROUTER_KEY.startsWith('['))
+export const enabled = () => Boolean(process.env.OPENROUTER_KEY && !process.env.OPENROUTER_KEY.startsWith('['))
 
 // The browser sends the whole conversation each time: check every message
 export function validateChat(b = {}) {
@@ -63,7 +63,8 @@ export const DEFAULT_MODELS = ['nvidia/nemotron-3.5-super-vl:free', 'recursive/f
 export const models = (env = process.env) =>
   env.OPENROUTER_MODEL?.trim() ? env.OPENROUTER_MODEL.split(',').map((m) => m.trim()).filter(Boolean).slice(0, 3) : DEFAULT_MODELS
 
-async function askModel(system, messages) {
+// Also used by the AI exercise builder (routes/custom.js)
+export async function askModel(system, messages) {
   const response = await fetch(OPENROUTER_URL, {
     method: 'POST',
     headers: {

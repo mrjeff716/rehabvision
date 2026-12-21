@@ -86,6 +86,9 @@ const PATTERNS = [
   [/^This exercise is assigned to a patient/, 'cxErrAssigned'],
   [/^You can create at most (\d+) exercises$/, 'cxErrMax'],
   [/^Already sent for review$/, 'cxErrAlready'],
+  [/^Couldn't build this exercise/, 'cxErrAiBuild'],
+  [/^Describe the exercise in 1 to 1000 characters$/, 'cxErrAiLen'],
+  [/^Write a correction of 1 to 500 characters$/, 'cxErrAiFix'],
   [/^Invalid username or password$/, 'adminInvalid'], // admin page sign-in
   // Physiotherapists page: profiles, ratings, featuring (backend/src/data/directory.js, routes/directory.js,
   // routes/physioProfile.js, routes/adminDirectory.js)

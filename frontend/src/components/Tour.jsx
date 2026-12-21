@@ -28,7 +28,7 @@ import { api } from '../api'
 import { useAuth } from '../auth/authContext'
 import { APP_LANGS, useLang } from '../i18n/AppLanguage'
 
-const RECORD = '[data-tour="cx-record"]' // the "Record on the body model" card opens the editor
+const RECORD = '[data-tour="cx-record"]' // the "Create an exercise" card opens the editor
 const positions = () => document.querySelectorAll('[data-tour="mq-frames"] li').length
 
 // One entry per step text (t.tourPhysio / t.tourPatient), same order.
@@ -44,7 +44,6 @@ const PHYSIO = [
   { t: ['[data-tour="patients"]'], tab: 'patients' },
   { t: ['[data-tour="edit-exercises"]', '[data-tour="patients"]'], tab: 'patients' }, // a patient card, if any
   { t: ['#tab-custom'], tab: 'custom' },
-  { t: ['[data-tour="cx-template"]'], tab: 'custom' },
   { t: [RECORD, '[data-tour="mq-figure"]'], tab: 'custom' },
   { t: ['[data-tour="mq-figure"]'], tab: 'custom', open: RECORD, hands: true },
   { t: ['[data-tour="mq-add"]'], tab: 'custom', open: RECORD, hands: true, until: () => positions() >= 1 }, // start

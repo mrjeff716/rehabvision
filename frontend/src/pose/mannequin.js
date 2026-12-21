@@ -269,3 +269,29 @@ export function detectMovement(rec) {
   if (Math.abs(best.to - best.from) < 10) return null;
   return { movement: best.movement, side: best.side, startAngle: Math.round(best.from), endAngle: Math.round(best.to) };
 }
+
+// A recording built from choices instead of posing: the position's base pose,
+// then the movement's joint at the start and end angles. Used for AI drafts
+// and to open older template exercises on the body model.
+// Lying positions use the upright figure, as physios pose them by hand.
+const BASE = { sitting: { rHip: 90, lHip: 90, rKnee: 90, lKnee: 90 } };
+const JOINT_OF = {
+  elbow_flexion: (a) => ["Elbow", a],
+  shoulder_elevation: (a) => ["Shoulder", a],
+  hip_flexion_extension: (a) => ["Hip", a],
+  hip_abduction: (a) => ["HipAbd", a],
+  knee_flexion: (a) => ["Knee", a],
+  ankle_dorsiflexion: (a) => ["Ankle", a],
+  ankle_plantarflexion: (a) => ["Ankle", -a],
+  heel_raise: (a) => ["Ankle", -a],
+};
+const FRONT = ["hip_abduction"];
+export function recordingFor({ position, movement, side, startAngle, endAngle }) {
+  const s = side === "left" ? "l" : "r";
+  const base = { ...NEUTRAL, ...BASE[position] };
+  const at = (a) => {
+    const [joint, v] = JOINT_OF[movement](Number(a) || 0);
+    return setJoint(base, s + joint, v);
+  };
+  return { view: FRONT.includes(movement) ? "front" : "side", side: s, frames: [at(startAngle), at(endAngle)] };
+}
