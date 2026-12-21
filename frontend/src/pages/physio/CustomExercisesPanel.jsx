@@ -20,7 +20,7 @@ import { useLang, APP_LANGS } from '../../i18n/AppLanguage'
 import useConfirm from '../../components/useConfirm'
 import Mannequin from '../../components/Mannequin'
 import ExerciseCoach from '../../pose/ExerciseCoach'
-import { VideoPicker } from '../../components/ExerciseVideo'
+import { ResourcePicker } from '../../components/ExerciseResources'
 import { MOVEMENTS, registerCustomExercises } from '../../pose/angles'
 import { detectMovement, recordingFor, upgradeRecording } from '../../pose/mannequin'
 
@@ -388,7 +388,7 @@ export default function CustomExercisesPanel() {
                   )}
                   <button className="btn-danger ms-auto" onClick={() => remove(e)}><Trash2 aria-hidden /> {t.cxDelete}</button>
                 </div>
-                <VideoPicker exerciseId={e.id} />
+                <ResourcePicker exerciseId={e.id} />
               </li>
             ))}
           </ul>

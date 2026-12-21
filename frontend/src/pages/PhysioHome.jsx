@@ -13,7 +13,7 @@ import useConfirm from '../components/useConfirm'
 import { useAuth } from '../auth/authContext'
 import { api } from '../api'
 import { loadCatalog } from '../pose/catalog'
-import { VideoPicker } from '../components/ExerciseVideo'
+import { ResourcePicker } from '../components/ExerciseResources'
 import ExercisePicker from '../components/ExercisePicker'
 import { getStrings } from '../i18n/messages'
 import { useLang } from '../i18n/AppLanguage'
@@ -435,7 +435,7 @@ function AssignmentEditor({ patient, catalog, maxExercises, onSaved, onError }) 
             {numberField(i, 'reps', t.reps, { min: '1', max: '100' })}
           </div>
           <div className="flex flex-wrap items-start gap-3">
-            <VideoPicker key={r.exerciseId} exerciseId={r.exerciseId} />
+            <ResourcePicker key={r.exerciseId} exerciseId={r.exerciseId} />
             <button className="btn-danger ms-auto"
               onClick={() => setRows(rows.filter((_, j) => j !== i))}>{t.removeExercise}</button>
           </div>

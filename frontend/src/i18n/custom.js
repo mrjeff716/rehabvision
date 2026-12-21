@@ -8,8 +8,8 @@
 export const CUSTOM = {
   en: {
     cxViewTop: "Top view", cxTopHelp: "Seen from above. Raise an arm or leg first (front or side view), then drag it around the body here, e.g. an arm at shoulder height from the side to the front.", cxSlOut: "Out to the side", cxSlFwd: "Forward / back", cxSlBend: "Bend", cxSlAnkle: "Toes up / pointed", cxSlLean: "Trunk lean", cxPickJoint: "Select a dot to fine-tune that joint with sliders.",
-    vidTitle: "Model video", vidSaved: "Video saved", vidRemoved: "Video removed", vidTooBig: "Videos must be under 15 MB", vidEdit: "Change model video", vidAdd: "Add a model video",
-    vidHelp: "Show patients how it is done: paste a YouTube link or upload a clip (MP4, WebM or MOV, up to 15 MB). All your patients with this exercise will see it.", vidLink: "Use YouTube link", vidUpload: "Upload a video", vidRemove: "Remove video", vidWatch: "Watch how it’s done",
+    rsAdd: "Add videos, photos or links", rsHelp: "Show patients how it is done. All your patients with this exercise see these, in this order. Only film patients with their consent.", rsTitleLabel: "Title (optional)", rsRecord: "Record a video", rsUpload: "Upload a video, photo or PDF", rsLink: "Add link", rsSaved: "Added", rsRemoved: "Removed", rsTooBig: "Videos must be under 50 MB; photos and PDFs under 10 MB", rsUp: "Move up", rsDown: "Move down", rsRemove: "Remove", rsVideo: "Video", rsPhoto: "Photo", rsPdf: "PDF", rsOpenPdf: "Open the PDF", rsWatch: "Videos, photos and links from your physiotherapist", rsRecHelp: "Up to 2 minutes. Recorded in the app at a size that uploads quickly.", rsRecStart: "Start recording", rsRecStop: "Stop", rsRecUse: "Use this video", rsRecRetake: "Record again", rsRecSwitch: "Switch camera", rsRecNoCam: "The camera can't be opened. Allow camera access in the browser, or upload a video instead.",
+    rsCount: (n) => `Videos, photos and links (${n})`, rsFull: (n) => `At most ${n} per exercise. Remove one to add another.`, rsOpens: (site) => `Open ${site}`,
     tabCustom: 'My exercises',
     exPickChoose: 'Choose an exercise', exPickSearch: 'Search exercises', exPickPlaceholder: 'Name or joint, e.g. knee',
     exPickAll: 'All', exPickBuiltIn: 'Built-in exercises', exPickNone: (q) => `No exercise matches “${q}”.`,
@@ -65,7 +65,7 @@ export const CUSTOM = {
     cxGeneratedHelp: 'Each suggestion comes with a ready catalog entry, the line for the angle code, and a checklist (translations into 8 languages, sources).',
     cxCopy: 'Copy brief', cxAccept: 'Accept', cxDecline: 'Decline', cxFrom: (name) => `From ${name}`,
     err: {
-      vidNeedYoutube: "Paste a YouTube link", vidBadFile: "Upload a video (MP4, WebM or MOV) under 15 MB",
+      rsErrBad: "Upload a video, photo or PDF", rsErrBig: "This file is too big", rsErrLink: "Paste a link that starts with https://", rsErrMax: "An exercise can have at most 6 resources", rsErrQuota: "Your storage is full (1 GB). Remove some files first.",
       cxErrName: 'The exercise name is required (max 80 characters)', cxErrMovement: 'Unknown movement',
       cxErrAngles: 'Angles must be numbers from 0 to 180, at least 10° apart', cxErrSetup: 'The starting position is required (max 400 characters)',
       cxErrSteps: 'Add 1 to 8 steps (max 200 characters each)', cxErrDetails: 'Some exercise details are not valid',
@@ -76,8 +76,8 @@ export const CUSTOM = {
   },
   fr: {
     cxViewTop: "Vue de dessus", cxTopHelp: "Vu d’en haut. Levez d’abord un bras ou une jambe (vue de face ou de profil), puis faites-le tourner autour du corps ici, par ex. un bras à hauteur d’épaule du côté vers l’avant.", cxSlOut: "Sur le côté", cxSlFwd: "Avant / arrière", cxSlBend: "Flexion", cxSlAnkle: "Orteils vers le haut / pointés", cxSlLean: "Inclinaison du tronc", cxPickJoint: "Sélectionnez un point pour régler cette articulation avec des curseurs.",
-    vidTitle: "Vidéo modèle", vidSaved: "Vidéo enregistrée", vidRemoved: "Vidéo supprimée", vidTooBig: "Les vidéos doivent faire moins de 15 Mo", vidEdit: "Changer la vidéo modèle", vidAdd: "Ajouter une vidéo modèle",
-    vidHelp: "Montrez aux patients comment faire : collez un lien YouTube ou importez une vidéo (MP4, WebM ou MOV, 15 Mo max.). Tous vos patients ayant cet exercice la verront.", vidLink: "Utiliser le lien YouTube", vidUpload: "Importer une vidéo", vidRemove: "Supprimer la vidéo", vidWatch: "Voir comment faire",
+    rsAdd: "Ajouter des vidéos, photos ou liens", rsHelp: "Montrez aux patients comment faire. Tous vos patients ayant cet exercice les voient, dans cet ordre. Ne filmez des patients qu’avec leur accord.", rsTitleLabel: "Titre (facultatif)", rsRecord: "Filmer une vidéo", rsUpload: "Importer une vidéo, une photo ou un PDF", rsLink: "Ajouter le lien", rsSaved: "Ajouté", rsRemoved: "Supprimé", rsTooBig: "Les vidéos doivent faire moins de 50 Mo ; photos et PDF moins de 10 Mo", rsUp: "Monter", rsDown: "Descendre", rsRemove: "Supprimer", rsVideo: "Vidéo", rsPhoto: "Photo", rsPdf: "PDF", rsOpenPdf: "Ouvrir le PDF", rsWatch: "Vidéos, photos et liens de votre kinésithérapeute", rsRecHelp: "Jusqu’à 2 minutes. Filmé dans l’application, en taille rapide à envoyer.", rsRecStart: "Commencer", rsRecStop: "Arrêter", rsRecUse: "Utiliser cette vidéo", rsRecRetake: "Refilmer", rsRecSwitch: "Changer de caméra", rsRecNoCam: "Impossible d’ouvrir la caméra. Autorisez l’accès à la caméra dans le navigateur, ou importez une vidéo.",
+    rsCount: (n) => `Vidéos, photos et liens (${n})`, rsFull: (n) => `${n} au maximum par exercice. Supprimez-en un pour en ajouter un autre.`, rsOpens: (site) => `Ouvrir ${site}`,
     tabCustom: 'Mes exercices',
     exPickChoose: 'Choisir un exercice', exPickSearch: 'Rechercher un exercice', exPickPlaceholder: 'Nom ou articulation, ex. genou',
     exPickAll: 'Tous', exPickBuiltIn: 'Exercices intégrés', exPickNone: (q) => `Aucun exercice ne correspond à « ${q} ».`,
@@ -133,7 +133,7 @@ export const CUSTOM = {
     cxGeneratedHelp: 'Chaque proposition est livrée avec une entrée de catalogue prête, la ligne pour le code des angles et une liste de contrôle (traductions dans les 8 langues, sources).',
     cxCopy: 'Copier la fiche', cxAccept: 'Accepter', cxDecline: 'Refuser', cxFrom: (name) => `De ${name}`,
     err: {
-      vidNeedYoutube: "Collez un lien YouTube", vidBadFile: "Importez une vidéo (MP4, WebM ou MOV) de moins de 15 Mo",
+      rsErrBad: "Importez une vidéo, une photo ou un PDF", rsErrBig: "Ce fichier est trop volumineux", rsErrLink: "Collez un lien commençant par https://", rsErrMax: "Un exercice peut avoir 6 éléments au maximum", rsErrQuota: "Votre espace est plein (1 Go). Supprimez d’abord des fichiers.",
       cxErrName: 'Le nom de l’exercice est obligatoire (80 caractères max.)', cxErrMovement: 'Mouvement inconnu',
       cxErrAngles: 'Les angles doivent être des nombres de 0 à 180, écartés d’au moins 10°', cxErrSetup: 'La position de départ est obligatoire (400 caractères max.)',
       cxErrSteps: 'Ajoutez 1 à 8 étapes (200 caractères max. chacune)', cxErrDetails: 'Certains détails de l’exercice ne sont pas valides',
@@ -144,8 +144,8 @@ export const CUSTOM = {
   },
   ar: {
     cxViewTop: "منظر علوي", cxTopHelp: "من الأعلى. ارفع الذراع أو الساق أولاً (من الأمام أو الجانب)، ثم حرّكها حول الجسم هنا، مثل ذراع بمستوى الكتف من الجانب إلى الأمام.", cxSlOut: "إلى الجانب", cxSlFwd: "إلى الأمام / الخلف", cxSlBend: "ثني", cxSlAnkle: "رفع أصابع القدم / مدّها", cxSlLean: "ميل الجذع", cxPickJoint: "اختر نقطة لضبط هذا المفصل بدقة عبر المنزلقات.",
-    vidTitle: "فيديو توضيحي", vidSaved: "تم حفظ الفيديو", vidRemoved: "تم حذف الفيديو", vidTooBig: "يجب أن يكون الفيديو أقل من 15 ميغابايت", vidEdit: "غيّر الفيديو التوضيحي", vidAdd: "أضف فيديو توضيحياً",
-    vidHelp: "أرِ المرضى طريقة الأداء: الصق رابط يوتيوب أو حمّل مقطعاً (MP4 أو WebM أو MOV، حتى 15 ميغابايت). سيراه كل مرضاك الذين لديهم هذا التمرين.", vidLink: "استخدم رابط يوتيوب", vidUpload: "حمّل فيديو", vidRemove: "احذف الفيديو", vidWatch: "شاهد طريقة الأداء",
+    rsAdd: "أضف فيديوهات أو صوراً أو روابط", rsHelp: "أرِ المرضى طريقة الأداء. يراها كل مرضاك الذين لديهم هذا التمرين، بهذا الترتيب. لا تصوّر المرضى إلا بموافقتهم.", rsTitleLabel: "العنوان (اختياري)", rsRecord: "تصوير فيديو", rsUpload: "حمّل فيديو أو صورة أو PDF", rsLink: "أضف الرابط", rsSaved: "تمت الإضافة", rsRemoved: "تم الحذف", rsTooBig: "يجب أن تكون الفيديوهات أقل من 50 ميغابايت، والصور وملفات PDF أقل من 10 ميغابايت", rsUp: "إلى الأعلى", rsDown: "إلى الأسفل", rsRemove: "حذف", rsVideo: "فيديو", rsPhoto: "صورة", rsPdf: "PDF", rsOpenPdf: "افتح ملف PDF", rsWatch: "فيديوهات وصور وروابط من أخصائي العلاج الطبيعي", rsRecHelp: "حتى دقيقتين. يُصوَّر داخل التطبيق بحجم يُرفع بسرعة.", rsRecStart: "ابدأ التصوير", rsRecStop: "إيقاف", rsRecUse: "استخدم هذا الفيديو", rsRecRetake: "صوّر من جديد", rsRecSwitch: "بدّل الكاميرا", rsRecNoCam: "تعذّر فتح الكاميرا. اسمح للمتصفح باستخدام الكاميرا، أو حمّل فيديو بدلاً من ذلك.",
+    rsCount: (n) => `فيديوهات وصور وروابط (${n})`, rsFull: (n) => `${n} كحد أقصى لكل تمرين. احذف واحداً لإضافة آخر.`, rsOpens: (site) => `افتح ${site}`,
     tabCustom: 'تماريني',
     exPickChoose: 'اختر تمريناً', exPickSearch: 'ابحث عن تمرين', exPickPlaceholder: 'الاسم أو المفصل، مثل الركبة',
     exPickAll: 'الكل', exPickBuiltIn: 'التمارين المدمجة', exPickNone: (q) => `لا يوجد تمرين يطابق «${q}».`,
@@ -201,7 +201,7 @@ export const CUSTOM = {
     cxGeneratedHelp: 'يأتي كل اقتراح مع مدخل كتالوج جاهز وسطر رمز الزوايا وقائمة مهام (الترجمة إلى 8 لغات والمصادر).',
     cxCopy: 'نسخ الملخّص', cxAccept: 'قبول', cxDecline: 'رفض', cxFrom: (name) => `من ${name}`,
     err: {
-      vidNeedYoutube: "الصق رابط يوتيوب", vidBadFile: "حمّل فيديو (MP4 أو WebM أو MOV) أقل من 15 ميغابايت",
+      rsErrBad: "حمّل فيديو أو صورة أو ملف PDF", rsErrBig: "هذا الملف كبير جداً", rsErrLink: "الصق رابطاً يبدأ بـ https://", rsErrMax: "يمكن أن يحتوي التمرين على 6 عناصر كحد أقصى", rsErrQuota: "مساحتك ممتلئة (1 غيغابايت). احذف بعض الملفات أولاً.",
       cxErrName: 'اسم التمرين مطلوب (80 حرفاً كحدّ أقصى)', cxErrMovement: 'حركة غير معروفة',
       cxErrAngles: 'يجب أن تكون الزوايا أرقاماً من 0 إلى 180 وبفارق 10° على الأقل', cxErrSetup: 'وضعية البداية مطلوبة (400 حرف كحدّ أقصى)',
       cxErrSteps: 'أضف من 1 إلى 8 خطوات (200 حرف كحدّ أقصى لكل خطوة)', cxErrDetails: 'بعض تفاصيل التمرين غير صالحة',
@@ -212,8 +212,8 @@ export const CUSTOM = {
   },
   hyw: {
     cxViewTop: "Վերէն տեսք", cxTopHelp: "Վերէն դիտուած։ Նախ բարձրացուցէք բազուկ մը կամ ոտք մը (առջեւէն կամ կողքէն), ապա հոս դարձուցէք մարմինին շուրջ, օրինակ՝ ուսի բարձրութեան բազուկ մը կողքէն դէպի առջեւ։", cxSlOut: "Դէպի կողք", cxSlFwd: "Առջեւ / ետեւ", cxSlBend: "Ծալում", cxSlAnkle: "Մատները վեր / երկարած", cxSlLean: "Իրանի թեքում", cxPickJoint: "Ընտրեցէք կէտ մը՝ այդ յօդը սահիչներով ճշգրտելու համար։",
-    vidTitle: "Օրինակ տեսանիւթ", vidSaved: "Տեսանիւթը պահուեցաւ", vidRemoved: "Տեսանիւթը ջնջուեցաւ", vidTooBig: "Տեսանիւթերը պէտք է 15 MB-էն պզտիկ ըլլան", vidEdit: "Փոխել օրինակ տեսանիւթը", vidAdd: "Աւելցնել օրինակ տեսանիւթ",
-    vidHelp: "Ցոյց տուէք հիւանդներուն ինչպէս կատարել․ տեղադրեցէք YouTube-ի յղում մը կամ վերբեռնեցէք տեսանիւթ մը (MP4, WebM կամ MOV, մինչեւ 15 MB)։ Այս վարժութիւնը ունեցող ձեր բոլոր հիւանդները պիտի տեսնեն զայն։", vidLink: "Գործածել YouTube-ի յղումը", vidUpload: "Վերբեռնել տեսանիւթ", vidRemove: "Ջնջել տեսանիւթը", vidWatch: "Տեսնել ինչպէս կը կատարուի",
+    rsAdd: "Աւելցնել տեսանիւթ, լուսանկար կամ յղում", rsHelp: "Ցոյց տուէք հիւանդներուն ինչպէս կատարել։ Այս վարժութիւնը ունեցող բոլոր հիւանդները զանոնք կը տեսնեն այս կարգով։ Հիւանդները նկարահանեցէք միայն իրենց համաձայնութեամբ։", rsTitleLabel: "Վերնագիր (ըստ կամս)", rsRecord: "Տեսանիւթ նկարահանել", rsUpload: "Վերբեռնել տեսանիւթ, լուսանկար կամ PDF", rsLink: "Աւելցնել յղումը", rsSaved: "Աւելցուեցաւ", rsRemoved: "Ջնջուեցաւ", rsTooBig: "Տեսանիւթերը պէտք է 50 MB-էն պզտիկ ըլլան, լուսանկարներն ու PDF-ները՝ 10 MB-էն", rsUp: "Վեր", rsDown: "Վար", rsRemove: "Ջնջել", rsVideo: "Տեսանիւթ", rsPhoto: "Լուսանկար", rsPdf: "PDF", rsOpenPdf: "Բանալ PDF-ը", rsWatch: "Տեսանիւթեր, լուսանկարներ եւ յղումներ ձեր ֆիզիոթերապեւտէն", rsRecHelp: "Մինչեւ 2 վայրկեան։ Կը նկարահանուի յաւելուածին մէջ՝ արագ վերբեռնուելու չափով։", rsRecStart: "Սկսիլ նկարահանումը", rsRecStop: "Կեցնել", rsRecUse: "Գործածել այս տեսանիւթը", rsRecRetake: "Կրկին նկարահանել", rsRecSwitch: "Փոխել տեսախցիկը", rsRecNoCam: "Տեսախցիկը չբացուեցաւ։ Դիտարկիչին մէջ արտօնեցէք տեսախցիկը, կամ փոխարէնը տեսանիւթ վերբեռնեցէք։",
+    rsCount: (n) => `Տեսանիւթեր, լուսանկարներ եւ յղումներ (${n})`, rsFull: (n) => `Առաւելագոյնը ${n} իւրաքանչիւր վարժութեան համար։ Ջնջեցէք մէկը՝ ուրիշ մը աւելցնելու համար։`, rsOpens: (site) => `Բանալ ${site}`,
     tabCustom: 'Վարժութիւններս',
     exPickChoose: 'Ընտրել վարժութիւն', exPickSearch: 'Փնտռել վարժութիւն', exPickPlaceholder: 'Անուն կամ յօդ, օրինակ՝ ծունկ',
     exPickAll: 'Բոլորը', exPickBuiltIn: 'Ներկառուցուած վարժութիւններ', exPickNone: (q) => `Ոչ մէկ վարժութիւն կը համապատասխանէ «${q}»-ին։`,
@@ -269,7 +269,7 @@ export const CUSTOM = {
     cxGeneratedHelp: 'Իւրաքանչիւր առաջարկ կու գայ պատրաստ ցանկի մուտքով, անկիւնի ծածկագրի տողով եւ ստուգացանկով (թարգմանութիւն 8 լեզուներով, աղբիւրներ)։',
     cxCopy: 'Պատճէնել ամփոփումը', cxAccept: 'Ընդունիլ', cxDecline: 'Մերժել', cxFrom: (name) => `${name}էն`,
     err: {
-      vidNeedYoutube: "Տեղադրեցէք YouTube-ի յղում մը", vidBadFile: "Վերբեռնեցէք տեսանիւթ (MP4, WebM կամ MOV)՝ 15 MB-էն պզտիկ",
+      rsErrBad: "Վերբեռնեցէք տեսանիւթ, լուսանկար կամ PDF", rsErrBig: "Այս նիշքը շատ մեծ է", rsErrLink: "Տեղադրեցէք https://-ով սկսող յղում մը", rsErrMax: "Վարժութիւն մը կրնայ ունենալ առաւելագոյնը 6 նիւթ", rsErrQuota: "Ձեր տարածքը լեցուն է (1 GB)։ Նախ ջնջեցէք քանի մը նիշք։",
       cxErrName: 'Վարժութեան անունը պարտադիր է (առաւելագոյնը 80 նիշ)', cxErrMovement: 'Անծանօթ շարժում',
       cxErrAngles: 'Անկիւնները պէտք է 0-էն 180 թիւեր ըլլան, առնուազն 10° տարբերութեամբ', cxErrSetup: 'Սկզբնական դիրքը պարտադիր է (առաւելագոյնը 400 նիշ)',
       cxErrSteps: 'Աւելցուցէք 1-էն 8 քայլ (իւրաքանչիւրը առաւելագոյնը 200 նիշ)', cxErrDetails: 'Վարժութեան կարգ մը մանրամասնութիւններ վաւեր չեն',
@@ -280,8 +280,8 @@ export const CUSTOM = {
   },
   es: {
     cxViewTop: "Vista superior", cxTopHelp: "Visto desde arriba. Primero levanta un brazo o una pierna (vista frontal o lateral) y luego gíralo alrededor del cuerpo aquí, p. ej. un brazo a la altura del hombro del lado hacia delante.", cxSlOut: "Hacia el lado", cxSlFwd: "Adelante / atrás", cxSlBend: "Flexión", cxSlAnkle: "Dedos arriba / en punta", cxSlLean: "Inclinación del tronco", cxPickJoint: "Selecciona un punto para ajustar esa articulación con controles deslizantes.",
-    vidTitle: "Vídeo modelo", vidSaved: "Vídeo guardado", vidRemoved: "Vídeo eliminado", vidTooBig: "Los vídeos deben pesar menos de 15 MB", vidEdit: "Cambiar el vídeo modelo", vidAdd: "Añadir un vídeo modelo",
-    vidHelp: "Muestra a los pacientes cómo se hace: pega un enlace de YouTube o sube un vídeo (MP4, WebM o MOV, hasta 15 MB). Lo verán todos tus pacientes con este ejercicio.", vidLink: "Usar enlace de YouTube", vidUpload: "Subir un vídeo", vidRemove: "Quitar el vídeo", vidWatch: "Ver cómo se hace",
+    rsAdd: "Añadir vídeos, fotos o enlaces", rsHelp: "Muestra a los pacientes cómo se hace. Todos tus pacientes con este ejercicio los ven, en este orden. Graba a pacientes solo con su consentimiento.", rsTitleLabel: "Título (opcional)", rsRecord: "Grabar un vídeo", rsUpload: "Subir un vídeo, foto o PDF", rsLink: "Añadir enlace", rsSaved: "Añadido", rsRemoved: "Eliminado", rsTooBig: "Los vídeos deben pesar menos de 50 MB; fotos y PDF menos de 10 MB", rsUp: "Subir", rsDown: "Bajar", rsRemove: "Eliminar", rsVideo: "Vídeo", rsPhoto: "Foto", rsPdf: "PDF", rsOpenPdf: "Abrir el PDF", rsWatch: "Vídeos, fotos y enlaces de tu fisioterapeuta", rsRecHelp: "Hasta 2 minutos. Se graba en la app con un tamaño que se sube rápido.", rsRecStart: "Empezar a grabar", rsRecStop: "Detener", rsRecUse: "Usar este vídeo", rsRecRetake: "Grabar de nuevo", rsRecSwitch: "Cambiar cámara", rsRecNoCam: "No se puede abrir la cámara. Permite el acceso a la cámara en el navegador o sube un vídeo.",
+    rsCount: (n) => `Vídeos, fotos y enlaces (${n})`, rsFull: (n) => `Máximo ${n} por ejercicio. Elimina uno para añadir otro.`, rsOpens: (site) => `Abrir ${site}`,
     tabCustom: 'Mis ejercicios',
     exPickChoose: 'Elige un ejercicio', exPickSearch: 'Buscar ejercicios', exPickPlaceholder: 'Nombre o articulación, p. ej. rodilla',
     exPickAll: 'Todos', exPickBuiltIn: 'Ejercicios incluidos', exPickNone: (q) => `Ningún ejercicio coincide con «${q}».`,
@@ -337,7 +337,7 @@ export const CUSTOM = {
     cxGeneratedHelp: 'Cada propuesta incluye una entrada de catálogo lista, la línea para el código de ángulos y una lista de tareas (traducciones a 8 idiomas, fuentes).',
     cxCopy: 'Copiar resumen', cxAccept: 'Aceptar', cxDecline: 'Rechazar', cxFrom: (name) => `De ${name}`,
     err: {
-      vidNeedYoutube: "Pega un enlace de YouTube", vidBadFile: "Sube un vídeo (MP4, WebM o MOV) de menos de 15 MB",
+      rsErrBad: "Sube un vídeo, una foto o un PDF", rsErrBig: "Este archivo es demasiado grande", rsErrLink: "Pega un enlace que empiece por https://", rsErrMax: "Un ejercicio puede tener como máximo 6 elementos", rsErrQuota: "Tu espacio está lleno (1 GB). Elimina antes algunos archivos.",
       cxErrName: 'El nombre del ejercicio es obligatorio (máximo 80 caracteres)', cxErrMovement: 'Movimiento desconocido',
       cxErrAngles: 'Los ángulos deben ser números de 0 a 180, separados al menos 10°', cxErrSetup: 'La posición inicial es obligatoria (máximo 400 caracteres)',
       cxErrSteps: 'Añade de 1 a 8 pasos (máximo 200 caracteres cada uno)', cxErrDetails: 'Algunos datos del ejercicio no son válidos',
@@ -348,8 +348,8 @@ export const CUSTOM = {
   },
   de: {
     cxViewTop: "Draufsicht", cxTopHelp: "Von oben gesehen. Hebe zuerst einen Arm oder ein Bein (Vorder- oder Seitenansicht) und ziehe ihn hier um den Körper, z. B. einen Arm auf Schulterhöhe von der Seite nach vorn.", cxSlOut: "Zur Seite", cxSlFwd: "Vor / zurück", cxSlBend: "Beugung", cxSlAnkle: "Zehen hoch / gestreckt", cxSlLean: "Rumpfneigung", cxPickJoint: "Wähle einen Punkt, um das Gelenk mit Schiebereglern genau einzustellen.",
-    vidTitle: "Mustervideo", vidSaved: "Video gespeichert", vidRemoved: "Video entfernt", vidTooBig: "Videos müssen kleiner als 15 MB sein", vidEdit: "Mustervideo ändern", vidAdd: "Mustervideo hinzufügen",
-    vidHelp: "Zeige Patienten, wie es geht: füge einen YouTube-Link ein oder lade ein Video hoch (MP4, WebM oder MOV, bis 15 MB). Alle deine Patienten mit dieser Übung sehen es.", vidLink: "YouTube-Link verwenden", vidUpload: "Video hochladen", vidRemove: "Video entfernen", vidWatch: "So geht’s",
+    rsAdd: "Videos, Fotos oder Links hinzufügen", rsHelp: "Zeige Patienten, wie es geht. Alle deine Patienten mit dieser Übung sehen sie in dieser Reihenfolge. Filme Patienten nur mit ihrem Einverständnis.", rsTitleLabel: "Titel (optional)", rsRecord: "Video aufnehmen", rsUpload: "Video, Foto oder PDF hochladen", rsLink: "Link hinzufügen", rsSaved: "Hinzugefügt", rsRemoved: "Entfernt", rsTooBig: "Videos müssen kleiner als 50 MB sein, Fotos und PDFs kleiner als 10 MB", rsUp: "Nach oben", rsDown: "Nach unten", rsRemove: "Entfernen", rsVideo: "Video", rsPhoto: "Foto", rsPdf: "PDF", rsOpenPdf: "PDF öffnen", rsWatch: "Videos, Fotos und Links von deiner Physiotherapeutin oder deinem Physiotherapeuten", rsRecHelp: "Bis zu 2 Minuten. In der App aufgenommen, in einer Größe, die schnell hochlädt.", rsRecStart: "Aufnahme starten", rsRecStop: "Stopp", rsRecUse: "Dieses Video verwenden", rsRecRetake: "Neu aufnehmen", rsRecSwitch: "Kamera wechseln", rsRecNoCam: "Die Kamera lässt sich nicht öffnen. Erlaube den Kamerazugriff im Browser oder lade stattdessen ein Video hoch.",
+    rsCount: (n) => `Videos, Fotos und Links (${n})`, rsFull: (n) => `Höchstens ${n} pro Übung. Entferne eines, um ein weiteres hinzuzufügen.`, rsOpens: (site) => `${site} öffnen`,
     tabCustom: 'Meine Übungen',
     exPickChoose: 'Übung wählen', exPickSearch: 'Übungen suchen', exPickPlaceholder: 'Name oder Gelenk, z. B. Knie',
     exPickAll: 'Alle', exPickBuiltIn: 'Vorhandene Übungen', exPickNone: (q) => `Keine Übung passt zu „${q}“.`,
@@ -405,7 +405,7 @@ export const CUSTOM = {
     cxGeneratedHelp: 'Jeder Vorschlag kommt mit fertigem Katalogeintrag, der Zeile für den Winkel-Code und einer Checkliste (Übersetzungen in 8 Sprachen, Quellen).',
     cxCopy: 'Zusammenfassung kopieren', cxAccept: 'Annehmen', cxDecline: 'Ablehnen', cxFrom: (name) => `Von ${name}`,
     err: {
-      vidNeedYoutube: "Füge einen YouTube-Link ein", vidBadFile: "Lade ein Video (MP4, WebM oder MOV) unter 15 MB hoch",
+      rsErrBad: "Lade ein Video, ein Foto oder ein PDF hoch", rsErrBig: "Diese Datei ist zu groß", rsErrLink: "Füge einen Link ein, der mit https:// beginnt", rsErrMax: "Eine Übung kann höchstens 6 Elemente haben", rsErrQuota: "Dein Speicher ist voll (1 GB). Entferne zuerst einige Dateien.",
       cxErrName: 'Der Name der Übung ist erforderlich (höchstens 80 Zeichen)', cxErrMovement: 'Unbekannte Bewegung',
       cxErrAngles: 'Winkel müssen Zahlen von 0 bis 180 sein und mindestens 10° auseinanderliegen', cxErrSetup: 'Die Ausgangsstellung ist erforderlich (höchstens 400 Zeichen)',
       cxErrSteps: 'Füge 1 bis 8 Schritte hinzu (je höchstens 200 Zeichen)', cxErrDetails: 'Einige Angaben zur Übung sind ungültig',
@@ -416,8 +416,8 @@ export const CUSTOM = {
   },
   it: {
     cxViewTop: "Vista dall’alto", cxTopHelp: "Visto dall’alto. Prima solleva un braccio o una gamba (vista frontale o laterale), poi ruotalo intorno al corpo qui, ad es. un braccio all’altezza della spalla dal lato in avanti.", cxSlOut: "Di lato", cxSlFwd: "Avanti / indietro", cxSlBend: "Flessione", cxSlAnkle: "Punte in su / in giù", cxSlLean: "Inclinazione del tronco", cxPickJoint: "Seleziona un punto per regolare quell’articolazione con i cursori.",
-    vidTitle: "Video dimostrativo", vidSaved: "Video salvato", vidRemoved: "Video rimosso", vidTooBig: "I video devono essere sotto i 15 MB", vidEdit: "Cambia video dimostrativo", vidAdd: "Aggiungi un video dimostrativo",
-    vidHelp: "Mostra ai pazienti come si fa: incolla un link YouTube o carica un video (MP4, WebM o MOV, fino a 15 MB). Lo vedranno tutti i tuoi pazienti con questo esercizio.", vidLink: "Usa il link YouTube", vidUpload: "Carica un video", vidRemove: "Rimuovi il video", vidWatch: "Guarda come si fa",
+    rsAdd: "Aggiungi video, foto o link", rsHelp: "Mostra ai pazienti come si fa. Tutti i tuoi pazienti con questo esercizio li vedono, in quest’ordine. Riprendi i pazienti solo con il loro consenso.", rsTitleLabel: "Titolo (facoltativo)", rsRecord: "Registra un video", rsUpload: "Carica un video, una foto o un PDF", rsLink: "Aggiungi link", rsSaved: "Aggiunto", rsRemoved: "Rimosso", rsTooBig: "I video devono essere sotto i 50 MB; foto e PDF sotto i 10 MB", rsUp: "Sposta su", rsDown: "Sposta giù", rsRemove: "Rimuovi", rsVideo: "Video", rsPhoto: "Foto", rsPdf: "PDF", rsOpenPdf: "Apri il PDF", rsWatch: "Video, foto e link del tuo fisioterapista", rsRecHelp: "Fino a 2 minuti. Registrato nell’app, in un formato che si carica in fretta.", rsRecStart: "Inizia a registrare", rsRecStop: "Stop", rsRecUse: "Usa questo video", rsRecRetake: "Registra di nuovo", rsRecSwitch: "Cambia fotocamera", rsRecNoCam: "Impossibile aprire la fotocamera. Consenti l’accesso alla fotocamera nel browser, oppure carica un video.",
+    rsCount: (n) => `Video, foto e link (${n})`, rsFull: (n) => `Al massimo ${n} per esercizio. Rimuovine uno per aggiungerne un altro.`, rsOpens: (site) => `Apri ${site}`,
     tabCustom: 'I miei esercizi',
     exPickChoose: 'Scegli un esercizio', exPickSearch: 'Cerca esercizi', exPickPlaceholder: 'Nome o articolazione, es. ginocchio',
     exPickAll: 'Tutti', exPickBuiltIn: 'Esercizi inclusi', exPickNone: (q) => `Nessun esercizio corrisponde a «${q}».`,
@@ -473,7 +473,7 @@ export const CUSTOM = {
     cxGeneratedHelp: 'Ogni proposta arriva con una voce di catalogo pronta, la riga per il codice degli angoli e una lista di controllo (traduzioni in 8 lingue, fonti).',
     cxCopy: 'Copia scheda', cxAccept: 'Accetta', cxDecline: 'Rifiuta', cxFrom: (name) => `Da ${name}`,
     err: {
-      vidNeedYoutube: "Incolla un link YouTube", vidBadFile: "Carica un video (MP4, WebM o MOV) sotto i 15 MB",
+      rsErrBad: "Carica un video, una foto o un PDF", rsErrBig: "Questo file è troppo grande", rsErrLink: "Incolla un link che inizia con https://", rsErrMax: "Un esercizio può avere al massimo 6 elementi", rsErrQuota: "Il tuo spazio è pieno (1 GB). Rimuovi prima alcuni file.",
       cxErrName: 'Il nome dell’esercizio è obbligatorio (massimo 80 caratteri)', cxErrMovement: 'Movimento sconosciuto',
       cxErrAngles: 'Gli angoli devono essere numeri da 0 a 180, distanti almeno 10°', cxErrSetup: 'La posizione di partenza è obbligatoria (massimo 400 caratteri)',
       cxErrSteps: 'Aggiungi da 1 a 8 passaggi (massimo 200 caratteri ciascuno)', cxErrDetails: 'Alcuni dati dell’esercizio non sono validi',
@@ -484,8 +484,8 @@ export const CUSTOM = {
   },
   tr: {
     cxViewTop: "Üstten görünüm", cxTopHelp: "Yukarıdan görünüm. Önce bir kolu veya bacağı kaldırın (önden veya yandan), sonra burada vücudun etrafında döndürün; örn. omuz hizasındaki kolu yandan öne.", cxSlOut: "Yana doğru", cxSlFwd: "İleri / geri", cxSlBend: "Bükme", cxSlAnkle: "Parmaklar yukarı / uzatılmış", cxSlLean: "Gövde eğimi", cxPickJoint: "O eklemi kaydırıcılarla ayarlamak için bir nokta seçin.",
-    vidTitle: "Örnek video", vidSaved: "Video kaydedildi", vidRemoved: "Video kaldırıldı", vidTooBig: "Videolar 15 MB’den küçük olmalı", vidEdit: "Örnek videoyu değiştir", vidAdd: "Örnek video ekle",
-    vidHelp: "Hastalara nasıl yapıldığını gösterin: bir YouTube bağlantısı yapıştırın veya video yükleyin (MP4, WebM veya MOV, en fazla 15 MB). Bu egzersizi olan tüm hastalarınız görecek.", vidLink: "YouTube bağlantısını kullan", vidUpload: "Video yükle", vidRemove: "Videoyu kaldır", vidWatch: "Nasıl yapıldığını izle",
+    rsAdd: "Video, fotoğraf veya bağlantı ekle", rsHelp: "Hastalara nasıl yapıldığını gösterin. Bu egzersize sahip tüm hastalarınız bunları bu sırayla görür. Hastaları yalnızca onayları ile çekin.", rsTitleLabel: "Başlık (isteğe bağlı)", rsRecord: "Video çek", rsUpload: "Video, fotoğraf veya PDF yükle", rsLink: "Bağlantı ekle", rsSaved: "Eklendi", rsRemoved: "Kaldırıldı", rsTooBig: "Videolar 50 MB’tan, fotoğraflar ve PDF’ler 10 MB’tan küçük olmalı", rsUp: "Yukarı taşı", rsDown: "Aşağı taşı", rsRemove: "Kaldır", rsVideo: "Video", rsPhoto: "Fotoğraf", rsPdf: "PDF", rsOpenPdf: "PDF’yi aç", rsWatch: "Fizyoterapistinizden videolar, fotoğraflar ve bağlantılar", rsRecHelp: "En fazla 2 dakika. Uygulamada, hızlı yüklenecek boyutta çekilir.", rsRecStart: "Çekime başla", rsRecStop: "Durdur", rsRecUse: "Bu videoyu kullan", rsRecRetake: "Yeniden çek", rsRecSwitch: "Kamerayı değiştir", rsRecNoCam: "Kamera açılamıyor. Tarayıcıda kamera erişimine izin verin ya da bunun yerine video yükleyin.",
+    rsCount: (n) => `Videolar, fotoğraflar ve bağlantılar (${n})`, rsFull: (n) => `Egzersiz başına en fazla ${n}. Başka eklemek için birini kaldırın.`, rsOpens: (site) => `${site} sitesini aç`,
     tabCustom: 'Egzersizlerim',
     exPickChoose: 'Egzersiz seçin', exPickSearch: 'Egzersiz ara', exPickPlaceholder: 'Ad veya eklem, ör. diz',
     exPickAll: 'Tümü', exPickBuiltIn: 'Hazır egzersizler', exPickNone: (q) => `“${q}” ile eşleşen egzersiz yok.`,
@@ -541,7 +541,7 @@ export const CUSTOM = {
     cxGeneratedHelp: 'Her öneri hazır bir katalog girdisi, açı kodu satırı ve bir kontrol listesiyle (8 dile çeviri, kaynaklar) gelir.',
     cxCopy: 'Özeti kopyala', cxAccept: 'Kabul et', cxDecline: 'Reddet', cxFrom: (name) => `Gönderen: ${name}`,
     err: {
-      vidNeedYoutube: "Bir YouTube bağlantısı yapıştırın", vidBadFile: "15 MB’den küçük bir video (MP4, WebM veya MOV) yükleyin",
+      rsErrBad: "Bir video, fotoğraf veya PDF yükleyin", rsErrBig: "Bu dosya çok büyük", rsErrLink: "https:// ile başlayan bir bağlantı yapıştırın", rsErrMax: "Bir egzersizde en fazla 6 öğe olabilir", rsErrQuota: "Alanınız dolu (1 GB). Önce bazı dosyaları kaldırın.",
       cxErrName: 'Egzersiz adı zorunludur (en fazla 80 karakter)', cxErrMovement: 'Bilinmeyen hareket',
       cxErrAngles: 'Açılar 0 ile 180 arasında sayılar olmalı ve en az 10° farklı olmalı', cxErrSetup: 'Başlangıç pozisyonu zorunludur (en fazla 400 karakter)',
       cxErrSteps: '1 ile 8 arasında adım ekleyin (her biri en fazla 200 karakter)', cxErrDetails: 'Bazı egzersiz bilgileri geçersiz',
