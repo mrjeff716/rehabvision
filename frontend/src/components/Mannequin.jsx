@@ -7,14 +7,23 @@
 // leg around the body (e.g. arm at shoulder height from the side to the front).
 // Right side teal, left side amber. The parent gets { view, side, frames };
 // mannequin.js detectMovement() turns it into an exercise.
+// The 3D view (Body3D.jsx, loaded only when shown) uses the same pose: tap a
+// joint, then the sliders; it also shows wrists, fingers and feet, with
+// cameras that zoom on a hand or foot. Presets, mirror and undo work in both.
+// It isn't saved as a view: the saved recording keeps the last flat view.
 // =============================================================================
 
-import { useEffect, useRef, useState } from 'react'
-import { ArrowLeftRight, Flag, FlagTriangleRight, Pause, Play, Plus, RotateCcw, Save, Trash2 } from 'lucide-react'
-import { FLOOR_Y, MAX_FRAMES, NEUTRAL, VIEW, along, copySide, dragPatch, figure, handles, nudge, setJoint, sliders } from '../pose/mannequin'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { ArrowLeftRight, Flag, FlagTriangleRight, Pause, Play, Plus, Redo2, RotateCcw, Save, Trash2, Undo2 } from 'lucide-react'
+import { FLOOR_Y, MAX_FRAMES, NEUTRAL, PRESETS, POSE_KEYS, VIEW, along, copySide, dragPatch, figure, handles, nudge, setJoint, sliders } from '../pose/mannequin'
 import { useLang } from '../i18n/AppLanguage'
 
-const JOINT = { Shoulder: 'cxShoulder', ShoulderAbd: 'cxShoulder', Elbow: 'cxElbow', Hip: 'cxHip', HipAbd: 'cxHip', Knee: 'cxKnee', Ankle: 'cxAnkle' }
+const JOINT = { Shoulder: 'cxShoulder', ShoulderAbd: 'cxShoulder', Elbow: 'cxElbow', Hip: 'cxHip', HipAbd: 'cxHip', Knee: 'cxKnee', Ankle: 'cxAnkle', Wrist: 'cxWrist', Fingers: 'cxHand' }
+const Body3D = lazy(() => import('./Body3D'))
+// 3D needs WebGL; without it the flat figure is all there is
+const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } })()
+// one entry per joint group, for picking a joint without tapping (keyboard, screen readers)
+const PICKABLE = ['trunk', ...POSE_KEYS.filter((k) => k !== 'trunk' && !k.endsWith('Abd'))]
 
 function Toggle({ name, value, options, onChange }) {
   return (
@@ -25,6 +34,18 @@ function Toggle({ name, value, options, onChange }) {
           <input className="sr-only" type="radio" name={name} checked={value === v} onChange={() => onChange(v)} />
           {label}
         </label>
+      ))}
+    </div>
+  )
+}
+
+// A row of choices for more options than the two- or three-way toggle holds
+function Chips({ value, options, onChange, label }) {
+  return (
+    <div className="flex flex-wrap gap-1.5" role="group" aria-label={label}>
+      {options.map(([v, text]) => (
+        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
+          className={`rounded-full px-3 py-1.5 text-sm font-semibold ${value === v ? 'bg-ink text-white' : 'bg-paper text-ink'}`}>{text}</button>
       ))}
     </div>
   )
@@ -65,6 +86,20 @@ export default function Mannequin({ recording, onChange }) {
   const [dragging, setDragging] = useState(false)
   const svgRef = useRef(null)
   const dragRef = useRef(null)
+  const [is3d, setIs3d] = useState(webgl)
+  const [cam, setCam] = useState('front')
+  // undo / redo of the pose being edited
+  const undo = useRef([]), redo = useRef([])
+  const [, setHistory] = useState(0)
+  const remember = () => { undo.current = [...undo.current.slice(-49), pose]; redo.current = []; setHistory((n) => n + 1) }
+  const stepHistory = (from, to) => {
+    if (!from.current.length) return
+    setPlaying(false)
+    to.current = [...to.current, pose]
+    setPose(from.current.at(-1))
+    from.current = from.current.slice(0, -1)
+    setHistory((n) => n + 1)
+  }
 
   useEffect(() => {
     if (!playing || frames.length < 2) return
@@ -94,6 +129,7 @@ export default function Mannequin({ recording, onChange }) {
     return pt.matrixTransform(svg.getScreenCTM().inverse())
   }
   const onDown = (h) => (e) => {
+    remember()
     setPlaying(false)
     setActive(h.key)
     setDragging(true)
@@ -111,6 +147,7 @@ export default function Mannequin({ recording, onChange }) {
     const step = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key]
     if (step === undefined) return
     e.preventDefault()
+    remember()
     setPlaying(false)
     setActive(h.key)
     setPose((p) => nudge(p, h.key, step))
@@ -141,20 +178,45 @@ export default function Mannequin({ recording, onChange }) {
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted">{t.cxRecHelp}</p>
       <div className="flex flex-wrap gap-3">
-        <Toggle name="mq-view" value={view} options={[['front', t.cxViewFront], ['side', t.cxViewSide], ['top', t.cxViewTop]]}
-          onChange={(v) => onChange({ ...recording, view: v })} />
-        {view === 'side' && (
+        <Chips label={t.cxRecTitle} value={is3d ? '3d' : view} options={[...(webgl ? [['3d', t.cxView3d]] : []), ['front', t.cxViewFront], ['side', t.cxViewSide], ['top', t.cxViewTop]]}
+          onChange={(v) => { if (v === '3d') return setIs3d(true); setIs3d(false); onChange({ ...recording, view: v }) }} />
+        {!is3d && view === 'side' && (
           <Toggle name="mq-side" value={side} options={[['r', t.right], ['l', t.left]]}
             onChange={(s) => onChange({ ...recording, side: s })} />
         )}
-        <button type="button" className="btn-ghost" onClick={() => setPose((p) => copySide(p, view === 'side' ? side : (active?.[0] === 'l' ? 'l' : 'r')))}>
+        <button type="button" className="btn-ghost" onClick={() => { remember(); setPose((p) => copySide(p, !is3d && view === 'side' ? side : (active?.[0] === 'l' ? 'l' : 'r'))) }}>
           <ArrowLeftRight aria-hidden /> {t.cxCopySide}
         </button>
       </div>
-      {view === 'top' && <p className="well text-sm">{t.cxTopHelp}</p>}
+      {!is3d && view === 'top' && <p className="well text-sm">{t.cxTopHelp}</p>}
+      {is3d && (
+        <div className="flex flex-col gap-2">
+          <p className="well text-sm">{t.cx3dHelp}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Chips label={t.cx3dHelp} value={cam} options={[['front', t.cxViewFront], ['side', t.cxViewSide], ['top', t.cxViewTop], ['hand', t.cxCamHand], ['foot', t.cxCamFoot]]} onChange={setCam} />
+            {['hand', 'foot'].includes(cam) && (
+              <Toggle name="mq-cam-side" value={side} options={[['r', t.right], ['l', t.left]]} onChange={(s) => onChange({ ...recording, side: s })} />
+            )}
+          </div>
+        </div>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
         <div className="flex flex-col gap-3">
+          {is3d ? (
+            <>
+              <Suspense fallback={<div className="skeleton mx-auto aspect-[4/5] w-full max-w-[22rem]" aria-busy="true" aria-label={t.loading} />}>
+                <Body3D pose={pose} active={active} cam={cam} side={side} label={t.cxRecTitle} onPick={(k) => { setPlaying(false); setActive(k) }} />
+              </Suspense>
+              <label className="field-label text-xs">
+                {t.cxJointPick}
+                <select className="field-sm" value={active ?? ''} onChange={(e) => { setPlaying(false); setActive(e.target.value || null) }}>
+                  <option value="">—</option>
+                  {PICKABLE.map((k) => <option key={k} value={k}>{jointName(k)}</option>)}
+                </select>
+              </label>
+            </>
+          ) : (
           <svg ref={svgRef} data-tour="mq-figure" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} className="mannequin mx-auto w-full max-w-[22rem] touch-none select-none rounded-3xl bg-paper"
             onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} role="group" aria-label={t.cxRecTitle} dir="ltr">
             {view !== 'top' && <line x1="-40" y1={FLOOR_Y + 6} x2="340" y2={FLOOR_Y + 6} className="mq-floor" />}
@@ -229,6 +291,7 @@ export default function Mannequin({ recording, onChange }) {
               <text x={VIEW.x + 16} y={VIEW.y + 30} className="mq-readout">{jointName(active)} · {Math.round(pose[active] ?? 0)}°</text>
             )}
           </svg>
+          )}
 
           {/* fine-tune the selected joint */}
           {active ? (
@@ -238,6 +301,7 @@ export default function Mannequin({ recording, onChange }) {
                 <label key={key} className="grid grid-cols-[7rem_minmax(0,1fr)_3rem] items-center gap-2 text-xs font-medium">
                   {t[label]}
                   <input type="range" min={lo} max={hi} value={Math.round(pose[key] ?? 0)} className="mq-range"
+                    onPointerDown={remember} onKeyDown={remember}
                     onChange={(e) => { setPlaying(false); setPose((p) => setJoint(p, key, Number(e.target.value))) }} />
                   <span className="text-end tabular-nums">{Math.round(pose[key] ?? 0)}°</span>
                 </label>
@@ -260,6 +324,15 @@ export default function Mannequin({ recording, onChange }) {
             onClick={() => { setSel(null); setPlaying((p) => !p) }}>
             {playing ? <Pause aria-hidden /> : <Play aria-hidden className="rtl:-scale-x-100" />} {playing ? t.cxStop : t.cxPlay}
           </button>
+          <div className="flex gap-2">
+            <button type="button" className="btn-ghost flex-1" disabled={!undo.current.length} onClick={() => stepHistory(undo, redo)}><Undo2 aria-hidden /> {t.cxUndo}</button>
+            <button type="button" className="btn-ghost flex-1" disabled={!redo.current.length} onClick={() => stepHistory(redo, undo)}><Redo2 aria-hidden /> {t.cxRedo}</button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {Object.entries(PRESETS).map(([k, p]) => (
+              <button key={k} type="button" className="btn-ghost flex-1" onClick={() => { remember(); setPlaying(false); setPose({ ...NEUTRAL, ...p }) }}>{t[`cxPos_${k}`]}</button>
+            ))}
+          </div>
           <button type="button" className="btn-ghost justify-start" onClick={reset}>
             <RotateCcw aria-hidden /> {t.cxReset}
           </button>

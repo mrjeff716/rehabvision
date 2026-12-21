@@ -6,6 +6,8 @@
 //   <s>Shoulder, <s>Hip       = forward (side view; negative = back)
 //   <s>Elbow, <s>Knee = bend; trunk = forward lean (side view)
 //   <s>Ankle = toes up towards the shin (+) or pointed (−) (side view)
+//   <s>Wrist = hand bent forward/palm side (+) or back (−); <s>Fingers = curl, 0 open, 90 fist
+//   (wrist and fingers show in the 3D view only: Body3D.jsx)
 // Each view draws the 3D limb flattened onto its own plane (an arm raised
 // forward looks short from the front).
 // A recording is { view, side, frames: [pose, ...] } (2–8 positions in order).
@@ -13,7 +15,7 @@
 // =============================================================================
 
 export const POSE_KEYS = ["rShoulder", "rElbow", "lShoulder", "lElbow", "rHip", "rKnee", "lHip", "lKnee", "trunk",
-  "rShoulderAbd", "lShoulderAbd", "rHipAbd", "lHipAbd", "rAnkle", "lAnkle"];
+  "rShoulderAbd", "lShoulderAbd", "rHipAbd", "lHipAbd", "rAnkle", "lAnkle", "rWrist", "lWrist", "rFingers", "lFingers"];
 export const NEUTRAL = Object.fromEntries(POSE_KEYS.map((k) => [k, 0]));
 export const MAX_FRAMES = 8;
 export const VIEW = { x: -60, y: -60, w: 420, h: 480 };
@@ -25,7 +27,7 @@ const wrap = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const add = (p, v, len) => ({ x: p.x + v.x * len, y: p.y + v.y * len });
 
-export const LIMITS = { trunk: [-30, 90], Shoulder: [-90, 180], ShoulderAbd: [-40, 180], Elbow: [0, 160], Hip: [-45, 140], HipAbd: [-25, 80], Knee: [0, 160], Ankle: [-50, 30] };
+export const LIMITS = { trunk: [-30, 90], Shoulder: [-90, 180], ShoulderAbd: [-40, 180], Elbow: [0, 160], Hip: [-45, 140], HipAbd: [-25, 80], Knee: [0, 160], Ankle: [-50, 30], Wrist: [-70, 70], Fingers: [0, 90] };
 const limit = (key, v) => {
   const [lo, hi] = LIMITS[key === "trunk" ? "trunk" : key.slice(1)];
   return Math.round(clamp(v, lo, hi)) || 0; // no -0
@@ -214,6 +216,7 @@ export function sliders(key) {
   if (j === "trunk") return [row("trunk", "cxSlLean")];
   if (j === "Shoulder" || j === "Elbow") return [row(`${s}ShoulderAbd`, "cxSlOut"), row(`${s}Shoulder`, "cxSlFwd"), row(`${s}Elbow`, "cxSlBend")];
   if (j === "Ankle") return [row(`${s}Ankle`, "cxSlAnkle")];
+  if (j === "Wrist" || j === "Fingers") return [row(`${s}Wrist`, "cxSlWrist"), row(`${s}Fingers`, "cxSlFingers")];
   return [row(`${s}HipAbd`, "cxSlOut"), row(`${s}Hip`, "cxSlFwd"), row(`${s}Knee`, "cxSlBend")];
 }
 export const setJoint = (pose, key, v) => ({ ...pose, [key]: limit(key, v) });
@@ -226,7 +229,7 @@ export function nudge(pose, key, step) {
 export function copySide(pose, side) {
   const o = side === "r" ? "l" : "r";
   const out = { ...pose };
-  for (const k of ["Shoulder", "Elbow", "Hip", "Knee", "ShoulderAbd", "HipAbd", "Ankle"]) out[o + k] = p0(pose, side + k);
+  for (const k of ["Shoulder", "Elbow", "Hip", "Knee", "ShoulderAbd", "HipAbd", "Ankle", "Wrist", "Fingers"]) out[o + k] = p0(pose, side + k);
   return out;
 }
 
@@ -251,6 +254,8 @@ const MEASURES = {
   knee_flexion: (p, s) => p0(p, `${s}Knee`),
   ankle_dorsiflexion: (p, s) => Math.max(0, p0(p, `${s}Ankle`)),
   ankle_plantarflexion: (p, s) => Math.max(0, -p0(p, `${s}Ankle`)),
+  wrist_flexion_extension: (p, s) => Math.abs(p0(p, `${s}Wrist`)),
+  finger_flexion: (p, s) => p0(p, `${s}Fingers`),
 };
 
 // The measurable movement that changes most (at least 10°): start = first
@@ -275,6 +280,8 @@ export function detectMovement(rec) {
 // and to open older template exercises on the body model.
 // Lying positions use the upright figure, as physios pose them by hand.
 const BASE = { sitting: { rHip: 90, lHip: 90, rKnee: 90, lKnee: 90 } };
+// Starting poses physios can pick on the body model
+export const PRESETS = { standing: {}, ...BASE };
 const JOINT_OF = {
   elbow_flexion: (a) => ["Elbow", a],
   shoulder_elevation: (a) => ["Shoulder", a],
@@ -284,12 +291,12 @@ const JOINT_OF = {
   ankle_dorsiflexion: (a) => ["Ankle", a],
   ankle_plantarflexion: (a) => ["Ankle", -a],
   heel_raise: (a) => ["Ankle", -a],
+  wrist_flexion_extension: (a) => ["Wrist", a],
+  finger_flexion: (a) => ["Fingers", a],
 };
 const FRONT = ["hip_abduction"];
 export function recordingFor({ position, movement, side, startAngle, endAngle }) {
   const s = side === "left" ? "l" : "r";
-  // wrist and finger movements can't be posed on this figure yet: no positions
-  if (!JOINT_OF[movement]) return { view: "side", side: s, frames: [] };
   const base = { ...NEUTRAL, ...BASE[position] };
   const at = (a) => {
     const [joint, v] = JOINT_OF[movement](Number(a) || 0);

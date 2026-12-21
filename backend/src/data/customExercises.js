@@ -20,7 +20,7 @@ export const CUSTOM_PREFIX = 'custom:'
 export const MAX_CUSTOM_PER_PHYSIO = 100
 export const POSITIONS = ['standing', 'sitting', 'lying_back', 'lying_front', 'lying_side']
 export const APP_LANGS = ['en', 'fr', 'ar', 'hyw', 'es', 'de', 'it', 'tr']
-export const POSE_KEYS = ['rShoulder', 'rElbow', 'lShoulder', 'lElbow', 'rHip', 'rKnee', 'lHip', 'lKnee', 'trunk', 'rShoulderAbd', 'lShoulderAbd', 'rHipAbd', 'lHipAbd', 'rAnkle', 'lAnkle']
+export const POSE_KEYS = ['rShoulder', 'rElbow', 'lShoulder', 'lElbow', 'rHip', 'rKnee', 'lHip', 'lKnee', 'trunk', 'rShoulderAbd', 'lShoulderAbd', 'rHipAbd', 'lHipAbd', 'rAnkle', 'lAnkle', 'rWrist', 'lWrist', 'rFingers', 'lFingers']
 export const MAX_FRAMES = 8
 const MIN_RANGE_DEG = 10 // same as assignments: a rep needs some movement
 

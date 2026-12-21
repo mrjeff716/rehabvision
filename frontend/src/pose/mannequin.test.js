@@ -74,12 +74,13 @@ test('a pose built from choices is detected back as the same movement and angles
     ['standing', 'hip_flexion_extension', 'right', 0, 90],
     ['sitting', 'ankle_dorsiflexion', 'right', 0, 20],
     ['standing', 'ankle_plantarflexion', 'left', 0, 40],
+    ['sitting', 'finger_flexion', 'right', 0, 80],
+    ['sitting', 'wrist_flexion_extension', 'left', 0, 60],
   ]
   for (const [position, movement, side, startAngle, endAngle] of cases) {
     const got = detectMovement(recordingFor({ position, movement, side, startAngle, endAngle }))
     assert.deepEqual(got, { movement, side, startAngle, endAngle }, movement)
   }
-  assert.deepEqual(recordingFor({ position: 'sitting', movement: 'finger_flexion', side: 'left', startAngle: 0, endAngle: 80 }).frames, [])
   // heel raise poses like pointed toes; the physio's choice of movement is kept by the editor
   assert.equal(detectMovement(recordingFor({ position: 'standing', movement: 'heel_raise', side: 'right', startAngle: 0, endAngle: 30 })).movement, 'ankle_plantarflexion')
 })
