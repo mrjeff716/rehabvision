@@ -37,6 +37,23 @@ export const MOVEMENTS = {
     ids: { left: [23, 25, 27], right: [24, 26, 28] },
     names: ['hip', 'knee', 'ankle'],
   },
+  // Ankle: shin (ankle -> knee) against the foot (heel -> toe tip); 90° apart = 0°
+  ankle_dorsiflexion: {
+    joint: 'ankle', measure: 'ankleDorsi', view: 'side',
+    ids: { left: [25, 27, 29, 31], right: [26, 28, 30, 32] },
+    names: ['knee', 'ankle', 'heel', 'foot_index'],
+  },
+  ankle_plantarflexion: {
+    joint: 'ankle', measure: 'anklePlantar', view: 'side',
+    ids: { left: [25, 27, 29, 31], right: [26, 28, 30, 32] },
+    names: ['knee', 'ankle', 'heel', 'foot_index'],
+  },
+  // Heel raise: how far the foot tilts up from flat (heel above the toes)
+  heel_raise: {
+    joint: 'ankle', measure: 'heelRaise', view: 'side',
+    ids: { left: [29, 31], right: [30, 32] },
+    names: ['heel', 'foot_index'],
+  },
 }
 
 export const isMovement = (key) => typeof key === 'string' && Object.hasOwn(MOVEMENTS, key)

@@ -17,7 +17,7 @@ import { useLang } from '../i18n/AppLanguage'
 import { getStrings } from '../i18n/messages'
 import { JOINTS, jointOf, searchExercises } from './exerciseSearch'
 
-const JOINT_KEY = { shoulder: 'cxShoulder', elbow: 'cxElbow', hip: 'cxHip', knee: 'cxKnee' }
+const JOINT_KEY = { shoulder: 'cxShoulder', elbow: 'cxElbow', hip: 'cxHip', knee: 'cxKnee', ankle: 'cxAnkle' }
 
 export default function ExercisePicker({ catalog, value, onChange, label }) {
   const { t, lang } = useLang()

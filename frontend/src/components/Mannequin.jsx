@@ -14,7 +14,7 @@ import { ArrowLeftRight, Flag, FlagTriangleRight, Pause, Play, Plus, RotateCcw, 
 import { FLOOR_Y, MAX_FRAMES, NEUTRAL, VIEW, along, copySide, dragPatch, figure, handles, nudge, setJoint, sliders } from '../pose/mannequin'
 import { useLang } from '../i18n/AppLanguage'
 
-const JOINT = { Shoulder: 'cxShoulder', ShoulderAbd: 'cxShoulder', Elbow: 'cxElbow', Hip: 'cxHip', HipAbd: 'cxHip', Knee: 'cxKnee' }
+const JOINT = { Shoulder: 'cxShoulder', ShoulderAbd: 'cxShoulder', Elbow: 'cxElbow', Hip: 'cxHip', HipAbd: 'cxHip', Knee: 'cxKnee', Ankle: 'cxAnkle' }
 
 function Toggle({ name, value, options, onChange }) {
   return (
@@ -41,14 +41,16 @@ const FlagMark = ({ p, n }) => (
 
 const pts = (list) => list.map((p) => `${p.x},${p.y}`).join(' ')
 
-// One arm or leg: the limb, round joints, and a hand or foot
+// One arm or leg: the limb, round joints, and a hand or foot. A leg with a
+// 4th point (side view) has a posable foot: ankle -> toe tip.
 function Limb({ p, cls, hand, foot }) {
   return (
     <g className={cls}>
-      <polyline points={pts(p)} className="mq-limb" />
+      <polyline points={pts(p.slice(0, 3))} className="mq-limb" />
       <circle cx={p[1].x} cy={p[1].y} r="7.5" className="mq-joint" />
       {hand && <circle cx={p[2].x} cy={p[2].y} r="8.5" className="mq-end" />}
-      {foot && <line x1={p[2].x} y1={p[2].y} x2={p[2].x + foot} y2={p[2].y} className="mq-foot" />}
+      {p[3] ? <line x1={p[2].x} y1={p[2].y} x2={p[3].x} y2={p[3].y} className="mq-foot" />
+        : foot && <line x1={p[2].x} y1={p[2].y} x2={p[2].x + foot} y2={p[2].y} className="mq-foot" />}
     </g>
   )
 }

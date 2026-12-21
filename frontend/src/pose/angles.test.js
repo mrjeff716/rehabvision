@@ -4,8 +4,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   jointAngle, flexionAngle, hipAbductionAngle, makeRepCounter, measureAngle,
-  outsideSafeRange, EXERCISES,
+  outsideSafeRange, EXERCISES, MOVEMENTS, ankleDorsiflexion, anklePlantarflexion, heelRaiseAngle,
 } from "./angles.js";
+import { MOVEMENTS as SERVER_MOVEMENTS } from "../../../backend/src/data/movements.js";
 
 const p = (x, y, z = 0) => ({ x, y, z });
 const close = (actual, expected, tol = 0.5) =>
@@ -262,5 +263,29 @@ test("every catalog exercise has a name and How-to in all 8 languages", async ()
       const h = PATIENT_TEXT[lang].howTo[e.id];
       assert.ok(h?.setup && h.form?.length && h.camera, `${e.id}: no ${lang} How-to`);
     }
+  }
+});
+
+test("ankle angles: 0 at a right angle, toes up = dorsiflexion, pointed = plantarflexion", () => {
+  const knee = p(0, -0.4), ankle = p(0, 0), heel = p(-0.05, 0.05);
+  close(ankleDorsiflexion(knee, ankle, heel, p(0.15, 0.05)), 0);
+  const up = p(-0.05 + 0.2 * Math.cos(Math.PI / 9), 0.05 - 0.2 * Math.sin(Math.PI / 9)); // 20° up
+  close(ankleDorsiflexion(knee, ankle, heel, up), 20);
+  assert.equal(anklePlantarflexion(knee, ankle, heel, up), 0);
+  const down = p(-0.05 + 0.2 * Math.cos(Math.PI / 6), 0.05 + 0.2 * Math.sin(Math.PI / 6)); // 30° pointed
+  close(anklePlantarflexion(knee, ankle, heel, down), 30);
+});
+
+test("heel raise: flat foot 0°, heel above the toes gives the tilt", () => {
+  close(heelRaiseAngle(p(0, 0, 0), p(0.2, 0, 0)), 0);
+  close(heelRaiseAngle(p(0, -0.1, 0), p(0.1, 0, 0)), 45);
+  assert.equal(heelRaiseAngle(p(0, 0.1), p(0.2, 0)), 0); // toes up: not a heel raise
+});
+
+test("the website's movements match the server's (keys, joint, view, landmark IDs)", () => {
+  assert.deepEqual(Object.keys(MOVEMENTS), Object.keys(SERVER_MOVEMENTS));
+  for (const [k, m] of Object.entries(SERVER_MOVEMENTS)) {
+    assert.deepEqual({ joint: MOVEMENTS[k].joint, measure: MOVEMENTS[k].measure, view: MOVEMENTS[k].view, ids: MOVEMENTS[k].ids },
+      { joint: m.joint, measure: m.measure, view: m.view, ids: m.ids }, k);
   }
 });

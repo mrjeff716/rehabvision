@@ -18,7 +18,7 @@ export const CUSTOM_PREFIX = 'custom:'
 export const MAX_CUSTOM_PER_PHYSIO = 100
 export const POSITIONS = ['standing', 'sitting', 'lying_back', 'lying_front', 'lying_side']
 export const APP_LANGS = ['en', 'fr', 'ar', 'hyw', 'es', 'de', 'it', 'tr']
-export const POSE_KEYS = ['rShoulder', 'rElbow', 'lShoulder', 'lElbow', 'rHip', 'rKnee', 'lHip', 'lKnee', 'trunk', 'rShoulderAbd', 'lShoulderAbd', 'rHipAbd', 'lHipAbd']
+export const POSE_KEYS = ['rShoulder', 'rElbow', 'lShoulder', 'lElbow', 'rHip', 'rKnee', 'lHip', 'lKnee', 'trunk', 'rShoulderAbd', 'lShoulderAbd', 'rHipAbd', 'lHipAbd', 'rAnkle', 'lAnkle']
 export const MAX_FRAMES = 8
 const MIN_RANGE_DEG = 10 // same as assignments: a rep needs some movement
 
@@ -137,7 +137,7 @@ export function catalogBrief(doc) {
     form_flags: [],
     sources: ['mediapipe_landmarks'],
   }
-  const fn = { flexion: 'flexionAngle', joint: 'jointAngle', hipAbduction: 'hipAbductionAngle' }[m.measure]
+  const fn = { flexion: 'flexionAngle', joint: 'jointAngle', hipAbduction: 'hipAbductionAngle', ankleDorsi: 'ankleDorsiflexion', anklePlantar: 'anklePlantarflexion', heelRaise: 'heelRaiseAngle' }[m.measure]
   const args = m.names.map((n) => n.replace('_h', 'H')).join(', ')
   const anglesCode =
     `  ${id}: {\n    landmarks: { left: [${m.ids.left.join(', ')}], right: [${m.ids.right.join(', ')}] },\n` +

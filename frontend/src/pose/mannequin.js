@@ -5,6 +5,7 @@
 //   <s>ShoulderAbd, <s>HipAbd = out to the side (front view; negative = across)
 //   <s>Shoulder, <s>Hip       = forward (side view; negative = back)
 //   <s>Elbow, <s>Knee = bend; trunk = forward lean (side view)
+//   <s>Ankle = toes up towards the shin (+) or pointed (−) (side view)
 // Each view draws the 3D limb flattened onto its own plane (an arm raised
 // forward looks short from the front).
 // A recording is { view, side, frames: [pose, ...] } (2–8 positions in order).
@@ -12,19 +13,19 @@
 // =============================================================================
 
 export const POSE_KEYS = ["rShoulder", "rElbow", "lShoulder", "lElbow", "rHip", "rKnee", "lHip", "lKnee", "trunk",
-  "rShoulderAbd", "lShoulderAbd", "rHipAbd", "lHipAbd"];
+  "rShoulderAbd", "lShoulderAbd", "rHipAbd", "lHipAbd", "rAnkle", "lAnkle"];
 export const NEUTRAL = Object.fromEntries(POSE_KEYS.map((k) => [k, 0]));
 export const MAX_FRAMES = 8;
 export const VIEW = { x: -60, y: -60, w: 420, h: 480 };
 
-const UA = 62, FA = 58, TH = 92, SH = 92, TRUNK = 116;
+const UA = 62, FA = 58, TH = 92, SH = 92, TRUNK = 116, FOOT = 34;
 const rad = (d) => (d * Math.PI) / 180;
 const deg = (r) => (r * 180) / Math.PI;
 const wrap = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const add = (p, v, len) => ({ x: p.x + v.x * len, y: p.y + v.y * len });
 
-export const LIMITS = { trunk: [-30, 90], Shoulder: [-90, 180], ShoulderAbd: [-40, 180], Elbow: [0, 160], Hip: [-45, 140], HipAbd: [-25, 80], Knee: [0, 160] };
+export const LIMITS = { trunk: [-30, 90], Shoulder: [-90, 180], ShoulderAbd: [-40, 180], Elbow: [0, 160], Hip: [-45, 140], HipAbd: [-25, 80], Knee: [0, 160], Ankle: [-50, 30] };
 const limit = (key, v) => {
   const [lo, hi] = LIMITS[key === "trunk" ? "trunk" : key.slice(1)];
   return Math.round(clamp(v, lo, hi)) || 0; // no -0
@@ -48,7 +49,7 @@ const p0 = (pose, k) => pose[k] ?? 0;
 
 export const FLOOR_Y = 398;
 function onFloor(fig) {
-  const feet = ["rLeg", "lLeg", "leg", "legBack"].filter((k) => fig.limbs[k]).map((k) => fig.limbs[k][2].y);
+  const feet = ["rLeg", "lLeg", "leg", "legBack"].filter((k) => fig.limbs[k]).flatMap((k) => fig.limbs[k].slice(2).map((p) => p.y));
   const dy = FLOOR_Y - Math.max(...feet);
   const move = (p) => ({ x: p.x, y: p.y + dy });
   return {
@@ -141,7 +142,12 @@ function sideFigure(pose, side) {
   const leg = (s) => {
     const a = p0(pose, `${s}HipAbd`), h = p0(pose, `${s}Hip`);
     const k = add(H, seg(h, a), TH);
-    return [H, k, add(k, seg(h - p0(pose, `${s}Knee`), a), SH)];
+    const ankle = add(k, seg(h - p0(pose, `${s}Knee`), a), SH);
+    // the foot: at a right angle to the shin, pointing forward, turned by the ankle
+    const d = { x: (ankle.x - k.x) / SH, y: (ankle.y - k.y) / SH };
+    const A = rad(p0(pose, `${s}Ankle`));
+    const toe = add(ankle, { x: d.y * Math.cos(A) - d.x * Math.sin(A), y: -d.x * Math.cos(A) - d.y * Math.sin(A) }, FOOT);
+    return [H, k, ankle, toe];
   };
   const other = side === "r" ? "l" : "r";
   return {
@@ -185,7 +191,13 @@ export function handles(view, side = "r") {
     { key: `${s}Elbow`, limb: "arm", pivot: 1, tip: 2, angle: (p, th) => wrap(unflatten(local(p, th), cosd(p0(p, `${s}ShoulderAbd`))) - p0(p, `${s}Shoulder`)) },
     { key: `${s}Hip`, limb: "leg", pivot: 0, tip: 1, angle: (p, th) => unflatten(local(p, th), cosd(p0(p, `${s}HipAbd`))) },
     { key: `${s}Knee`, limb: "leg", pivot: 1, tip: 2, angle: (p, th) => wrap(p0(p, `${s}Hip`) - unflatten(local(p, th), cosd(p0(p, `${s}HipAbd`)))) },
+    { key: `${s}Ankle`, limb: "leg", pivot: 2, tip: 3, angle: (p, th) => wrap(th - shinDir(p, s) - 90) },
   ];
+}
+// Direction of the shin (knee -> ankle) in the side view, same convention as a drag (0 = down)
+function shinDir(pose, s) {
+  const [, k, a] = sideFigure(pose, s).limbs.leg;
+  return deg(Math.atan2(a.x - k.x, a.y - k.y));
 }
 // front: the segment is (sin a·cos f, cos a·cos f); when cos f < 0 it points the other way
 const frontAngle = (th, f) => (cosd(f) < 0 ? wrap(th + 180) : th);
@@ -201,6 +213,7 @@ export function sliders(key) {
   const row = (k, label) => [k, label, ...LIMITS[k === "trunk" ? "trunk" : k.slice(1)]];
   if (j === "trunk") return [row("trunk", "cxSlLean")];
   if (j === "Shoulder" || j === "Elbow") return [row(`${s}ShoulderAbd`, "cxSlOut"), row(`${s}Shoulder`, "cxSlFwd"), row(`${s}Elbow`, "cxSlBend")];
+  if (j === "Ankle") return [row(`${s}Ankle`, "cxSlAnkle")];
   return [row(`${s}HipAbd`, "cxSlOut"), row(`${s}Hip`, "cxSlFwd"), row(`${s}Knee`, "cxSlBend")];
 }
 export const setJoint = (pose, key, v) => ({ ...pose, [key]: limit(key, v) });
@@ -213,7 +226,7 @@ export function nudge(pose, key, step) {
 export function copySide(pose, side) {
   const o = side === "r" ? "l" : "r";
   const out = { ...pose };
-  for (const k of ["Shoulder", "Elbow", "Hip", "Knee", "ShoulderAbd", "HipAbd"]) out[o + k] = p0(pose, side + k);
+  for (const k of ["Shoulder", "Elbow", "Hip", "Knee", "ShoulderAbd", "HipAbd", "Ankle"]) out[o + k] = p0(pose, side + k);
   return out;
 }
 
@@ -236,6 +249,8 @@ const MEASURES = {
   hip_abduction: (p, s) => Math.max(0, p0(p, `${s}HipAbd`)),
   hip_flexion_extension: (p, s) => Math.abs(p0(p, `${s}Hip`)),
   knee_flexion: (p, s) => p0(p, `${s}Knee`),
+  ankle_dorsiflexion: (p, s) => Math.max(0, p0(p, `${s}Ankle`)),
+  ankle_plantarflexion: (p, s) => Math.max(0, -p0(p, `${s}Ankle`)),
 };
 
 // The measurable movement that changes most (at least 10°): start = first

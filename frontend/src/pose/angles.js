@@ -17,6 +17,8 @@ export const LM = {
   L_HIP: 23,      R_HIP: 24,
   L_KNEE: 25,     R_KNEE: 26,
   L_ANKLE: 27,    R_ANKLE: 28,
+  L_HEEL: 29,     R_HEEL: 30,
+  L_TOE: 31,      R_TOE: 32,   // "foot index": the tip of the foot
 };
 
 // Geometric angle at point b (in degrees) formed by a-b-c, using 3D world
@@ -71,6 +73,34 @@ export function hipAbductionAngle(shoulder, hip, knee, otherHip) {
   const cross = down.x * thigh.y - down.y * thigh.x;
   const dot = down.x * thigh.x + down.y * thigh.y;
   return (Math.atan2(Math.abs(cross), dot) * 180) / Math.PI;
+}
+
+// Ankle: angle between the shin (ankle -> knee) and the foot (heel -> toe tip).
+// They are ~90° apart when the foot is at a right angle to the shin (0°).
+// Toes towards the shin = dorsiflexion, pointed = plantarflexion; each
+// returns 0 when the foot goes the other way. Foot points jitter more than the
+// knee's: a rough angle, good for counting reps.
+function shinFootAngle(knee, ankle, heel, toe) {
+  const shin = { x: knee.x - ankle.x, y: knee.y - ankle.y, z: knee.z - ankle.z };
+  const zero = { x: 0, y: 0, z: 0 };
+  return jointAngle(shin, zero, { x: toe.x - heel.x, y: toe.y - heel.y, z: toe.z - heel.z });
+}
+export function ankleDorsiflexion(knee, ankle, heel, toe) {
+  const g = shinFootAngle(knee, ankle, heel, toe);
+  return g == null ? null : Math.max(0, 90 - g);
+}
+export function anklePlantarflexion(knee, ankle, heel, toe) {
+  const g = shinFootAngle(knee, ankle, heel, toe);
+  return g == null ? null : Math.max(0, g - 90);
+}
+
+// Heel raise: how far the foot (heel -> toe tip) tilts up from flat, with the
+// heel above the toes. World landmarks have y pointing down, so "heel higher"
+// means a smaller y than the toes. Assumes the camera is held upright.
+export function heelRaiseAngle(heel, toe) {
+  const flat = Math.hypot(toe.x - heel.x, toe.z - heel.z);
+  if (flat === 0 && toe.y === heel.y) return null;
+  return Math.max(0, (Math.atan2(toe.y - heel.y, flat) * 180) / Math.PI);
 }
 
 // The exercises from the catalog. For each side: which landmark IDs to
@@ -168,6 +198,9 @@ const MEASURES = {
   flexion: ([a, b, c]) => flexionAngle(a, b, c),
   joint: ([a, b, c]) => jointAngle(a, b, c),
   hipAbduction: ([shoulder, hip, knee, otherHip]) => hipAbductionAngle(shoulder, hip, knee, otherHip),
+  ankleDorsi: ([knee, ankle, heel, toe]) => ankleDorsiflexion(knee, ankle, heel, toe),
+  anklePlantar: ([knee, ankle, heel, toe]) => anklePlantarflexion(knee, ankle, heel, toe),
+  heelRaise: ([heel, toe]) => heelRaiseAngle(heel, toe),
 };
 export const MOVEMENTS = {
   elbow_flexion: { joint: "elbow", measure: "flexion", view: "side", ids: { left: [11, 13, 15], right: [12, 14, 16] } },
@@ -175,6 +208,9 @@ export const MOVEMENTS = {
   hip_flexion_extension: { joint: "hip", measure: "flexion", view: "side", ids: { left: [11, 23, 25], right: [12, 24, 26] } },
   hip_abduction: { joint: "hip", measure: "hipAbduction", view: "front", ids: { left: [11, 23, 25, 24], right: [12, 24, 26, 23] } },
   knee_flexion: { joint: "knee", measure: "flexion", view: "side", ids: { left: [23, 25, 27], right: [24, 26, 28] } },
+  ankle_dorsiflexion: { joint: "ankle", measure: "ankleDorsi", view: "side", ids: { left: [25, 27, 29, 31], right: [26, 28, 30, 32] } },
+  ankle_plantarflexion: { joint: "ankle", measure: "anklePlantar", view: "side", ids: { left: [25, 27, 29, 31], right: [26, 28, 30, 32] } },
+  heel_raise: { joint: "ankle", measure: "heelRaise", view: "side", ids: { left: [29, 31], right: [30, 32] } },
 };
 
 // Makes physio-made exercises ("custom:<id>", from GET /api/custom-exercises)
