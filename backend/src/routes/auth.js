@@ -6,6 +6,9 @@
 //   POST /api/auth/forgot-password { email }                  -> { message }
 //   POST /api/auth/reset-password  { token, password }        -> { token, user }
 //   PUT  /api/auth/lang      { lang } (logged in)             -> the app language, for emails
+//   POST /api/auth/verify-email        { token }               -> { ok }  (link from the sign-up email)
+//   POST /api/auth/resend-verification (logged in)            -> { ok }  a new confirmation email
+//   PUT  /api/auth/tour-done           (logged in)            -> { ok }  first-login guide finished
 // register and login also take { lang }, the app language in use.
 // =============================================================================
 
@@ -13,9 +16,10 @@ import { createHash, randomBytes, randomInt } from 'node:crypto'
 import { Router } from 'express'
 import * as bcrypt from '../config/passwords.js'
 import User from '../models/User.js'
-import { isAdmin, requireAuth, signToken } from '../middleware/auth.js'
-import { authLimiter, resetLimiter } from '../middleware/rateLimiter.js'
+import { isAdmin, requireLogin, signToken } from '../middleware/auth.js'
+import { authLimiter, resetLimiter, verifyEmailLimiter } from '../middleware/rateLimiter.js'
 import { sendPasswordResetEmail } from '../config/mailer.js'
+import { sendVerifyEmail } from '../config/verifyMail.js'
 import { clientUrl } from '../config/deploy.js'
 import { REGIONS } from '../data/pricing.js'
 
@@ -26,6 +30,16 @@ export const APP_LANGS = ['en', 'fr', 'ar', 'hyw', 'es', 'de', 'it', 'tr']
 const appLang = (lang) => (typeof lang === 'string' && APP_LANGS.includes(lang) ? lang : undefined)
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// Emailed links carry a random token; only its SHA-256 hash is stored
+const RESET_MINUTES = 30
+const VERIFY_HOURS = 48
+const hashToken = (token) => createHash('sha256').update(token).digest('hex')
+const emailTokenFields = (token) => ({
+  emailTokenHash: hashToken(token),
+  emailTokenExpires: new Date(Date.now() + VERIFY_HOURS * 3600 * 1000),
+})
+const verifyLink = (token) => `${clientUrl()}/verify-email?token=${token}`
 const BCRYPT_ROUNDS = 10
 
 // Used to compare against when an email doesn't exist, so a login attempt
@@ -74,7 +88,11 @@ router.post('/register', authLimiter, async (req, res, next) => {
     }
 
     const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS)
-    const base = { name: name.trim(), email: normalizedEmail, passwordHash, role, lang: appLang(lang) }
+    const emailToken = randomBytes(32).toString('hex')
+    const base = {
+      name: name.trim(), email: normalizedEmail, passwordHash, role, lang: appLang(lang),
+      emailVerified: false, ...emailTokenFields(emailToken), showTour: true,
+    }
     if (role === 'patient') base.exercises = []
     // optional: pre-selects their region on the Physiotherapists page
     if (role === 'patient' && typeof region === 'string' && Object.hasOwn(REGIONS, region)) base.region = region
@@ -101,6 +119,7 @@ router.post('/register', authLimiter, async (req, res, next) => {
     }
     if (!user) throw new Error('Could not generate a unique public ID')
 
+    sendVerifyEmail(user, verifyLink(emailToken), VERIFY_HOURS)
     res.status(201).json({ token: signToken(user), user: await publicUser(user) })
   } catch (e) {
     next(e)
@@ -138,8 +157,6 @@ router.post('/login', authLimiter, async (req, res, next) => {
 
 // --- Forgot password ---------------------------------------------------------
 
-const RESET_MINUTES = 30
-const hashToken = (token) => createHash('sha256').update(token).digest('hex')
 
 // Always answers the same way, whether or not the email has an account, so
 // this can't be used to find out who is registered. The email is sent in the
@@ -207,7 +224,7 @@ router.post('/reset-password', authLimiter, async (req, res, next) => {
   }
 })
 
-router.get('/me', requireAuth, async (req, res, next) => {
+router.get('/me', requireLogin, async (req, res, next) => {
   try {
     res.json({ user: await publicUser(req.user) })
   } catch (e) {
@@ -215,8 +232,58 @@ router.get('/me', requireAuth, async (req, res, next) => {
   }
 })
 
+// --- Email check -------------------------------------------------------------
+
+// Opened from the sign-up email. No login needed: the link may be opened on
+// another device. The token works once.
+router.post('/verify-email', authLimiter, async (req, res, next) => {
+  try {
+    const { token } = req.body ?? {}
+    const user = typeof token === 'string' && /^[a-f0-9]{64}$/.test(token)
+      ? await User.findOne({ emailTokenHash: hashToken(token), emailTokenExpires: { $gt: new Date() } })
+      : null
+    if (!user) return res.status(400).json({ error: 'This confirmation link is invalid or has expired' })
+    user.emailVerified = true
+    user.emailTokenHash = undefined
+    user.emailTokenExpires = undefined
+    await user.save()
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// A new confirmation email (the old link stops working). Strict limit: it sends email.
+router.post('/resend-verification', verifyEmailLimiter, requireLogin, async (req, res, next) => {
+  try {
+    const user = req.user
+    if (user.emailVerified === false) {
+      const token = randomBytes(32).toString('hex')
+      Object.assign(user, emailTokenFields(token))
+      await user.save()
+      sendVerifyEmail(user, verifyLink(token), VERIFY_HOURS)
+    }
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// First-login guide finished or skipped: don't show it again on any device
+router.put('/tour-done', requireLogin, async (req, res, next) => {
+  try {
+    if (req.user.showTour) {
+      req.user.showTour = undefined
+      await req.user.save()
+    }
+    res.json({ ok: true })
+  } catch (e) {
+    next(e)
+  }
+})
+
 // The person switched the app language: emails follow it
-router.put('/lang', requireAuth, async (req, res, next) => {
+router.put('/lang', requireLogin, async (req, res, next) => {
   try {
     const lang = appLang(req.body?.lang)
     if (!lang) return res.status(400).json({ error: 'Unknown language' })

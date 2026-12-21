@@ -199,7 +199,7 @@ export default function Mannequin({ recording, onChange }) {
       <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
         <div className="flex flex-col gap-3">
           <div className="relative">
-            <svg ref={svgRef} viewBox={`${BOX.x} ${BOX.y} ${BOX.w} ${BOX.h}`}
+            <svg ref={svgRef} data-tour="mq-figure" viewBox={`${BOX.x} ${BOX.y} ${BOX.w} ${BOX.h}`}
               className={`mannequin mannequin-3d mx-auto w-full max-w-[24rem] touch-none select-none rounded-3xl ${dragging ? '' : 'cursor-grab active:cursor-grabbing'}`}
               onPointerDown={onBackDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
               role="group" aria-label={`${t.cxRecTitle} · ${t.cx3dLabel}`} dir="ltr">
@@ -261,7 +261,7 @@ export default function Mannequin({ recording, onChange }) {
         </div>
 
         <div className="flex flex-col gap-2 sm:w-56">
-          <button type="button" className="btn-primary justify-start" disabled={full} onClick={savePos}>
+          <button type="button" className="btn-primary justify-start" disabled={full} onClick={savePos} data-tour="mq-add">
             {sel === null ? <Plus aria-hidden /> : <Save aria-hidden />} {sel === null ? t.cxAddPos : t.cxUpdatePos(sel + 1)}
           </button>
           {sel !== null && (
@@ -270,7 +270,7 @@ export default function Mannequin({ recording, onChange }) {
               <button type="button" className="btn-danger" onClick={removePos} aria-label={t.cxRemovePos}><Trash2 aria-hidden /></button>
             </div>
           )}
-          <button type="button" className="btn-secondary justify-start" disabled={frames.length < 2}
+          <button type="button" className="btn-secondary justify-start" disabled={frames.length < 2} data-tour="mq-play"
             onClick={() => { setSel(null); setPlaying((p) => !p) }}>
             {playing ? <Pause aria-hidden /> : <Play aria-hidden className="rtl:-scale-x-100" />} {playing ? t.cxStop : t.cxPlay}
           </button>
@@ -278,7 +278,7 @@ export default function Mannequin({ recording, onChange }) {
             <RotateCcw aria-hidden /> {t.cxReset}
           </button>
           <p className="mt-1 text-xs font-semibold text-muted">{t.cxPositions(frames.length, MAX_FRAMES)}</p>
-          <ol className="flex flex-wrap gap-1.5" aria-live="polite">
+          <ol className="flex flex-wrap gap-1.5" aria-live="polite" data-tour="mq-frames">
             {frames.map((_, i) => {
               const Icon = i === 0 ? Flag : i === frames.length - 1 ? FlagTriangleRight : null
               return (

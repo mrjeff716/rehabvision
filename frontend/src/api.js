@@ -4,6 +4,8 @@
 // sessions that couldn't be sent (offline) so they can be sent later.
 // =============================================================================
 
+import { tabToken } from "./auth/tabToken.js";
+
 const TOKEN_KEY = "authToken";
 const PENDING_KEY = "pendingSessions";
 
@@ -18,8 +20,11 @@ function storageSet(key, value) {
   } catch { /* ignore */ }
 }
 
-export const getToken = () => storageGet(TOKEN_KEY);
-export const setToken = (token) => storageSet(TOKEN_KEY, token);
+// Each tab keeps its own login (see auth/tabToken.js)
+const loginToken = tabToken({ getItem: storageGet, setItem: storageSet, removeItem: (k) => storageSet(k, null) }, TOKEN_KEY);
+if (typeof window !== "undefined") window.addEventListener("storage", loginToken.onStorage);
+export const getToken = loginToken.get;
+export const setToken = loginToken.set;
 
 // Admin page (/admin): its own token, separate from any physio/patient login on
 // this device. While the admin page is open (setAdminMode(true)), every request

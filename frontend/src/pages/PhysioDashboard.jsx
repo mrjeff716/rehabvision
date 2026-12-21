@@ -56,8 +56,10 @@ export default function PhysioDashboard() {
 
   return (
     <div className="flex flex-col gap-8">
+      <div data-tour="tabs">
       <Tabs label={t.dashboardNav} value={tab} onChange={go} prevLabel={t.tabsPrev} nextLabel={t.tabsNext}
         tabs={tabs.map(([key, label, Icon]) => [key, label, Icon, key === 'verification' && notVerified ? '!' : 0])} />
+      </div>
 
       {error && <p role="alert" className="alert-error">{tr(error)}</p>}
 

@@ -192,7 +192,7 @@ const PatientHome = () => {
       {error && <p role="alert" className="alert-error">{tr(error)}</p>}
 
       {/* --- Physiotherapist --- */}
-      <section>
+      <section data-tour="physio">
         <h2 className="section-title">{t.myPhysio}</h2>
         {user.physio ? (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-accent-tint px-4 py-3">
@@ -236,7 +236,7 @@ const PatientHome = () => {
       )}
 
       {/* --- Exercises --- */}
-      <section>
+      <section data-tour="exercises">
         <h2 className="section-title">{t.myExercises}</h2>
         {!user.physio ? (
           <p className="card border-dashed px-5 py-8 text-center text-sm text-muted">{t.addPhysioFirst}</p>

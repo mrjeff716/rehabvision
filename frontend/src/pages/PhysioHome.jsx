@@ -104,7 +104,7 @@ const PhysioHome = () => {
   return (
     <div className="stagger flex flex-col gap-8">
       {/* the physio's payment ID: written in the Whish transfer note (patients join with invites) */}
-      <section className="panel flex flex-col gap-4 sm:flex-row sm:items-center">
+      <section data-tour="public-id" className="panel flex flex-col gap-4 sm:flex-row sm:items-center">
         <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent-tint text-accent"><IdCard className="h-5 w-5" /></span>
         <div className="min-w-0 flex-1">
           <h2 className="font-semibold">{t.payIdLabel}</h2>
@@ -121,7 +121,7 @@ const PhysioHome = () => {
 
       {error && <p role="alert" className="alert-error">{tr(error)}</p>}
 
-      <section>
+      <section data-tour="flags">
         <h2 className="section-title">{t.needsAttention}</h2>
         {flags === null ? (
           <div className="skeleton h-12" aria-busy="true" aria-label={t.loading} />
@@ -139,7 +139,7 @@ const PhysioHome = () => {
         )}
       </section>
 
-      <section>
+      <section data-tour="patients">
         <div className="mb-4 flex items-center justify-between gap-3 pt-1">
           <h2 className="section-title mb-0">{t.myPatients}</h2>
           <button className="btn-secondary" onClick={refresh} disabled={refreshing}>
@@ -239,7 +239,7 @@ function PatientCard({ patient, catalog, maxExercises, onChanged, onError }) {
       )}
 
       <div className="mt-4 flex flex-wrap gap-2 border-t border-rule pt-4">
-        <button className="btn-secondary" onClick={() => setEditing(!editing)} disabled={!catalog} aria-expanded={editing}>
+        <button className="btn-secondary" onClick={() => setEditing(!editing)} disabled={!catalog} aria-expanded={editing} data-tour="edit-exercises">
           {editing ? t.closeEditor : t.editExercises}
         </button>
         <button className="btn-secondary" onClick={toggleSessions} aria-expanded={Boolean(sessions)} disabled={loadingSessions}>

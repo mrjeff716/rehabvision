@@ -111,7 +111,7 @@ function Editor({ initial, onCancel, onSaved, onTry }) {
         <section className="flex flex-col gap-3">
           <h4 className="font-semibold">{t.cxRecTitle}</h4>
           <Mannequin recording={d.recording} onChange={(recording) => set({ recording })} />
-          <p className={detected ? 'alert-success text-sm' : 'well text-sm text-muted'} aria-live="polite">
+          <p className={detected ? 'alert-success text-sm' : 'well text-sm text-muted'} aria-live="polite" data-tour="cx-detected">
             {detected
               ? t.cxDetected(movementLabel(detected.movement), detected.side === 'right' ? t.right : t.left, detected.startAngle, detected.endAngle)
               : d.recording.frames.length >= 2 ? t.cxNoMovement : t.cxRecordFirst}
@@ -119,7 +119,7 @@ function Editor({ initial, onCancel, onSaved, onTry }) {
         </section>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2" data-tour="cx-text">
         <Field label={t.cxName} help={t.cxNameHelp} wide>
           <input className="field" required maxLength={80} value={d.name} onChange={(e) => set({ name: e.target.value })} dir="auto" lang={d.lang} />
         </Field>
@@ -170,10 +170,10 @@ function Editor({ initial, onCancel, onSaved, onTry }) {
 
       {error && <p role="alert" className="alert-error">{tr(error)}</p>}
       <div className="flex flex-wrap gap-2">
-        <button className="btn-primary" disabled={busy}>
+        <button className="btn-primary" disabled={busy} data-tour="cx-save">
           {busy && <LoaderCircle aria-hidden className="animate-spin" />} {t.cxSave}
         </button>
-        <button type="button" className="btn-secondary" onClick={() => onTry(body())}>
+        <button type="button" className="btn-secondary" onClick={() => onTry(body())} data-tour="cx-try">
           <Camera aria-hidden /> {t.cxTry}
         </button>
         <button type="button" className="btn-ghost" onClick={onCancel}>{t.cancel}</button>
@@ -254,11 +254,11 @@ export default function CustomExercisesPanel() {
         <p className="max-w-2xl text-sm text-muted">{t.cxIntro}</p>
         {!editing && (
           <div className="grid gap-3 sm:grid-cols-2">
-            <button className="card card-hover flex items-start gap-4 p-5 text-start" onClick={() => setEditing(emptyDraft(lang, 'template'))}>
+            <button className="card card-hover flex items-start gap-4 p-5 text-start" onClick={() => setEditing(emptyDraft(lang, 'template'))} data-tour="cx-template">
               <LayoutTemplate aria-hidden className="h-8 w-8 shrink-0 text-accent" />
               <span><span className="block font-semibold">{t.cxFromTemplate}</span><span className="text-sm text-muted">{t.cxFromTemplateHelp}</span></span>
             </button>
-            <button className="card card-hover flex items-start gap-4 p-5 text-start" onClick={() => setEditing(emptyDraft(lang, 'mannequin'))}>
+            <button className="card card-hover flex items-start gap-4 p-5 text-start" onClick={() => setEditing(emptyDraft(lang, 'mannequin'))} data-tour="cx-record">
               <PersonStanding aria-hidden className="h-8 w-8 shrink-0 text-accent" />
               <span><span className="block font-semibold">{t.cxFromRecording}</span><span className="text-sm text-muted">{t.cxFromRecordingHelp}</span></span>
             </button>

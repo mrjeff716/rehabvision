@@ -44,6 +44,15 @@ const userSchema = new mongoose.Schema(
     // Set when the password changes; login tokens issued before this stop working
     passwordChangedAt: { type: Date, default: null },
 
+    // Email check: false until the person opens the link we email at sign-up.
+    // Accounts made before this existed have no value and are not asked.
+    // Only a SHA-256 hash of the link's token is stored (like resetTokenHash).
+    emailVerified: { type: Boolean, default: undefined },
+    emailTokenHash: { type: String, default: undefined, index: { sparse: true } },
+    emailTokenExpires: { type: Date, default: undefined },
+    // First-login guide: true for new accounts until they finish or skip it
+    showTour: { type: Boolean, default: undefined },
+
     // Physio only: the ID patients type in to find them. "sparse" lets
     // patients (who have none) share the unique index.
     publicId: { type: String, unique: true, sparse: true },
@@ -155,6 +164,8 @@ userSchema.set('toJSON', {
     delete ret.resetTokenHash
     delete ret.resetTokenExpires
     delete ret.passwordChangedAt
+    delete ret.emailTokenHash
+    delete ret.emailTokenExpires
     delete ret.__v
     return ret
   },

@@ -6,16 +6,18 @@
 // =============================================================================
 
 import { useEffect, useRef, useState } from 'react'
-import { Camera, Check, FileText, LoaderCircle, Plus, Trash2, Upload } from 'lucide-react'
+import { Camera, Check, FileText, LoaderCircle, Plus, Trash2, Upload, Video } from 'lucide-react'
 import { api, apiBlob } from '../api'
 import { useLang } from '../i18n/AppLanguage'
+import WebcamCapture, { canUseWebcam } from './WebcamCapture'
 
 const MAX_BYTES = 4 * 1024 * 1024
 const MAX_SIDE = 1800
 
 async function prepare(file) {
   if (file.type === 'application/pdf') return { mime: file.type, blob: file }
-  const img = await createImageBitmap(file) // throws for formats the browser can't read (e.g. HEIC)
+  // formats the browser can't read (e.g. HEIC from an iPhone): ask for another photo
+  const img = await createImageBitmap(file).catch(() => { throw new Error('Upload a photo (JPG, PNG, WebP) or a PDF') })
   const scale = Math.min(1, MAX_SIDE / Math.max(img.width, img.height))
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(img.width * scale)
@@ -55,13 +57,18 @@ export default function DocCapture({ kind, docs = [], required, multi, selfie, l
   const [error, setError] = useState('')
   const cameraRef = useRef(null)
   const fileRef = useRef(null)
+  const [webcam, setWebcam] = useState(false)
+  const [desktop] = useState(canUseWebcam)
   const [label, hint] = t.docKinds[kind] ?? [kind, '']
   const done = docs.length > 0
 
-  const upload = async (e) => {
+  const upload = (e) => {
     const file = e.target.files?.[0]
     e.target.value = '' // the same photo can be chosen again after a retake
-    if (!file) return
+    if (file) send(file)
+  }
+
+  const send = async (file) => {
     setError('')
     setBusy(true)
     try {
@@ -119,16 +126,22 @@ export default function DocCapture({ kind, docs = [], required, multi, selfie, l
         </ul>
       )}
 
-      {canAdd && (
+      {canAdd && webcam && (
+        <WebcamCapture label={label} selfie={selfie} onClose={() => setWebcam(false)}
+          onUse={(blob) => { setWebcam(false); send(blob) }} />
+      )}
+
+      {canAdd && !webcam && (
         <div className="mt-auto flex flex-wrap gap-2">
           {/* capture opens the camera directly on phones; desktops show a file picker */}
           <input ref={cameraRef} type="file" accept="image/*" capture={selfie ? 'user' : 'environment'} className="sr-only" tabIndex={-1} onChange={upload} />
           <input ref={fileRef} type="file" accept="image/*,application/pdf" className="sr-only" tabIndex={-1} onChange={upload} />
-          <button type="button" className="btn-primary" disabled={busy} onClick={() => cameraRef.current.click()} aria-label={`${selfie ? t.takeSelfie : t.takePhoto}: ${label}`}>
-            {busy ? <LoaderCircle aria-hidden className="animate-spin" /> : done && multi ? <Plus aria-hidden /> : <Camera aria-hidden />}
-            {busy ? t.uploading : done ? (multi ? t.addAnother : t.retake) : selfie ? t.takeSelfie : t.takePhoto}
+          {/* on a computer the camera input is only a file picker: offer the webcam instead */}
+          <button type="button" className="btn-primary" disabled={busy} onClick={() => (desktop ? setWebcam(true) : cameraRef.current.click())} aria-label={`${desktop ? t.webcamPhoto : selfie ? t.takeSelfie : t.takePhoto}: ${label}`}>
+            {busy ? <LoaderCircle aria-hidden className="animate-spin" /> : done && multi ? <Plus aria-hidden /> : desktop ? <Video aria-hidden /> : <Camera aria-hidden />}
+            {busy ? t.uploading : done ? (multi ? t.addAnother : t.retake) : desktop ? t.webcamPhoto : selfie ? t.takeSelfie : t.takePhoto}
           </button>
-          {!selfie && (
+          {(!selfie || desktop) && (
             <button type="button" className="btn-secondary" disabled={busy} onClick={() => fileRef.current.click()} aria-label={`${t.uploadFile}: ${label}`}>
               <Upload aria-hidden /> {t.uploadFile}
             </button>

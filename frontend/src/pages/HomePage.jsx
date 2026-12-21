@@ -4,15 +4,17 @@
 // while scrolling down and comes back on scroll up.
 // =============================================================================
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router'
-import { BadgeCheck, Dumbbell, LogOut, UsersRound } from 'lucide-react'
+import { BadgeCheck, CircleHelp, Dumbbell, LogOut, UsersRound } from 'lucide-react'
 import { useAuth } from '../auth/authContext'
 import PatientHome from './PatientHome'
 import PhysioDashboard from './PhysioDashboard'
 import PhysiosPage from './PhysiosPage'
 import PhysioProfilePage from './PhysioProfilePage'
 import SiteFooter from '../components/SiteFooter'
+import CheckEmailScreen from '../components/CheckEmailScreen'
+import Tour from '../components/Tour'
 import useHideOnScroll from '../components/useHideOnScroll'
 import { api } from '../api'
 import { LanguagePicker, useLang } from '../i18n/AppLanguage'
@@ -24,7 +26,7 @@ function PatientNav() {
   return (
     <nav aria-label={t.patientNav} className="tabs mb-6 w-fit max-w-full sm:mb-8">
       <NavLink to="/" end className={cls}><Dumbbell aria-hidden /> {t.navExercises}</NavLink>
-      <NavLink to="/physios" className={cls}><UsersRound aria-hidden /> {t.navPhysios}</NavLink>
+      <NavLink to="/physios" className={cls} data-tour="physios"><UsersRound aria-hidden /> {t.navPhysios}</NavLink>
     </nav>
   )
 }
@@ -48,6 +50,11 @@ const HomePage = ({ section = 'home' }) => {
   const isPhysio = user.role === 'physio'
   const initials = user.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
   useSaveLanguage(user)
+  // first-login guide: opens by itself for new accounts, and from the Guide button
+  const [tourOpen, setTourOpen] = useState(() => !!user.showTour)
+
+  // New accounts confirm their email before using the app (the server enforces it too)
+  if (user.emailVerified === false) return <CheckEmailScreen />
 
   return (
     <>
@@ -69,6 +76,9 @@ const HomePage = ({ section = 'home' }) => {
                 </span>
               </span>
             </span>
+            <button className="btn-ghost shrink-0 max-sm:px-2.5" onClick={() => setTourOpen(true)} title={t.tourLabel} data-tour="guide">
+              <CircleHelp aria-hidden /> <span className="sr-only sm:not-sr-only">{t.tourOpen}</span>
+            </button>
             <LanguagePicker />
             <button className="btn-ghost shrink-0 max-sm:px-2.5" onClick={logout} title={t.logout}>
               <LogOut aria-hidden className="rtl:-scale-x-100" /> <span className="sr-only sm:not-sr-only">{t.logout}</span>
@@ -87,6 +97,7 @@ const HomePage = ({ section = 'home' }) => {
         )}
       </main>
       <SiteFooter />
+      <Tour open={tourOpen} onClose={() => setTourOpen(false)} />
     </>
   )
 }
