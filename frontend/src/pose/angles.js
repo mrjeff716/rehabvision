@@ -103,6 +103,22 @@ export function heelRaiseAngle(heel, toe) {
   return Math.max(0, (Math.atan2(toe.y - heel.y, flat) * 180) / Math.PI);
 }
 
+// Fingers bending into a fist, from the hand model's 21 points (0 = wrist;
+// each finger: knuckle (MCP), middle joint (PIP), end joint (DIP), tip).
+// For index, middle, ring and little finger: the average bend at the knuckle
+// and at the middle joint. 0° = hand open and flat, about 90° = a full fist.
+// Points: [wrist, then MCP, PIP, DIP of each finger]. Thumb not included.
+export function fingerBend([wrist, ...f]) {
+  const bends = [];
+  for (let i = 0; i < 12; i += 3) {
+    const [mcp, pip, dip] = f.slice(i, i + 3);
+    const a = flexionAngle(wrist, mcp, pip), b = flexionAngle(mcp, pip, dip);
+    if (a == null || b == null) return null;
+    bends.push((a + b) / 2);
+  }
+  return bends.reduce((x, y) => x + y, 0) / bends.length;
+}
+
 // The exercises from the catalog. For each side: which landmark IDs to
 // use, and how to turn them into the clinical angle.
 export const EXERCISES = {
@@ -191,6 +207,10 @@ export const EXERCISES = {
 };
 
 // Landmark IDs an exercise needs on a given side (or null if unknown)
+// The hand model's points used for finger bends: wrist, then MCP, PIP, DIP of
+// the index, middle, ring and little fingers
+const HAND_IDS = [0, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19];
+
 // Movements physios can build their own exercises from (templates and the body
 // model). Same keys and landmark IDs as backend/src/data/movements.js (a test
 // checks); `measure` names the maths used.
@@ -201,6 +221,7 @@ const MEASURES = {
   ankleDorsi: ([knee, ankle, heel, toe]) => ankleDorsiflexion(knee, ankle, heel, toe),
   anklePlantar: ([knee, ankle, heel, toe]) => anklePlantarflexion(knee, ankle, heel, toe),
   heelRaise: ([heel, toe]) => heelRaiseAngle(heel, toe),
+  fingers: (points) => fingerBend(points),
 };
 export const MOVEMENTS = {
   elbow_flexion: { joint: "elbow", measure: "flexion", view: "side", ids: { left: [11, 13, 15], right: [12, 14, 16] } },
@@ -211,6 +232,10 @@ export const MOVEMENTS = {
   ankle_dorsiflexion: { joint: "ankle", measure: "ankleDorsi", view: "side", ids: { left: [25, 27, 29, 31], right: [26, 28, 30, 32] } },
   ankle_plantarflexion: { joint: "ankle", measure: "anklePlantar", view: "side", ids: { left: [25, 27, 29, 31], right: [26, 28, 30, 32] } },
   heel_raise: { joint: "ankle", measure: "heelRaise", view: "side", ids: { left: [29, 31], right: [30, 32] } },
+  // Wrist bend up or down (either way), from the pose model's rough hand point
+  wrist_flexion_extension: { joint: "wrist", measure: "flexion", view: "side", ids: { left: [13, 15, 19], right: [14, 16, 20] } },
+  // model "hand": measured with the hand model (ids are its 21 points, same for both hands)
+  finger_flexion: { joint: "hand", measure: "fingers", view: "side", model: "hand", ids: { left: HAND_IDS, right: HAND_IDS } },
 };
 
 // Makes physio-made exercises ("custom:<id>", from GET /api/custom-exercises)
@@ -218,9 +243,12 @@ export const MOVEMENTS = {
 export function registerCustomExercises(entries = []) {
   for (const e of entries) {
     const m = MOVEMENTS[e.movement];
-    if (m) EXERCISES[e.id] = { landmarks: m.ids, measure: MEASURES[m.measure] };
+    if (m) EXERCISES[e.id] = { landmarks: m.ids, measure: MEASURES[m.measure], model: m.model };
   }
 }
+
+// Which model the coach runs for this exercise: "pose" (body) or "hand"
+export const modelFor = (exerciseId) => EXERCISES[exerciseId]?.model ?? "pose";
 
 export function landmarksFor(exerciseId, side) {
   return EXERCISES[exerciseId]?.landmarks[side] ?? null;

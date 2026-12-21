@@ -202,6 +202,7 @@ function Editor({ initial, onCancel, onSaved, onTry }) {
       <section className="flex flex-col gap-3">
           <h4 className="font-semibold">{t.cxRecTitle}</h4>
           <Mannequin key={d.aiRound} recording={d.recording} onChange={(recording) => set({ recording })} />
+          {['wrist', 'hand'].includes(MOVEMENTS[d.movement]?.joint) && <p className="well text-sm">{t.cxHandNote}</p>}
           <p className={detected ? 'alert-success text-sm' : 'well text-sm text-muted'} aria-live="polite" data-tour="cx-detected">
             {detected
               ? t.cxDetected(movementLabel(detected.movement), detected.side === 'right' ? t.right : t.left, detected.startAngle, detected.endAngle)

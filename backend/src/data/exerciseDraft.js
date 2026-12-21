@@ -29,6 +29,8 @@ export const SAFE_RANGES = {
   ankle_dorsiflexion: [0, 20],
   ankle_plantarflexion: [0, 45],
   heel_raise: [0, 40],
+  wrist_flexion_extension: [0, 70],
+  finger_flexion: [0, 90],
 }
 
 const MEANING = {
@@ -40,6 +42,8 @@ const MEANING = {
   ankle_dorsiflexion: 'toes pulled up towards the shin; 0 = foot at a right angle to the shin',
   ankle_plantarflexion: 'toes pointed down; 0 = foot at a right angle to the shin',
   heel_raise: 'standing, heels lifted off the floor (up on the toes); 0 = feet flat',
+  wrist_flexion_extension: 'wrist bent up or down (either way); 0 = hand in line with the forearm',
+  finger_flexion: 'fingers bending into a fist (one hand, shown to the camera); 0 = hand open and flat, 90 = full fist',
 }
 
 const LANG_NAMES = { en: 'English', fr: 'French', ar: 'Arabic', hyw: 'Western Armenian', es: 'Spanish', de: 'German', it: 'Italian', tr: 'Turkish' }
@@ -58,7 +62,7 @@ Rules:
 ${moves}
 - startAngle is where each rep begins, endAngle where it ends (the target). Stay inside the movement's range and prefer cautious, typical rehab values. They must be at least 10° apart.
 - If the description doesn't say which side, position or how far, ask (status "unsure"), with up to 3 short questions. Fill in "exercise" with your best guess anyway.
-- If none of the movements fits (for example toe curls, neck or wrist exercises), use status "unsupported", explain in one note, and leave "exercise" out.
+- If none of the movements fits (for example toe curls, neck turns, thumb or single-finger exercises), use status "unsupported", explain in one note, and leave "exercise" out.
 - Write name, setup, steps, camera and equipment in ${LANG_NAMES[lang]}, for the patient, in simple words ("you"). setup max 400 characters; 1 to 8 steps, max 200 characters each; name max 80.
 - notes: up to 3 short safety points for the physiotherapist (not the patient), only if useful.
 

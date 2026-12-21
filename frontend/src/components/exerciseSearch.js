@@ -10,7 +10,7 @@
 //   - names starting with what was typed come first, then the catalog order
 // =============================================================================
 
-export const JOINTS = ['shoulder', 'elbow', 'hip', 'knee', 'ankle']
+export const JOINTS = ['shoulder', 'elbow', 'wrist', 'hand', 'hip', 'knee', 'ankle']
 
 // Lower-case, without accents or marks, with look-alike letters unified
 export function fold(text) {

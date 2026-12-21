@@ -118,7 +118,7 @@ export function catalogBrief(doc) {
   const entry = {
     id,
     name: doc.name,
-    region: ['elbow', 'shoulder'].includes(m.joint) ? 'upper_body' : 'lower_body',
+    region: ['elbow', 'shoulder', 'wrist', 'hand'].includes(m.joint) ? 'upper_body' : 'lower_body',
     primary_joint: m.joint,
     movement: doc.movement,
     purpose: 'TODO (review team): one-line purpose',
@@ -140,11 +140,13 @@ export function catalogBrief(doc) {
     form_flags: [],
     sources: ['mediapipe_landmarks'],
   }
-  const fn = { flexion: 'flexionAngle', joint: 'jointAngle', hipAbduction: 'hipAbductionAngle', ankleDorsi: 'ankleDorsiflexion', anklePlantar: 'anklePlantarflexion', heelRaise: 'heelRaiseAngle' }[m.measure]
+  const fn = { flexion: 'flexionAngle', joint: 'jointAngle', hipAbduction: 'hipAbductionAngle', ankleDorsi: 'ankleDorsiflexion', anklePlantar: 'anklePlantarflexion', heelRaise: 'heelRaiseAngle', fingers: 'fingerBend' }[m.measure]
   const args = m.names.map((n) => n.replace('_h', 'H')).join(', ')
   const anglesCode =
     `  ${id}: {\n    landmarks: { left: [${m.ids.left.join(', ')}], right: [${m.ids.right.join(', ')}] },\n` +
-    `    measure: ([${args}]) => ${fn}(${args}),\n  },`
+    (m.model === 'hand' // the hand model's points, passed as one list
+      ? `    model: "hand",\n    measure: (points) => ${fn}(points),\n  },`
+      : `    measure: ([${args}]) => ${fn}(${args}),\n  },`)
   return {
     id,
     entry,

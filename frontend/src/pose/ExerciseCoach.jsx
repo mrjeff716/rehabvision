@@ -14,10 +14,10 @@
 // =============================================================================
 
 import { useEffect, useRef, useState } from "react";
-import { DrawingUtils, PoseLandmarker } from "@mediapipe/tasks-vision";
+import { DrawingUtils, HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
 import { usePoseLandmarker } from "./usePoseLandmarker";
 import {
-  landmarksFor, measureAngle, visibleEnough, makeSmoother, makeRepCounter, outsideSafeRange,
+  landmarksFor, measureAngle, modelFor, visibleEnough, makeSmoother, makeRepCounter, outsideSafeRange,
 } from "./angles";
 import { makeSpeechGate } from "./speechGate";
 import { getStrings, DEFAULT_LANG } from "../i18n/messages";
@@ -55,7 +55,9 @@ function speak(text, speechLang) {
 export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, onFinish, onCancel }) {
   const videoRef = useRef(null);   // the <video> showing the camera
   const canvasRef = useRef(null);  // the <canvas> on top where the skeleton is drawn
-  const { landmarkerRef, ready, error } = usePoseLandmarker(); // the pose model
+  // the body (pose) model, or the hand model for finger exercises
+  const model = modelFor(assignment.exerciseId);
+  const { landmarkerRef, ready, error } = usePoseLandmarker(model);
 
   // All text (spoken + on screen) in the chosen language.
   // Kept in a ref too, so the detection loop always uses the current language
@@ -157,11 +159,13 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
       if (!lms || !world) { setTracking(false); return; } // no person found in this frame
 
       // Draw the skeleton: green lines between joints, orange dots on joints
-      draw.drawConnectors(lms, PoseLandmarker.POSE_CONNECTIONS, { color: "#4ade80", lineWidth: 3 });
+      const lines = model === "hand" ? HandLandmarker.HAND_CONNECTIONS : PoseLandmarker.POSE_CONNECTIONS;
+      draw.drawConnectors(lms, lines, { color: "#4ade80", lineWidth: 3 });
       draw.drawLandmarks(lms, { color: "#f97316", radius: 3 });
 
-      // If part of the limb is off-camera, the angle can't be trusted
-      if (!visibleEnough(lms, points)) {
+      // If part of the limb is off-camera, the angle can't be trusted.
+      // (The hand model has no per-point visibility: a found hand is a whole hand.)
+      if (model !== "hand" && !visibleEnough(lms, points)) {
         setTracking(false);
         setWarning(tRef.current.ui.moveIntoView);
         say("notVisible");
@@ -199,7 +203,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
     loop();
     // Cleanup: stop the loop when leaving this screen
     return () => cancelAnimationFrame(rafId);
-  }, [ready, points, assignment, landmarkerRef]);
+  }, [ready, points, assignment, landmarkerRef, model]);
 
   // 3. Hand only numbers to the parent, never video (privacy)
   function finish() {
@@ -284,7 +288,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
         {!cameraError && (
           <p className="hud-pill" role="status">
             <i aria-hidden className={status === "tracking" ? "bg-green-400" : status === "loading" ? "animate-pulse bg-white" : "animate-pulse bg-amber-400"} />
-            {status === "loading" ? t.ui.loading : status === "tracking" ? t.ui.tracking : t.ui.findingYou}
+            {status === "loading" ? t.ui.loading : status === "tracking" ? t.ui.tracking : model === "hand" ? t.ui.findingHand : t.ui.findingYou}
           </p>
         )}
         {/* warnings sit on the video too, big enough to read from across the room */}

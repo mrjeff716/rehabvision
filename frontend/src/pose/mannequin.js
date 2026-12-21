@@ -288,6 +288,8 @@ const JOINT_OF = {
 const FRONT = ["hip_abduction"];
 export function recordingFor({ position, movement, side, startAngle, endAngle }) {
   const s = side === "left" ? "l" : "r";
+  // wrist and finger movements can't be posed on this figure yet: no positions
+  if (!JOINT_OF[movement]) return { view: "side", side: s, frames: [] };
   const base = { ...NEUTRAL, ...BASE[position] };
   const at = (a) => {
     const [joint, v] = JOINT_OF[movement](Number(a) || 0);

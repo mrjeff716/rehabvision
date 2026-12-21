@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   jointAngle, flexionAngle, hipAbductionAngle, makeRepCounter, measureAngle,
-  outsideSafeRange, EXERCISES, MOVEMENTS, ankleDorsiflexion, anklePlantarflexion, heelRaiseAngle,
+  outsideSafeRange, EXERCISES, MOVEMENTS, ankleDorsiflexion, anklePlantarflexion, heelRaiseAngle, fingerBend,
+  registerCustomExercises, modelFor,
 } from "./angles.js";
 import { MOVEMENTS as SERVER_MOVEMENTS } from "../../../backend/src/data/movements.js";
 
@@ -285,7 +286,26 @@ test("heel raise: flat foot 0°, heel above the toes gives the tilt", () => {
 test("the website's movements match the server's (keys, joint, view, landmark IDs)", () => {
   assert.deepEqual(Object.keys(MOVEMENTS), Object.keys(SERVER_MOVEMENTS));
   for (const [k, m] of Object.entries(SERVER_MOVEMENTS)) {
-    assert.deepEqual({ joint: MOVEMENTS[k].joint, measure: MOVEMENTS[k].measure, view: MOVEMENTS[k].view, ids: MOVEMENTS[k].ids },
-      { joint: m.joint, measure: m.measure, view: m.view, ids: m.ids }, k);
+    assert.deepEqual({ joint: MOVEMENTS[k].joint, measure: MOVEMENTS[k].measure, view: MOVEMENTS[k].view, ids: MOVEMENTS[k].ids, model: MOVEMENTS[k].model },
+      { joint: m.joint, measure: m.measure, view: m.view, ids: m.ids, model: m.model }, k);
   }
+});
+
+test("finger bend: flat hand 0°, a right angle at knuckle and middle joint 90°", () => {
+  // four fingers fanning out from the wrist, pointing up (y down in world landmarks)
+  const flat = [p(0, 0)], fist = [p(0, 0)];
+  for (const x of [-0.03, -0.01, 0.01, 0.03]) {
+    const at = (k) => p(x * k, -0.08 * k); // straight on from wrist through the knuckle
+    flat.push(at(1), at(1.4), at(1.65));
+    fist.push(at(1), p(x, -0.08, 0.03), p(x, -0.05, 0.03)); // bent forward at MCP, then down at PIP
+  }
+  close(fingerBend(flat), 0);
+  close(fingerBend(fist), 90, 12); // fingers fan out, so not exactly 90
+});
+
+test("finger exercises run on the hand model, body ones on the pose model", () => {
+  registerCustomExercises([{ id: "custom:fist", movement: "finger_flexion" }, { id: "custom:wrist", movement: "wrist_flexion_extension" }]);
+  assert.equal(modelFor("custom:fist"), "hand");
+  assert.equal(modelFor("custom:wrist"), "pose");
+  assert.equal(modelFor("supine_heel_slide"), "pose");
 });
