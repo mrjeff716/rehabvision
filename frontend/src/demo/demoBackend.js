@@ -259,8 +259,8 @@ export async function handleDemoRequest(path, { method = 'GET', body } = {}, ctx
     }
   }
 
-  // Model videos: none in the demo (uploads would reach the real server)
-  if (method === 'GET' && route === '/videos/mine') return { videos: [] }
+  // Exercise videos, photos and links: none in the demo (uploads would reach the real server)
+  if (method === 'GET' && (route === '/resources/mine' || route === '/resources/for-me')) return { resources: [] }
 
   fail(403, DEMO_BLOCKED)
 }

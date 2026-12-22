@@ -13,7 +13,7 @@ const customExerciseSchema = new mongoose.Schema(
     owner: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     name: { type: String, required: true, maxlength: 80 },
     movement: { type: String, enum: Object.keys(MOVEMENTS), required: true },
-    source: { type: String, enum: ['template', 'mannequin'], required: true },
+    source: { type: String, enum: ['template', 'mannequin', 'ai'], required: true }, // 'template': older ones only
     position: { type: String, enum: POSITIONS, required: true },
     side: { type: String, enum: ['left', 'right'], required: true }, // default side when assigning
     startAngle: { type: Number, min: 0, max: 180, required: true },

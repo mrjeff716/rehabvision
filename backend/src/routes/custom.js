@@ -6,6 +6,9 @@
 //   PUT    /api/custom-exercises/:id          physio: edit my own
 //   DELETE /api/custom-exercises/:id          physio: delete my own (not while assigned)
 //   POST   /api/custom-exercises/:id/request  physio: suggest it for the shared catalog
+//   POST   /api/custom-exercises/draft        physio: AI draft from a description
+//                                             { description, lang, draft?, correction? }
+//                                             -> { status, questions, notes, adjusted, exercise? }
 // Everything is returned in the catalog's shape (toCatalogEntry).
 // =============================================================================
 
@@ -17,6 +20,8 @@ import { requireAuth, requireRole } from '../middleware/auth.js'
 import {
   MAX_CUSTOM_PER_PHYSIO, customId, isCustomId, objectIdOf, toCatalogEntry, validateCustom,
 } from '../data/customExercises.js'
+import { draftMessages, draftSystemPrompt, parseDraft, validateDraftRequest } from '../data/exerciseDraft.js'
+import { askModel, enabled as aiEnabled, overLimit } from './support.js'
 
 const router = Router()
 router.use(requireAuth)
@@ -59,6 +64,38 @@ router.post('/', requireRole('physio'), async (req, res, next) => {
     }
     const doc = await CustomExercise.create({ ...value, owner: req.user._id })
     res.status(201).json({ exercise: toCatalogEntry(doc) })
+  } catch (e) {
+    next(e)
+  }
+})
+
+// The AI exercise builder (data/exerciseDraft.js). Nothing is saved: the
+// physio previews the draft, edits it and saves it like any exercise.
+const draftUsage = new Map() // its own counters, same limits as the support chat
+const UNAVAILABLE = 'The assistant is not available right now'
+router.post('/draft', requireRole('physio'), async (req, res, next) => {
+  try {
+    if (!aiEnabled()) return res.status(503).json({ error: UNAVAILABLE })
+    const { error, value } = validateDraftRequest(req.body)
+    if (error) return res.status(400).json({ error })
+    if (overLimit(String(req.user._id), Date.now(), draftUsage)) return res.status(429).json({ error: 'Too many requests, please try again later' })
+
+    const system = draftSystemPrompt(value.lang)
+    const messages = draftMessages(value)
+    let out
+    try {
+      const text = await askModel(system, messages)
+      out = parseDraft(text)
+      if (out.error) { // one retry, telling the model what was wrong
+        out = parseDraft(await askModel(system, [...messages, { role: 'assistant', content: text },
+          { role: 'user', content: `That answer is not valid: ${out.error}. Reply with the corrected JSON only.` }]))
+      }
+    } catch (e) {
+      console.error('Exercise builder failed:', e.message, e.cause?.code ?? '')
+      return res.status(502).json({ error: UNAVAILABLE })
+    }
+    if (out.error) return res.status(422).json({ error: "Couldn't build this exercise. Try describing it differently, or pose it by hand." })
+    res.json(out.value)
   } catch (e) {
     next(e)
   }

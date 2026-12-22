@@ -48,3 +48,39 @@ test('top view: an arm at shoulder height swings from the side to the front', as
   assert.equal(p.rShoulderAbd, 0)
   assert.equal(detectMovement({ frames: [pose, { ...pose, ...p }] }), null) // still at shoulder height: elevation unchanged
 })
+
+test('ankle: dragging the toes gives the angle, and an ankle move is detected', () => {
+  assert.equal(dragTo(NEUTRAL, 'side', 'r', 'rAnkle', 20), 20)
+  assert.equal(dragTo({ ...NEUTRAL, rHip: 60, rKnee: 70 }, 'side', 'r', 'rAnkle', -40), -40)
+  assert.deepEqual(detectMovement({ view: 'side', side: 'r', frames: [NEUTRAL, { ...NEUTRAL, rAnkle: 20 }] }),
+    { movement: 'ankle_dorsiflexion', side: 'right', startAngle: 0, endAngle: 20 })
+  assert.equal(detectMovement({ frames: [NEUTRAL, { ...NEUTRAL, lAnkle: -40 }] }).movement, 'ankle_plantarflexion')
+})
+
+test('standing on pointed toes: the toes stay on the floor and the heel lifts', async () => {
+  const { FLOOR_Y } = await import('./mannequin.js')
+  const leg = figure({ ...NEUTRAL, rAnkle: -40 }, 'side', 'r').limbs.leg
+  assert.ok(Math.abs(leg[3].y - FLOOR_Y) < 0.01)
+  assert.ok(leg[2].y < FLOOR_Y - 10)
+})
+
+test('a pose built from choices is detected back as the same movement and angles', async () => {
+  const { recordingFor } = await import('./mannequin.js')
+  const cases = [
+    ['sitting', 'knee_flexion', 'right', 90, 0],
+    ['standing', 'elbow_flexion', 'left', 0, 130],
+    ['standing', 'shoulder_elevation', 'right', 0, 150],
+    ['standing', 'hip_abduction', 'left', 0, 30],
+    ['standing', 'hip_flexion_extension', 'right', 0, 90],
+    ['sitting', 'ankle_dorsiflexion', 'right', 0, 20],
+    ['standing', 'ankle_plantarflexion', 'left', 0, 40],
+    ['sitting', 'finger_flexion', 'right', 0, 80],
+    ['sitting', 'wrist_flexion_extension', 'left', 0, 60],
+  ]
+  for (const [position, movement, side, startAngle, endAngle] of cases) {
+    const got = detectMovement(recordingFor({ position, movement, side, startAngle, endAngle }))
+    assert.deepEqual(got, { movement, side, startAngle, endAngle }, movement)
+  }
+  // heel raise poses like pointed toes; the physio's choice of movement is kept by the editor
+  assert.equal(detectMovement(recordingFor({ position: 'standing', movement: 'heel_raise', side: 'right', startAngle: 0, endAngle: 30 })).movement, 'ankle_plantarflexion')
+})

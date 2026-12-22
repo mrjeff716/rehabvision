@@ -3,23 +3,30 @@
 // in the browser. The model is what looks at a camera frame and finds the 33
 // body points (shoulders, knees, ankles...).
 //
-// Usage: const { landmarkerRef, ready, error } = usePoseLandmarker();
+// Usage: const { landmarkerRef, ready, error } = usePoseLandmarker(kind);
+//   kind                  -> "pose" (whole body, default) or "hand" (21 points
+//                            on one hand, for finger exercises; its model is
+//                            only downloaded when such an exercise is opened)
 //   landmarkerRef.current -> the loaded model (null until ready)
 //   ready                 -> true once it can be used
 //   error                 -> set if loading failed
 // =============================================================================
 
 import { useEffect, useRef, useState } from "react";
-import { FilesetResolver, PoseLandmarker } from "@mediapipe/tasks-vision";
+import { FilesetResolver, HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
 
 // These files are served from frontend/public/, so the app works without
 // relying on Google's servers (useful during power/internet cuts):
 //   public/wasm/    -> MediaPipe's engine (copied from node_modules)
-//   public/models/  -> the trained pose model (pose_landmarker_full.task)
+//   public/models/  -> the trained models (pose_landmarker_full.task, hand_landmarker.task)
 const WASM_PATH = "/wasm";
-const MODEL_PATH = "/models/pose_landmarker_full.task";
+const MODELS = {
+  pose: { Task: PoseLandmarker, path: "/models/pose_landmarker_full.task", options: { numPoses: 1, minPoseDetectionConfidence: 0.5 } },
+  // one hand: the patient shows only the exercising hand
+  hand: { Task: HandLandmarker, path: "/models/hand_landmarker.task", options: { numHands: 1, minHandDetectionConfidence: 0.5 } },
+};
 
-export function usePoseLandmarker() {
+export function usePoseLandmarker(kind = "pose") {
   // useRef (not state) for the model: changing it shouldn't re-render the page
   const landmarkerRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -36,13 +43,13 @@ export function usePoseLandmarker() {
         const vision = await FilesetResolver.forVisionTasks(WASM_PATH);
 
         // Build the pose detector. `delegate` = run on "GPU" or "CPU".
+        const { Task, path, options } = MODELS[kind];
         const create = (delegate) =>
-          PoseLandmarker.createFromOptions(vision, {
-            baseOptions: { modelAssetPath: MODEL_PATH, delegate },
+          Task.createFromOptions(vision, {
+            baseOptions: { modelAssetPath: path, delegate },
             runningMode: "VIDEO",          // optimised for a continuous camera feed
-            numPoses: 1,                   // track one person only
-            minPoseDetectionConfidence: 0.5, // how sure it must be to find a person
-            minTrackingConfidence: 0.5,      // how sure to keep tracking between frames
+            ...options,                    // one person / one hand, how sure to find it
+            minTrackingConfidence: 0.5,    // how sure to keep tracking between frames
           });
 
         // GPU is faster; fall back to CPU on old phones.
@@ -63,7 +70,7 @@ export function usePoseLandmarker() {
       landmarkerRef.current?.close();
       landmarkerRef.current = null;
     };
-  }, []);
+  }, [kind]);
 
   return { landmarkerRef, ready, error };
 }

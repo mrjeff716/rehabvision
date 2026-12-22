@@ -36,7 +36,8 @@ import { startPaymentReminders } from './data/paymentReminders.js'
 import directoryRoutes from './routes/directory.js'
 import physioProfileRoutes from './routes/physioProfile.js'
 import photosRoutes from './routes/photos.js'
-import videoRoutes from './routes/videos.js'
+import resourceRoutes from './routes/resources.js'
+import ExerciseResource from './models/ExerciseResource.js'
 import feedbackRoutes from './routes/feedback.js'
 import supportRoutes from './routes/support.js'
 import demoRoutes from './routes/demo.js'
@@ -101,7 +102,7 @@ app.use('/api/photos', photosRoutes)      // physio profile photos (random keys,
 app.use('/api/docs', docsRoutes)          // physio: verification and aid documents
 app.use('/api/feedback', feedbackRoutes)  // patients and physios write to the team
 app.use('/api/support', supportRoutes)    // AI support assistant in the Feedback area
-app.use('/api/videos', videoRoutes)      // physio: model videos for exercises
+app.use('/api/resources', resourceRoutes) // physio: videos, photos, PDFs and links on exercises
 app.use('/api/demo', demoRoutes)          // physio: ask for demo access (/demo)
 app.use('/api/admin', adminRoutes)        // review team: verification, aid, payments
 
@@ -121,6 +122,8 @@ async function start() {
     throw new Error('JWT_SECRET is not set. Copy .env.example to .env and fill it in.')
   }
   await connectDB().then(() => console.log('CONNECTED'))
+  // Exercise resources were one video per exercise: drop that old unique index
+  await ExerciseResource.syncIndexes().catch((e) => console.error('Exercise resources: could not update indexes:', e.message))
   if (!fileStoreEnabled()) {
     console.warn('File storage (R2) is not configured: uploaded documents are kept in MongoDB. See backend/.env.example.')
   }

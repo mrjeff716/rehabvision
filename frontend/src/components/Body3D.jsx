@@ -1,74 +1,173 @@
 // =============================================================================
-// Body3D.jsx — draws the 3D body (pose/body3d.js) as plain SVG: limbs as
-// shaded tubes, a trunk, head and eyes (so you can tell where it faces), all
-// sorted far-to-near, plus a floor disc. Used by the body model physios pose
-// (Mannequin.jsx) and the home page's demo reel. Right side teal, left amber.
+// Body3D.jsx — the body model in 3D (three.js), drawn from the same joint
+// angles as the flat figure (pose/body3d.js does the maths). Loaded lazily by
+// Mannequin.jsx, so three.js only downloads on the exercise editor.
+//   pose     -> joint angles (mannequin.js POSE_KEYS)
+//   active   -> the selected joint key (highlighted)
+//   onPick   -> called with a joint key when a dot is tapped
+//   cam      -> "front" | "side" | "top" | "hand" | "foot" (side: which hand/foot)
+// One finger (or the mouse) turns the body, two fingers or the wheel zoom.
+// It only draws when something changes, to save battery.
 // =============================================================================
 
-import { project, projectAll, skeleton } from '../pose/body3d'
+import { useEffect, useRef } from 'react'
+import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { KEY_OF, skeleton3d } from '../pose/body3d'
 
-const LIMB_SEGS = (s) => [
-  [`${s}Shoulder`, `${s}Elbow`, 15], [`${s}Elbow`, `${s}Wrist`, 13],
-  [`${s}Hip`, `${s}Knee`, 18], [`${s}Knee`, `${s}Ankle`, 16], [`${s}Ankle`, `${s}Toe`, 10],
-]
-const pts = (list) => list.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')
+const SKIN = 0xd8c2ae, RIGHT = 0x0f7b6c, LEFT = 0xf2b33d
+const UP = new THREE.Vector3(0, 1, 0)
 
-// The body as depth-sorted SVG shapes (far first), for one pose and camera
-export function Body({ pose, cam, prefix = 'b' }) {
-  const P = projectAll(cam, pose)
-  const zs = Object.values(P).map((p) => p.z)
-  const zMin = Math.min(...zs), zMax = Math.max(...zs)
-  const shade = (z) => 0.55 + 0.45 * ((z - zMin) / Math.max(1, zMax - zMin)) // nearer = stronger
-  const items = []
-  const seg = (a, b, w, cls, bias = 2) => {
-    const z = (P[a].z + P[b].z) / 2 + bias
-    const k = (P[a].k + P[b].k) / 2
-    items.push({ z, el: (
-      <g key={`${prefix}${a}-${b}`} className={cls} opacity={shade(z).toFixed(2)}>
-        <line x1={P[a].x} y1={P[a].y} x2={P[b].x} y2={P[b].y} strokeWidth={w * k} className="mq3-seg" />
-        <line x1={P[a].x} y1={P[a].y - w * k * 0.18} x2={P[b].x} y2={P[b].y - w * k * 0.18} strokeWidth={w * k * 0.32} className="mq3-shine" />
-      </g>
-    ) })
-  }
-  const ball = (a, r, cls, bias = 3) => items.push({ z: P[a].z + bias, el: <circle key={`${prefix}${a}`} cx={P[a].x} cy={P[a].y} r={r * P[a].k} className={cls} opacity={shade(P[a].z).toFixed(2)} /> })
-
-  for (const s of ['r', 'l']) {
-    for (const [a, b, w] of LIMB_SEGS(s)) seg(a, b, w, `mq3-${s}`)
-    ball(`${s}Elbow`, 6.5, 'mq3-joint')
-    ball(`${s}Knee`, 7.5, 'mq3-joint')
-    ball(`${s}Wrist`, 8.5, `mq3-hand mq3-${s}-fill`)
-  }
-  // trunk: a rounded quad (shoulders, hips) and a thick spine so it has depth from the side
-  const quad = ['rShoulder', 'lShoulder', 'lHip', 'rHip']
-  const tz = quad.reduce((a, k) => a + P[k].z, 0) / 4
-  items.push({ z: tz, el: <polygon key={`${prefix}trunk`} points={pts(quad.map((k) => P[k]))} className="mq3-trunk" strokeWidth={22 * P.chest.k} /> })
-  items.push({ z: tz + 0.5, el: <line key={`${prefix}spine`} x1={P.pelvis.x} y1={P.pelvis.y} x2={P.chest.x} y2={P.chest.y} className="mq3-spine" strokeWidth={34 * P.chest.k} /> })
-  items.push({ z: P.neck.z, el: <line key={`${prefix}neck`} x1={P.chest.x} y1={P.chest.y} x2={P.neck.x} y2={P.neck.y} className="mq3-spine" strokeWidth={13 * P.neck.k} /> })
-  items.push({ z: P.head.z, el: <circle key={`${prefix}head`} cx={P.head.x} cy={P.head.y} r={21 * P.head.k} className="mq3-head" /> })
-  for (const e of ['rEye', 'lEye']) if (P[e].z > P.head.z + 2) items.push({ z: P.head.z + 0.5, el: <circle key={`${prefix}${e}`} cx={P[e].x} cy={P[e].y} r={3.2 * P[e].k} className="mq3-eye" /> })
-
-  items.sort((a, b) => a.z - b.z)
-  return <g>{items.map((i) => i.el)}</g>
+// Where the camera goes for each view: [position offset from target, target]
+function aim(cam, side, joints) {
+  const s = side === 'l' ? 'l' : 'r'
+  if (cam === 'hand') { const p = joints[`${s}Fingers`]; return [new THREE.Vector3(s === 'r' ? -45 : 45, 25, 80), p] }
+  if (cam === 'foot') { const p = joints[`${s}Ankle`]; return [new THREE.Vector3(s === 'r' ? -110 : 110, 30, 50), p] }
+  const mid = { x: 0, y: 175, z: 0 } // the body is about 360 tall
+  if (cam === 'side') return [new THREE.Vector3(-760, 0, 0), mid]
+  if (cam === 'top') return [new THREE.Vector3(0, 780, 1), mid]
+  return [new THREE.Vector3(0, 0, 760), mid]
 }
 
-// Floor disc under the feet (in perspective) with a small mark where the person faces
-export function Floor({ pose, cam }) {
-  const sk = skeleton(pose)
-  const cx = (sk.rAnkle[0] + sk.lAnkle[0]) / 2, cz = (sk.rAnkle[2] + sk.lAnkle[2]) / 2
-  const ring = Array.from({ length: 40 }, (_, i) => {
-    const a = (i / 40) * Math.PI * 2
-    return project(cam, [cx + Math.cos(a) * 125, 0, cz + Math.sin(a) * 125])
-  })
-  const front = [[-14, 112], [14, 112], [0, 134]].map(([x, z]) => project(cam, [cx + x, 0, cz + z]))
-  const shadow = Array.from({ length: 24 }, (_, i) => {
-    const a = (i / 24) * Math.PI * 2
-    return project(cam, [cx + Math.cos(a) * 52, 0, cz + Math.sin(a) * 34])
-  })
-  return (
-    <g aria-hidden>
-      <polygon points={pts(ring)} className="mq3-floor" />
-      <polygon points={pts(shadow)} className="mq3-shadow" />
-      <polygon points={pts(front)} className="mq3-facing" />
-    </g>
-  )
+export default function Body3D({ pose, active, onPick, cam = 'front', side = 'r', label }) {
+  const wrap = useRef(null)
+  const world = useRef(null) // three.js objects that live as long as the component
+  const pickRef = useRef(onPick)
+  pickRef.current = onPick
+
+  // Build the scene once
+  useEffect(() => {
+    const el = wrap.current
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1))
+    el.appendChild(renderer.domElement)
+    renderer.domElement.style.touchAction = 'none'
+    const scene = new THREE.Scene()
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a98, 2.2))
+    const sun = new THREE.DirectionalLight(0xffffff, 1.6)
+    sun.position.set(-200, 400, 300)
+    scene.add(sun)
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(120, 48), new THREE.MeshBasicMaterial({ color: 0x14323a, transparent: true, opacity: 0.08 }))
+    floor.rotation.x = -Math.PI / 2
+    scene.add(floor)
+    const camera = new THREE.PerspectiveCamera(32, 1, 1, 3000)
+    const controls = new OrbitControls(camera, renderer.domElement)
+    controls.enablePan = false
+    controls.minDistance = 40
+    controls.maxDistance = 1400
+
+    const skin = new THREE.MeshStandardMaterial({ color: SKIN, roughness: 0.75 })
+    const tube = new THREE.CylinderGeometry(1, 1, 1, 18)
+    const ball = new THREE.SphereGeometry(1, 20, 14)
+    const body = new THREE.Group()
+    scene.add(body)
+    const head = new THREE.Mesh(ball, skin)
+    head.scale.setScalar(21)
+    body.add(head)
+    const dots = new THREE.Group() // tappable joints
+    scene.add(dots)
+
+    const render = () => renderer.render(scene, camera)
+    const resize = () => {
+      const w = el.clientWidth, h = el.clientHeight
+      renderer.setSize(w, h)
+      camera.aspect = w / h
+      camera.updateProjectionMatrix()
+      render()
+    }
+    const ro = new ResizeObserver(resize)
+    ro.observe(el)
+    controls.addEventListener('change', render)
+
+    // a tap (not a drag) on a dot picks that joint
+    const ray = new THREE.Raycaster()
+    let down = null
+    const onDown = (e) => { down = [e.clientX, e.clientY] }
+    const onUp = (e) => {
+      if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return
+      const r = renderer.domElement.getBoundingClientRect()
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera)
+      const hit = ray.intersectObjects(dots.children)[0]
+      if (hit) pickRef.current?.(hit.object.userData.key)
+    }
+    renderer.domElement.addEventListener('pointerdown', onDown)
+    renderer.domElement.addEventListener('pointerup', onUp)
+
+    world.current = { renderer, scene, camera, controls, body, dots, head, skin, tube, ball, render, parts: null, aimed: null }
+    resize()
+    return () => {
+      ro.disconnect()
+      controls.dispose()
+      renderer.domElement.removeEventListener('pointerdown', onDown)
+      renderer.domElement.removeEventListener('pointerup', onUp)
+      scene.traverse((o) => { o.geometry?.dispose(); if (o.material && o.material !== skin) o.material.dispose() })
+      skin.dispose(); tube.dispose(); ball.dispose()
+      renderer.dispose()
+      el.removeChild(renderer.domElement)
+      world.current = null
+    }
+  }, [])
+
+  // Pose the body (same meshes every time, only moved)
+  useEffect(() => {
+    const w = world.current
+    if (!w) return
+    const { bones, joints } = skeleton3d(pose)
+    if (!w.parts) {
+      w.parts = bones.map(([, , r]) => {
+        const g = new THREE.Group()
+        const rod = new THREE.Mesh(w.tube, w.skin), a = new THREE.Mesh(w.ball, w.skin), b = new THREE.Mesh(w.ball, w.skin)
+        for (const m of [rod, a, b]) g.add(m)
+        a.scale.setScalar(r); b.scale.setScalar(r)
+        w.body.add(g)
+        return { rod, a, b, r }
+      })
+      for (const [name, p] of Object.entries(joints)) {
+        if (name === 'trunk' || name.endsWith('Heel')) continue
+        const key = KEY_OF(name)
+        const dot = new THREE.Mesh(w.ball, new THREE.MeshBasicMaterial({ color: key[0] === 'l' ? LEFT : RIGHT, depthTest: false, transparent: true, opacity: 0.9 }))
+        dot.renderOrder = 2
+        dot.userData = { key, name }
+        w.dots.add(dot)
+        dot.position.set(p.x, p.y, p.z)
+      }
+    }
+    bones.forEach(([from, to, r], i) => {
+      const { rod, a, b } = w.parts[i]
+      const A = new THREE.Vector3(from.x, from.y, from.z), B = new THREE.Vector3(to.x, to.y, to.z)
+      const d = B.clone().sub(A)
+      rod.position.copy(A).addScaledVector(d, 0.5)
+      rod.scale.set(r, Math.max(0.01, d.length()), r)
+      rod.quaternion.setFromUnitVectors(UP, d.lengthSq() ? d.clone().normalize() : UP)
+      a.position.copy(A); b.position.copy(B)
+    })
+    w.head.position.set(joints.head.x, joints.head.y, joints.head.z)
+    for (const dot of w.dots.children) {
+      const p = joints[dot.userData.name]
+      dot.position.set(p.x, p.y, p.z)
+      const on = dot.userData.key === active
+      const near = cam === 'hand' || cam === 'foot' ? 0.4 : 1 // close-ups: small dots, so they don't hide the fingers
+      dot.scale.setScalar(near * (on ? 7 : dot.userData.name.endsWith('Fingers') || dot.userData.name.endsWith('Toes') ? 3.2 : 4.5))
+      dot.material.color.set(on ? 0x14323a : dot.userData.key === 'trunk' ? 0x4d6870 : dot.userData.key[0] === 'l' ? LEFT : RIGHT)
+    }
+    // move the camera when the view changes (or the zoomed hand/foot moved)
+    const want = `${cam}:${side}`
+    if (w.aimed !== want) {
+      const [offset, target] = aim(cam, side, joints)
+      w.controls.target.set(target.x, target.y, target.z)
+      w.camera.position.copy(w.controls.target).add(offset)
+      w.controls.update()
+      w.aimed = want
+    } else if (cam === 'hand' || cam === 'foot') {
+      // follow the hand or foot as it moves, keeping the angle the physio turned to
+      const t = aim(cam, side, joints)[1]
+      const d = new THREE.Vector3(t.x, t.y, t.z).sub(w.controls.target)
+      w.controls.target.add(d)
+      w.camera.position.add(d)
+      w.controls.update()
+    }
+    w.render()
+  }, [pose, active, cam, side])
+
+  return <div ref={wrap} className="mx-auto aspect-[4/5] w-full max-w-[22rem] cursor-grab overflow-hidden rounded-3xl bg-paper" role="img" aria-label={label} data-tour="mq-figure" />
 }

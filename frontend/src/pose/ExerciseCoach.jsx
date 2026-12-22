@@ -14,33 +14,16 @@
 // =============================================================================
 
 import { useEffect, useRef, useState } from "react";
-import { DrawingUtils, PoseLandmarker } from "@mediapipe/tasks-vision";
+import { DrawingUtils, HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
 import { usePoseLandmarker } from "./usePoseLandmarker";
 import {
-  landmarksFor, measureAngle, visibleEnough, makeSmoother, makeRepCounter, outsideSafeRange,
+  landmarksFor, measureAngle, modelFor, visibleEnough, makeSmoother, makeRepCounter, outsideSafeRange,
 } from "./angles";
 import { makeSpeechGate } from "./speechGate";
+import { prepareVoice, speak, stopSpeaking } from "./speak";
 import { getStrings, DEFAULT_LANG } from "../i18n/messages";
 import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
 import useConfirm from "../components/useConfirm";
-
-// Spoken feedback using the browser's built-in text-to-speech
-// (works for patients with eye injuries too, and they don't need to look at the screen).
-// speechLang is e.g. "ar-LB" or "fr-FR". If the phone has no voice for that exact
-// region, we pick any voice of the same language (e.g. any Arabic voice).
-function speak(text, speechLang) {
-  if (!("speechSynthesis" in window)) return; // browser doesn't support speech
-  window.speechSynthesis.cancel();            // stop any message still playing
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = speechLang;
-  const base = speechLang.split("-")[0];      // "ar-LB" -> "ar"
-  const voices = window.speechSynthesis.getVoices();
-  const voice =
-    voices.find((v) => v.lang === speechLang) ||
-    voices.find((v) => v.lang.toLowerCase().startsWith(base));
-  if (voice) u.voice = voice;
-  window.speechSynthesis.speak(u);
-}
 
 /**
  * assignment = one exercise the physio prescribed, e.g.
@@ -55,7 +38,9 @@ function speak(text, speechLang) {
 export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, onFinish, onCancel }) {
   const videoRef = useRef(null);   // the <video> showing the camera
   const canvasRef = useRef(null);  // the <canvas> on top where the skeleton is drawn
-  const { landmarkerRef, ready, error } = usePoseLandmarker(); // the pose model
+  // the body (pose) model, or the hand model for finger exercises
+  const model = modelFor(assignment.exerciseId);
+  const { landmarkerRef, ready, error } = usePoseLandmarker(model);
 
   // All text (spoken + on screen) in the chosen language.
   // Kept in a ref too, so the detection loop always uses the current language
@@ -63,6 +48,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
   const t = getStrings(lang);
   const tRef = useRef(t);
   tRef.current = t;
+  useEffect(() => { prepareVoice(getStrings(lang)); }, [lang]);
 
   // Values shown on screen (changing these re-renders the page)
   const [angle, setAngle] = useState(null);
@@ -134,7 +120,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
     const maySpeak = makeSpeechGate();
     const say = (key, force = false) => {
       if (!voiceOnRef.current) return;                    // patient turned the voice off
-      if (maySpeak(key, performance.now(), force)) speak(tRef.current.speech[key], tRef.current.speechLang);
+      if (maySpeak(key, performance.now(), force)) speak(key, tRef.current);
     };
 
     // Runs on every screen refresh (~30–60 times per second)
@@ -157,11 +143,13 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
       if (!lms || !world) { setTracking(false); return; } // no person found in this frame
 
       // Draw the skeleton: green lines between joints, orange dots on joints
-      draw.drawConnectors(lms, PoseLandmarker.POSE_CONNECTIONS, { color: "#4ade80", lineWidth: 3 });
+      const lines = model === "hand" ? HandLandmarker.HAND_CONNECTIONS : PoseLandmarker.POSE_CONNECTIONS;
+      draw.drawConnectors(lms, lines, { color: "#4ade80", lineWidth: 3 });
       draw.drawLandmarks(lms, { color: "#f97316", radius: 3 });
 
-      // If part of the limb is off-camera, the angle can't be trusted
-      if (!visibleEnough(lms, points)) {
+      // If part of the limb is off-camera, the angle can't be trusted.
+      // (The hand model has no per-point visibility: a found hand is a whole hand.)
+      if (model !== "hand" && !visibleEnough(lms, points)) {
         setTracking(false);
         setWarning(tRef.current.ui.moveIntoView);
         say("notVisible");
@@ -169,7 +157,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
       }
 
       // Measure the clinical angle, smoothed to reduce jitter
-      const ang = smooth(measureAngle(assignment.exerciseId, assignment.side, world));
+      const ang = smooth(measureAngle(assignment.exerciseId, assignment.side, world, { points: lms, width: canvas.width, height: canvas.height }));
       if (ang == null) return; // no angle yet
       setTracking(true);
       setAngle(Math.round(ang));
@@ -199,11 +187,11 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
     loop();
     // Cleanup: stop the loop when leaving this screen
     return () => cancelAnimationFrame(rafId);
-  }, [ready, points, assignment, landmarkerRef]);
+  }, [ready, points, assignment, landmarkerRef, model]);
 
   // 3. Hand only numbers to the parent, never video (privacy)
   function finish() {
-    window.speechSynthesis?.cancel();
+    stopSpeaking();
     onFinish?.({
       exerciseId: assignment.exerciseId,
       side: assignment.side,
@@ -230,12 +218,12 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
       });
       if (!ok) return;
     }
-    window.speechSynthesis?.cancel();
+    stopSpeaking();
     onCancel?.();
   }
 
   const toggleVoice = () => {
-    if (voiceOn) window.speechSynthesis?.cancel();
+    if (voiceOn) stopSpeaking();
     setVoiceOn(!voiceOn);
   };
 
@@ -284,7 +272,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
         {!cameraError && (
           <p className="hud-pill" role="status">
             <i aria-hidden className={status === "tracking" ? "bg-green-400" : status === "loading" ? "animate-pulse bg-white" : "animate-pulse bg-amber-400"} />
-            {status === "loading" ? t.ui.loading : status === "tracking" ? t.ui.tracking : t.ui.findingYou}
+            {status === "loading" ? t.ui.loading : status === "tracking" ? t.ui.tracking : model === "hand" ? t.ui.findingHand : t.ui.findingYou}
           </p>
         )}
         {/* warnings sit on the video too, big enough to read from across the room */}

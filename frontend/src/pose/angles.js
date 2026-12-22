@@ -17,6 +17,8 @@ export const LM = {
   L_HIP: 23,      R_HIP: 24,
   L_KNEE: 25,     R_KNEE: 26,
   L_ANKLE: 27,    R_ANKLE: 28,
+  L_HEEL: 29,     R_HEEL: 30,
+  L_TOE: 31,      R_TOE: 32,   // "foot index": the tip of the foot
 };
 
 // Geometric angle at point b (in degrees) formed by a-b-c, using 3D world
@@ -42,6 +44,30 @@ export function jointAngle(a, b, c) {
 export function flexionAngle(a, b, c) {
   const g = jointAngle(a, b, c);
   return g == null ? null : 180 - g;
+}
+
+// Elbow bend for someone filmed from the side (how the coach asks patients to
+// stand). MediaPipe's 3D points read a bent elbow too low: on side-view photos
+// of curls, about 125° in the picture came out as 96–100°. Seen from the side,
+// the angle in the picture itself is right, so that one is used. It is wrong
+// when the person faces the camera (the forearm points at the lens), so it
+// fades out to the 3D angle as the shoulders turn towards the camera.
+//   world   -> all 33 world landmarks
+//   picture -> { points: the 33 normalized landmarks, width, height } in pixels
+const FACING_DEG = 15;  // shoulders turned less than this: 3D angle only
+const SIDE_ON_DEG = 35; // turned more than this: picture angle only
+export function sideViewFlexion(ids, world, picture) {
+  const in3d = flexionAngle(...ids.map((i) => world[i]));
+  const l = world[LM.L_SHOULDER], r = world[LM.R_SHOULDER];
+  const flat = ids.map((i) => picture?.points?.[i]);
+  if (in3d == null || !l || !r || flat.some((p) => !p) || !picture.width || !picture.height) return in3d;
+
+  // normalized points are 0–1 on both axes: back to pixels, or a wide picture bends the angle
+  const inPicture = flexionAngle(...flat.map((p) => ({ x: p.x * picture.width, y: p.y * picture.height, z: 0 })));
+  if (inPicture == null) return in3d;
+  const turned = (Math.atan2(Math.abs(l.z - r.z), Math.abs(l.x - r.x)) * 180) / Math.PI;
+  const trust = Math.min(1, Math.max(0, (turned - FACING_DEG) / (SIDE_ON_DEG - FACING_DEG)));
+  return trust * inPicture + (1 - trust) * in3d;
 }
 
 // Hip abduction: how far the thigh (hip -> knee) moves out sideways from its
@@ -73,6 +99,50 @@ export function hipAbductionAngle(shoulder, hip, knee, otherHip) {
   return (Math.atan2(Math.abs(cross), dot) * 180) / Math.PI;
 }
 
+// Ankle: angle between the shin (ankle -> knee) and the foot (heel -> toe tip).
+// They are ~90° apart when the foot is at a right angle to the shin (0°).
+// Toes towards the shin = dorsiflexion, pointed = plantarflexion; each
+// returns 0 when the foot goes the other way. Foot points jitter more than the
+// knee's: a rough angle, good for counting reps.
+function shinFootAngle(knee, ankle, heel, toe) {
+  const shin = { x: knee.x - ankle.x, y: knee.y - ankle.y, z: knee.z - ankle.z };
+  const zero = { x: 0, y: 0, z: 0 };
+  return jointAngle(shin, zero, { x: toe.x - heel.x, y: toe.y - heel.y, z: toe.z - heel.z });
+}
+export function ankleDorsiflexion(knee, ankle, heel, toe) {
+  const g = shinFootAngle(knee, ankle, heel, toe);
+  return g == null ? null : Math.max(0, 90 - g);
+}
+export function anklePlantarflexion(knee, ankle, heel, toe) {
+  const g = shinFootAngle(knee, ankle, heel, toe);
+  return g == null ? null : Math.max(0, g - 90);
+}
+
+// Heel raise: how far the foot (heel -> toe tip) tilts up from flat, with the
+// heel above the toes. World landmarks have y pointing down, so "heel higher"
+// means a smaller y than the toes. Assumes the camera is held upright.
+export function heelRaiseAngle(heel, toe) {
+  const flat = Math.hypot(toe.x - heel.x, toe.z - heel.z);
+  if (flat === 0 && toe.y === heel.y) return null;
+  return Math.max(0, (Math.atan2(toe.y - heel.y, flat) * 180) / Math.PI);
+}
+
+// Fingers bending into a fist, from the hand model's 21 points (0 = wrist;
+// each finger: knuckle (MCP), middle joint (PIP), end joint (DIP), tip).
+// For index, middle, ring and little finger: the average bend at the knuckle
+// and at the middle joint. 0° = hand open and flat, about 90° = a full fist.
+// Points: [wrist, then MCP, PIP, DIP of each finger]. Thumb not included.
+export function fingerBend([wrist, ...f]) {
+  const bends = [];
+  for (let i = 0; i < 12; i += 3) {
+    const [mcp, pip, dip] = f.slice(i, i + 3);
+    const a = flexionAngle(wrist, mcp, pip), b = flexionAngle(mcp, pip, dip);
+    if (a == null || b == null) return null;
+    bends.push((a + b) / 2);
+  }
+  return bends.reduce((x, y) => x + y, 0) / bends.length;
+}
+
 // The exercises from the catalog. For each side: which landmark IDs to
 // use, and how to turn them into the clinical angle.
 export const EXERCISES = {
@@ -93,13 +163,15 @@ export const EXERCISES = {
     measure: ([hip, shoulder, elbow]) => jointAngle(hip, shoulder, elbow),
   },
   seated_elbow_flexion: {
-    // elbow flexion: shoulder -> elbow -> wrist
+    // elbow flexion: shoulder -> elbow -> wrist, filmed from the side
+    sideView: true,
     landmarks: { left: [11, 13, 15], right: [12, 14, 16] },
     measure: ([shoulder, elbow, wrist]) => flexionAngle(shoulder, elbow, wrist),
   },
   standing_bicep_curl: {
     // bicep curl = elbow flexion with a weight: same shoulder -> elbow -> wrist
     // measurement (the app tracks the angle only, not the weight)
+    sideView: true,
     landmarks: { left: [11, 13, 15], right: [12, 14, 16] },
     measure: ([shoulder, elbow, wrist]) => flexionAngle(shoulder, elbow, wrist),
   },
@@ -198,6 +270,10 @@ export const EXERCISES = {
 };
 
 // Landmark IDs an exercise needs on a given side (or null if unknown)
+// The hand model's points used for finger bends: wrist, then MCP, PIP, DIP of
+// the index, middle, ring and little fingers
+const HAND_IDS = [0, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19];
+
 // Movements physios can build their own exercises from (templates and the body
 // model). Same keys and landmark IDs as backend/src/data/movements.js (a test
 // checks); `measure` names the maths used.
@@ -205,13 +281,24 @@ const MEASURES = {
   flexion: ([a, b, c]) => flexionAngle(a, b, c),
   joint: ([a, b, c]) => jointAngle(a, b, c),
   hipAbduction: ([shoulder, hip, knee, otherHip]) => hipAbductionAngle(shoulder, hip, knee, otherHip),
+  ankleDorsi: ([knee, ankle, heel, toe]) => ankleDorsiflexion(knee, ankle, heel, toe),
+  anklePlantar: ([knee, ankle, heel, toe]) => anklePlantarflexion(knee, ankle, heel, toe),
+  heelRaise: ([heel, toe]) => heelRaiseAngle(heel, toe),
+  fingers: (points) => fingerBend(points),
 };
 export const MOVEMENTS = {
-  elbow_flexion: { joint: "elbow", measure: "flexion", view: "side", ids: { left: [11, 13, 15], right: [12, 14, 16] } },
+  elbow_flexion: { joint: "elbow", measure: "flexion", view: "side", sideView: true, ids: { left: [11, 13, 15], right: [12, 14, 16] } },
   shoulder_elevation: { joint: "shoulder", measure: "joint", view: "front", ids: { left: [23, 11, 13], right: [24, 12, 14] } },
   hip_flexion_extension: { joint: "hip", measure: "flexion", view: "side", ids: { left: [11, 23, 25], right: [12, 24, 26] } },
   hip_abduction: { joint: "hip", measure: "hipAbduction", view: "front", ids: { left: [11, 23, 25, 24], right: [12, 24, 26, 23] } },
   knee_flexion: { joint: "knee", measure: "flexion", view: "side", ids: { left: [23, 25, 27], right: [24, 26, 28] } },
+  ankle_dorsiflexion: { joint: "ankle", measure: "ankleDorsi", view: "side", ids: { left: [25, 27, 29, 31], right: [26, 28, 30, 32] } },
+  ankle_plantarflexion: { joint: "ankle", measure: "anklePlantar", view: "side", ids: { left: [25, 27, 29, 31], right: [26, 28, 30, 32] } },
+  heel_raise: { joint: "ankle", measure: "heelRaise", view: "side", ids: { left: [29, 31], right: [30, 32] } },
+  // Wrist bend up or down (either way), from the pose model's rough hand point
+  wrist_flexion_extension: { joint: "wrist", measure: "flexion", view: "side", ids: { left: [13, 15, 19], right: [14, 16, 20] } },
+  // model "hand": measured with the hand model (ids are its 21 points, same for both hands)
+  finger_flexion: { joint: "hand", measure: "fingers", view: "side", model: "hand", ids: { left: HAND_IDS, right: HAND_IDS } },
 };
 
 // Makes physio-made exercises ("custom:<id>", from GET /api/custom-exercises)
@@ -219,21 +306,27 @@ export const MOVEMENTS = {
 export function registerCustomExercises(entries = []) {
   for (const e of entries) {
     const m = MOVEMENTS[e.movement];
-    if (m) EXERCISES[e.id] = { landmarks: m.ids, measure: MEASURES[m.measure] };
+    if (m) EXERCISES[e.id] = { landmarks: m.ids, measure: MEASURES[m.measure], model: m.model, sideView: m.sideView };
   }
 }
+
+// Which model the coach runs for this exercise: "pose" (body) or "hand"
+export const modelFor = (exerciseId) => EXERCISES[exerciseId]?.model ?? "pose";
 
 export function landmarksFor(exerciseId, side) {
   return EXERCISES[exerciseId]?.landmarks[side] ?? null;
 }
 
-// Measures the clinical angle for an exercise from MediaPipe world landmarks
-export function measureAngle(exerciseId, side, world) {
+// Measures the clinical angle for an exercise from MediaPipe world landmarks.
+// `picture` (see sideViewFlexion) makes the elbow exercises more accurate;
+// without it they use the world landmarks alone.
+export function measureAngle(exerciseId, side, world, picture) {
   const ex = EXERCISES[exerciseId];
   const ids = ex?.landmarks[side];
   if (!ids) return null;
   const points = ids.map((i) => world[i]);
   if (points.some((p) => !p)) return null;
+  if (ex.sideView) return sideViewFlexion(ids, world, picture);
   return ex.measure(points);
 }
 

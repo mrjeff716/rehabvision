@@ -2,7 +2,7 @@
 // English policy text. The other 7 language files must say the same thing.
 // Facts come from the code (checked November 2026):
 //   data stored: backend/src/models/User.js, Session.js, Feedback.js,
-//     ExerciseVideo.js, CustomExercise.js; files in Cloudflare R2 (storage/fileStore.js)
+//     ExerciseResource.js, CustomExercise.js; files in Cloudflare R2 (storage/fileStore.js)
 //   admin physio view: GET /api/admin/physio/:id (counts only, no patient data)
 //   browser storage: src/api.js, src/i18n/messages.js, StorageNotice.jsx
 //   camera frames are analysed on the device (src/pose/); only numbers are sent
@@ -72,8 +72,10 @@ export default {
         <ul>
           <li><b>Feedback.</b> When you send us feedback (a problem, an idea, a comment or a request for help), we keep your message, its type, whether you are a patient or a physiotherapist, the date, our team&rsquo;s reply and whether it is handled. Our review team reads it to answer you and improve {B.name}. We keep it while your account is open. We also email your message, with your name, email address and account type, to our team’s inbox so they can answer you.</li>
           <li><b>AI assistant.</b> The assistant in the Feedback area is optional. When you use it, your messages, your first name, whether you are a patient or a physiotherapist, and your app language are sent through OpenRouter to an AI model provider (the model can change), which may be outside your country. Free models may keep what you type or use it to improve their models, so please do not type health details, passwords or other personal information. We do not store the conversation on our server; your browser keeps it only until you close the tab. Answers are written by AI and can be wrong. If you pass a question to our team, it is handled as feedback.</li>
-          <li><b>Exercise videos.</b> A physiotherapist can add a model video to an exercise: a YouTube link or a clip they upload (up to 15 MB). Only that physiotherapist&rsquo;s patients see it. Uploaded clips are kept in our private storage and deleted when the physiotherapist replaces or removes them.</li>
+          <li><b>AI exercise builder (physiotherapists).</b> If a physiotherapist asks the AI to draft an exercise, the description they type and their app language are sent through OpenRouter to an AI model provider, in the same way and with the same limits as the assistant above. Physiotherapists are asked not to type patient names or health details. We keep only the exercise the physiotherapist checks and saves, not the description.</li>
+          <li><b>Exercise videos, photos and links.</b> A physiotherapist can add to an exercise videos (recorded in the app or uploaded, up to 50 MB), photos, PDFs and links. Only that physiotherapist&rsquo;s patients see them. Files are kept in our private storage and deleted when the physiotherapist removes them. Physiotherapists may only film patients with their consent.</li>
           <li><b>YouTube.</b> When a page shows a YouTube video, your browser loads it from YouTube&rsquo;s privacy-enhanced service (youtube-nocookie.com), so Google receives your IP address and browser details. Once you play it, YouTube may store items in your browser under Google&rsquo;s own privacy policy. Uploaded clips do not use YouTube.</li>
+          <li><b>Vimeo.</b> When a page shows a Vimeo video, your browser loads it from Vimeo&rsquo;s player with tracking turned off (dnt=1), so Vimeo receives your IP address and browser details under its own privacy policy. Other links open the other site in a new tab, under that site&rsquo;s own rules.</li>
           <li><b>Exercises made by physiotherapists.</b> A physiotherapist can create their own exercises (name, instructions, angles and body-model positions). Only they can see and assign them, unless they suggest one for the shared list; our review team then sees it to decide.</li>
           <li><b>Our review team&rsquo;s physiotherapist view.</b> To handle verification, subscriptions, financial aid and support, our review team sees each physiotherapist&rsquo;s account in one place: profile, verification, plan and payments, aid, documents, and how many patients and own exercises they have. It shows only counts, never patients&rsquo; names or results.</li>
           <li><b>Account decisions.</b> If our team bans an account or changes a subscription by hand, we keep the date, the reason and who decided. A banned physiotherapist cannot log in and is hidden from patients.</li>
@@ -93,7 +95,7 @@ export default {
         <p>Our servers and database may be located outside your country. Where the law requires it, we use appropriate safeguards for these transfers.</p>
 
         <h2>Spoken feedback</h2>
-        <p>The exercise coach speaks short phrases (such as &ldquo;Good&rdquo;) using your browser&rsquo;s built-in text-to-speech. Some browsers use an online voice service from the browser maker for this. The phrases are the same for everyone and contain no personal data.</p>
+        <p>The exercise coach speaks short phrases (such as &ldquo;Good&rdquo;). In English, French, Spanish and Italian these are computer-generated recordings stored on our website. In the other languages, or if a recording cannot play, the coach uses your browser&rsquo;s built-in text-to-speech. Some browsers use an online voice service from the browser maker for this. The phrases are the same for everyone and contain no personal data.</p>
 
         <h2>How long we keep it</h2>
         <p>We keep your account and results while your account is open. When you ask us to delete your account, we delete it and its results within {P.deletionDays} days, except records the law requires us to keep (such as invoices).</p>
@@ -281,6 +283,7 @@ export default {
           </tbody>
         </table>
         <p>If your physiotherapist adds a YouTube video to an exercise, it is loaded from youtube-nocookie.com. Once you play it, YouTube may store its own items in your browser under Google&rsquo;s privacy policy; {B.name} cannot read or control them. See the <Link to="/privacy">Privacy policy</Link>.</p>
+        <p>Vimeo videos are loaded from player.vimeo.com with tracking turned off. Once you play one, Vimeo may store items needed to play it under its own privacy policy; {B.name} cannot read or control them.</p>
         <p>These items are strictly necessary for the service you asked for, so we do not ask for consent to use them. If we ever add optional cookies or analytics, we will ask for your consent first and you will be able to refuse.</p>
         <p>You can delete these items at any time in your browser settings (for this site: clear site data). You will then be logged out, and any results not yet sent will be lost.</p>
       </>

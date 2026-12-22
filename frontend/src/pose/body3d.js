@@ -1,169 +1,107 @@
 // =============================================================================
-// body3d.js — the 3D body model physios pose (and the home page's demo reel).
-// No React. It uses the same pose as mannequin.js (joint angles in degrees,
-// 0 = hanging straight down / straight), so recordings, detectMovement() and
-// the server's format are unchanged; only the drawing is now 3D.
+// body3d.js — the 3D points of the body model for one pose (the same joint
+// angles as mannequin.js), for the 3D view (components/Body3D.jsx). No React,
+// no three.js: plain maths, so it can be tested against the flat drawing.
 //
-// Body frame: x = the person's left, y = up, z = forward (where they face).
-//   limb direction for out-to-side angle a and forward angle f:
-//     (σ·sin a·cos f, −cos a·cos f, sin f), σ = +1 left, −1 right
-//   forearm: f + elbow bend; shank: f − knee bend; trunk lean turns the whole
-//   body forward around x. The lowest point is then put on the floor (y = 0).
-// A camera (yaw, pitch) projects points to the screen with a mild
-// perspective; dragging a handle is solved back to joint angles by a small
-// grid search that stays close to the current pose.
+// Axes: x = towards the person's LEFT, y = up, z = forward (where they face).
+// Same lengths and angle meanings as mannequin.js: seen from the front or the
+// side, every arm and leg points exactly where the flat figure draws it.
+// Adds what the flat figure can't show: wrists, fingers and feet in 3D.
 // =============================================================================
 
-import { LIMITS } from './mannequin.js'
+import { LIMITS } from "./mannequin.js";
 
-export const SEG = { UA: 62, FA: 58, TH: 92, SH: 92, TRUNK: 116, SHOULDER: 32, HIP: 18, NECK: 16, HEAD: 42, HEAD_R: 21, FOOT: 20 }
+const UA = 62, FA = 58, TH = 92, SH = 92, TRUNK = 116, FOOT = 34;
+const PALM = 16, PHAL = [8, 6, 5]; // hand: palm, then finger bones
+const rad = (d) => (d * Math.PI) / 180;
+const v = (x, y, z) => ({ x, y, z });
+const add = (a, b, k = 1) => v(a.x + b.x * k, a.y + b.y * k, a.z + b.z * k);
+const sub = (a, b) => v(a.x - b.x, a.y - b.y, a.z - b.z);
+const len = (a) => Math.hypot(a.x, a.y, a.z);
+const unit = (a) => { const l = len(a) || 1; return v(a.x / l, a.y / l, a.z / l); };
+const cross = (a, b) => v(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+const X = v(1, 0, 0), FWD = v(0, 0, 1);
+const p0 = (pose, k) => {
+  const [lo, hi] = LIMITS[k === "trunk" ? "trunk" : k.slice(1)];
+  return Math.min(hi, Math.max(lo, pose[k] ?? 0));
+};
 
-const rad = (d) => (d * Math.PI) / 180
-const p0 = (pose, k) => pose[k] ?? 0
-const dir = (a, f, s) => [s * Math.sin(rad(a)) * Math.cos(rad(f)), -Math.cos(rad(a)) * Math.cos(rad(f)), Math.sin(rad(f))]
-const along = (p, d, len) => [p[0] + d[0] * len, p[1] + d[1] * len, p[2] + d[2] * len]
+// A limb segment: out to the side by a, forward by f (degrees). sign: -1 right, +1 left.
+const dir = (a, f, sign) => v(sign * Math.sin(rad(a)) * Math.cos(rad(f)), -Math.cos(rad(a)) * Math.cos(rad(f)), Math.sin(rad(f)));
+// Forward lean of the upper body by T degrees, around the hips
+const lean = (T) => (p) => v(p.x, p.y * Math.cos(rad(T)) - p.z * Math.sin(rad(T)), p.y * Math.sin(rad(T)) + p.z * Math.cos(rad(T)));
+// turn direction a towards direction b by angle (both unit, at right angles)
+const turn = (a, b, deg) => unit(add(v(a.x * Math.cos(rad(deg)), a.y * Math.cos(rad(deg)), a.z * Math.cos(rad(deg))), b, Math.sin(rad(deg))));
+// a unit vector at right angles to d, preferring `ref` (fallback when d lies along ref)
+const across = (d, ref, alt) => (len(cross(d, ref)) > 0.2 ? unit(cross(d, ref)) : unit(cross(d, alt)));
 
-// Every point of the body for one pose: { pelvis, chest, neck, head, rShoulder, rElbow, rWrist, rHip, rKnee, rAnkle, rToe, (l...), rEye, lEye }
-export function skeleton(pose) {
-  const { UA, FA, TH, SH, TRUNK, SHOULDER, HIP, NECK, HEAD, FOOT } = SEG
-  const p = { pelvis: [0, 0, 0], chest: [0, TRUNK, 0], neck: [0, TRUNK + NECK, 0], head: [0, TRUNK + HEAD, 0] }
-  for (const [s, σ] of [['r', -1], ['l', 1]]) {
-    const a = p0(pose, `${s}ShoulderAbd`), f = p0(pose, `${s}Shoulder`)
-    p[`${s}Shoulder`] = [σ * SHOULDER, TRUNK, 0]
-    p[`${s}Elbow`] = along(p[`${s}Shoulder`], dir(a, f, σ), UA)
-    p[`${s}Wrist`] = along(p[`${s}Elbow`], dir(a, f + p0(pose, `${s}Elbow`), σ), FA)
-    const ha = p0(pose, `${s}HipAbd`), h = p0(pose, `${s}Hip`), shank = h - p0(pose, `${s}Knee`)
-    p[`${s}Hip`] = [σ * HIP, 0, 0]
-    p[`${s}Knee`] = along(p[`${s}Hip`], dir(ha, h, σ), TH)
-    p[`${s}Ankle`] = along(p[`${s}Knee`], dir(ha, shank, σ), SH)
-    p[`${s}Toe`] = along(p[`${s}Ankle`], dir(ha, shank + 90, σ), FOOT)
-    p[`${s}Eye`] = [σ * 7, TRUNK + HEAD + 4, 18]
-  }
-  // trunk lean: the whole body turns forward around the hips
-  // (then stand, or lie, on the floor: the lowest point at y = 0)
-  const T = rad(p0(pose, 'trunk')), c = Math.cos(T), sn = Math.sin(T)
-  const keys = Object.keys(p)
-  let floor = Infinity
-  for (const k of keys) {
-    const [x, y, z] = p[k]
-    const v = [x, y * c - z * sn, y * sn + z * c]
-    p[k] = v
-    if (k === 'head') floor = Math.min(floor, v[1] - SEG.HEAD_R)
-    else if (!k.endsWith('Eye')) floor = Math.min(floor, v[1])
-  }
-  for (const k of keys) p[k][1] -= floor
-  return p
-}
+export function skeleton3d(pose) {
+  const T = p0(pose, "trunk");
+  const up = lean(T);
+  const out = { bones: [], joints: {} }; // bones: [from, to, thickness]; joints: name -> point
+  const bone = (a, b, r) => out.bones.push([a, b, r]);
+  const joint = (name, p) => (out.joints[name] = p);
 
-// ---- Camera ------------------------------------------------------------------
-// yaw 0 = in front of the person, −90 = at their right side, +90 = their left;
-// pitch = how far above (degrees). Screen: x right, y down, centred on `center`.
-export function camera(yaw, pitch, { distance = 900, center = [0, 185, 0] } = {}) {
-  const ψ = rad(yaw), φ = rad(pitch)
-  return {
-    yaw, pitch, distance, center,
-    c: [Math.sin(ψ) * Math.cos(φ), Math.sin(φ), Math.cos(ψ) * Math.cos(φ)], // towards the camera
-    r: [Math.cos(ψ), 0, -Math.sin(ψ)],                                       // screen right
-    u: [-Math.sin(ψ) * Math.sin(φ), Math.cos(φ), -Math.cos(ψ) * Math.sin(φ)], // screen up
-  }
-}
+  const hips = { r: v(-18, 0, 0), l: v(18, 0, 0) };
+  const sh = { r: up(v(-32, TRUNK, 0)), l: up(v(32, TRUNK, 0)) };
+  const neck = up(v(0, TRUNK + 14, 0)), head = up(v(0, TRUNK + 42, 0));
+  joint("trunk", up(v(0, TRUNK * 0.55, 0)));
+  joint("head", head);
 
-const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-
-// A body point on screen: x, y, depth z (larger = nearer) and the perspective scale k
-export function project(cam, p) {
-  const q = [p[0] - cam.center[0], p[1] - cam.center[1], p[2] - cam.center[2]]
-  const z = dot(q, cam.c)
-  const k = cam.distance / (cam.distance - z)
-  return { x: dot(q, cam.r) * k, y: -dot(q, cam.u) * k, z, k }
-}
-
-// Upper arm, forearm, thigh and shank of both sides (point names)
-export const LIMB_PAIRS = ['r', 'l'].flatMap((s) => [[`${s}Shoulder`, `${s}Elbow`], [`${s}Elbow`, `${s}Wrist`], [`${s}Hip`, `${s}Knee`], [`${s}Knee`, `${s}Ankle`]])
-
-// Every body point of a pose, on screen
-export function projectAll(cam, pose) {
-  const sk = skeleton(pose)
-  const out = {}
-  for (const k of Object.keys(sk)) out[k] = project(cam, sk[k])
-  return out
-}
-
-export const wrapYaw = (d) => ((((d + 180) % 360) + 360) % 360) - 180
-
-// The saved recording keeps the nearest plain view: front, or side (right/left)
-export function classifyView(yaw) {
-  const y = wrapYaw(yaw)
-  if (Math.abs(y) <= 45 || Math.abs(y) >= 135) return { view: 'front', side: null }
-  return { view: 'side', side: y < 0 ? 'r' : 'l' }
-}
-
-// Starting camera for a saved recording: a three-quarter view, so it reads as 3D
-export function startCamera(view, side) {
-  if (view === 'side') return { yaw: side === 'l' ? 65 : -65, pitch: 10 }
-  return { yaw: -22, pitch: 10 }
-}
-
-// ---- Handles: drag a point, move the joint above it -------------------------
-export const HANDLES = [
-  ...['r', 'l'].flatMap((s) => [
-    { id: `${s}Shoulder`, point: `${s}Elbow`, keys: [`${s}Shoulder`, `${s}ShoulderAbd`] },
-    { id: `${s}Elbow`, point: `${s}Wrist`, keys: [`${s}Elbow`] },
-    { id: `${s}Hip`, point: `${s}Knee`, keys: [`${s}Hip`, `${s}HipAbd`] },
-    { id: `${s}Knee`, point: `${s}Ankle`, keys: [`${s}Knee`] },
-  ]),
-  { id: 'trunk', point: 'head', keys: ['trunk'] },
-]
-
-const limitsOf = (key) => LIMITS[key === 'trunk' ? 'trunk' : key.slice(1)]
-const clampTo = (key, v) => {
-  const [lo, hi] = limitsOf(key)
-  return Math.round(Math.min(hi, Math.max(lo, v))) || 0
-}
-
-// The joint angles that put the handle's point under the pointer (screen point
-// `target`), preferring the smallest change from the current pose.
-export function solveDrag(pose, handle, cam, target, { lambda = 0.02 } = {}) {
-  const keys = handle.keys
-  const cost = (vals) => {
-    const next = { ...pose }
-    keys.forEach((k, i) => { next[k] = vals[i] })
-    const s = project(cam, skeleton(next)[handle.point])
-    let c = (s.x - target.x) ** 2 + (s.y - target.y) ** 2
-    keys.forEach((k, i) => { c += lambda * (vals[i] - p0(pose, k)) ** 2 })
-    return c
-  }
-  let best = keys.map((k) => clampTo(k, p0(pose, k)))
-  let bestCost = cost(best)
-  const scan = (ranges) => {
-    const grid = (i, vals) => {
-      if (i === keys.length) {
-        const c = cost(vals)
-        if (c < bestCost) { bestCost = c; best = vals }
-        return
-      }
-      for (const v of ranges[i]) grid(i + 1, [...vals, v])
+  for (const [s, sign] of [["r", -1], ["l", 1]]) {
+    // arm: shoulder -> elbow -> wrist -> hand, turned with the trunk
+    const a = p0(pose, `${s}ShoulderAbd`), f = p0(pose, `${s}Shoulder`);
+    const elbow = add(sh[s], up(dir(a, f, sign)), UA);
+    const fa = up(dir(a, f + p0(pose, `${s}Elbow`), sign));
+    const wrist = add(elbow, fa, FA);
+    // wrist bend: towards the palm side (+), here "forward" for a hanging arm
+    const palmSide = across(fa, X, FWD);
+    const hand = turn(fa, palmSide, p0(pose, `${s}Wrist`));
+    const width = across(hand, palmSide, X); // across the knuckles
+    const knuckles = add(wrist, hand, PALM);
+    bone(sh[s], elbow, 7); bone(elbow, wrist, 6); bone(wrist, knuckles, 4.5);
+    joint(`${s}Shoulder`, sh[s]); joint(`${s}Elbow`, elbow); joint(`${s}Wrist`, wrist); joint(`${s}Fingers`, knuckles);
+    const curl = p0(pose, `${s}Fingers`);
+    const towardPalm = turn(palmSide, fa, -p0(pose, `${s}Wrist`)); // palm side of the bent hand: where fingers curl to
+    for (const k of [-1.5, -0.5, 0.5, 1.5]) {
+      let at = add(knuckles, width, k * 3.2), d = hand;
+      PHAL.forEach((l, i) => {
+        d = turn(hand, towardPalm, Math.min(170, curl * [1, 2.1, 2.8][i])); // each bone bends a little more
+        const next = add(at, d, l);
+        bone(at, next, 1.6);
+        at = next;
+      });
     }
-    grid(0, [])
+    // thumb: from the side of the palm, out and towards the palm side
+    const tBase = add(add(wrist, hand, 4), width, -sign * 5);
+    const tDir = unit(add(add(hand, width, -sign * 0.8), palmSide, 0.5 + curl / 120));
+    bone(tBase, add(tBase, tDir, 11), 2);
+
+    // leg: hip -> knee -> ankle -> toes
+    const la = p0(pose, `${s}HipAbd`), h = p0(pose, `${s}Hip`);
+    // like the flat side figure: the hip angle is measured from the trunk, so a lean turns the legs too
+    const knee = add(hips[s], up(dir(la, h, sign)), TH);
+    const shin = up(dir(la, h - p0(pose, `${s}Knee`), sign));
+    const ankle = add(knee, shin, SH);
+    // the foot: at a right angle to the shin, pointing forward, turned by the ankle
+    const foot0 = across(shin, X, FWD);
+    const foot = turn(foot0, v(-shin.x, -shin.y, -shin.z), p0(pose, `${s}Ankle`));
+    const toes = add(ankle, foot, FOOT), heel = add(ankle, foot, -8);
+    bone(hips[s], knee, 9); bone(knee, ankle, 7.5); bone(heel, toes, 5);
+    joint(`${s}Hip`, hips[s]); joint(`${s}Knee`, knee); joint(`${s}Ankle`, ankle); joint(`${s}Toes`, toes); joint(`${s}Heel`, heel);
   }
-  const steps = (k, from, to, step) => {
-    const [lo, hi] = limitsOf(k)
-    const out = []
-    for (let v = Math.max(lo, from); v <= Math.min(hi, to); v += step) out.push(Math.round(v))
-    return out
-  }
-  scan(keys.map((k) => { const [lo, hi] = limitsOf(k); return steps(k, lo, hi, keys.length > 1 ? 8 : 4) }))
-  scan(keys.map((k, i) => steps(k, best[i] - 8, best[i] + 8, 2)))
-  scan(keys.map((k, i) => steps(k, best[i] - 2, best[i] + 2, 1)))
-  return Object.fromEntries(keys.map((k, i) => [k, best[i] || 0]))
+  bone(v(0, 0, 0), up(v(0, TRUNK, 0)), 17); // spine / torso
+  bone(sh.r, sh.l, 8); bone(hips.r, hips.l, 10); bone(up(v(0, TRUNK, 0)), neck, 5);
+
+  // stand on the floor (y = 0): the lowest heel or toe touches it
+  const low = Math.min(...["rHeel", "rToes", "lHeel", "lToes"].map((k) => out.joints[k].y));
+  const drop = (p) => v(p.x, p.y - low, p.z);
+  out.bones = out.bones.map(([a, b, r]) => [drop(a), drop(b), r]);
+  out.joints = Object.fromEntries(Object.entries(out.joints).map(([k, p]) => [k, drop(p)]));
+  return out;
 }
 
-// Arrow keys on a focused handle: up/down move the main joint, left/right the
-// out-to-side one (shoulder, hip); one-axis joints use all four.
-export function keyPatch(pose, handle, key, step = 5) {
-  const [main, side] = handle.keys
-  const d = { ArrowUp: step, ArrowDown: -step, ArrowRight: step, ArrowLeft: -step }[key]
-  if (d === undefined) return null
-  const k = (key === 'ArrowLeft' || key === 'ArrowRight') && side ? side : main
-  return { [k]: clampTo(k, p0(pose, k) + d) }
-}
+// The pose key a tap on a joint changes (Fingers: the knuckles; Toes: the ankle)
+export const KEY_OF = (joint) => (joint.endsWith("Toes") || joint.endsWith("Heel") ? `${joint[0]}Ankle` : joint === "head" ? "trunk" : joint);
+
+export { sub, unit };

@@ -1,0 +1,30 @@
+{
+  "en": {
+    "tooFar": "Ease off a little, don't go past your limit",
+    "notEnough": "Try to go a little further",
+    "good": "Excellent",
+    "notVisible": "Step back, I need to see all of you",
+    "done": "Well done, you finished all your reps"
+  },
+  "fr": {
+    "tooFar": "Doucement, ne dépassez pas la limite",
+    "notEnough": "Essayez d'aller un peu plus loin",
+    "good": "Excellent",
+    "notVisible": "Reculez, je dois vous voir en entier",
+    "done": "Bravo, vous avez terminé toutes vos répétitions"
+  },
+  "es": {
+    "tooFar": "Con calma, no pases tu límite",
+    "notEnough": "Intenta llegar un poco más lejos",
+    "good": "Excelente",
+    "notVisible": "Da un paso atrás, necesito verte entero",
+    "done": "Muy bien, has terminado todas las repeticiones"
+  },
+  "it": {
+    "tooFar": "Piano, non superare il tuo limite",
+    "notEnough": "Prova ad andare un po' più in là",
+    "good": "Ottimo",
+    "notVisible": "Fai un passo indietro, devo vederti tutto",
+    "done": "Bravo, hai completato tutte le ripetizioni"
+  }
+}

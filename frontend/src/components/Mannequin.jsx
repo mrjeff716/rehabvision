@@ -1,36 +1,51 @@
 // =============================================================================
-// Mannequin.jsx — a light 3D body physios pose to record a movement.
-// Drag the background to turn the body; drag a coloured dot to move that joint
-// (or focus it and use the arrow keys, or the sliders under the figure), and
-// add each position in order (2–8): the first is the start (flag), the last
-// the end. Front / side / top jump the camera to that view. Right side teal,
-// left side amber. Drawn as plain SVG (pose/body3d.js does the 3D maths), so
-// there's no 3D library to download.
-// The parent gets { view, side, frames }: view/side are the nearest plain
-// view to the camera (front, or side right/left), as the server expects;
+// Mannequin.jsx — a body figure physios pose to record a movement.
+// Drag the dots (or focus one and use the arrow keys, or the sliders under the
+// figure) and add each position in order (2–8): the first is the start (flag),
+// the last the end. One pose is shared by the front, side and top views and
+// both sides, so switching keeps the movement. Top view: swing a raised arm or
+// leg around the body (e.g. arm at shoulder height from the side to the front).
+// Right side teal, left side amber. The parent gets { view, side, frames };
 // mannequin.js detectMovement() turns it into an exercise.
+// The 3D view (Body3D.jsx, loaded only when shown) uses the same pose: tap a
+// joint, then the sliders; it also shows wrists, fingers and feet, with
+// cameras that zoom on a hand or foot. Presets, mirror and undo work in both.
+// It isn't saved as a view: the saved recording keeps the last flat view.
 // =============================================================================
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeftRight, Flag, FlagTriangleRight, Pause, Play, Plus, Rotate3d, RotateCcw, Save, Trash2 } from 'lucide-react'
-import { MAX_FRAMES, NEUTRAL, along, copySide, setJoint, sliders } from '../pose/mannequin'
-import { HANDLES, LIMB_PAIRS, camera, classifyView, keyPatch, projectAll, solveDrag, startCamera, wrapYaw } from '../pose/body3d'
-import { Body, Floor } from './Body3D'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { ArrowLeftRight, Flag, FlagTriangleRight, Pause, Play, Plus, Redo2, RotateCcw, Save, Trash2, Undo2 } from 'lucide-react'
+import { FLOOR_Y, MAX_FRAMES, NEUTRAL, PRESETS, POSE_KEYS, VIEW, along, copySide, dragPatch, figure, handles, nudge, setJoint, sliders } from '../pose/mannequin'
 import { useLang } from '../i18n/AppLanguage'
 
-const JOINT = { Shoulder: 'cxShoulder', ShoulderAbd: 'cxShoulder', Elbow: 'cxElbow', Hip: 'cxHip', HipAbd: 'cxHip', Knee: 'cxKnee' }
-const BOX = { x: -210, y: -250, w: 420, h: 470 }
-const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const JOINT = { Shoulder: 'cxShoulder', ShoulderAbd: 'cxShoulder', Elbow: 'cxElbow', Hip: 'cxHip', HipAbd: 'cxHip', Knee: 'cxKnee', Ankle: 'cxAnkle', Wrist: 'cxWrist', Fingers: 'cxHand' }
+const Body3D = lazy(() => import('./Body3D'))
+// 3D needs WebGL; without it the flat figure is all there is
+const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } })()
+// one entry per joint group, for picking a joint without tapping (keyboard, screen readers)
+const PICKABLE = ['trunk', ...POSE_KEYS.filter((k) => k !== 'trunk' && !k.endsWith('Abd'))]
 
 function Toggle({ name, value, options, onChange }) {
   return (
-    <div className={`segmented ${options.length === 3 ? 'segmented-3 max-w-sm' : 'max-w-xs'} text-sm font-semibold`}>
+    <div className={`segmented ${options.length === 3 ? "segmented-3 max-w-sm" : "max-w-xs"} text-sm font-semibold`}>
       <span className="segmented-indicator" aria-hidden />
       {options.map(([v, label]) => (
         <label key={v}>
           <input className="sr-only" type="radio" name={name} checked={value === v} onChange={() => onChange(v)} />
           {label}
         </label>
+      ))}
+    </div>
+  )
+}
+
+// A row of choices for more options than the two- or three-way toggle holds
+function Chips({ value, options, onChange, label }) {
+  return (
+    <div className="flex flex-wrap gap-1.5" role="group" aria-label={label}>
+      {options.map(([v, text]) => (
+        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
+          className={`rounded-full px-3 py-1.5 text-sm font-semibold ${value === v ? 'bg-ink text-white' : 'bg-paper text-ink'}`}>{text}</button>
       ))}
     </div>
   )
@@ -45,6 +60,22 @@ const FlagMark = ({ p, n }) => (
   </g>
 )
 
+const pts = (list) => list.map((p) => `${p.x},${p.y}`).join(' ')
+
+// One arm or leg: the limb, round joints, and a hand or foot. A leg with a
+// 4th point (side view) has a posable foot: ankle -> toe tip.
+function Limb({ p, cls, hand, foot }) {
+  return (
+    <g className={cls}>
+      <polyline points={pts(p.slice(0, 3))} className="mq-limb" />
+      <circle cx={p[1].x} cy={p[1].y} r="7.5" className="mq-joint" />
+      {hand && <circle cx={p[2].x} cy={p[2].y} r="8.5" className="mq-end" />}
+      {p[3] ? <line x1={p[2].x} y1={p[2].y} x2={p[3].x} y2={p[3].y} className="mq-foot" />
+        : foot && <line x1={p[2].x} y1={p[2].y} x2={p[2].x + foot} y2={p[2].y} className="mq-foot" />}
+    </g>
+  )
+}
+
 export default function Mannequin({ recording, onChange }) {
   const { t } = useLang()
   const { view, side, frames } = recording
@@ -53,16 +84,22 @@ export default function Mannequin({ recording, onChange }) {
   const [playing, setPlaying] = useState(false)
   const [active, setActive] = useState(null) // the joint last touched: shown with its angle and sliders
   const [dragging, setDragging] = useState(false)
-  const [cam, setCam] = useState(() => startCamera(view, side))
   const svgRef = useRef(null)
-  const dragRef = useRef(null)   // { handle } or { orbit: { x, y, yaw, pitch } }
-  const pendingRef = useRef(null) // latest pointer point, solved once per frame
-  const rafRef = useRef(0)
-  const tweenRef = useRef(0)
-  const recRef = useRef(recording)
-  recRef.current = recording
-
-  const viewCam = useMemo(() => camera(cam.yaw, cam.pitch), [cam])
+  const dragRef = useRef(null)
+  const [is3d, setIs3d] = useState(webgl)
+  const [cam, setCam] = useState('front')
+  // undo / redo of the pose being edited
+  const undo = useRef([]), redo = useRef([])
+  const [, setHistory] = useState(0)
+  const remember = () => { undo.current = [...undo.current.slice(-49), pose]; redo.current = []; setHistory((n) => n + 1) }
+  const stepHistory = (from, to) => {
+    if (!from.current.length) return
+    setPlaying(false)
+    to.current = [...to.current, pose]
+    setPose(from.current.at(-1))
+    from.current = from.current.slice(0, -1)
+    setHistory((n) => n + 1)
+  }
 
   useEffect(() => {
     if (!playing || frames.length < 2) return
@@ -78,43 +115,11 @@ export default function Mannequin({ recording, onChange }) {
     return () => cancelAnimationFrame(raf)
   }, [playing, frames])
 
-  useEffect(() => () => { cancelAnimationFrame(rafRef.current); cancelAnimationFrame(tweenRef.current) }, [])
-
-  // The saved view/side follow the camera (nearest plain view)
-  const commitView = useCallback((yaw) => {
-    const c = classifyView(yaw)
-    const rec = recRef.current
-    const next = { view: c.view, side: c.side ?? rec.side }
-    if (next.view !== rec.view || next.side !== rec.side) onChange({ ...rec, ...next })
-  }, [onChange])
-
-  const flyTo = (target) => {
-    cancelAnimationFrame(tweenRef.current)
-    const from = { ...cam }
-    const dyaw = wrapYaw(target.yaw - from.yaw)
-    commitView(target.yaw)
-    if (reducedMotion()) { setCam(target); return }
-    const t0 = performance.now()
-    const step = (now) => {
-      const x = Math.min(1, (now - t0) / 420)
-      const e = 1 - (1 - x) ** 3
-      setCam({ yaw: from.yaw + dyaw * e, pitch: from.pitch + (target.pitch - from.pitch) * e })
-      if (x < 1) tweenRef.current = requestAnimationFrame(step)
-    }
-    tweenRef.current = requestAnimationFrame(step)
-  }
-  const preset = cam.pitch > 60 ? 'top' : classifyView(cam.yaw).view
-  const goPreset = (v) => {
-    if (v === 'top') flyTo({ yaw: cam.yaw, pitch: 82 })
-    else if (v === 'front') flyTo({ yaw: 0, pitch: 8 })
-    else flyTo({ yaw: side === 'l' ? 90 : -90, pitch: 8 })
-  }
-  const goSide = (s) => flyTo({ yaw: s === 'l' ? 90 : -90, pitch: Math.min(cam.pitch, 30) })
-
-  const P = projectAll(viewCam, pose)
+  const fig = figure(pose, view, side)
+  const hs = handles(view, side)
   const prevIdx = sel === null ? frames.length - 1 : sel - 1
-  const ghostPose = !playing && prevIdx >= 0 ? frames[prevIdx] : null
-  const ghost = ghostPose ? projectAll(viewCam, ghostPose) : null
+  const ghost = !playing && prevIdx >= 0 ? figure(frames[prevIdx], view, side) : null
+  const tips = (f) => Object.entries(f.limbs).filter(([k]) => k !== 'spine').map(([k, p]) => [k, p[2]])
 
   const toSvg = (e) => {
     const svg = svgRef.current
@@ -123,50 +128,29 @@ export default function Mannequin({ recording, onChange }) {
     pt.y = e.clientY
     return pt.matrixTransform(svg.getScreenCTM().inverse())
   }
-  const onHandleDown = (h) => (e) => {
-    e.stopPropagation()
-    cancelAnimationFrame(tweenRef.current)
+  const onDown = (h) => (e) => {
+    remember()
     setPlaying(false)
-    setActive(h.id)
+    setActive(h.key)
     setDragging(true)
-    dragRef.current = { handle: h }
-    e.currentTarget.setPointerCapture(e.pointerId)
-  }
-  const onBackDown = (e) => {
-    if (e.button !== undefined && e.button !== 0) return
-    cancelAnimationFrame(tweenRef.current)
-    dragRef.current = { orbit: { x: e.clientX, y: e.clientY, yaw: cam.yaw, pitch: cam.pitch } }
+    dragRef.current = h
     e.currentTarget.setPointerCapture(e.pointerId)
   }
   const onMove = (e) => {
-    const d = dragRef.current
-    if (!d) return
-    if (d.orbit) {
-      setCam({ yaw: wrapYaw(d.orbit.yaw - (e.clientX - d.orbit.x) * 0.5), pitch: Math.max(-5, Math.min(85, d.orbit.pitch + (e.clientY - d.orbit.y) * 0.35)) })
-      return
-    }
-    pendingRef.current = toSvg(e)
-    if (rafRef.current) return
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = 0
-      const target = pendingRef.current
-      const h = dragRef.current?.handle
-      if (!target || !h) return
-      setPose((p) => ({ ...p, ...solveDrag(p, h, viewCam, target) }))
-    })
+    const h = dragRef.current
+    if (!h) return
+    const pivot = fig.limbs[h.limb][h.pivot]
+    setPose((p) => ({ ...p, ...dragPatch(p, h, pivot, toSvg(e)) }))
   }
-  const onUp = () => {
-    if (dragRef.current?.orbit) commitView(cam.yaw)
-    dragRef.current = null
-    setDragging(false)
-  }
+  const onUp = () => { dragRef.current = null; setDragging(false) }
   const onKey = (h) => (e) => {
-    const patch = keyPatch(pose, h, e.key)
-    if (!patch) return
+    const step = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key]
+    if (step === undefined) return
     e.preventDefault()
+    remember()
     setPlaying(false)
-    setActive(h.id)
-    setPose((p) => ({ ...p, ...(keyPatch(p, h, e.key) ?? {}) }))
+    setActive(h.key)
+    setPose((p) => nudge(p, h.key, step))
   }
 
   const setFrames = (next) => onChange({ ...recording, frames: next })
@@ -183,66 +167,131 @@ export default function Mannequin({ recording, onChange }) {
   const handleLabel = (key) => (key === 'trunk' ? t.cxTrunkHandle : t.cxHandle(t[JOINT[key.slice(1)]], sideLabel(key[0])))
   const jointName = (key) => (key === 'trunk' ? t.cxSlLean : `${sideLabel(key[0])} ${t[JOINT[key.slice(1)]]}`)
   const full = sel === null && frames.length >= MAX_FRAMES
-  const chestZ = P.chest.z
+  const other = side === 'r' ? 'l' : 'r'
+  // front view: a limb reaching back is drawn behind the body, forward in front of it
+  const behind = (s, j) => (pose[`${s}${j}`] ?? 0) < 0
+  const frontLimbs = (back) => [['rLeg', 'r', 'Hip'], ['lLeg', 'l', 'Hip'], ['rArm', 'r', 'Shoulder'], ['lArm', 'l', 'Shoulder']]
+    .filter(([, s, j]) => behind(s, j) === back)
+    .map(([k, s]) => <Limb key={k} p={fig.limbs[k]} cls={`mq-${s}`} hand={k.endsWith('Arm')} foot={k.endsWith('Leg') ? (s === 'r' ? -12 : 12) : 0} />)
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted">{t.cxRecHelp}</p>
       <div className="flex flex-wrap gap-3">
-        <Toggle name="mq-view" value={preset} options={[['front', t.cxViewFront], ['side', t.cxViewSide], ['top', t.cxViewTop]]} onChange={goPreset} />
-        {preset === 'side' && <Toggle name="mq-side" value={side} options={[['r', t.right], ['l', t.left]]} onChange={goSide} />}
-        <button type="button" className="btn-ghost" onClick={() => setPose((p) => copySide(p, view === 'side' ? side : (active?.[0] === 'l' ? 'l' : 'r')))}>
+        <Chips label={t.cxRecTitle} value={is3d ? '3d' : view} options={[...(webgl ? [['3d', t.cxView3d]] : []), ['front', t.cxViewFront], ['side', t.cxViewSide], ['top', t.cxViewTop]]}
+          onChange={(v) => { if (v === '3d') return setIs3d(true); setIs3d(false); onChange({ ...recording, view: v }) }} />
+        {!is3d && view === 'side' && (
+          <Toggle name="mq-side" value={side} options={[['r', t.right], ['l', t.left]]}
+            onChange={(s) => onChange({ ...recording, side: s })} />
+        )}
+        <button type="button" className="btn-ghost" onClick={() => { remember(); setPose((p) => copySide(p, !is3d && view === 'side' ? side : (active?.[0] === 'l' ? 'l' : 'r'))) }}>
           <ArrowLeftRight aria-hidden /> {t.cxCopySide}
         </button>
       </div>
+      {!is3d && view === 'top' && <p className="well text-sm">{t.cxTopHelp}</p>}
+      {is3d && (
+        <div className="flex flex-col gap-2">
+          <p className="well text-sm">{t.cx3dHelp}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Chips label={t.cx3dHelp} value={cam} options={[['front', t.cxViewFront], ['side', t.cxViewSide], ['top', t.cxViewTop], ['hand', t.cxCamHand], ['foot', t.cxCamFoot]]} onChange={setCam} />
+            {['hand', 'foot'].includes(cam) && (
+              <Toggle name="mq-cam-side" value={side} options={[['r', t.right], ['l', t.left]]} onChange={(s) => onChange({ ...recording, side: s })} />
+            )}
+          </div>
+        </div>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
         <div className="flex flex-col gap-3">
-          <div className="relative">
-            <svg ref={svgRef} data-tour="mq-figure" viewBox={`${BOX.x} ${BOX.y} ${BOX.w} ${BOX.h}`}
-              className={`mannequin mannequin-3d mx-auto w-full max-w-[24rem] touch-none select-none rounded-3xl ${dragging ? '' : 'cursor-grab active:cursor-grabbing'}`}
-              onPointerDown={onBackDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
-              role="group" aria-label={`${t.cxRecTitle} · ${t.cx3dLabel}`} dir="ltr">
-              <Floor pose={pose} cam={viewCam} />
-              {ghost && (
-                <g className="mq-ghost" aria-hidden>
-                  {LIMB_PAIRS.map(([a, b]) => (
-                    <line key={`g${a}${b}`} x1={ghost[a].x} y1={ghost[a].y} x2={ghost[b].x} y2={ghost[b].y} className="mq-limb" />
-                  ))}
+          {is3d ? (
+            <>
+              <Suspense fallback={<div className="skeleton mx-auto aspect-[4/5] w-full max-w-[22rem]" aria-busy="true" aria-label={t.loading} />}>
+                <Body3D pose={pose} active={active} cam={cam} side={side} label={t.cxRecTitle} onPick={(k) => { setPlaying(false); setActive(k) }} />
+              </Suspense>
+              <label className="field-label text-xs">
+                {t.cxJointPick}
+                <select className="field-sm" value={active ?? ''} onChange={(e) => { setPlaying(false); setActive(e.target.value || null) }}>
+                  <option value="">—</option>
+                  {PICKABLE.map((k) => <option key={k} value={k}>{jointName(k)}</option>)}
+                </select>
+              </label>
+            </>
+          ) : (
+          <svg ref={svgRef} data-tour="mq-figure" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} className="mannequin mx-auto w-full max-w-[22rem] touch-none select-none rounded-3xl bg-paper"
+            onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} role="group" aria-label={t.cxRecTitle} dir="ltr">
+            {view !== 'top' && <line x1="-40" y1={FLOOR_Y + 6} x2="340" y2={FLOOR_Y + 6} className="mq-floor" />}
+            {ghost && (
+              <g className="mq-ghost" aria-hidden>
+                {Object.entries(ghost.limbs).filter(([k]) => k !== 'spine').map(([k, p]) => <polyline key={k} points={pts(p)} className="mq-limb" />)}
+              </g>
+            )}
+
+            {view === 'front' && (
+              <>
+                {frontLimbs(true)}
+                <polygon points={pts(fig.trunk)} className="mq-trunk" />
+                <line x1={fig.neck.x} y1={fig.neck.y} x2={fig.head.x} y2={fig.head.y + 10} className="mq-limb mq-neck" />
+                <circle cx={fig.head.x} cy={fig.head.y} r="21" className="mq-head" />
+                {frontLimbs(false)}
+              </>
+            )}
+
+            {view === 'side' && (
+              <>
+                <Limb p={fig.limbs.legBack} cls={`mq-${other} mq-back`} foot={18} />
+                <Limb p={fig.limbs.armBack} cls={`mq-${other} mq-back`} hand />
+                <polyline points={pts(fig.trunk)} className="mq-limb mq-spine" />
+                <line x1={fig.neck.x} y1={fig.neck.y} x2={fig.head.x} y2={fig.head.y + 10} className="mq-limb mq-neck" />
+                <circle cx={fig.head.x} cy={fig.head.y} r="21" className="mq-head" />
+                <circle cx={fig.head.x + 15} cy={fig.head.y - 3} r="3.5" className="mq-eye" />
+                <Limb p={fig.limbs.leg} cls={`mq-${side}`} foot={18} />
+                <Limb p={fig.limbs.arm} cls={`mq-${side}`} hand />
+              </>
+            )}
+
+            {view === 'top' && (
+              <>
+                <g className="mq-back">
+                  <Limb p={fig.limbs.rLeg} cls="mq-r" />
+                  <Limb p={fig.limbs.lLeg} cls="mq-l" />
                 </g>
-              )}
-              <Body pose={pose} cam={viewCam} />
-              {ghost && ['rWrist', 'lWrist', 'rAnkle', 'lAnkle'].filter((k) => Math.hypot(P[k].x - ghost[k].x, P[k].y - ghost[k].y) > 12)
-                .map((k) => <FlagMark key={k} p={ghost[k]} n={prevIdx + 1} />)}
+                <ellipse cx="150" cy="150" rx="52" ry="20" className="mq-trunk" />
+                <circle cx="150" cy="150" r="21" className="mq-head" />
+                <path d="M144 170 L150 180 L156 170 Z" className="mq-head" aria-hidden />
+                <Limb p={fig.limbs.rArm} cls="mq-r" hand />
+                <Limb p={fig.limbs.lArm} cls="mq-l" hand />
+              </>
+            )}
 
-              {HANDLES.map((h) => {
-                const p = P[h.point]
-                const label = handleLabel(h.keys[0])
-                const value = Math.round(pose[h.keys[0]] ?? 0)
-                const far = p.z < chestZ - 12
-                return (
-                  <circle key={h.id} cx={p.x} cy={p.y} r={11 * p.k}
-                    className={`mq-handle ${h.id === 'trunk' ? '' : `mq-handle-${h.id[0]}`} ${active === h.id ? 'mq-handle-on' : ''} ${far ? 'mq3-far' : ''}`}
-                    tabIndex={0} role="slider" aria-label={label} aria-valuenow={value} aria-valuetext={`${value}°`}
-                    onPointerDown={onHandleDown(h)} onKeyDown={onKey(h)} onFocus={() => setActive(h.id)}>
-                    <title>{label}</title>
-                  </circle>
-                )
-              })}
+            {view !== 'side' && (
+              <g className="mq-side-label" aria-hidden>
+                <text x={view === 'top' ? 92 : 104} y={view === 'top' ? 128 : 76} className="mq-r-text">{t.right.slice(0, 1).toUpperCase()}</text>
+                <text x={view === 'top' ? 200 : 188} y={view === 'top' ? 128 : 76} className="mq-l-text">{t.left.slice(0, 1).toUpperCase()}</text>
+              </g>
+            )}
 
-              {active && dragging && (
-                <text x={BOX.x + 16} y={BOX.y + 30} className="mq-readout">{jointName(active)} · {Math.round(pose[active] ?? 0)}°</text>
-              )}
-            </svg>
-            <button type="button" className="absolute end-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-white/85 text-ink shadow-soft ring-1 ring-ink/10 transition hover:bg-white"
-              onClick={() => flyTo(startCamera(view, side))} title={t.cx3dReset} aria-label={t.cx3dReset}>
-              <RotateCcw aria-hidden className="h-4 w-4" />
-            </button>
-          </div>
-          <p className="flex items-start gap-2 text-xs text-muted">
-            <Rotate3d aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-            <span>{t.cx3dHelp} <span className="whitespace-nowrap"><span className="mq3-key mq3-key-r" /> {t.right}</span> <span className="whitespace-nowrap"><span className="mq3-key mq3-key-l" /> {t.left}</span></span>
-          </p>
+            {ghost && tips(ghost).filter(([k, p]) => {
+              const now = fig.limbs[k]?.[2]
+              return now && Math.hypot(now.x - p.x, now.y - p.y) > 12
+            }).map(([k, p]) => <FlagMark key={k} p={p} n={prevIdx + 1} />)}
+
+            {hs.map((h) => {
+              const p = fig.limbs[h.limb][h.tip]
+              const label = handleLabel(h.key)
+              return (
+                <circle key={h.key} cx={p.x} cy={p.y} r="11" className={`mq-handle ${h.key === 'trunk' ? '' : `mq-handle-${h.key[0]}`} ${active === h.key ? 'mq-handle-on' : ''}`}
+                  tabIndex={0} role="slider" aria-label={label} aria-valuenow={Math.round(pose[h.key] ?? 0)} aria-valuetext={`${Math.round(pose[h.key] ?? 0)}°`}
+                  onPointerDown={onDown(h)} onKeyDown={onKey(h)} onFocus={() => setActive(h.key)}>
+                  <title>{label}</title>
+                </circle>
+              )
+            })}
+
+            {active && dragging && (
+              <text x={VIEW.x + 16} y={VIEW.y + 30} className="mq-readout">{jointName(active)} · {Math.round(pose[active] ?? 0)}°</text>
+            )}
+          </svg>
+          )}
 
           {/* fine-tune the selected joint */}
           {active ? (
@@ -252,6 +301,7 @@ export default function Mannequin({ recording, onChange }) {
                 <label key={key} className="grid grid-cols-[7rem_minmax(0,1fr)_3rem] items-center gap-2 text-xs font-medium">
                   {t[label]}
                   <input type="range" min={lo} max={hi} value={Math.round(pose[key] ?? 0)} className="mq-range"
+                    onPointerDown={remember} onKeyDown={remember}
                     onChange={(e) => { setPlaying(false); setPose((p) => setJoint(p, key, Number(e.target.value))) }} />
                   <span className="text-end tabular-nums">{Math.round(pose[key] ?? 0)}°</span>
                 </label>
@@ -274,6 +324,15 @@ export default function Mannequin({ recording, onChange }) {
             onClick={() => { setSel(null); setPlaying((p) => !p) }}>
             {playing ? <Pause aria-hidden /> : <Play aria-hidden className="rtl:-scale-x-100" />} {playing ? t.cxStop : t.cxPlay}
           </button>
+          <div className="flex gap-2">
+            <button type="button" className="btn-ghost flex-1" disabled={!undo.current.length} onClick={() => stepHistory(undo, redo)}><Undo2 aria-hidden /> {t.cxUndo}</button>
+            <button type="button" className="btn-ghost flex-1" disabled={!redo.current.length} onClick={() => stepHistory(redo, undo)}><Redo2 aria-hidden /> {t.cxRedo}</button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {Object.entries(PRESETS).map(([k, p]) => (
+              <button key={k} type="button" className="btn-ghost flex-1" onClick={() => { remember(); setPlaying(false); setPose({ ...NEUTRAL, ...p }) }}>{t[`cxPos_${k}`]}</button>
+            ))}
+          </div>
           <button type="button" className="btn-ghost justify-start" onClick={reset}>
             <RotateCcw aria-hidden /> {t.cxReset}
           </button>

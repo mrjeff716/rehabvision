@@ -1,9 +1,11 @@
 // =============================================================================
-// customExercises.js — exercises a physio makes themself, two ways:
-//   'template'  -> picks a movement from MOVEMENTS and fills in the details
+// customExercises.js — exercises a physio makes themself, on the body model:
 //   'mannequin' -> poses a body figure (start + end pose); the website detects
 //                  the movement and angles, then the physio fills in the details
-// Either way the result is the same record: a movement key, angles and text.
+//   'ai'        -> the same, but drafted by the AI builder from a description
+//                  (data/exerciseDraft.js) and checked by the physio
+//   'template'  -> older ones only (a movement picked from a list); no longer created
+// Every way gives the same record: a movement key, angles and text.
 // No code is written per exercise; the coach measures it through MOVEMENTS.
 //
 // Also turns a record into (a) a catalog-shaped entry the website can use like
@@ -18,7 +20,7 @@ export const CUSTOM_PREFIX = 'custom:'
 export const MAX_CUSTOM_PER_PHYSIO = 100
 export const POSITIONS = ['standing', 'sitting', 'lying_back', 'lying_front', 'lying_side']
 export const APP_LANGS = ['en', 'fr', 'ar', 'hyw', 'es', 'de', 'it', 'tr']
-export const POSE_KEYS = ['rShoulder', 'rElbow', 'lShoulder', 'lElbow', 'rHip', 'rKnee', 'lHip', 'lKnee', 'trunk', 'rShoulderAbd', 'lShoulderAbd', 'rHipAbd', 'lHipAbd']
+export const POSE_KEYS = ['rShoulder', 'rElbow', 'lShoulder', 'lElbow', 'rHip', 'rKnee', 'lHip', 'lKnee', 'trunk', 'rShoulderAbd', 'lShoulderAbd', 'rHipAbd', 'lHipAbd', 'rAnkle', 'lAnkle', 'rWrist', 'lWrist', 'rFingers', 'lFingers']
 export const MAX_FRAMES = 8
 const MIN_RANGE_DEG = 10 // same as assignments: a rep needs some movement
 
@@ -52,7 +54,8 @@ export function validateCustom(b) {
   if (!b || typeof b !== 'object') return { error: 'Invalid exercise details' }
   if (!text(b.name, 80)) return { error: 'Exercise name is required (max 80 characters)' }
   if (!isMovement(b.movement)) return { error: 'Unknown movement' }
-  if (!['template', 'mannequin'].includes(b.source)) return { error: 'Invalid exercise details' }
+  // 'template' (pick a movement, type angles) was retired: old ones stay in the database
+  if (!['mannequin', 'ai'].includes(b.source)) return { error: 'Invalid exercise details' }
   if (!POSITIONS.includes(b.position)) return { error: 'Invalid exercise details' }
   if (!SIDES.includes(b.side)) return { error: 'Invalid exercise details' }
   if (!angle(b.startAngle) || !angle(b.endAngle) || Math.abs(b.endAngle - b.startAngle) < MIN_RANGE_DEG) {
@@ -115,7 +118,7 @@ export function catalogBrief(doc) {
   const entry = {
     id,
     name: doc.name,
-    region: ['elbow', 'shoulder'].includes(m.joint) ? 'upper_body' : 'lower_body',
+    region: ['elbow', 'shoulder', 'wrist', 'hand'].includes(m.joint) ? 'upper_body' : 'lower_body',
     primary_joint: m.joint,
     movement: doc.movement,
     purpose: 'TODO (review team): one-line purpose',
@@ -137,11 +140,13 @@ export function catalogBrief(doc) {
     form_flags: [],
     sources: ['mediapipe_landmarks'],
   }
-  const fn = { flexion: 'flexionAngle', joint: 'jointAngle', hipAbduction: 'hipAbductionAngle' }[m.measure]
+  const fn = { flexion: 'flexionAngle', joint: 'jointAngle', hipAbduction: 'hipAbductionAngle', ankleDorsi: 'ankleDorsiflexion', anklePlantar: 'anklePlantarflexion', heelRaise: 'heelRaiseAngle', fingers: 'fingerBend' }[m.measure]
   const args = m.names.map((n) => n.replace('_h', 'H')).join(', ')
   const anglesCode =
     `  ${id}: {\n    landmarks: { left: [${m.ids.left.join(', ')}], right: [${m.ids.right.join(', ')}] },\n` +
-    `    measure: ([${args}]) => ${fn}(${args}),\n  },`
+    (m.model === 'hand' // the hand model's points, passed as one list
+      ? `    model: "hand",\n    measure: (points) => ${fn}(points),\n  },`
+      : `    measure: ([${args}]) => ${fn}(${args}),\n  },`)
   return {
     id,
     entry,

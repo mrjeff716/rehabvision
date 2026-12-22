@@ -91,8 +91,9 @@ switch roles.
 4.3 **On-device processing.** Pose tracking runs in your browser. Camera images are not uploaded or
 stored by us. Only the measured numbers described in the Privacy Policy are sent.
 
-4.4 **Spoken feedback** uses your browser's text-to-speech. Some browsers send these generic phrases
-to their maker's online voice service.
+4.4 **Spoken feedback.** In English, French, Spanish and Italian, the coach's phrases are computer-generated
+recordings stored on our website. In the other languages, or if a recording cannot play, the coach uses
+your browser's text-to-speech. Some browsers send these generic phrases to their maker's online voice service.
 
 ## 5. Terms for Patients
 

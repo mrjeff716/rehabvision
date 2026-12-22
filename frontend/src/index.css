@@ -11,7 +11,7 @@
    Theme: "range of motion". Petrol ink on cool mist, cedar teal for action,
    amber when a target is reached. Soft layered corners (panels 28px,
    controls 16px, round buttons), petrol-tinted shadows, motion that answers
-   what the person did. The one showpiece is the moving angle arc (RangeArc).
+   what the person did.
    ============================================================================= */
 
 @layer base {
@@ -99,15 +99,8 @@
   .stagger > *:nth-child(4) { animation-delay: 210ms; }
   .stagger > *:nth-child(5) { animation-delay: 280ms; }
   .stagger > *:nth-child(n+6) { animation-delay: 340ms; }
-
-  /* Scroll reveal on the public site (see useReveal); visible by default without JS */
-  [data-reveal] {
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  [data-reveal="hidden"] {
-    opacity: 0;
-    transform: translateY(28px);
-  }
+  /* The page was already visible as ready HTML (seo/prerender.jsx): don't fade it in again */
+  #root[data-static] :is(.stagger > *, .animate-fade-in, .animate-fade-up) { animation: none; }
 
   /* ---------- Surfaces ---------- */
   .card {
@@ -512,34 +505,6 @@
   .mannequin .mq-handle-on { stroke: theme('colors.ink'); stroke-width: 3; }
   .mannequin .mq-readout { font-size: 15px; font-weight: 700; fill: theme('colors.ink'); paint-order: stroke; stroke: white; stroke-width: 5px; }
   .mq-range { accent-color: theme('colors.accent.DEFAULT'); width: 100%; }
-  /* 3D body (Body3D.jsx): shaded tubes, sorted far-to-near; same colours as the 2D figure */
-  .mannequin-3d { background: radial-gradient(120% 90% at 50% 18%, #fff 0%, theme('colors.paper') 62%, theme('colors.mist') 100%); }
-  .mq3-seg { fill: none; stroke-linecap: round; }
-  .mq3-shine { fill: none; stroke: #fff; stroke-opacity: .28; stroke-linecap: round; pointer-events: none; }
-  .mq3-r .mq3-seg { stroke: theme('colors.accent.DEFAULT'); }
-  .mq3-l .mq3-seg { stroke: theme('colors.amber.DEFAULT'); }
-  .mq3-r-fill { fill: theme('colors.accent.DEFAULT'); }
-  .mq3-l-fill { fill: theme('colors.amber.DEFAULT'); }
-  .mq3-hand { stroke: #fff; stroke-width: 2; }
-  .mq3-joint { fill: theme('colors.ink'); stroke: #fff; stroke-width: 2; }
-  .mq3-trunk { fill: theme('colors.ink'); fill-opacity: .86; stroke: theme('colors.ink'); stroke-opacity: .86; stroke-linejoin: round; }
-  .mq3-spine { stroke: theme('colors.ink'); stroke-opacity: .86; stroke-linecap: round; }
-  .mq3-head { fill: theme('colors.ink'); fill-opacity: .9; }
-  .mq3-eye { fill: #fff; }
-  .mq3-floor { fill: theme('colors.ink'); fill-opacity: .05; stroke: theme('colors.ink'); stroke-opacity: .12; stroke-width: 1.5; }
-  .mq3-shadow { fill: theme('colors.ink'); fill-opacity: .1; }
-  .mq3-facing { fill: theme('colors.accent.DEFAULT'); fill-opacity: .45; }
-  .mannequin .mq3-far { fill-opacity: .55; }
-  .mannequin-3d .mq-handle { transition: r .2s cubic-bezier(.34, 1.56, .64, 1), fill-opacity .2s; }
-  .mq3-key { @apply inline-block h-2.5 w-2.5 rounded-full align-middle; }
-  .mq3-key-r { background: theme('colors.accent.DEFAULT'); }
-  .mq3-key-l { background: theme('colors.amber.DEFAULT'); }
-  /* home page demo reel (PoseDemoReel.jsx): the pose model's landmarks over the figure */
-  .reel-bone { stroke: #fff; stroke-opacity: .7; stroke-width: 2; stroke-linecap: round; }
-  .reel-bone-on { stroke: theme('colors.amber.DEFAULT'); stroke-opacity: 1; stroke-width: 3.5; }
-  .reel-dot { fill: #fff; stroke: theme('colors.ink'); stroke-width: 1.5; }
-  .reel-dot-on { fill: theme('colors.amber.DEFAULT'); stroke: #fff; stroke-width: 2; }
-
   .segmented {
     @apply relative grid grid-cols-2 rounded-full bg-paper p-1;
   }
@@ -678,10 +643,95 @@
   }
 
   .storage-notice {
-    @apply fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-2xl animate-fade-up flex-wrap items-center gap-3 rounded-3xl bg-ink px-5 py-3 text-sm text-white shadow-lift sm:inset-x-6;
+    @apply fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-x-4 gap-y-1 bg-ink px-4 py-1.5 text-xs text-white;
   }
   .storage-notice a {
     @apply font-semibold text-accent-soft underline underline-offset-4;
+  }
+
+  /* ---------- Public website (components/site): scoped to .site, the app keeps its own look ---------- */
+  .site {
+    @apply flex min-h-screen flex-col;
+  }
+  .site :is(.btn-primary, .btn-secondary):not(.site-header *) {
+    text-align: center;
+    white-space: normal; /* long labels wrap on phones */
+  }
+  .site :is(.site-wrap, .auth-shell) > * {
+    min-width: 0; /* a column may be narrower than its longest word or button */
+  }
+  .site-wrap {
+    @apply mx-auto w-full max-w-[77.5rem] px-4 sm:px-6 lg:px-8;
+  }
+  .site-header {
+    @apply sticky top-0 z-30 border-b border-ink/10 bg-mist;
+  }
+  .site-nav-link {
+    @apply inline-flex min-h-[2.75rem] items-center whitespace-nowrap rounded-xl px-3 text-sm font-semibold text-ink transition-colors hover:bg-paper aria-[current]:text-accent-hover;
+  }
+  .site-menu {
+    @apply absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-ink/10 bg-mist shadow-lift;
+  }
+  .site-h1,
+  .site-h2 {
+    @apply min-w-0 break-words font-semibold text-ink;
+    hyphens: auto;
+  }
+  .site-h1 {
+    font-size: clamp(2.35rem, 1.3rem + 3.6vw, 3.6rem);
+    line-height: 1.06;
+  }
+  .site-h2 {
+    font-size: clamp(1.8rem, 1.25rem + 1.9vw, 2.6rem);
+    line-height: 1.12;
+  }
+  /* Arabic letters need more room above and below */
+  [lang="ar"] :is(.site-h1, .site-h2) {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  .site-lead {
+    @apply max-w-[60ch] text-muted sm:text-lg;
+  }
+  .site-section {
+    @apply relative;
+    padding-block: clamp(2.75rem, 5.6vw, 4.75rem);
+  }
+  /* sections reached by a link stop below the sticky header */
+  .site :is(section, div)[id] {
+    scroll-margin-top: 4rem;
+  }
+  .site-anchor {
+    @apply absolute top-0;
+    scroll-margin-top: 4rem;
+  }
+  .site-shot {
+    @apply overflow-hidden rounded-2xl bg-mist ring-1 ring-ink/10;
+  }
+  .site-tag {
+    @apply rounded-lg bg-white px-2.5 py-1 text-sm font-semibold text-ink;
+  }
+  .site-plan {
+    @apply flex cursor-pointer flex-col rounded-2xl bg-white p-5 ring-1 ring-ink/15 transition hover:ring-ink/40 has-[:checked]:ring-2 has-[:checked]:ring-accent has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent sm:p-6;
+  }
+  .site-faq {
+    @apply border-b border-ink/20;
+  }
+  .site .site-faq > summary {
+    @apply flex items-baseline py-4 text-ink hover:text-accent-hover;
+  }
+  .site-foot-link {
+    @apply inline-block py-1.5 text-sm text-white/80 underline-offset-4 hover:text-white hover:underline;
+  }
+  .site :is(.btn-primary, .btn-secondary, .btn-ghost, .btn-dark) {
+    @apply rounded-xl hover:translate-y-0;
+  }
+  /* [class~=] and not .bg-ink: a plain class here would be copied into every "@apply bg-white" */
+  .site [class~="bg-ink"] :focus-visible {
+    outline-color: theme('colors.amber.DEFAULT');
+  }
+  .site [class~="bg-ink"] [class~="bg-white"] :focus-visible {
+    outline-color: theme('colors.accent.DEFAULT');
   }
 
   /* ---------- Legal pages ---------- */
@@ -714,23 +764,15 @@
     @apply rounded bg-caution-tint px-1 font-semibold text-caution;
   }
 
-  /* ---------- Auth pages: form card beside a petrol panel with the arc ---------- */
+  /* ---------- Auth pages: form card beside a petrol panel ---------- */
   .auth-shell {
     @apply mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl items-center gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_1.05fr];
   }
   .auth-card {
     @apply w-full max-w-md animate-fade-up justify-self-center rounded-3xl bg-white px-6 pb-10 pt-8 shadow-lift ring-1 ring-ink/5 sm:px-10;
   }
-  .auth-card > h1::before {
-    content: "RehabVision";
-    @apply mb-8 flex h-12 items-center ps-[3.75rem] text-lg font-semibold tracking-tight text-ink;
-    background: url("/logo-mark.png") left center / 3rem 3rem no-repeat;
-  }
-  [dir="rtl"] .auth-card > h1::before {
-    background-position: right center;
-  }
   .auth-art {
-    @apply relative hidden overflow-hidden rounded-[2.5rem] bg-ink p-10 text-white lg:block;
+    @apply hidden overflow-hidden rounded-3xl bg-ink text-white lg:block;
   }
 
   /* ---------- Document capture tiles ---------- */
@@ -953,10 +995,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  [data-reveal="hidden"] {
-    opacity: 1;
-    transform: none;
   }
   /* Rating: instant states, no sweep, no confetti, the check mark drawn at once */
   .star-input[data-sweep="true"]::after,
