@@ -16,7 +16,7 @@ import { Check, LoaderCircle, Pause, Play, Volume2, VolumeX } from 'lucide-react
 import { usePoseLandmarker } from '../../pose/usePoseLandmarker'
 import { landmarksFor, makeRepCounter, makeSmoother, measureAngle, visibleEnough } from '../../pose/angles'
 import { makeSpeechGate } from '../../pose/speechGate'
-import { speak } from '../../pose/speak'
+import { prepareVoice, speak, stopSpeaking } from '../../pose/speak'
 import { getStrings } from '../../i18n/messages'
 import { useLang } from '../../i18n/AppLanguage'
 import { useSite } from '../../i18n/site'
@@ -115,6 +115,7 @@ function Tracker({ stream, onDone, onModelError }) {
   // Read by the frame loop, so changing them doesn't restart the count
   const now = useRef({})
   useEffect(() => { now.current = { paused, voiceOn, speech: getStrings(lang) } }, [paused, voiceOn, lang])
+  useEffect(() => { prepareVoice(getStrings(lang)) }, [lang])
 
   useEffect(() => { if (error) onModelError() }, [error]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -122,7 +123,7 @@ function Tracker({ stream, onDone, onModelError }) {
     const video = videoRef.current
     video.srcObject = stream
     video.play().catch(() => { /* interrupted by leaving or pausing */ })
-    return () => { window.speechSynthesis?.cancel() }
+    return () => { stopSpeaking() }
   }, [stream])
 
   useEffect(() => {
@@ -134,7 +135,7 @@ function Tracker({ stream, onDone, onModelError }) {
   // Paused: the camera sends no picture and the model sees nothing
   useEffect(() => {
     stream.getVideoTracks().forEach((x) => { x.enabled = !paused })
-    if (paused) window.speechSynthesis?.cancel()
+    if (paused) stopSpeaking()
   }, [paused, stream])
   useEffect(() => {
     const onHide = () => { if (document.hidden) setPaused(true) }
@@ -154,7 +155,7 @@ function Tracker({ stream, onDone, onModelError }) {
     const maySpeak = makeSpeechGate()
     const say = (key) => {
       const { voiceOn: on, speech } = now.current
-      if (on && maySpeak(key, performance.now())) speak(speech.speech[key], speech.speechLang)
+      if (on && maySpeak(key, performance.now())) speak(key, speech)
     }
     log.current = []
     activeMs.current = 0
@@ -249,7 +250,7 @@ function Tracker({ stream, onDone, onModelError }) {
           <button type="button" className="btn-secondary flex-1" onClick={() => { setPaused(!paused); if (paused) videoRef.current.play().catch(() => {}) }}>
             {paused ? <Play aria-hidden /> : <Pause aria-hidden />} {paused ? s.resume : s.pause}
           </button>
-          <button type="button" className="btn-secondary flex-1 whitespace-normal" onClick={() => { if (voiceOn) window.speechSynthesis?.cancel(); setVoiceOn(!voiceOn) }}>
+          <button type="button" className="btn-secondary flex-1 whitespace-normal" onClick={() => { if (voiceOn) stopSpeaking(); setVoiceOn(!voiceOn) }}>
             {voiceOn ? <Volume2 aria-hidden /> : <VolumeX aria-hidden />} {voiceOn ? s.mute : s.unmute}
           </button>
         </div>

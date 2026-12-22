@@ -20,7 +20,7 @@ import {
   landmarksFor, measureAngle, modelFor, visibleEnough, makeSmoother, makeRepCounter, outsideSafeRange,
 } from "./angles";
 import { makeSpeechGate } from "./speechGate";
-import { speak } from "./speak";
+import { prepareVoice, speak, stopSpeaking } from "./speak";
 import { getStrings, DEFAULT_LANG } from "../i18n/messages";
 import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
 import useConfirm from "../components/useConfirm";
@@ -48,6 +48,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
   const t = getStrings(lang);
   const tRef = useRef(t);
   tRef.current = t;
+  useEffect(() => { prepareVoice(getStrings(lang)); }, [lang]);
 
   // Values shown on screen (changing these re-renders the page)
   const [angle, setAngle] = useState(null);
@@ -119,7 +120,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
     const maySpeak = makeSpeechGate();
     const say = (key, force = false) => {
       if (!voiceOnRef.current) return;                    // patient turned the voice off
-      if (maySpeak(key, performance.now(), force)) speak(tRef.current.speech[key], tRef.current.speechLang);
+      if (maySpeak(key, performance.now(), force)) speak(key, tRef.current);
     };
 
     // Runs on every screen refresh (~30–60 times per second)
@@ -190,7 +191,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
 
   // 3. Hand only numbers to the parent, never video (privacy)
   function finish() {
-    window.speechSynthesis?.cancel();
+    stopSpeaking();
     onFinish?.({
       exerciseId: assignment.exerciseId,
       side: assignment.side,
@@ -217,12 +218,12 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
       });
       if (!ok) return;
     }
-    window.speechSynthesis?.cancel();
+    stopSpeaking();
     onCancel?.();
   }
 
   const toggleVoice = () => {
-    if (voiceOn) window.speechSynthesis?.cancel();
+    if (voiceOn) stopSpeaking();
     setVoiceOn(!voiceOn);
   };
 

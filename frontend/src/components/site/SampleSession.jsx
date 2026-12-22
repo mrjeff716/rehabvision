@@ -14,7 +14,7 @@ import { getStrings } from '../../i18n/messages'
 import { APP_LANGS, useLang } from '../../i18n/AppLanguage'
 import { useSite } from '../../i18n/site'
 import { sessionStats } from '../../pose/sessionStats'
-import { speak, voiceFor } from '../../pose/speak'
+import { canSpeak, prepareVoice, speak, stopSpeaking } from '../../pose/speak'
 import { Figures } from './DemoSummary'
 import { SquatPhoto } from './HeroVisual'
 import ShareWithPhysio from './ShareWithPhysio'
@@ -126,22 +126,23 @@ function Trace({ frames, frame }) {
   )
 }
 
-// The coach's phrases, spoken by the device's own voice when tapped
+// The coach's phrases, spoken when tapped
 function Voice({ onUse }) {
   const { lang } = useLang()
   const s = useSite().tour
   const [voiceLang, setVoiceLang] = useState(lang)
   const [note, setNote] = useState('')
-  const { speech, speechLang, dir } = getStrings(voiceLang)
+  const strings = getStrings(voiceLang)
+  const { speech, dir } = strings
   useEffect(() => {
     window.speechSynthesis?.getVoices() // browsers load the list on the first call
-    return () => window.speechSynthesis?.cancel()
+    return stopSpeaking
   }, [])
+  useEffect(() => { prepareVoice(getStrings(voiceLang)) }, [voiceLang])
   const hear = (key) => {
     onUse()
-    if (!('speechSynthesis' in window)) return setNote(s.noSpeech)
-    setNote(voiceFor(speechLang) ? '' : s.noVoice)
-    speak(speech[key], speechLang)
+    setNote(canSpeak(strings) ? '' : 'speechSynthesis' in window ? s.noVoice : s.noSpeech)
+    speak(key, strings)
   }
   return (
     <div className="flex flex-col justify-center gap-5 bg-mist p-5 sm:p-8">
