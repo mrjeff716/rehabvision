@@ -13,8 +13,10 @@ import {
 } from 'lucide-react'
 import SiteFooter from '../components/SiteFooter'
 import TryItYourself from '../components/TryItYourself'
-import { LanguagePicker, useLang } from '../i18n/AppLanguage'
+import { APP_LANGS, LanguagePicker, useLang } from '../i18n/AppLanguage'
 import { PLANS, REGIONS, quote } from '../billing/pricing'
+import { faqOf, hreflang } from '../seo/facts'
+import { homePath } from '../seo/paths'
 
 const FEATURE_ICONS = [UsersRound, ClipboardList, Activity, Stethoscope, Link2, Languages]
 // (Financial aid is not in the calculator: its percentages are not public, only its criteria)
@@ -83,7 +85,7 @@ function PriceCalculator() {
 }
 
 export default function LandingPage() {
-  const { t } = useLang()
+  const { t, setLang } = useLang()
   useReveal()
 
   return (
@@ -281,6 +283,19 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Short, self-contained answers: also what search engines and AI assistants quote */}
+        <section id="faq" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-24 sm:px-6">
+          <h2 className="min-w-0 break-words text-3xl font-semibold [hyphens:auto] sm:text-5xl">{t.faqTitle}</h2>
+          <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
+            {faqOf(t).map(([question, answer]) => (
+              <div key={question} className="min-w-0 border-t border-ink/10 pt-5">
+                <h3 className="text-lg font-semibold">{question}</h3>
+                <p className="mt-2 text-muted">{answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section data-reveal className="mx-auto max-w-3xl px-4 pt-24 text-center sm:px-6">
           <Globe2 aria-hidden className="mx-auto h-10 w-10 text-accent" />
           <h2 className="mt-4 min-w-0 break-words text-3xl font-semibold [hyphens:auto] sm:text-5xl">{t.finalTitle}</h2>
@@ -291,6 +306,12 @@ export default function LandingPage() {
           </div>
         </section>
       </main>
+      {/* Real links to each language's own address, so crawlers find them */}
+      <nav aria-label={t.language} className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-4 pt-20 text-sm sm:px-6">
+        {APP_LANGS.map((l) => (
+          <Link key={l.code} to={homePath(l.code)} replace hrefLang={hreflang(l.code)} lang={hreflang(l.code)} className="link font-medium" onClick={() => setLang(l.code)}>{l.label}</Link>
+        ))}
+      </nav>
       <SiteFooter />
     </>
   )

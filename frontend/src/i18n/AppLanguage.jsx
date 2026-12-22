@@ -3,12 +3,15 @@
 // exercise coach), shared by every screen and the policy pages.
 //   const { t, lang, setLang, locale, tr } = useLang()
 // The choice is remembered on this device ("appLanguage" in browser storage).
-// First visit: the browser's language if supported, else English.
+// First visit: the browser's language if supported, else English. The home page's
+// own language addresses ("/ar", "/fr", …) always open in that language.
 // Arabic switches the whole page to right-to-left.
 // =============================================================================
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { ChevronDown, Globe } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router'
+import { homePath, langOfPath } from '../seo/paths'
 import { uiStrings } from './ui'
 import { translateError } from './errors'
 
@@ -29,6 +32,8 @@ const KEY = 'appLanguage'
 const isSupported = (code) => APP_LANGS.some((l) => l.code === code)
 
 function initialLang() {
+  const fromPath = langOfPath(window.location.pathname)
+  if (fromPath) return fromPath
   try {
     const saved = localStorage.getItem(KEY)
     if (isSupported(saved)) return saved
@@ -40,8 +45,12 @@ function initialLang() {
 
 const LangContext = createContext(null)
 
-export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState(initialLang)
+// initial: only for the build's ready-made pages (seo/prerender.jsx)
+export function LanguageProvider({ children, initial }) {
+  const [lang, setLangState] = useState(initial ?? initialLang)
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const onLangHome = Boolean(langOfPath(pathname))
   const { locale, dir } = APP_LANGS.find((l) => l.code === lang)
 
   useEffect(() => {
@@ -55,9 +64,10 @@ export function LanguageProvider({ children }) {
       if (!isSupported(code)) return
       try { localStorage.setItem(KEY, code) } catch { /* ignore */ }
       setLangState(code)
+      if (onLangHome) navigate(homePath(code), { replace: true }) // "/ar" must not show French
     }
     return { lang, setLang, locale, dir, t, tr: (message) => translateError(message, t) }
-  }, [lang, locale, dir])
+  }, [lang, locale, dir, onLangHome, navigate])
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>
 }
