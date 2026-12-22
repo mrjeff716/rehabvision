@@ -49,7 +49,8 @@ export default {
     added: (x) => `Նոր՝ ${x}`, removed: (x) => `Հանուած՝ ${x}`, order: 'Վարժութիւններուն կարգը փոխուած է',
     field: (x, f, a, b) => `${x}. ${f} ${a} → ${b}`, text: (x, f) => `${x}. ${f}՝ փոխուած`, schedule: (a, b) => `Ժամանակացոյց՝ ${a} → ${b}`,
   },
-  fields: { startAngle: 'սկիզբ', targetAngle: 'թիրախ', permittedMin: 'ամենացած ապահով անկիւնը', permittedMax: 'ամենաբարձր ապահով անկիւնը', reps: 'կրկնութիւններ', sets: 'շարքեր', restSec: 'հանգիստ (վայրկեան)', stopCriteria: 'երբ կենալ', instructions: 'ցուցմունքներ' },
+  customEdited: 'Հիւանդները կը պահեն իրենց ծրագրին մէջի տարբերակը, մինչեւ որ ծրագիրը կրկին հրապարակես։',
+  fields: { howTo: 'կատարելու ձեւը', startAngle: 'սկիզբ', targetAngle: 'թիրախ', permittedMin: 'ամենացած ապահով անկիւնը', permittedMax: 'ամենաբարձր ապահով անկիւնը', reps: 'կրկնութիւններ', sets: 'շարքեր', restSec: 'հանգիստ (վայրկեան)', stopCriteria: 'երբ կենալ', instructions: 'ցուցմունքներ' },
 
   sched: { none: 'Որոշուած օրեր չկան', weekly: (n) => p(n, { one: 'Շաբաթը մէկ անգամ, որեւէ օր', other: 'Շաբաթը # անգամ, որեւէ օր' }), days: (list) => list, until: (s, d) => `${s}, մինչեւ ${d}` },
 

@@ -49,7 +49,8 @@ export default {
     added: (x) => `Nuovo: ${x}`, removed: (x) => `Rimosso: ${x}`, order: 'L’ordine degli esercizi è cambiato',
     field: (x, f, a, b) => `${x}: ${f} ${a} → ${b}`, text: (x, f) => `${x}: ${f}, modificato`, schedule: (a, b) => `Calendario: ${a} → ${b}`,
   },
-  fields: { startAngle: 'partenza', targetAngle: 'obiettivo', permittedMin: 'angolo sicuro più basso', permittedMax: 'angolo sicuro più alto', reps: 'ripetizioni', sets: 'serie', restSec: 'riposo (secondi)', stopCriteria: 'quando fermarsi', instructions: 'indicazioni' },
+  customEdited: 'I pazienti mantengono la versione del loro programma finché non lo pubblica di nuovo.',
+  fields: { howTo: 'descrizione', startAngle: 'partenza', targetAngle: 'obiettivo', permittedMin: 'angolo sicuro più basso', permittedMax: 'angolo sicuro più alto', reps: 'ripetizioni', sets: 'serie', restSec: 'riposo (secondi)', stopCriteria: 'quando fermarsi', instructions: 'indicazioni' },
 
   sched: { none: 'Nessun giorno fisso', weekly: (n) => p(n, { one: 'Una volta a settimana, giorno a scelta', other: '# volte a settimana, giorni a scelta' }), days: (list) => list, until: (s, d) => `${s}, fino al ${d}` },
 

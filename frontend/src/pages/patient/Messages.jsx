@@ -19,9 +19,11 @@ export default function Messages() {
 
   const load = useCallback(async () => {
     try {
-      setData(await api('/patient/messages'))
+      const d = await api('/patient/messages')
+      setData(d)
       setError('')
-      api('/patient/messages/seen', { method: 'PUT' }).then(reload).catch(() => {})
+      const upTo = d.messages.at(-1)?.sentAt // only what is on the screen
+      if (upTo) api('/patient/messages/seen', { method: 'PUT', body: { upTo } }).then(() => reload()).catch(() => {})
     } catch (e) { if (e.status === 401) logout(); else setError(e.message) }
   }, [logout, reload])
   useEffect(() => { load() }, [load])

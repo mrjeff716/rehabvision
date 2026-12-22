@@ -49,7 +49,8 @@ export default {
     added: (x) => `Yeni: ${x}`, removed: (x) => `Çıkarıldı: ${x}`, order: 'Egzersizlerin sırası değişti',
     field: (x, f, a, b) => `${x}: ${f} ${a} → ${b}`, text: (x, f) => `${x}: ${f} değişti`, schedule: (a, b) => `Takvim: ${a} → ${b}`,
   },
-  fields: { startAngle: 'başlangıç', targetAngle: 'hedef', permittedMin: 'en düşük güvenli açı', permittedMax: 'en yüksek güvenli açı', reps: 'tekrar', sets: 'set', restSec: 'dinlenme (saniye)', stopCriteria: 'ne zaman durmalı', instructions: 'talimatlar' },
+  customEdited: 'Hastalar, siz programı yeniden yayımlayana kadar programlarındaki sürümü kullanır.',
+  fields: { howTo: 'yapılışı', startAngle: 'başlangıç', targetAngle: 'hedef', permittedMin: 'en düşük güvenli açı', permittedMax: 'en yüksek güvenli açı', reps: 'tekrar', sets: 'set', restSec: 'dinlenme (saniye)', stopCriteria: 'ne zaman durmalı', instructions: 'talimatlar' },
 
   sched: { none: 'Belirli gün yok', weekly: (n) => p(n, { one: 'Haftada bir kez, istediğiniz gün', other: 'Haftada # kez, istediğiniz günler' }), days: (list) => list, until: (s, d) => `${s}, bitiş: ${d}` },
 

@@ -8,7 +8,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Camera, CircleCheck, CloudOff, Hand, Info, LoaderCircle, TriangleAlert } from 'lucide-react'
-import { addSessionReport, saveSession } from '../../api'
+import { addSessionReport, pendingSessions, saveSession } from '../../api'
 import { useAuth } from '../../auth/authContext'
 import { useLang } from '../../i18n/AppLanguage'
 import { loadLang } from '../../i18n/messages'
@@ -18,6 +18,8 @@ import { dropDraft, holdDraft, keepDraft } from '../../care/draft'
 import { exerciseName, howTo } from '../../care/names'
 import { changeText } from '../../care/text'
 import ExerciseCoach from '../../pose/ExerciseCoach'
+import { registerCustomExercises } from '../../pose/angles'
+import { programChanges } from '../../shared/program.js'
 import ExerciseInfo, { ExerciseTitle } from '../../care/ExerciseInfo'
 import SessionResult, { EndedChip, RecordedLine } from '../../care/SessionResult'
 import FeelForm from '../../care/FeelForm'
@@ -27,7 +29,7 @@ export default function Routine({ start, onClose }) {
   const { user, logout } = useAuth()
   const { t, tr, lang, locale } = useLang()
   const c = t.care
-  const { plan, catalog, resources, waiting, reload, refreshWaiting, milestone } = usePlan()
+  const { plan, catalog, resources, waiting, reload, reloadCatalog, refreshWaiting, milestone } = usePlan()
   const [phase, setPhase] = useState('preview') // preview | hand | coach | result | summary
   const [key, setKey] = useState(null)          // the exercise on screen
   const [done, setDone] = useState([])          // results of this routine: { summary, save, report }
@@ -53,25 +55,33 @@ export default function Routine({ start, onClose }) {
   // Another step: start at the top, and tell screen readers where we are
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); topRef.current?.focus({ preventScroll: true }) }, [phase, key])
 
-  const stopped = !item || ['paused', 'ended', 'unlinked', 'noplan'].includes(now.state)
+  // A changed plan is shown here with its changes (check below), so it doesn't end the routine
+  const stopped = !item || (!now.canStart && now.state !== 'changed')
 
   // Before turning on the camera: is this still the plan?
   const check = async (next) => {
     setChecking(true)
-    const fresh = await reload()
+    const fresh = await reload({ timeout: 15000 })
     setChecking(false)
-    const go = () => { setRun({ item, version: program.version, already: now.progress[at].state === 'done' ? 0 : now.progress[at].attempted }); setPhase(next) }
-    if (!fresh) { setNotice({ unknown: true }); go(); return } // offline: go on with the last version
-    const s = todayState({ plan: fresh, linked: Boolean(user.physio), welcomed: true })
-    if (['paused', 'ended', 'noplan'].includes(s.state)) { setNotice(null); setPhase('preview'); return }
+    // s = the plan and today's results as they are at this moment
+    const go = (s) => {
+      const i = s.progress.findIndex((x) => x.key === key)
+      setRun({ item: s.exercises[i], version: s.program.version, already: s.progress[i].state === 'done' ? 0 : s.progress[i].attempted })
+      setPhase(next)
+    }
+    if (!fresh) { setNotice({ unknown: true }); go(now); return } // offline: go on with the last version
+    const s = todayState({ plan: fresh, waiting: pendingSessions(user._id).filter((x) => x.summary && !x.failed).map((x) => x.summary), linked: Boolean(user.physio), welcomed: true })
+    if (!s.canStart && s.state !== 'changed') { setNotice(null); setPhase('preview'); return }
     if (s.program.version !== program.version) {
-      setNotice({ changes: s.program.changes })
+      setNotice({ changes: programChanges(program, s.program) })
       if (!s.progress.some((x) => x.key === key)) setKey(null)
       setPhase('preview')
       return
     }
+    // Finished meanwhile (another tab or phone): don't ask for it a second time
+    if (s.progress.find((x) => x.key === key).state === 'done' && now.progress[at].state !== 'done') { setNotice(null); setKey(null); setPhase('preview'); return }
     setNotice(null)
-    go()
+    go(s)
   }
 
   const release = useRef(null)
@@ -99,12 +109,12 @@ export default function Routine({ start, onClose }) {
   }
   const finish = (raw) => {
     const summary = withPlan(raw)
-    dropDraft(user._id)
     // Stopped before the first repetition is still worth telling; just looking around is not
-    if (!summary.reps.length && summary.endReason === 'interrupted') { setPhase('preview'); return }
+    if (!summary.reps.length && summary.endReason === 'interrupted') { dropDraft(user._id); setPhase('preview'); return }
     setDone((list) => [...list, { summary, save: 'saving', name: exerciseName(run?.item ?? item, { t, lang, catalog }) }])
     setPhase('result')
-    save(summary)
+    save(summary) // on this device first, then to the server (sessionQueue.js)…
+    dropDraft(user._id) // …so from here the draft is no longer needed
   }
   const byHand = () => {
     const time = new Date().toISOString()
@@ -133,6 +143,8 @@ export default function Routine({ start, onClose }) {
   const goNext = () => { setKey(now.progress[nextIndex].key); setPhase('preview') }
 
   if (phase === 'coach' && run) {
+    // Measured as this version of the plan says, even if the exercise was edited since
+    if (run.item.movement) registerCustomExercises([{ id: run.item.exerciseId, movement: run.item.movement }].filter((e) => e.id.startsWith('custom:')))
     const how = howTo(run.item, { lang, catalog })
     return (
       <ExerciseCoach key={key} assignment={run.item} name={exerciseName(run.item, { t, lang, catalog })} lang={loadLang() ?? lang} already={run.already}
@@ -155,7 +167,7 @@ export default function Routine({ start, onClose }) {
     return (
       <div className="mx-auto flex max-w-2xl flex-col gap-5">
         {head(c.summary)}
-        <p className="text-lg text-body">{now.state === 'complete' ? `${c.today.completeTitle} ${c.today.completeText}` : now.state === 'stopped' ? c.today.stoppedText : c.today.partialText}</p>
+        <p className="text-lg text-body">{now.state === 'complete' ? `${c.today.completeTitle} ${c.today.completeText}` : now.state === 'stopped' ? (now.pending ? c.today.stoppedPending : c.today.stoppedText) : c.today.partialText}</p>
         <ul className="flex flex-col gap-3">
           {done.map((x) => (
             <li key={x.summary.clientId} className="card p-4">
@@ -210,7 +222,7 @@ export default function Routine({ start, onClose }) {
   }
 
   const progress = now.progress[at]
-  const missing = item.exerciseId.startsWith('custom:') && !catalog?.exercises.some((e) => e.id === item.exerciseId)
+  const missing = item.exerciseId.startsWith('custom:') && !item.movement && !catalog?.exercises.some((e) => e.id === item.exerciseId)
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-5">
       {head(<ExerciseTitle item={item} catalog={catalog} className="" />)}
@@ -231,6 +243,7 @@ export default function Routine({ start, onClose }) {
       ) : (
         <div className="sticky bottom-0 -mx-4 flex flex-wrap gap-3 bg-white/95 px-4 py-3 sm:static sm:mx-0 sm:p-0">
           <button className="btn-primary btn-lg" onClick={() => check('coach')} disabled={checking || missing}>{checking ? <LoaderCircle aria-hidden className="animate-spin" /> : <Camera aria-hidden />} {c.begin}</button>
+          {missing && <p role="alert" className="alert-error w-full flex-wrap items-center"><span className="me-auto">{c.loadFailed}</span><button className="btn-secondary" onClick={reloadCatalog}>{c.retry}</button></p>}
           {item.allowSelfReport && <button className="btn-secondary btn-lg" onClick={() => check('hand')} disabled={checking}>{c.logByHand}</button>}
         </div>
       )}

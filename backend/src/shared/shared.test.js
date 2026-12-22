@@ -92,6 +92,15 @@ test('a plan changed on the same day still counts the version that was followed'
   assert.equal(versionOn([v1, v2], '2026-12-15').version, 1)
 })
 
+test('a break or a new version that starts today does not take back what was done today', () => {
+  const v2 = { ...v1, version: 2, effectiveFrom: '2026-12-16', schedule: { type: 'days', days: [2, 4] } }
+  const week = (o) => { const w = weekView({ programs: [v1], sessions: [done('2026-12-14'), done('2026-12-16')], today: '2026-12-16', tz: TZ, ...o }); return [w.completed, w.days[2].planned, w.days[2].status] }
+  assert.deepEqual(week({ pauses: [{ from: '2026-12-16', until: null }] }), [2, true, 'completed'])
+  assert.deepEqual(week({ programs: [v1, v2] }), [2, true, 'completed'])
+  // During a break that began before, an extra session is shown but was not planned
+  assert.deepEqual(week({ pauses: [{ from: '2026-12-15', until: null }] }), [1, false, 'completed'])
+})
+
 test('pauses and rest days are never counted against anyone', () => {
   const pauses = [{ from: '2026-12-16', until: '2026-12-17' }]
   const w = weekView({ programs: [v1], pauses, sessions: [done('2026-12-14')], today: '2026-12-20', tz: TZ })

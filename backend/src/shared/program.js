@@ -85,6 +85,7 @@ export function checkSchedule(input, effectiveFrom = null) {
 // exercises here (another side is a removal plus an addition), never a quiet edit.
 const FIELDS = ['startAngle', 'targetAngle', 'permittedMin', 'permittedMax', 'reps', 'sets', 'restSec', 'stopCriteria', 'instructions']
 const valueOf = (a, f) => a[f] ?? (f === 'sets' ? 1 : f === 'restSec' ? 0 : f === 'instructions' ? '' : null)
+const howTo = (a) => JSON.stringify([a.movement ?? null, a.setup ?? '', a.steps, a.camera ?? null, a.equipment ?? null, a.holdSeconds ?? 0])
 export function programChanges(before, after) {
   const out = []
   const old = new Map((before?.exercises ?? []).map((a) => [exerciseKey(a), a]))
@@ -93,7 +94,11 @@ export function programChanges(before, after) {
   for (const [k, a] of now) {
     const b = old.get(k)
     if (!b) out.push({ type: 'added', ...id(a) })
-    else for (const f of FIELDS) if (valueOf(a, f) !== valueOf(b, f)) out.push({ type: 'changed', ...id(a), field: f, from: valueOf(b, f), to: valueOf(a, f) })
+    else {
+      for (const f of FIELDS) if (valueOf(a, f) !== valueOf(b, f)) out.push({ type: 'changed', ...id(a), field: f, from: valueOf(b, f), to: valueOf(a, f) })
+      // The exercise itself was edited since (versions keep a copy of its text; the oldest have none)
+      if (a.steps && b.steps && howTo(a) !== howTo(b)) out.push({ type: 'changed', ...id(a), field: 'howTo' })
+    }
   }
   for (const [k, b] of old) if (!now.has(k)) out.push({ type: 'removed', ...id(b) })
   const order = (p) => (p?.exercises ?? []).map(exerciseKey).filter((k) => old.has(k) && now.has(k)).join()

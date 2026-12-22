@@ -29,7 +29,7 @@ export function scheduleText(s, { t, locale }) {
   return s.endDate ? c.until(base, mediumDay(s.endDate, locale)) : base
 }
 
-const LONG = ['stopCriteria', 'instructions']
+const LONG = ['howTo', 'stopCriteria', 'instructions']
 export function changeText(change, ctx) {
   const c = ctx.t.care
   if (change.type === 'order') return c.change.order

@@ -46,6 +46,14 @@ export async function turnOn(pushKey) {
   return api('/reminders/devices', { method: 'POST', body: { subscription: sub.toJSON(), label: deviceLabel() } })
 }
 
+// The app was opened here: reminders go to the browser that was used last. Never asks
+// for anything and never adds a device by itself.
+export async function checkIn() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return
+  const sub = await current().catch(() => null)
+  if (sub) await api('/reminders/devices', { method: 'POST', body: { subscription: sub.toJSON(), label: deviceLabel(), refresh: true } }).catch(() => {})
+}
+
 // Logging out (or turning off here): this browser stops getting this account's reminders
 export async function turnOff() {
   const sub = await current().catch(() => null)

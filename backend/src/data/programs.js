@@ -10,6 +10,7 @@ import Program from '../models/Program.js'
 import CustomExercise from '../models/CustomExercise.js'
 import ExerciseResource from '../models/ExerciseResource.js'
 import Session from '../models/Session.js'
+import User from '../models/User.js'
 import { EXERCISES_BY_ID, isValidExerciseId, MAX_EXERCISES_PER_PATIENT } from './exercises.js'
 import { customId, isCustomId, objectIdOf } from './customExercises.js'
 import { maxExercises } from './physioStatus.js'
@@ -41,8 +42,11 @@ export async function currentProgram(patient, programs, now = new Date()) {
     const wanted = program.exercises.map(mirror)
     const have = (patient.exercises ?? []).map((a) => mirror(plain(a)))
     if (JSON.stringify(wanted) !== JSON.stringify(have)) {
+      // Only this field and only while still connected: two requests at once, or a
+      // physio disconnecting right now, can't get in each other's way
+      await User.updateOne({ _id: patient._id, physio: patient.physio?._id ?? patient.physio }, { $set: { exercises: wanted } })
       patient.exercises = wanted
-      await patient.save()
+      patient.unmarkModified?.('exercises')
     }
   }
   return program
@@ -102,7 +106,9 @@ export async function draftProgram(physio, patient, body, { keepDetails = false,
     effectiveFrom, timeZone, schedule: plan.schedule,
     exercises: checked.exercises.map((a) => snapshot(a, custom, media)),
   }
-  return { programs, next, changes: programChanges(last, next) }
+  // Compared with what this patient would follow on that day otherwise (the newest
+  // version may only start later)
+  return { programs, next, changes: programChanges(versionOn(programs, effectiveFrom) ?? last, next) }
 }
 
 // Saves the draft as the next version. `baseVersion` is the version the editor

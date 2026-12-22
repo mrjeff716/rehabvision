@@ -177,7 +177,7 @@ function Editor({ initial, onCancel, onSaved, onTry }) {
     try {
       const path = d.id ? `/custom-exercises/${d.id}` : '/custom-exercises'
       await api(path, { method: d.id ? 'PUT' : 'POST', body: body() })
-      toast.success(t.cxSaved)
+      toast.success(d.id ? `${t.cxSaved} · ${t.care.customEdited}` : t.cxSaved, d.id ? { duration: 8000 } : undefined)
       onSaved()
     } catch (err) {
       setError(err.message)

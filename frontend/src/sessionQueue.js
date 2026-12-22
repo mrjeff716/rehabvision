@@ -22,22 +22,46 @@ export function makeSessionQueue({ read, write, send }) {
 
   const post = async (summary) => (await send('/sessions', { method: 'POST', body: summary })).session
 
-  // -> { state: 'saved', session } or { state: 'pending' }. Throws if the server refuses it.
-  async function save(userId, summary) {
-    const body = { ...summary, clientId: summary.clientId ?? newId() }
-    try {
-      return { state: 'saved', session: await post(body), clientId: body.clientId }
-    } catch (e) {
-      if (refused(e)) throw e
-      change((q) => (q.some((x) => x.id === body.clientId) ? q : [...q, { id: body.clientId, userId, summary: body }]))
-      return { state: 'pending', clientId: body.clientId }
+  // Sends a waiting result and takes it off the list. Answers added while it was on
+  // its way (report below) are sent too.
+  async function deliver(item) {
+    const session = await post(item.summary)
+    const now = all().find((x) => x.id === item.id)
+    if (now && JSON.stringify(now.summary) !== JSON.stringify(item.summary)) {
+      const { painScore, incident, note, difficulty, barrier } = now.summary
+      await send(`/sessions/${session._id}/report`, { method: 'PATCH', body: { painScore, incident, note, difficulty, barrier } })
     }
+    drop(item.id)
+    return session
+  }
+
+  // -> { state: 'saved', session } or { state: 'pending' }. Throws if the server refuses it.
+  // The result is on this device before it is sent: closing the app right now, or a
+  // connection that never answers, can't lose it.
+  const sending = new Map() // id -> the save() that is running
+  async function save(userId, summary) {
+    const id = summary.clientId ?? newId()
+    change((q) => (q.some((x) => x.id === id) ? q.map((x) => (x.id === id ? { ...x, failed: undefined } : x)) : [...q, { id, userId, summary: { ...summary, clientId: id } }]))
+    const item = all().find((x) => x.id === id)
+    const job = deliver(item ?? { id, summary: { ...summary, clientId: id } })
+    sending.set(id, job)
+    try {
+      return { state: 'saved', session: await job, clientId: id }
+    } catch (e) {
+      if (refused(e)) { update(id, { failed: e.message }); throw e }
+      if (!item) throw e // this browser keeps nothing: don't say that it is waiting here
+      return { state: 'pending', clientId: id }
+    } finally { sending.delete(id) }
   }
 
   // Adds the patient's report. saved = what save() returned.
   async function report(userId, saved, summary, answers) {
     const queued = all().find((x) => x.id === saved.clientId)
-    if (queued) { update(queued.id, { summary: { ...queued.summary, ...answers } }); return 'pending' }
+    if (queued) {
+      update(queued.id, { summary: { ...queued.summary, ...answers } })
+      await sending.get(queued.id)?.catch(() => {})
+      return all().some((x) => x.id === queued.id) ? 'pending' : 'saved'
+    }
     let sessionId = saved.session?._id
     try {
       // It was sent from the queue in the meantime: the same id gives the stored record
@@ -58,20 +82,12 @@ export function makeSessionQueue({ read, write, send }) {
     // items from before ids existed get one now, written down before the first try
     change((q) => q.map((x) => (x.id ? x : { ...x, id: newId() })).map((x) => (x.summary && !x.summary.clientId ? { ...x, summary: { ...x.summary, clientId: x.id } } : x)))
     let sent = 0
-    for (const { id } of all().filter((x) => x.userId === userId && !x.failed)) {
+    for (const { id } of all().filter((x) => x.userId === userId && !x.failed && !sending.has(x.id))) {
       const item = all().find((x) => x.id === id) // the newest copy: a report may have been added
       if (!item) continue
       try {
-        if (item.summary) { await post(item.summary); sent += 1 }
-        else await send(`/sessions/${item.sessionId}/report`, { method: 'PATCH', body: item.report })
-        const now = all().find((x) => x.id === id)
-        // answered while it was being sent: send those answers too
-        if (item.summary && now && JSON.stringify(now.summary) !== JSON.stringify(item.summary)) {
-          const { painScore, incident, note, difficulty, barrier } = now.summary
-          const stored = await post(now.summary)
-          await send(`/sessions/${stored._id}/report`, { method: 'PATCH', body: { painScore, incident, note, difficulty, barrier } })
-        }
-        drop(id)
+        if (item.summary) { await deliver(item); sent += 1 }
+        else { await send(`/sessions/${item.sessionId}/report`, { method: 'PATCH', body: item.report }); drop(id) }
       } catch (e) {
         if (e.status === 401) break // logged out: keep everything
         if (refused(e)) update(id, { failed: e.message })

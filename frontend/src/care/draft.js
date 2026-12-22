@@ -32,8 +32,9 @@ export async function recoverDraft(userId) {
   try { draft = JSON.parse(localStorage.getItem(key(userId))) } catch { /* ignore */ }
   if (!draft?.summary) return
   const save = async () => {
+    const saving = saveSession(userId, draft.summary).catch(() => {}) // written to the waiting list at once
     dropDraft(userId)
-    await saveSession(userId, draft.summary).catch(() => {})
+    await saving
   }
   if (navigator.locks) await navigator.locks.request(lock(userId), { ifAvailable: true }, (free) => (free ? save() : null))
   else if (Date.now() - draft.at > OLD_MS) await save()

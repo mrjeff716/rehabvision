@@ -25,9 +25,9 @@ export default function PlanProvider({ children }) {
   const text = useRef(t)
   text.current = t
 
-  const reload = useCallback(async () => {
+  const reload = useCallback(async ({ timeout } = {}) => {
     try {
-      const next = await api('/patient/plan')
+      const next = await api('/patient/plan', { timeout })
       setPlan(next)
       setError('')
       return next
@@ -52,15 +52,22 @@ export default function PlanProvider({ children }) {
       await reload()
     }
     start()
-    loadCatalog().then(setCatalog).catch(() => {})
-    // grouped by exercise (not Object.groupBy: older phones lack it)
-    api('/resources/for-me').then((d) => setResources(d.resources.reduce((m, r) => ({ ...m, [r.exerciseId]: [...(m[r.exerciseId] ?? []), r] }), {}))).catch(() => {})
-    const again = () => { sendWaiting().then(reload) }
-    const seen = () => { if (!document.hidden) reload() }
+    const again = () => { sendWaiting().then(() => reload()) }
+    const seen = () => { if (!document.hidden) sendWaiting().then(() => reload()) }
     window.addEventListener('online', again)
     document.addEventListener('visibilitychange', seen)
     return () => { window.removeEventListener('online', again); document.removeEventListener('visibilitychange', seen) }
   }, [user._id, reload, sendWaiting])
+
+  // Pictures, files and names. Again whenever the plan gets another version: it may
+  // bring an exercise this list doesn't have yet.
+  const reloadCatalog = useCallback(() => {
+    loadCatalog().then(setCatalog).catch(() => {})
+    // grouped by exercise (not Object.groupBy: older phones lack it)
+    api('/resources/for-me').then((d) => setResources(d.resources.reduce((m, r) => ({ ...m, [r.exerciseId]: [...(m[r.exerciseId] ?? []), r] }), {}))).catch(() => {})
+  }, [])
+  const version = plan?.current
+  useEffect(() => { if (version !== undefined) reloadCatalog() }, [reloadCatalog, version])
 
   const saveCare = useCallback(async (change) => {
     const { care } = await api('/patient/care', { method: 'PUT', body: change })
@@ -77,8 +84,8 @@ export default function PlanProvider({ children }) {
   }, [care, saveCare])
 
   const value = useMemo(() => ({
-    plan, error, catalog, resources, waiting, reload, sendWaiting, saveCare, milestone,
+    plan, error, catalog, resources, waiting, reload, reloadCatalog, sendWaiting, saveCare, milestone,
     refreshWaiting: () => setWaiting(pendingSessions(user._id)), setPlan,
-  }), [plan, error, catalog, resources, waiting, reload, sendWaiting, saveCare, milestone, user._id])
+  }), [plan, error, catalog, resources, waiting, reload, reloadCatalog, sendWaiting, saveCare, milestone, user._id])
   return <PlanContext.Provider value={value}>{children}</PlanContext.Provider>
 }

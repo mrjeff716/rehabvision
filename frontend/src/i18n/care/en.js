@@ -51,7 +51,8 @@ export default {
     added: (x) => `New: ${x}`, removed: (x) => `Removed: ${x}`, order: 'The order of the exercises changed',
     field: (x, f, a, b) => `${x}: ${f} ${a} → ${b}`, text: (x, f) => `${x}: ${f} changed`, schedule: (a, b) => `Schedule: ${a} → ${b}`,
   },
-  fields: { startAngle: 'start', targetAngle: 'target', permittedMin: 'lowest safe angle', permittedMax: 'highest safe angle', reps: 'repetitions', sets: 'sets', restSec: 'rest (seconds)', stopCriteria: 'when to stop', instructions: 'instructions' },
+  customEdited: 'Patients keep the version in their program until you publish the program again.',
+  fields: { howTo: 'how to do it', startAngle: 'start', targetAngle: 'target', permittedMin: 'lowest safe angle', permittedMax: 'highest safe angle', reps: 'repetitions', sets: 'sets', restSec: 'rest (seconds)', stopCriteria: 'when to stop', instructions: 'instructions' },
 
   // Schedule in words
   sched: { none: 'No set days', weekly: (n) => p(n, { one: 'Once a week, any day', other: '# times a week, any days' }), days: (list) => list, until: (s, d) => `${s}, until ${d}` },

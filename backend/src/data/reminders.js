@@ -11,7 +11,7 @@
 //
 // runReminders() is called every 5 minutes while the server runs. On a host that
 // sleeps when nobody visits (Render's free plan) use an uptime check or a paid
-// instance, otherwise device reminders can be late or missing: docs/REMINDERS.md.
+// instance, otherwise device reminders can be late or missing: docs/REHABVISION_2.0.md.
 // =============================================================================
 
 import User from '../models/User.js'
@@ -136,7 +136,8 @@ export function dueFor(state, now = new Date()) {
 // ---- State and sending ---------------------------------------------------------
 export async function loadState(user, now = new Date()) {
   if (user.role === 'physio') {
-    return { user, programs: [], reviews: await ReviewItem.countDocuments({ physio: user._id, status: 'new' }) }
+    const patients = await User.find({ role: 'patient', physio: user._id }).distinct('_id') // not those who left
+    return { user, programs: [], reviews: await ReviewItem.countDocuments({ physio: user._id, patient: { $in: patients }, status: 'new' }) }
   }
   const [programs, sessions, skips, unread] = await Promise.all([
     loadPrograms(user),

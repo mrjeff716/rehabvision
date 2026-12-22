@@ -39,10 +39,31 @@ test('a result still on the phone counts, once', () => {
 })
 
 test('a changed plan is shown once; the first plan is not a change', () => {
-  const v2 = program({ version: 2, changes: [{ type: 'order' }] })
+  const v2 = program({ version: 2, exercises: [B, A] })
   assert.equal(state({ programs: [program(), v2] }).state, 'changed')
   assert.equal(state({ programs: [program(), v2], planSeen: 2 }).state, 'due')
   assert.equal(state({ programs: [program({ changes: [{ type: 'added' }] })], planSeen: null }).state, 'due')
+})
+
+test('an unread message never opens a paused, ended or changed plan', () => {
+  const v2 = program({ version: 2, exercises: [{ ...A, reps: 3 }, B] })
+  const ended = program({ schedule: { type: 'days', days: [3], endDate: '2026-03-10' } })
+  for (const [p, want] of [[{ pauses: [{ from: '2026-03-10', until: null }] }, 'paused'], [{ programs: [ended] }, 'ended'], [{ programs: [program(), v2] }, 'changed'], [{ programs: [] }, 'reply']]) {
+    const got = state({ ...p, unread: 1 })
+    assert.deepEqual([got.state, got.canStart], [want, false])
+  }
+  assert.deepEqual([state({ unread: 1 }).canStart, state({}).canStart, state({}, { linked: false }).canStart], [true, true, false])
+})
+
+test('two versions since the last look: everything that is different is told', () => {
+  const v2 = program({ version: 2, exercises: [{ ...A, reps: 3 }, B], changes: [{ type: 'changed' }] })
+  const v3 = program({ version: 3, exercises: [{ ...A, reps: 3 }, { ...B, sets: 1 }], changes: [{ type: 'changed' }] })
+  assert.deepEqual(state({ programs: [program(), v2, v3] }).changes.map((x) => [x.exerciseId, x.field]), [['a', 'reps'], ['b', 'sets']])
+  // changed and changed back: nothing is different for this patient
+  assert.equal(state({ programs: [program(), v2, program({ version: 3 })] }).state, 'due')
+  // the exercise itself was rewritten
+  const text = (n, steps) => program({ version: n, exercises: [{ ...A, steps }] })
+  assert.deepEqual(state({ programs: [text(1, ['a']), text(2, ['b'])] }).changes.map((x) => x.field), ['howTo'])
 })
 
 test('welcome back after two weeks, and never twice', () => {

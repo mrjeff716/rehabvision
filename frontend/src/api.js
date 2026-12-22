@@ -63,7 +63,7 @@ const API_BASE = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "")
 // api("/auth/login", { method: "POST", body: {...} }) -> parsed JSON
 // body can also be a FormData (file uploads): it is sent as-is, and the
 // browser sets the multipart Content-Type itself.
-export async function api(path, { method = "GET", body } = {}) {
+export async function api(path, { method = "GET", body, timeout } = {}) {
   if (demoHandler) {
     try {
       return await demoHandler(path, { method, body });
@@ -71,11 +71,12 @@ export async function api(path, { method = "GET", body } = {}) {
       throw e instanceof ApiError ? e : new ApiError(e.message, e.status ?? 500);
     }
   }
-  return networkApi(path, { method, body });
+  return networkApi(path, { method, body, timeout });
 }
 
 // The real request (the demo's pretend server uses it for the few read-only calls it allows)
-export async function networkApi(path, { method = "GET", body } = {}) {
+// timeout (ms): give up on a connection that never answers; counts as "can't reach the server"
+export async function networkApi(path, { method = "GET", body, timeout } = {}) {
   const headers = {};
   const isForm = body instanceof FormData;
   if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
@@ -83,17 +84,22 @@ export async function networkApi(path, { method = "GET", body } = {}) {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let res;
+  const stop = timeout ? new AbortController() : null;
+  const timer = stop && setTimeout(() => stop.abort(), timeout);
   try {
     res = await fetch(`${API_BASE}/api${path}`, {
       method,
       headers,
+      signal: stop?.signal,
       body: body === undefined || isForm ? body : JSON.stringify(body),
     });
   } catch {
+    clearTimeout(timer);
     throw new ApiError("Can't reach the server. Check your internet connection.", 0);
   }
 
   const data = await res.json().catch(() => null);
+  clearTimeout(timer);
   if (!res.ok) {
     throw new ApiError(data?.error || `Request failed (${res.status})`, res.status);
   }
@@ -107,7 +113,7 @@ export async function networkApi(path, { method = "GET", body } = {}) {
 const queue = makeSessionQueue({
   read: () => storageGet(PENDING_KEY),
   write: (v) => storageSet(PENDING_KEY, v),
-  send: (path, options) => api(path, options),
+  send: (path, options) => api(path, { ...options, timeout: 30000 }),
 });
 // The demo has its own queue, in memory: its sessions never wait for the real server
 let demoPending = null;

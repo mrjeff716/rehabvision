@@ -29,10 +29,11 @@ async function put(physio, patient, item, existing, now) {
       .catch((e) => { if (e.code !== 11000) throw e }) // the same item from another request
     return
   }
-  const added = item.reasons.some((r) => !existing.reasons.includes(r))
+  const added = item.reasons.some((r) => !existing.reasons.includes(r)) ||
+    (item.data.dates ?? []).some((d) => !existing.data?.dates?.includes(d)) // another planned day without a record
   if (!added && same(existing.data, item.data)) return
   await ReviewItem.updateOne({ _id: existing._id }, {
-    $set: { reasons: [...new Set([...existing.reasons, ...item.reasons])], data: item.data, ...(added && existing.status !== 'new' ? { status: 'new' } : {}) },
+    $set: { reasons: [...new Set([...existing.reasons, ...item.reasons])], data: item.data, ...(added && existing.status !== 'new' ? { status: 'new', eventAt: item.eventAt } : {}) },
     ...(added && existing.status !== 'new' ? { $push: { history: { action: 'new_report', at: now } } } : {}),
   })
 }
@@ -87,11 +88,13 @@ export async function syncReviews(physio, { patientIds, now = new Date() } = {})
       if (item) work.push(() => put(physio._id, p._id, item, known.get(`${id}:${item.key}`), now))
     }
     const week = weekStart(today)
+    // Days that an earlier week's item already told about are not raised a second time
+    const told = new Set(existing.filter((i) => String(i.patient) === id && i.reasons[0] === 'missed' && !i.key.endsWith(week)).flatMap((i) => i.data?.dates ?? []))
     const signals = periodSignals({
       programs: versions, pauses: p.programPauses ?? [], skips: bySkip.get(id) ?? [],
       sessions: mine.filter((s) => s.physio?.equals(physio._id)), recentFrom: from, today, tz, week,
       assignedSince: localDate(versions.at(-1)?.publishedAt ?? p.linkedAt ?? p.createdAt ?? now, tz),
-    })
+    }).map((x) => (x.dates ? { ...x, dates: x.dates.filter((d) => !told.has(d)) } : x)).filter((x) => !x.dates || x.dates.length)
     for (const { reason, key, ...data } of signals) {
       work.push(() => put(physio._id, p._id, { key, kind: 'period', reasons: [reason], session: null, eventAt: now, data }, known.get(`${id}:${key}`), now))
     }

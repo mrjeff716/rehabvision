@@ -296,11 +296,12 @@ function Messages({ w, setW, catalog, focus }) {
   const { t } = useLang()
   const c = t.care
   const unread = w.messages.some((m) => m.from === 'patient' && !m.seenAt)
+  const upTo = w.messages.at(-1)?.sentAt // only what is on the screen
   const id = w.patient._id
   useEffect(() => {
     if (!unread) return
-    api(`/physio/patients/${id}/messages/seen`, { method: 'PUT' }).then(() => setW((x) => ({ ...x, messages: x.messages.map((m) => (m.from === 'patient' ? { ...m, seenAt: m.seenAt ?? new Date().toISOString() } : m)) }))).catch(() => {})
-  }, [unread, id, setW])
+    api(`/physio/patients/${id}/messages/seen`, { method: 'PUT', body: { upTo } }).then(() => setW((x) => ({ ...x, messages: x.messages.map((m) => (m.from === 'patient' ? { ...m, seenAt: m.seenAt ?? new Date().toISOString() } : m)) }))).catch(() => {})
+  }, [unread, upTo, id, setW])
   const send = async (body) => {
     const { message } = await api(`/physio/patients/${id}/messages`, { method: 'POST', body })
     setW((x) => ({ ...x, messages: [...x.messages.filter((m) => m._id !== message._id), message] }))

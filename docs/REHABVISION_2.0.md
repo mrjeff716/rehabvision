@@ -59,6 +59,13 @@ The automated tests used a simulated moving leg after the pose model, not a pers
 - VoiceOver and TalkBack through one full exercise; voice off; text at 200%.
 - Printing the program and the report on paper.
 
+## Deleting an account (done by hand, on request)
+
+The app has no delete button; requests come by email. Since 2.0 a patient's data is also in: `programs`, `messages`, `privatenotes`,
+`reviewitems`, `routineskips` (field `patient`), `pushdevices` and `reminderdeliveries` (field `user`), next to `sessions` and `users` as before.
+For a physiotherapist: `programtemplates` (field `owner`), `pushdevices`, `reminderdeliveries`; their name also stays in published programs and messages.
+Which clinical records must be kept, and for how long, is a legal question (below).
+
 ## Needs a person's judgement
 
 - **Physiotherapist**: the "pain 7 or more" review limit and the "80% of the way = reached" rule (both older than 2.0, unchanged); what a missed

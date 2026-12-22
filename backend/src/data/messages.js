@@ -11,6 +11,13 @@ import { reviewMessage } from './reviews.js'
 
 export const CLIENT_ID = /^[\w-]{8,64}$/
 
+// "Seen" only covers what was on the screen ({ upTo } = the newest message shown), not
+// one that arrived a second later. Without it: everything.
+export function shownUpTo(body) {
+  const at = body?.upTo ? new Date(body.upTo) : null
+  return at && !Number.isNaN(at.getTime()) ? { sentAt: { $lte: at } } : {}
+}
+
 export async function sendMessage({ from, author, patient, physio, body }) {
   const text = typeof body?.text === 'string' ? body.text.trim() : ''
   if (!text || text.length > MAX_MESSAGE) return { status: 400, error: `Write a message (max ${MAX_MESSAGE} characters)` }

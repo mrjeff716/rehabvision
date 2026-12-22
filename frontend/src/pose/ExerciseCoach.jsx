@@ -219,7 +219,8 @@ export default function ExerciseCoach({ assignment: given, name, lang = DEFAULT_
     if (flow.phase === "done") latest.current.finish("finished");
     if (flow.phase === "stopped") latest.current.finish("stopped");
   }, [flow.phase]);
-  useEffect(() => { if (flow.counted > 0) latest.current.onProgress?.(latest.current.summary("interrupted")); }, [flow.counted]);
+  // Not after the end: the result is on its way, a draft would bring it back as "interrupted"
+  useEffect(() => { if (flow.counted > 0 && !finished.current) latest.current.onProgress?.(latest.current.summary("interrupted")); }, [flow.counted]);
 
   const start = () => send("ready");
   const pause = () => { stopSpeaking(); send("pause"); };

@@ -151,7 +151,11 @@ export function weekView({ programs, pauses = [], sessions = [], skips = [], tod
     const date = addDays(start, i)
     const program = versionOn(programs, date)
     const paused = isPausedOn(pauses, date)
-    const planned = !paused && isPlannedOn(program, date)
+    // A break or a new version that starts today doesn't take back what was already done today
+    const did = (byDay.get(date) ?? []).filter(isActivity)
+    const followed = [program, ...(programs ?? []).filter((p) => did.some((s) => s.programVersion === p.version))]
+    const planned = (!paused && isPlannedOn(program, date)) ||
+      (did.length > 0 && !(pauses ?? []).some((p) => p.from < date && (!p.until || date <= p.until)) && followed.some((p) => isPlannedOn(p, date)))
     const result = dayResult(programs, date, byDay.get(date) ?? [], skipped.has(date))
     let status = result
     if (result === 'none') {

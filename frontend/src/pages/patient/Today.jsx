@@ -4,7 +4,7 @@
 // =============================================================================
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, BellRing, CircleCheck, CloudOff, LoaderCircle, Target } from 'lucide-react'
+import { ArrowRight, BellRing, CircleCheck, CloudOff, LoaderCircle, MessageSquare, Target } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { toast } from 'react-hot-toast'
 import { api, forgetFailedSession } from '../../api'
@@ -35,8 +35,8 @@ export default function Today({ onStart }) {
   const go = (view) => setParams(view ? { view } : {})
 
   const now = plan && todayState({ plan, waiting: waiting.filter((x) => x.summary && !x.failed).map((x) => x.summary), linked: Boolean(user.physio), welcomed })
-  // The first plan counts as read once it has been on screen
-  const first = now?.program && plan.planSeen == null && now.state !== 'changed' ? now.program.version : null
+  // A plan with nothing new to tell (the first one, or the same as before) counts as read once it has been on screen
+  const first = now?.canStart && now.program.version > (plan.planSeen ?? -1) ? now.program.version : null
   useEffect(() => { if (first != null) api('/patient/plan/seen', { method: 'PUT', body: { version: first } }).catch(() => {}) }, [first])
 
   if (!plan) {
@@ -71,7 +71,7 @@ export default function Today({ onStart }) {
     changed: [w.changedTitle(names.physio), w.changedText, showList],
     gap: [w.gapTitle, w.gapText, dismissGap],
   }[s]
-  const canStart = !['unlinked', 'noplan', 'paused', 'ended', 'changed'].includes(s) && n > 0
+  const canStart = now.canStart
   const line = plan.care.tone !== 'minimal' && !plan.care.quiet && c.encourage[s]
   const failed = waiting.filter((x) => x.failed)
 
@@ -83,7 +83,7 @@ export default function Today({ onStart }) {
         <h2 id="now-title" className="text-2xl font-semibold leading-tight sm:text-3xl">{title}</h2>
         <p className="max-w-prose text-body sm:text-lg">{text}</p>
         {line && <p className="text-accent-hover">{line}</p>}
-        {s === 'unlinked' ? <JoinPhysio /> : s === 'changed' ? <Changes program={now.program} ctx={ctx} /> : (
+        {s === 'unlinked' ? <JoinPhysio /> : s === 'changed' ? <Changes program={now.program} changes={now.changes} ctx={ctx} /> : (
           <button className="btn-primary btn-lg mt-2 self-start" onClick={act}>{w[`${s}Go`]} <ArrowRight aria-hidden className="rtl:-scale-x-100" /></button>
         )}
         {s === 'due' && !skipping && <button className="btn-ghost -ms-3 self-start px-3" onClick={() => setSkipping(true)}>{c.notToday}</button>}
@@ -91,6 +91,9 @@ export default function Today({ onStart }) {
         {skipping && s === 'due' && <Skip onClose={() => setSkipping(false)} onDone={() => { setSkipping(false); reload() }} />}
       </section>
 
+      {plan.unread > 0 && ['paused', 'ended', 'changed'].includes(s) && (
+        <p className="notice flex-wrap items-center"><MessageSquare aria-hidden /> <span className="me-auto">{w.replyTitle(names.physio)}</span> <button className="btn-secondary" onClick={() => go('messages')}>{w.replyGo}</button></p>
+      )}
       {waiting.length > failed.length && <p role="status" className="notice bg-amber-tint text-amber-ink"><CloudOff aria-hidden /> <span>{c.state.pending}</span></p>}
       {failed.map((x) => (
         <p key={x.id} role="alert" className="alert-error flex-wrap items-center"><span className="me-auto">{c.state.failed} {tr(x.failed)}</span>
@@ -150,7 +153,7 @@ function State({ x }) {
 }
 
 // What is new in the plan, before starting with it
-function Changes({ program, ctx }) {
+function Changes({ program, changes, ctx }) {
   const { reload, milestone } = usePlan()
   const { t, tr } = useLang()
   const c = t.care
@@ -167,7 +170,7 @@ function Changes({ program, ctx }) {
     <>
       <div className="rounded-2xl bg-white px-4 py-3 ring-1 ring-rule">
         <h3 className="font-semibold">{c.newPlan}</h3>
-        <ul className="mt-1 list-disc space-y-1 ps-5 text-sm">{program.changes.map((x, i) => <li key={i}>{changeText(x, ctx)}</li>)}</ul>
+        <ul className="mt-1 list-disc space-y-1 ps-5 text-sm">{changes.map((x, i) => <li key={i}>{changeText(x, ctx)}</li>)}</ul>
       </div>
       <button className="btn-primary btn-lg self-start" onClick={ok} disabled={busy}>{busy && <LoaderCircle aria-hidden className="animate-spin" />} {c.planOk}</button>
     </>

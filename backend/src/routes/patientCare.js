@@ -15,7 +15,7 @@ import Message from '../models/Message.js'
 import RoutineSkip from '../models/RoutineSkip.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { addNames, currentProgram, loadPrograms, zoneOf } from '../data/programs.js'
-import { sendMessage } from '../data/messages.js'
+import { sendMessage, shownUpTo } from '../data/messages.js'
 import { reviewSkip } from '../data/reviews.js'
 import { BARRIERS } from '../shared/review.js'
 import { localDate, versionOn } from '../shared/schedule.js'
@@ -89,7 +89,7 @@ router.post('/messages', wrap(async (req, res) => {
   res.status(201).json({ message })
 }))
 router.put('/messages/seen', wrap(async (req, res) => {
-  await Message.updateMany({ patient: req.user._id, from: 'physio', seenAt: null }, { $set: { seenAt: new Date() } })
+  await Message.updateMany({ patient: req.user._id, from: 'physio', seenAt: null, ...shownUpTo(req.body) }, { $set: { seenAt: new Date() } })
   res.json({ ok: true })
 }))
 

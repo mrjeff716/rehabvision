@@ -357,3 +357,72 @@ test('older results: all of the patient’s time with this physio, but from befo
   await Session.create(Array.from({ length: 110 }, (_, i) => add(200 + i, physio.id)))
   assert.equal(await count(), 140) // only their own time together
 })
+
+test('changes are compared with what the patient follows, not with a version that starts later', async () => {
+  const { physio, patient, publish, ex } = await pair()
+  await publish([ex()])
+  await publish([ex({ reps: 6 })], { baseVersion: 1, effectiveFrom: addDays(today(), 10) })
+  const third = await publish([ex({ reps: 8 })], { baseVersion: 2 })
+  assert.deepEqual(third.body.program.changes.map((x) => [x.field, x.from, x.to]), [['reps', 4, 8]])
+  // Many requests at once on the day a version starts: none fails, and older apps see the new one
+  const { default: User } = await import('../src/models/User.js')
+  await User.updateOne({ _id: patient.id }, { $set: { exercises: [] } })
+  const all = await Promise.all(Array.from({ length: 8 }, (_, i) => patient.api('GET', i % 2 ? '/patient/plan' : '/auth/me')))
+  assert.deepEqual([...new Set(all.map((r) => r.status))], [200])
+  assert.deepEqual((await patient.api('GET', '/auth/me')).body.user.exercises.map((a) => a.reps), [8])
+  // An older app version, still open during a break, gets nothing to start
+  await physio.api('POST', `/physio/patients/${patient.id}/pause`, {})
+  assert.deepEqual((await patient.api('GET', '/auth/me')).body.user.exercises, [])
+  await physio.api('DELETE', `/physio/patients/${patient.id}/pause`)
+  assert.equal((await patient.api('GET', '/auth/me')).body.user.exercises.length, 1)
+})
+
+test('a handled “nothing recorded” comes back for another day, never for the same one', async () => {
+  const { default: Program } = await import('../src/models/Program.js')
+  const { default: ReviewItem } = await import('../src/models/ReviewItem.js')
+  const { syncReviews } = await import('../src/data/reviews.js')
+  const { patient, publish, ex } = await pair()
+  await publish([ex()], { schedule: { type: 'days', days: [1, 2, 3, 4, 5, 6, 7] } })
+  const monday = addDays(weekStart(today()), 7)
+  await Program.updateOne({ patient: patient.id }, { $set: { effectiveFrom: monday } })
+  const { default: User } = await import('../src/models/User.js')
+  const me = await User.findOne({ _id: (await User.findById(patient.id)).physio })
+  const on = (n) => syncReviews(me, { now: zonedInstant(addDays(monday, n), '12:00', TZ) })
+  const items = async () => (await ReviewItem.find({ patient: patient.id, kind: 'period' }).lean()).filter((i) => i.reasons.includes('missed')).sort((a, b) => a.key.localeCompare(b.key))
+  await on(1)
+  let [item] = await items()
+  assert.deepEqual([item.status, item.data.dates.length], ['new', 1])
+  await ReviewItem.updateOne({ _id: item._id }, { $set: { status: 'handled' } })
+  await on(1)
+  assert.equal((await items())[0].status, 'handled') // nothing new
+  await on(3)
+  ;[item] = await items()
+  assert.deepEqual([item.status, item.data.dates.length], ['new', 3])
+  await ReviewItem.updateOne({ _id: item._id }, { $set: { status: 'handled' } })
+  await on(6)
+  await ReviewItem.updateOne({ _id: item._id }, { $set: { status: 'handled' } })
+  await on(8) // the next week: only the days nobody was told about
+  const both = await items()
+  assert.deepEqual([both.length, both[0].status, both[1].data.dates], [2, 'handled', [addDays(monday, 6), addDays(monday, 7)]])
+})
+
+test('“seen” covers what was on the screen; the digest leaves out patients who left', async () => {
+  const { loadState } = await import('../src/data/reminders.js')
+  const { default: User } = await import('../src/models/User.js')
+  const { physio, patient } = await pair()
+  const say = (text) => physio.api('POST', `/physio/patients/${patient.id}/messages`, { text, clientId: randomUUID() })
+  const first = (await say('one')).body.message
+  await new Promise((r) => setTimeout(r, 5))
+  await say('two')
+  const unread = async () => (await patient.api('GET', '/patient/plan')).body.unread
+  await patient.api('PUT', '/patient/messages/seen', { upTo: first.sentAt })
+  assert.equal(await unread(), 1)
+  await patient.api('PUT', '/patient/messages/seen')
+  assert.equal(await unread(), 0)
+
+  await patient.api('POST', '/patient/messages', { text: 'A question', clientId: randomUUID() })
+  const me = await User.findOne({ _id: (await User.findById(patient.id)).physio })
+  assert.equal((await loadState(me)).reviews, 1)
+  await patient.api('DELETE', '/patient/physio')
+  assert.equal((await loadState(me)).reviews, 0)
+})

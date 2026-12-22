@@ -34,7 +34,7 @@ import { openCounts, syncReviews } from '../data/reviews.js'
 import { affectedDates, checkAssignments, checkSchedule } from '../shared/program.js'
 import { ACTIONS, ROLLING_DAYS } from '../shared/review.js'
 import { addDays, isDate, localDate, nextPlanned, versionOn } from '../shared/schedule.js'
-import { sendMessage } from '../data/messages.js'
+import { sendMessage, shownUpTo } from '../data/messages.js'
 
 const router = Router()
 router.use(requireAuth, requireRole('physio'))
@@ -217,7 +217,7 @@ router.post('/patients/:patientId/messages', wrap(async (req, res) => {
   res.status(201).json({ message })
 }))
 router.put('/patients/:patientId/messages/seen', wrap(async (req, res) => {
-  await Message.updateMany({ patient: req.patient._id, physio: req.user._id, from: 'patient', seenAt: null }, { $set: { seenAt: new Date() } })
+  await Message.updateMany({ patient: req.patient._id, physio: req.user._id, from: 'patient', seenAt: null, ...shownUpTo(req.body) }, { $set: { seenAt: new Date() } })
   res.json({ ok: true })
 }))
 

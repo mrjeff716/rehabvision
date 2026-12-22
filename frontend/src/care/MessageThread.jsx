@@ -22,10 +22,14 @@ export default function MessageThread({ me, messages, other, canSend, onSend, dr
   const c = t.care
   const [text, setText] = useState(() => read(draftKey))
   const [session, setSession] = useState(about ?? '')
-  const [out, setOut] = useState([]) // mine that are on the way or failed
+  // Mine that are on the way or failed, kept in this tab like the draft. After leaving
+  // the page nobody knows whether one arrived: "Try again" is safe, the id is the same.
+  const outKey = `${draftKey}:out`
+  const [out, setOut] = useState(() => { try { return JSON.parse(read(outKey) || '[]').map((m) => ({ ...m, state: 'failed' })) } catch { return [] } })
   const endRef = useRef(null)
   const boxRef = useRef(null)
   useEffect(() => { write(draftKey, text) }, [draftKey, text])
+  useEffect(() => { write(outKey, out.length ? JSON.stringify(out) : '') }, [outKey, out])
   useEffect(() => { if (about) { setSession(about); boxRef.current?.focus() } }, [about])
   const count = messages.length + out.length
   useEffect(() => { const el = endRef.current; if (el) el.scrollTop = el.scrollHeight }, [count])
@@ -51,6 +55,7 @@ export default function MessageThread({ me, messages, other, canSend, onSend, dr
   const discard = (m) => { setOut((o) => o.filter((x) => x.clientId !== m.clientId)); if (!text) setText(m.text) }
 
   const sent = new Set(messages.map((m) => m.clientId))
+  if (out.some((m) => sent.has(m.clientId))) setOut(out.filter((m) => !sent.has(m.clientId))) // it did arrive
   const all = [...messages, ...out.filter((m) => !sent.has(m.clientId)).map((m) => ({ ...m, from: me }))]
 
   return (
@@ -66,7 +71,7 @@ export default function MessageThread({ me, messages, other, canSend, onSend, dr
                   <p dir="auto" className="whitespace-pre-line break-words">{m.text}</p>
                 </div>
                 {m.state === 'failed' ? (
-                  <p role="alert" className="flex flex-wrap items-center gap-2 text-sm font-medium text-danger"><CircleAlert aria-hidden className="h-4 w-4" /> {c.notSent}: {tr(m.error)}
+                  <p role="alert" className="flex flex-wrap items-center gap-2 text-sm font-medium text-danger"><CircleAlert aria-hidden className="h-4 w-4" /> {c.notSent}{m.error && `: ${tr(m.error)}`}
                     <button className="btn-ghost px-2 text-danger" onClick={() => deliver(m)}><RotateCcw aria-hidden /> {c.retry}</button>
                     <button className="btn-ghost px-2" onClick={() => discard(m)}>{c.remove}</button></p>
                 ) : (
@@ -84,7 +89,7 @@ export default function MessageThread({ me, messages, other, canSend, onSend, dr
         <form onSubmit={submit} className="panel flex flex-col gap-3">
           {quick && (
             <details className="text-sm [&[open]>summary]:mb-2"><summary>{c.quick}</summary>
-              <div className="flex flex-wrap gap-2">{c.quickList.map((q) => <button key={q} type="button" className="choice py-2 text-start" onClick={() => { setText(q); boxRef.current?.focus() }}>{q}</button>)}</div>
+              <div className="flex flex-wrap gap-2">{c.quickList.map((q) => <button key={q} type="button" className="choice py-2 text-start" onClick={() => { setText((x) => (x.trim() ? `${x.trimEnd()}\n${q}` : q).slice(0, MAX)); boxRef.current?.focus() }}>{q}</button>)}</div>
             </details>
           )}
           {sessions.length > 0 && (

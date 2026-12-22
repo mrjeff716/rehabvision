@@ -47,6 +47,38 @@ test('a report for a saved result survives being offline', async () => {
   assert.equal(server.records.get(s.clientId).painScore, 3)
 })
 
+test('on this device before it is sent, and off the list once it arrived', async () => {
+  const { q, server } = setup()
+  const saving = q.save('u', { exerciseId: 'a', clientId: 'one-00001' })
+  assert.equal(q.list('u').length, 1) // the app could close right now
+  assert.equal(await q.flush('u'), 0) // not sent twice at the same time
+  assert.equal((await saving).state, 'saved')
+  assert.deepEqual([q.list('u').length, server.records.size], [0, 1])
+})
+
+test('answers given while the result is still on its way are saved with it', async () => {
+  const { q, server } = setup()
+  const saving = q.save('u', { exerciseId: 'a', clientId: 'one-00001' })
+  assert.equal(await q.report('u', { clientId: 'one-00001' }, {}, { painScore: 7 }), 'saved')
+  await saving
+  assert.deepEqual([server.records.get('one-00001').painScore, q.list('u').length], [7, 0])
+})
+
+test('a refused result can be tried again', async () => {
+  const { q, server } = setup()
+  server.mode = 'refuse'
+  await assert.rejects(q.save('u', { clientId: 'one-00001' }))
+  assert.equal(q.list('u')[0].failed, 'Invalid reps')
+  server.mode = 'ok'
+  assert.equal((await q.save('u', { clientId: 'one-00001' })).state, 'saved')
+  assert.equal(q.list('u').length, 0)
+})
+
+test('a browser that keeps nothing never says that a result is waiting', async () => {
+  const q = makeSessionQueue({ read: () => null, write: () => {}, send: async () => { throw Object.assign(new Error('offline'), { status: 0 }) } })
+  await assert.rejects(q.save('u', {}), /offline/)
+})
+
 test('refused results stay visible, others go on, and other people on this device are left alone', async () => {
   const { q, server, set } = setup()
   set([{ userId: 'u', summary: { reps: [] } }, { userId: 'other', summary: {} }]) // saved by the older version, without ids

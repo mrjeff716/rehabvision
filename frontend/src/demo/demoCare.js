@@ -66,7 +66,7 @@ function draft(state, ctx, p, body, clearance) {
     return { ...x, name: e?.name, lang: e?.lang ?? 'en', movement: e?.movement, setup: e?.setup, steps: e?.ideal_form, camera: e?.measurement?.preferred_camera_view ?? null, equipment: e?.custom ? e.equipment : null, holdSeconds: e?.custom ? e.hold_seconds : 0, media: [] }
   })
   const next = { effectiveFrom, timeZone, schedule: s.schedule, exercises }
-  return { next, changes: programChanges(p.programs.at(-1), next) }
+  return { next, changes: programChanges(versionOn(p.programs, effectiveFrom) ?? p.programs.at(-1), next) }
 }
 
 const endPauses = (pauses, today) => pauses.filter((x) => x.from < today).map((x) => ({ ...x, until: x.until && x.until < today ? x.until : addDays(today, -1) }))

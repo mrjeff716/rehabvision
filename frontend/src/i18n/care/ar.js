@@ -49,7 +49,8 @@ export default {
     added: (x) => `جديد: ${x}`, removed: (x) => `أُزيل: ${x}`, order: 'تغيّر ترتيب التمارين',
     field: (x, f, a, b) => `${x}: ${f} من ${a} إلى ${b}`, text: (x, f) => `${x}: تغيّر ${f}`, schedule: (a, b) => `الجدول: من «${a}» إلى «${b}»`,
   },
-  fields: { startAngle: 'البداية', targetAngle: 'الهدف', permittedMin: 'أدنى زاوية آمنة', permittedMax: 'أعلى زاوية آمنة', reps: 'التكرارات', sets: 'المجموعات', restSec: 'الراحة (ثوانٍ)', stopCriteria: 'متى تتوقف', instructions: 'التعليمات' },
+  customEdited: 'يبقى لدى المرضى الإصدار الموجود في برنامجهم إلى أن تنشر البرنامج من جديد.',
+  fields: { howTo: 'طريقة الأداء', startAngle: 'البداية', targetAngle: 'الهدف', permittedMin: 'أدنى زاوية آمنة', permittedMax: 'أعلى زاوية آمنة', reps: 'التكرارات', sets: 'المجموعات', restSec: 'الراحة (ثوانٍ)', stopCriteria: 'متى تتوقف', instructions: 'التعليمات' },
 
   sched: { none: 'لا أيام محدّدة', weekly: (n) => p(n, { one: 'مرة في الأسبوع، في أي يوم', two: 'مرتان في الأسبوع، في أي يوم', few: '# مرات في الأسبوع، في أي يوم', other: '# مرة في الأسبوع، في أي يوم' }), days: (list) => list, until: (s, d) => `${s}، حتى ${d}` },
 
