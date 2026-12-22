@@ -3,21 +3,24 @@
 // contact address and the medical note. (The app's own pages keep SiteFooter.)
 // =============================================================================
 
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useAuth } from '../../auth/authContext'
 import { BUSINESS } from '../../legal/business'
-import { useLang } from '../../i18n/AppLanguage'
+import { APP_LANGS, useLang } from '../../i18n/AppLanguage'
+import { homePath, hreflang, langOfPath } from '../../seo/paths'
 
 export default function PublicFooter() {
-  const { t } = useLang()
+  const { t, setLang } = useLang()
   const { user } = useAuth()
+  const { pathname } = useLocation()
+  const home = langOfPath(pathname) ? pathname : '/' // stay on this language's own address
   const p = t.pub
   const legal = [['/privacy', t.linkPrivacy], ['/terms', t.linkTerms], ['/pricing', t.linkPricing], ['/cookies', t.linkCookies], ['/accessibility', t.linkAccessibility]]
   // Logged in, "/" is the app itself, so links into the home page's sections would lead nowhere
   const groups = user ? [[p.footSupport, legal]] : [
-    [p.footProduct, [['/#how', p.how], ['/try', p.demo], ['/for-physiotherapists', p.preview], ['/#pricing', p.pricing]]],
-    [p.footCompany, [['/#about', p.about], ['/#pilot', p.pilot]]],
-    [p.footSupport, [['/#faq', p.faq], ...legal]],
+    [p.footProduct, [[`${home}#how`, p.how], ['/try', p.demo], ['/for-physiotherapists', p.preview], [`${home}#pricing`, p.pricing]]],
+    [p.footCompany, [[`${home}#about`, p.about], [`${home}#pilot`, p.pilot]]],
+    [p.footSupport, [[`${home}#faq`, p.faq], ...legal]],
   ]
   return (
     <footer className="mt-auto bg-ink text-white">
@@ -37,6 +40,14 @@ export default function PublicFooter() {
             </ul>
           </nav>
         ))}
+        {/* Real links to each language's own address, so crawlers find them */}
+        {!user && home === pathname && (
+          <nav aria-label={t.language} className="col-span-full flex flex-wrap gap-x-5">
+            {APP_LANGS.map((l) => (
+              <Link key={l.code} to={homePath(l.code)} replace hrefLang={hreflang(l.code)} lang={hreflang(l.code)} className="site-foot-link" onClick={() => setLang(l.code)}>{l.label}</Link>
+            ))}
+          </nav>
+        )}
         <p className="border-t border-white/15 pt-6 text-sm text-white/75 col-span-full">{BUSINESS.name} · {t.country}. {t.footerNote}</p>
       </div>
     </footer>

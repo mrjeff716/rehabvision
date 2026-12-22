@@ -20,12 +20,14 @@ const FILES = {
   tr: () => import('./site/tr.js'),
 }
 
-const loaded = {}
+const loading = {}
+const ready = {} // already here: shown at once, with no waiting moment
 // A language that can't be downloaded falls back to English
-export const loadSite = (lang) => (loaded[lang] ??= FILES[lang]().catch(() => FILES.en()).then((m) => m.default))
+export const loadSite = (lang) => (loading[lang] ??= FILES[lang]().catch(() => FILES.en()).then((m) => (ready[lang] = m.default)))
 
 export function useSite() {
   const { lang } = useLang()
   // deferred: switching language keeps the page on screen while the new text downloads
-  return use(loadSite(useDeferredValue(lang)))
+  const shown = useDeferredValue(lang)
+  return ready[shown] ?? use(loadSite(shown))
 }

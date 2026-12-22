@@ -99,6 +99,8 @@
   .stagger > *:nth-child(4) { animation-delay: 210ms; }
   .stagger > *:nth-child(5) { animation-delay: 280ms; }
   .stagger > *:nth-child(n+6) { animation-delay: 340ms; }
+  /* The page was already visible as ready HTML (seo/prerender.jsx): don't fade it in again */
+  #root[data-static] :is(.stagger > *, .animate-fade-in, .animate-fade-up) { animation: none; }
 
   /* ---------- Surfaces ---------- */
   .card {

@@ -5,7 +5,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
-    <!-- Title, description, canonical and og:title/description/url are rewritten per public page by the seoPages plugin in vite.config.js -->
+    <!-- Title, description, canonical and og:title/description/url are rewritten per public page, and structured data added, by the seoPages plugin in vite.config.js -->
     <title>RehabVision | Camera-Guided Home Physiotherapy</title>
     <meta name="description" content="Explore camera-guided home exercises, personalized movement targets and progress tracking for physiotherapists and patients in Lebanon." />
     <link rel="canonical" href="https://www.rehabvision.org/" />
@@ -23,35 +23,6 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="RehabVision: camera-guided home physiotherapy" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://www.rehabvision.org/#org",
-            "name": "RehabVision",
-            "url": "https://www.rehabvision.org/",
-            "logo": "https://www.rehabvision.org/logo-mark.png"
-          },
-          {
-            "@type": "WebSite",
-            "name": "RehabVision",
-            "url": "https://www.rehabvision.org/",
-            "publisher": { "@id": "https://www.rehabvision.org/#org" }
-          },
-          {
-            "@type": "WebApplication",
-            "name": "RehabVision",
-            "url": "https://www.rehabvision.org/",
-            "applicationCategory": "HealthApplication",
-            "operatingSystem": "Any (web browser)",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free for patients" },
-            "publisher": { "@id": "https://www.rehabvision.org/#org" }
-          }
-        ]
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>

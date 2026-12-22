@@ -272,7 +272,7 @@ const en = {
   thPain: 'Pain / incident',
 
   titlesPro: {
-    '/': 'Physio home exercises with camera feedback', // Google shows this in results: keep it in step with <title> in index.html
+    '/': 'Physio home exercises with camera feedback',
   },
   errPro: {
     regionUnknown: 'Unknown region',

@@ -11,7 +11,7 @@ export const PUBLIC = {
   en: {
     titles: { '/try': 'Try the live demo', '/for-physiotherapists': 'For physiotherapists' },
     pub: {
-      home: 'RehabVision | Camera-guided home physiotherapy',
+      home: 'RehabVision | Camera-Guided Home Physiotherapy',
       menu: 'Menu', closeMenu: 'Close menu', mainNav: 'Main',
       how: 'How it works', physios: 'For physiotherapists', pricing: 'Pricing', about: 'About', tryDemo: 'Try live demo',
       footProduct: 'Product', footCompany: 'Company', footSupport: 'Support and legal',

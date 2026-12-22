@@ -11,23 +11,25 @@ import { Link, useLocation } from 'react-router'
 import { Menu, X } from 'lucide-react'
 import { useAuth } from '../../auth/authContext'
 import { LanguagePicker, useLang } from '../../i18n/AppLanguage'
+import { langOfPath } from '../../seo/paths'
 
 export default function SiteHeader() {
   const { t, lang } = useLang()
   const { user } = useAuth()
   const { pathname, hash } = useLocation()
-  const [fits, setFits] = useState(true)
+  const [fits, setFits] = useState(null) // null: not measured yet, as in the ready-made HTML; CSS then guesses by width
   const [open, setOpen] = useState(false)
   const bar = useRef(null)
   const ruler = useRef(null) // an invisible copy of the links, always at full width
   const button = useRef(null)
   const panel = useRef(null)
 
+  const home = langOfPath(pathname) ? pathname : '/' // stay on this language's own address
   const links = [
-    ['/#how', t.pub.how],
+    [`${home}#how`, t.pub.how],
     ['/for-physiotherapists', t.pub.physios],
-    ['/#pricing', t.pub.pricing],
-    ['/#about', t.pub.about],
+    [`${home}#pricing`, t.pub.pricing],
+    [`${home}#about`, t.pub.about],
   ]
 
   useLayoutEffect(() => {
@@ -43,6 +45,7 @@ export default function SiteHeader() {
     return () => watch.disconnect()
   }, [lang, user])
 
+  const guess = fits === null
   const showMenu = !user && !fits
   useEffect(() => { setOpen(false) }, [pathname, hash, fits])
 
@@ -77,8 +80,8 @@ export default function SiteHeader() {
           </div>
         )}
 
-        {!user && fits && (
-          <nav aria-label={t.pub.mainNav} className="flex">
+        {!user && (fits || guess) && (
+          <nav aria-label={t.pub.mainNav} className={guess ? 'hidden xl:flex' : 'flex'}>
             {links.map(([to, label]) => (
               <Link key={to} to={to} className="site-nav-link" aria-current={to === pathname ? 'page' : undefined}>{label}</Link>
             ))}
@@ -86,7 +89,7 @@ export default function SiteHeader() {
         )}
 
         <div className="flex shrink-0 items-center gap-1">
-          {!user && fits && <Link to="/login" className="site-nav-link">{t.logIn}</Link>}
+          {!user && (fits || guess) && <Link to="/login" className={`site-nav-link ${guess ? 'max-xl:hidden' : ''}`}>{t.logIn}</Link>}
           <div data-actions className="flex shrink-0 items-center gap-2">
             <LanguagePicker />
             {user
@@ -94,7 +97,7 @@ export default function SiteHeader() {
               : <Link to="/try" className="btn-primary max-[479px]:hidden">{t.pub.tryDemo}</Link>}
           </div>
           {showMenu && (
-            <button ref={button} type="button" className="grid h-11 w-11 place-items-center rounded-xl text-ink hover:bg-paper"
+            <button ref={button} type="button" className={`grid h-11 w-11 place-items-center rounded-xl text-ink hover:bg-paper ${guess ? 'xl:hidden' : ''}`}
               aria-expanded={open} aria-controls="site-menu" aria-label={open ? t.pub.closeMenu : t.pub.menu} onClick={() => setOpen(!open)}>
               {open ? <X aria-hidden /> : <Menu aria-hidden />}
             </button>
