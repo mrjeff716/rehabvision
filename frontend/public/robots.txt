@@ -1,10 +1,7 @@
+# Every crawler is welcome, AI assistants included. App pages (login, dashboard,
+# invites, …) carry a "noindex" tag instead of a Disallow: a crawler has to be
+# able to open a page to see that it must not list it.
 User-agent: *
-Disallow: /admin
-Disallow: /login
-Disallow: /register
-Disallow: /forgot-password
-Disallow: /reset-password
-Disallow: /join/
-Disallow: /physios
+Allow: /
 
 Sitemap: https://www.rehabvision.org/sitemap.xml

@@ -1,6 +1,8 @@
 // =============================================================================
 // App.jsx — decides which page to show for each URL.
 //   /          -> logged in: the patient or physio home page; visitors: the public website
+//   /ar, /fr, … -> the public website in that language (seo/paths.js)
+// A new address must also be added to vercel.json, or it is a 404 (seo/seo.test.js checks).
 //   /login     -> log in
 //   /register  -> create an account
 //   /forgot-password -> ask for a password reset email
@@ -12,7 +14,7 @@
 //   /demo               -> physios: the demo with sample patients (after the review team approves it)
 // =============================================================================
 
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import JoinInvite from './components/JoinInvite'
 import { LoaderCircle } from 'lucide-react'
@@ -25,16 +27,11 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import VerifyEmailPage from './pages/VerifyEmailPage'
 import CheckEmailScreen from './components/CheckEmailScreen'
+import LegalPage from './legal/LegalPage'
 import StorageNotice from './components/StorageNotice'
 import { useLang } from './i18n/AppLanguage'
+import { HOME_LANGS, homePath, langOfPath } from './seo/paths'
 
-// Policy pages (all three languages) load only when opened, keeping the app itself small
-const legal = (name) => lazy(() => import('./legal/pages').then((m) => ({ default: m[name] })))
-const PrivacyPage = legal('PrivacyPage')
-const TermsPage = legal('TermsPage')
-const PricingPage = legal('PricingPage')
-const CookiesPage = legal('CookiesPage')
-const AccessibilityPage = legal('AccessibilityPage')
 // The review team's page: separate sign-in, loaded only when opened
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 // The physio's demo (sample patients, tips), loaded only when opened
@@ -50,10 +47,18 @@ const App = () => {
 
   // Each page gets its own tab title, and a new page starts at the top
   useEffect(() => {
-    document.title = t.titles[pathname] ? `${t.titles[pathname]} · RehabVision` : 'RehabVision'
+    const title = t.titles[langOfPath(pathname) ? '/' : pathname]
+    document.title = title ? `${title} · RehabVision` : 'RehabVision'
   }, [pathname, t])
 
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+
+  // The first page was already on screen as ready HTML, so it skips its entrance
+  // animations (index.css). Pages opened after it animate as usual.
+  const firstPath = useRef(pathname)
+  useEffect(() => {
+    if (pathname !== firstPath.current) document.getElementById('root').removeAttribute('data-static')
+  }, [pathname])
 
   // While checking a saved login, show a spinner (avoids a flash of the login page)
   if (loading) {
@@ -71,6 +76,9 @@ const App = () => {
       <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={user ? <HomePage /> : <LandingPage />} />
+        {HOME_LANGS.filter((l) => l !== 'en').map((l) => (
+          <Route key={l} path={homePath(l)} element={user ? <Navigate to="/" replace /> : <LandingPage />} />
+        ))}
         {/* Patients: the Physiotherapists page and each physio's own profile page */}
         <Route path="/physios" element={!user ? <Navigate to="/login" replace /> : user.role === 'patient' ? <HomePage section="physios" /> : <Navigate to="/" replace />} />
         <Route path="/physios/:publicId" element={!user ? <Navigate to="/login" replace /> : user.role === 'patient' ? <HomePage section="physio" /> : <Navigate to="/" replace />} />
@@ -81,11 +89,11 @@ const App = () => {
         <Route path="/forgot-password" element={user ? <Navigate to="/" replace /> : <ForgotPasswordPage />} />
         <Route path="/reset-password" element={user ? <Navigate to="/" replace /> : <ResetPasswordPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
-        <Route path="/privacy" element={<PrivacyPage />} />
-        <Route path="/terms" element={<TermsPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/cookies" element={<CookiesPage />} />
-        <Route path="/accessibility" element={<AccessibilityPage />} />
+        <Route path="/privacy" element={<LegalPage key="Privacy" name="PrivacyPage" />} />
+        <Route path="/terms" element={<LegalPage key="Terms" name="TermsPage" />} />
+        <Route path="/pricing" element={<LegalPage key="Pricing" name="PricingPage" />} />
+        <Route path="/cookies" element={<LegalPage key="Cookies" name="CookiesPage" />} />
+        <Route path="/accessibility" element={<LegalPage key="Accessibility" name="AccessibilityPage" />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
