@@ -54,7 +54,7 @@ export default function SessionResult({ session, dark = false }) {
         <p className="well text-sm"><b>{c.noMeasure}.</b> {c.noMeasureWhy}</p>
       ) : (
         <>
-          <p className="text-base font-semibold text-ink"><RecordedLine session={session} /></p>
+          <p className="text-base font-semibold text-ink"><RecordedLine session={session} /> <span className="text-sm font-normal text-muted">({c.byCamera})</span></p>
           {s.planned && s.total > s.planned && <p className="-mt-2 text-sm text-muted">{c.extra(s.total - s.planned)}</p>}
           <dl className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
             {s.bestAngle != null && <Fact label={s.grows ? c.highest : c.lowest} value={`${s.bestAngle}°`} note={c.targetThen(target)} />}

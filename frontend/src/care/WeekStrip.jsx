@@ -37,7 +37,7 @@ export default function WeekStrip({ week, today, explain = true }) {
       </ol>
       {week.goal > 0 && (
         <p className="font-semibold text-ink">
-          {week.completed >= week.goal ? c.weekClosed : c.weekLine(week.completed, week.goal)}{week.next && <span className="font-normal text-muted"> · {c.nextLine(longDay(week.next, locale))}</span>}
+          {week.completed >= week.goal ? c.weekClosed : c.weekLine(week.completed, week.goal)}{week.next && week.days.find((x) => x.date === today)?.status !== 'due' && <span className="font-normal text-muted"> · {c.nextLine(longDay(week.next, locale))}</span>}
         </p>
       )}
       {week.percent != null && <p className="text-sm text-muted">{c.toDate(d.completed, d.eligible, week.percent)}{extra.length > 0 && ` · ${extra.join(' · ')}`}</p>}

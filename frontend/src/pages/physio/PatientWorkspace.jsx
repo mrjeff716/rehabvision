@@ -261,6 +261,7 @@ function Results({ w, setW, catalog, to, focus }) {
           </details>
         </li>
       ))}</ul>
+      <p className="text-xs leading-relaxed text-muted"><b>{t.measurement}</b> {t.measurementNote}</p>
       {w.more && <button className="btn-secondary self-start" disabled={busy} onClick={older}>{busy && <LoaderCircle aria-hidden className="animate-spin" />} {c.loadOlder}</button>}
     </div>
   )

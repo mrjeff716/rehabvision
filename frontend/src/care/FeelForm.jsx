@@ -49,10 +49,10 @@ export function PainScale({ value, onChange, name = 'pain' }) {
 export default function FeelForm({ onSave, stopped }) {
   const { t } = useLang()
   const c = t.care
-  const [r, setR] = useState({ painScore: null, difficulty: null, barrier: null, incident: '', note: '' })
+  const [r, setR] = useState({ painScore: undefined, difficulty: null, barrier: null, incident: '', note: '' })
   const [busy, setBusy] = useState(false)
   const set = (patch) => setR((x) => ({ ...x, ...patch }))
-  const answers = Object.fromEntries(Object.entries({ ...r, incident: r.incident.trim(), note: r.note.trim() }).filter(([, v]) => v !== null && v !== ''))
+  const answers = Object.fromEntries(Object.entries({ ...r, incident: r.incident.trim(), note: r.note.trim() }).filter(([, v]) => v != null && v !== ''))
   const submit = async (e) => {
     e.preventDefault()
     setBusy(true)

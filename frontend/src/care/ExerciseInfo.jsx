@@ -52,8 +52,9 @@ export function HowTo({ item, catalog }) {
 }
 
 export default function ExerciseInfo({ item, catalog, resources, open = false }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const c = t.care
+  const english = !item.exerciseId.startsWith('custom:') && lang !== 'en' && howTo(item, { lang, catalog })?.lang === 'en' // no translation yet: say so
   const entry = catalog?.exercises?.find((e) => e.id === item.exerciseId)
   const equipment = item.equipment ?? entry?.equipment
   const hold = item.holdSeconds ?? entry?.hold_seconds
@@ -70,7 +71,7 @@ export default function ExerciseInfo({ item, catalog, resources, open = false })
         </p>
       )}
       <details open={open} className="rounded-2xl bg-paper px-4 py-3 text-sm [&[open]>summary]:mb-2">
-        <summary>{t.howToDoIt}</summary>
+        <summary>{t.howToDoIt} {english && <span className="font-normal text-muted">{t.instructionsInEnglish}</span>}</summary>
         <HowTo item={item} catalog={catalog} />
       </details>
       {media && (

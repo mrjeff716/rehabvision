@@ -88,7 +88,7 @@ export default function MessageThread({ me, messages, other, canSend, onSend, dr
             </details>
           )}
           {sessions.length > 0 && (
-            <label className="field-label text-ink">{c.about('').replace(/[:\s]+$/, '')}
+            <label className="field-label text-ink">{c.about('').replace(/[:՝\s]+$/, '')}
               <select className="field-sm" value={session} onChange={(e) => setSession(e.target.value)}>
                 <option value="">{c.aboutNone}</option>
                 {sessions.slice(0, 30).map((s) => <option key={s._id} value={s._id}>{label(s._id)}</option>)}
@@ -99,6 +99,16 @@ export default function MessageThread({ me, messages, other, canSend, onSend, dr
           <label className="field-label text-ink">{c.writeTo(other)}
             <textarea ref={boxRef} className="field min-h-[6rem]" maxLength={MAX} value={text} onChange={(e) => setText(e.target.value)} dir="auto" />
           </label>
+          {me === 'physio' && text.trim() && (
+            <div className="rounded-2xl bg-paper p-3">
+              <p className="mb-2 text-xs font-semibold text-muted">{c.sendPreview}</p>
+              <div className="w-fit max-w-full rounded-2xl bg-white px-4 py-2.5 text-ink ring-1 ring-rule">
+                {label(session) && <p className="mb-1 text-xs font-semibold text-muted">{c.about(label(session))}</p>}
+                <p dir="auto" className="whitespace-pre-line break-words">{text}</p>
+              </div>
+            </div>
+          )}
+          {text.trim() && <p className="text-xs text-muted">{c.draftKept}</p>}
           {footer}
           <button className="btn-primary self-start" disabled={!text.trim()}><Send aria-hidden className="rtl:-scale-x-100" /> {c.send}</button>
         </form>
