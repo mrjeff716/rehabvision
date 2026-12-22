@@ -343,3 +343,36 @@ test("every catalog exercise has recommended angles in the app's convention", ()
     assert.deepEqual(r.included_angle_deg, { start: inc(r.start), target: inc(r.target) }, e.id);
   }
 });
+
+// Side view of a curl: shoulders one behind the other, the elbow bent `deg` in
+// a 640x480 picture, while the 3D points read 30° less (what MediaPipe does).
+function curlView(deg, turnedDeg) {
+  const arm = (d, len) => {
+    const a = (d * Math.PI) / 180;
+    return [{ x: 0, y: -len }, { x: 0, y: 0 }, { x: len * Math.sin(a), y: len * Math.cos(a) }];
+  };
+  const world = [], points = [], t = (turnedDeg * Math.PI) / 180;
+  arm(deg - 30, 0.3).forEach((p, i) => { world[[12, 14, 16][i]] = { ...p, z: 0 }; });
+  world[11] = { x: world[12].x + 0.35 * Math.cos(t), y: world[12].y, z: 0.35 * Math.sin(t) };
+  arm(deg, 100).forEach((p, i) => { points[[12, 14, 16][i]] = { x: (320 + p.x) / 640, y: (240 + p.y) / 480, z: 0 }; });
+  return [world, { points, width: 640, height: 480 }];
+}
+
+test("elbow exercises filmed from the side use the angle in the picture", () => {
+  for (const id of ["standing_bicep_curl", "seated_elbow_flexion"]) {
+    close(measureAngle(id, "right", ...curlView(140, 80)), 140, 0.5);
+    close(measureAngle(id, "right", ...curlView(140, 40)), 140, 0.5);
+    close(measureAngle(id, "right", ...curlView(140, 0)), 110, 0.5);  // facing the camera: 3D only
+    close(measureAngle(id, "right", ...curlView(140, 25)), 125, 0.5); // in between: a mix, no jump
+    close(measureAngle(id, "right", curlView(140, 80)[0]), 110, 0.5); // no picture given
+  }
+  // other exercises never look at the picture
+  close(measureAngle("wall_push_up", "right", ...curlView(140, 80)), 110, 0.5);
+});
+
+test("a full bicep curl reaches the recommended target without a too-far warning", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../../../backend/src/data/rehabilitation_exercises_mediapipe.json", import.meta.url), "utf8"));
+  const r = catalog.exercises.find((e) => e.id === "standing_bicep_curl").recommended_angles_deg;
+  assert.ok(r.target >= 130);
+  assert.equal(outsideSafeRange(145, { permittedMin: r.permitted_min, permittedMax: r.permitted_max }), false);
+});

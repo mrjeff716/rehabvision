@@ -24,7 +24,7 @@ import { useSite } from '../../i18n/site'
 // joints: names of the points the exercise is measured from (same order as angles.js)
 const MOVES = [
   { exerciseId: 'seated_elbow_flexion', startAngle: 20, targetAngle: 110, joints: ['shoulder', 'elbow', 'wrist'] },
-  { exerciseId: 'standing_bicep_curl', startAngle: 20, targetAngle: 110, joints: ['shoulder', 'elbow', 'wrist'] },
+  { exerciseId: 'standing_bicep_curl', startAngle: 20, targetAngle: 130, joints: ['shoulder', 'elbow', 'wrist'] },
   { exerciseId: 'standing_shoulder_abduction', startAngle: 10, targetAngle: 80, joints: ['hip', 'shoulder', 'elbow'] },
   { exerciseId: 'mini_squat', startAngle: 15, targetAngle: 40, joints: ['hip', 'knee', 'ankle'] },
 ]
@@ -188,7 +188,7 @@ function Tracker({ stream, onDone, onModelError }) {
 
       if (lastTracked) activeMs.current += time - lastTracked
       lastTracked = time
-      const value = smooth(measureAngle(move.exerciseId, side, world))
+      const value = smooth(measureAngle(move.exerciseId, side, world, { points, width: canvas.width, height: canvas.height }))
       if (value == null) return
       setAngle(Math.round(value))
       const { reps: total, completed } = count(value)

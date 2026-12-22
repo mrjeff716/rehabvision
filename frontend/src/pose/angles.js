@@ -46,6 +46,30 @@ export function flexionAngle(a, b, c) {
   return g == null ? null : 180 - g;
 }
 
+// Elbow bend for someone filmed from the side (how the coach asks patients to
+// stand). MediaPipe's 3D points read a bent elbow too low: on side-view photos
+// of curls, about 125° in the picture came out as 96–100°. Seen from the side,
+// the angle in the picture itself is right, so that one is used. It is wrong
+// when the person faces the camera (the forearm points at the lens), so it
+// fades out to the 3D angle as the shoulders turn towards the camera.
+//   world   -> all 33 world landmarks
+//   picture -> { points: the 33 normalized landmarks, width, height } in pixels
+const FACING_DEG = 15;  // shoulders turned less than this: 3D angle only
+const SIDE_ON_DEG = 35; // turned more than this: picture angle only
+export function sideViewFlexion(ids, world, picture) {
+  const in3d = flexionAngle(...ids.map((i) => world[i]));
+  const l = world[LM.L_SHOULDER], r = world[LM.R_SHOULDER];
+  const flat = ids.map((i) => picture?.points?.[i]);
+  if (in3d == null || !l || !r || flat.some((p) => !p) || !picture.width || !picture.height) return in3d;
+
+  // normalized points are 0–1 on both axes: back to pixels, or a wide picture bends the angle
+  const inPicture = flexionAngle(...flat.map((p) => ({ x: p.x * picture.width, y: p.y * picture.height, z: 0 })));
+  if (inPicture == null) return in3d;
+  const turned = (Math.atan2(Math.abs(l.z - r.z), Math.abs(l.x - r.x)) * 180) / Math.PI;
+  const trust = Math.min(1, Math.max(0, (turned - FACING_DEG) / (SIDE_ON_DEG - FACING_DEG)));
+  return trust * inPicture + (1 - trust) * in3d;
+}
+
 // Hip abduction: how far the thigh (hip -> knee) moves out sideways from its
 // neutral "straight down" direction, in the frontal plane (x, y only).
 // "Straight down" is measured perpendicular to the line between the two hips,
@@ -139,13 +163,15 @@ export const EXERCISES = {
     measure: ([hip, shoulder, elbow]) => jointAngle(hip, shoulder, elbow),
   },
   seated_elbow_flexion: {
-    // elbow flexion: shoulder -> elbow -> wrist
+    // elbow flexion: shoulder -> elbow -> wrist, filmed from the side
+    sideView: true,
     landmarks: { left: [11, 13, 15], right: [12, 14, 16] },
     measure: ([shoulder, elbow, wrist]) => flexionAngle(shoulder, elbow, wrist),
   },
   standing_bicep_curl: {
     // bicep curl = elbow flexion with a weight: same shoulder -> elbow -> wrist
     // measurement (the app tracks the angle only, not the weight)
+    sideView: true,
     landmarks: { left: [11, 13, 15], right: [12, 14, 16] },
     measure: ([shoulder, elbow, wrist]) => flexionAngle(shoulder, elbow, wrist),
   },
@@ -261,7 +287,7 @@ const MEASURES = {
   fingers: (points) => fingerBend(points),
 };
 export const MOVEMENTS = {
-  elbow_flexion: { joint: "elbow", measure: "flexion", view: "side", ids: { left: [11, 13, 15], right: [12, 14, 16] } },
+  elbow_flexion: { joint: "elbow", measure: "flexion", view: "side", sideView: true, ids: { left: [11, 13, 15], right: [12, 14, 16] } },
   shoulder_elevation: { joint: "shoulder", measure: "joint", view: "front", ids: { left: [23, 11, 13], right: [24, 12, 14] } },
   hip_flexion_extension: { joint: "hip", measure: "flexion", view: "side", ids: { left: [11, 23, 25], right: [12, 24, 26] } },
   hip_abduction: { joint: "hip", measure: "hipAbduction", view: "front", ids: { left: [11, 23, 25, 24], right: [12, 24, 26, 23] } },
@@ -280,7 +306,7 @@ export const MOVEMENTS = {
 export function registerCustomExercises(entries = []) {
   for (const e of entries) {
     const m = MOVEMENTS[e.movement];
-    if (m) EXERCISES[e.id] = { landmarks: m.ids, measure: MEASURES[m.measure], model: m.model };
+    if (m) EXERCISES[e.id] = { landmarks: m.ids, measure: MEASURES[m.measure], model: m.model, sideView: m.sideView };
   }
 }
 
@@ -291,13 +317,16 @@ export function landmarksFor(exerciseId, side) {
   return EXERCISES[exerciseId]?.landmarks[side] ?? null;
 }
 
-// Measures the clinical angle for an exercise from MediaPipe world landmarks
-export function measureAngle(exerciseId, side, world) {
+// Measures the clinical angle for an exercise from MediaPipe world landmarks.
+// `picture` (see sideViewFlexion) makes the elbow exercises more accurate;
+// without it they use the world landmarks alone.
+export function measureAngle(exerciseId, side, world, picture) {
   const ex = EXERCISES[exerciseId];
   const ids = ex?.landmarks[side];
   if (!ids) return null;
   const points = ids.map((i) => world[i]);
   if (points.some((p) => !p)) return null;
+  if (ex.sideView) return sideViewFlexion(ids, world, picture);
   return ex.measure(points);
 }
 

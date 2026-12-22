@@ -157,7 +157,7 @@ export default function ExerciseCoach({ assignment, name, lang = DEFAULT_LANG, o
       }
 
       // Measure the clinical angle, smoothed to reduce jitter
-      const ang = smooth(measureAngle(assignment.exerciseId, assignment.side, world));
+      const ang = smooth(measureAngle(assignment.exerciseId, assignment.side, world, { points: lms, width: canvas.width, height: canvas.height }));
       if (ang == null) return; // no angle yet
       setTracking(true);
       setAngle(Math.round(ang));
