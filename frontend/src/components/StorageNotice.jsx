@@ -26,10 +26,10 @@ const StorageNotice = () => {
 
   return (
     <section className="storage-notice" aria-label={t.linkCookies}>
-      <p className="me-auto">
+      <p>
         {t.storageNotice} <Link className="link" to="/cookies">{t.details}</Link>
       </p>
-      <button className="btn-primary" onClick={dismiss}>{t.okGotIt}</button>
+      <button className="btn min-h-[2.5rem] bg-white/15 px-4 text-white hover:bg-white/25" onClick={dismiss}>{t.okGotIt}</button>
     </section>
   )
 }

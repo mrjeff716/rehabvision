@@ -20,27 +20,10 @@ import {
   landmarksFor, measureAngle, modelFor, visibleEnough, makeSmoother, makeRepCounter, outsideSafeRange,
 } from "./angles";
 import { makeSpeechGate } from "./speechGate";
+import { speak } from "./speak";
 import { getStrings, DEFAULT_LANG } from "../i18n/messages";
 import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
 import useConfirm from "../components/useConfirm";
-
-// Spoken feedback using the browser's built-in text-to-speech
-// (works for patients with eye injuries too, and they don't need to look at the screen).
-// speechLang is e.g. "ar-LB" or "fr-FR". If the phone has no voice for that exact
-// region, we pick any voice of the same language (e.g. any Arabic voice).
-function speak(text, speechLang) {
-  if (!("speechSynthesis" in window)) return; // browser doesn't support speech
-  window.speechSynthesis.cancel();            // stop any message still playing
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = speechLang;
-  const base = speechLang.split("-")[0];      // "ar-LB" -> "ar"
-  const voices = window.speechSynthesis.getVoices();
-  const voice =
-    voices.find((v) => v.lang === speechLang) ||
-    voices.find((v) => v.lang.toLowerCase().startsWith(base));
-  if (voice) u.voice = voice;
-  window.speechSynthesis.speak(u);
-}
 
 /**
  * assignment = one exercise the physio prescribed, e.g.

@@ -1,35 +1,26 @@
 // =============================================================================
-// AuthLayout.jsx — frame for log in, sign up and password pages: a top bar
-// (home link, language), the form card, and a petrol panel with the dial.
+// AuthLayout.jsx — frame for log in, sign up and password pages: the public
+// website's header and footer, the form card, and a panel beside it. Without an
+// `aside` of its own a page gets the product photo, on wide screens only.
 // =============================================================================
 
-import { Link } from 'react-router'
-import RangeArc from './RangeArc'
-import SiteFooter from './SiteFooter'
-import { LanguagePicker, useLang } from '../i18n/AppLanguage'
+import SiteLayout from './site/SiteLayout'
+import { SquatPhoto } from './site/HeroVisual'
+import { useLang } from '../i18n/AppLanguage'
 
-export default function AuthLayout({ children }) {
+export default function AuthLayout({ children, aside }) {
   const { t } = useLang()
   return (
-    <>
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 pt-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-2.5 font-semibold tracking-tight" dir="ltr">
-          <img src="/logo-mark.png" alt="" className="h-8 w-8" /> RehabVision
-        </Link>
-        <LanguagePicker />
-      </div>
-      <div className="auth-shell">
+    <SiteLayout>
+      <div id="content" className="auth-shell w-full">
         {children}
-        <aside aria-hidden className="auth-art">
-          <div aria-hidden className="absolute -end-24 -top-24 h-72 w-72 rounded-full bg-accent/40 blur-3xl" />
-          <p className="relative max-w-sm text-3xl font-semibold leading-tight text-white">{t.heroTitle}</p>
-          <div className="relative mt-12">
-            <RangeArc dark angleLabel={t.demoAngle} repsLabel={t.demoReps} />
-          </div>
-          <p className="relative mt-10 flex items-center gap-2 text-sm text-white/70">{t.statPrivate}</p>
-        </aside>
+        {aside ?? (
+          <aside aria-hidden className="auth-art">
+            <SquatPhoto eager className="aspect-[1146/980]" />
+            <p className="p-8 text-2xl font-semibold leading-snug">{t.pub.tagline}</p>
+          </aside>
+        )}
       </div>
-      <SiteFooter />
-    </>
+    </SiteLayout>
   )
 }

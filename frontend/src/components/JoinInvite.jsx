@@ -13,6 +13,6 @@ export default function JoinInvite() {
   const { code } = useParams()
   const { user } = useAuth()
   try { sessionStorage.setItem(INVITE_KEY, String(code ?? '').slice(0, 20)) } catch { /* storage blocked: they can type the code */ }
-  if (!user) return <Navigate to="/register" replace />
+  if (!user) return <Navigate to="/register?role=patient" replace />
   return <Navigate to="/" replace />
 }

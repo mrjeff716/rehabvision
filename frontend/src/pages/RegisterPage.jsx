@@ -1,6 +1,8 @@
 // =============================================================================
 // RegisterPage.jsx — create an account as a patient or a physiotherapist.
 // Physiotherapists automatically get a public ID to share with patients.
+// Opened without ?role=, it asks first who the account is for, so nobody signs up
+// as the wrong kind of user. An invitation link opens it as a patient.
 // Both must accept the Terms and Privacy policy; patients also give explicit
 // consent to their exercise plans and results (health data) being stored and
 // shared with the physiotherapist they link to.
@@ -8,21 +10,31 @@
 
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { LoaderCircle } from 'lucide-react'
+import { ChevronRight, LoaderCircle } from 'lucide-react'
 import { useAuth } from '../auth/authContext'
 import PasswordField from '../components/PasswordField'
 import AuthLayout from '../components/AuthLayout'
+import { INVITE_KEY } from '../components/JoinInvite'
+import RepChart from '../components/RepChart'
+import { SquatPhoto } from '../components/site/HeroVisual'
+import { SAMPLE_PATIENTS } from '../components/site/siteLogic'
+import { getStrings } from '../i18n/messages'
 import { useLang } from '../i18n/AppLanguage'
 import { REGIONS } from '../billing/pricing'
+
+const ROLES = ['patient', 'physio']
+const invited = () => { try { return Boolean(sessionStorage.getItem(INVITE_KEY)) } catch { return false } }
 
 const RegisterPage = () => {
   const { register } = useAuth()
   const { t, tr } = useLang()
-  const [params] = useSearchParams() // the website's "I'm a physiotherapist" button opens ?role=physio
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: params.get('role') === 'physio' ? 'physio' : 'patient', referralId: '', region: '' })
+  const [params, setParams] = useSearchParams()
+  const role = ROLES.find((r) => r === params.get('role')) // undefined: not chosen yet
+  const [form, setForm] = useState({ name: '', email: '', password: '', referralId: '', region: '' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
+  const setRole = (next, replace = false) => setParams((old) => { const p = new URLSearchParams(old); p.set('role', next); return p }, { replace })
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value })
 
   const submit = async (e) => {
@@ -30,7 +42,7 @@ const RegisterPage = () => {
     setError('')
     setBusy(true)
     try {
-      await register(form) // App.jsx then sends the user to "/" (or the demo)
+      await register({ ...form, role }) // App.jsx then sends the user to "/" (or the demo)
     } catch (err) {
       setError(err.message)
       setBusy(false)
@@ -43,21 +55,35 @@ const RegisterPage = () => {
   )
 
   return (
-    <AuthLayout>
+    <AuthLayout aside={role && <NextSteps role={role} />}>
       <main className="auth-card">
-        <h1 className="mb-7 text-3xl font-semibold">{t.titles['/register']}</h1>
-        <form onSubmit={submit} onInvalidCapture={(e) => { e.preventDefault(); e.currentTarget.querySelector(':invalid')?.focus() }} className="stagger flex flex-col gap-3.5">
+        <h1 className="mb-7 text-3xl font-semibold">{!role ? t.titles['/register'] : role === 'physio' ? t.pub.newPhysio : t.pub.newPatient}</h1>
+        {role !== 'physio' && invited() && <p role="note" className="-mt-3 mb-6 rounded-2xl bg-accent-tint px-4 py-3 text-sm text-accent-hover">{t.pub.invited}</p>}
+        {!role && (
+          <>
+            <h2 className="mb-3 font-semibold">{t.pub.whoFor}</h2>
+            <div className="flex flex-col gap-3">
+              {[['patient', t.patient, t.pub.patientHint], ['physio', t.physio, t.pub.physioHint]].map(([r, label, hint]) => (
+                <button key={r} type="button" onClick={() => setRole(r)} className="flex items-center gap-4 rounded-2xl p-5 text-start ring-1 ring-ink/20 transition hover:bg-accent-tint hover:ring-accent">
+                  <span className="min-w-0 flex-1"><span className="block text-xl font-semibold">{label}</span><span className="mt-1 block text-sm text-muted">{hint}</span></span>
+                  <ChevronRight aria-hidden className="h-5 w-5 shrink-0 text-accent rtl:-scale-x-100" />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {role && <form onSubmit={submit} onInvalidCapture={(e) => { e.preventDefault(); e.currentTarget.querySelector(':invalid')?.focus() }} className="stagger flex flex-col gap-3.5">
           {/* invalid fields show the styled hints below instead of the browser's popup */}
           <fieldset className="mb-1">
             <legend className="form-label mb-2">{t.iAmA}</legend>
             <div className="segmented">
               <span className="segmented-indicator" aria-hidden />
               <label>
-                <input className="sr-only" type="radio" name="role" value="patient" checked={form.role === 'patient'} onChange={update('role')} />
+                <input className="sr-only" type="radio" name="role" value="patient" checked={role === 'patient'} onChange={() => setRole('patient', true)} />
                 {t.patient}
               </label>
               <label>
-                <input className="sr-only" type="radio" name="role" value="physio" checked={form.role === 'physio'} onChange={update('role')} />
+                <input className="sr-only" type="radio" name="role" value="physio" checked={role === 'physio'} onChange={() => setRole('physio', true)} />
                 {t.physio}
               </label>
             </div>
@@ -81,7 +107,7 @@ const RegisterPage = () => {
           <p className="field-hint hint-empty">{t.hintRegPasswordEmpty}</p>
           <p className="field-hint hint-format">{t.hintPasswordShort}</p>
 
-          {form.role === 'physio' && (
+          {role === 'physio' && (
             <>
               <label className="form-label" htmlFor="reg-referral">{t.referralId}</label>
               <input id="reg-referral" className="field font-mono uppercase placeholder:normal-case" placeholder="PT-XXXXXX" dir="ltr"
@@ -90,7 +116,7 @@ const RegisterPage = () => {
             </>
           )}
 
-          {form.role === 'patient' && (
+          {role === 'patient' && (
             <>
               <label className="form-label" htmlFor="reg-region">{t.regRegion}</label>
               <select id="reg-region" className="field" value={form.region} onChange={update('region')} aria-describedby="reg-region-help">
@@ -105,7 +131,7 @@ const RegisterPage = () => {
             <input type="checkbox" required />
             <span>{t.agreePrefix} {policyLink('/terms', t.linkTerms)} {t.agreeMiddle} {policyLink('/privacy', t.linkPrivacy)}{t.agreeEnd}</span>
           </label>
-          {form.role === 'patient' && (
+          {role === 'patient' && (
             <label className="consent">
               <input type="checkbox" required />
               <span>{t.consentHealth}</span>
@@ -116,10 +142,40 @@ const RegisterPage = () => {
           <button className="btn-primary btn-lg mt-2 w-full" disabled={busy}>
             {busy ? <><LoaderCircle aria-hidden className="animate-spin" /> {t.creating}</> : t.createAccount}
           </button>
-        </form>
+        </form>}
         <p className="mt-6 text-center text-sm text-muted">{t.haveAccount} <Link className="link" to={params.get('next') === 'demo' ? '/login?next=demo' : '/login'}>{t.logIn}</Link></p>
       </main>
     </AuthLayout>
+  )
+}
+
+// What happens after signing up, so the first steps (and the trial) are no surprise
+function NextSteps({ role }) {
+  const { t, lang } = useLang()
+  const physio = role === 'physio'
+  const maya = SAMPLE_PATIENTS[0]
+  const { peaks, reps, plan } = maya.sessions[0]
+  return (
+    <aside className="w-full max-w-md justify-self-center overflow-hidden rounded-3xl bg-ink text-white lg:max-w-none">
+      {physio ? (
+        <div className="hidden p-8 pb-0 lg:block">
+          <div className="rounded-2xl bg-white p-5 text-ink">
+            <p className="flex items-baseline justify-between gap-4"><span className="text-lg font-semibold"><bdi>{maya.name}</bdi></span><span className="text-sm text-muted">{t.pub.sample}</span></p>
+            <p className="mb-4 text-sm text-muted">{getStrings(lang).exercises[maya.plan.exerciseId]}</p>
+            <RepChart peaks={peaks} reps={reps} plan={plan} />
+          </div>
+        </div>
+      ) : <SquatPhoto eager className="hidden aspect-[1146/720] lg:block" />}
+      <div className="p-6 sm:p-8">
+        <h2 className="text-xl font-semibold text-white">{t.pub.nextTitle}</h2>
+        <ol className="mt-4 flex flex-col gap-3">
+          {(physio ? t.pub.nextPhysio : t.pub.nextPatient).map((x, i) => (
+            <li key={x} className="flex gap-3 text-sm"><span aria-hidden className="w-4 shrink-0 font-semibold tabular-nums text-amber">{i + 1}</span><span className="text-white/90">{x}</span></li>
+          ))}
+        </ol>
+        {physio && <p className="mt-5 border-t border-white/20 pt-5 text-sm text-white/90">{t.pub.trial}</p>}
+      </div>
+    </aside>
   )
 }
 

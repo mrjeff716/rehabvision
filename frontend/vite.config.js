@@ -15,6 +15,8 @@ const SITE = 'https://www.rehabvision.org'
 // JavaScript runs. Vercel serves /pricing from pricing.html (cleanUrls in vercel.json).
 // Keep in step with public/sitemap.xml.
 export const SEO_PAGES = {
+  '/try': ['Try the live demo · RehabVision', 'See how RehabVision estimates movement and counts repetitions, with your own camera or a sample session. No account needed.'],
+  '/for-physiotherapists': ['For physiotherapists · RehabVision', 'Set home exercise plans, review results between visits and see who may need you. Explore a sample workspace without an account.'],
   '/pricing': ['Pricing, cancellation and refunds · RehabVision', 'RehabVision is free for patients. See the plans for physiotherapists, how to cancel and how refunds work.'],
   '/privacy': ['Privacy policy · RehabVision', 'How RehabVision collects, uses and protects your data. Camera tracking runs on your device.'],
   '/terms': ['Terms of use · RehabVision', 'The terms for using RehabVision as a patient or a physiotherapist.'],
