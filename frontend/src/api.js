@@ -109,16 +109,15 @@ const queue = makeSessionQueue({
   write: (v) => storageSet(PENDING_KEY, v),
   send: (path, options) => api(path, options),
 });
-// never queue a demo session for the real server
-const real = (fn) => (...args) => {
-  if (demoHandler) throw new ApiError("Not available in the demo", 403);
-  return fn(...args);
-};
-export const saveSession = real(queue.save);
-export const addSessionReport = real(queue.report);
-export const flushPendingSessions = queue.flush;
-export const pendingSessions = queue.list;
-export const forgetFailedSession = queue.forget;
+// The demo has its own queue, in memory: its sessions never wait for the real server
+let demoPending = null;
+const demoQueue = makeSessionQueue({ read: () => demoPending, write: (v) => { demoPending = v; }, send: (path, options) => api(path, options) });
+const pick = (name) => (...args) => (demoHandler ? demoQueue : queue)[name](...args);
+export const saveSession = pick("save");
+export const addSessionReport = pick("report");
+export const flushPendingSessions = pick("flush");
+export const pendingSessions = pick("list");
+export const forgetFailedSession = pick("forget");
 
 // A physio's profile photo (served without a login token: <img> can't send one;
 // the key is random and changes with every new photo)

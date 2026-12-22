@@ -96,7 +96,7 @@ export default function PhysioDashboard() {
         <ul>
           {work.slice(0, 3).map((x) => link(x, 'app-nav-link', 'phone-'))}
           <li>
-            <details ref={more} className="more-menu">
+            <details ref={more} className="more-menu" data-tour="more">
               <summary className="app-nav-link" aria-current={[...own, work[3]].some(([k]) => k === tab) ? 'page' : undefined}><Ellipsis aria-hidden /> <span>{c.navMore}</span>{badge(notVerified ? '!' : 0)}</summary>
               <ul>{[work[3], ...own].map((x) => link(x, 'side-link', 'phone-'))}</ul>
             </details>

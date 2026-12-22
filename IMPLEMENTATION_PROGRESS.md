@@ -6,7 +6,7 @@ Working file for the `rehabvision-2.0` branch. Contains no passwords, tokens or 
 
 - Branch `rehabvision-2.0`, isolated worktree, cut from `rehabvision/main` @ `2159ac6` (production remote, 5 commits ahead of
   local `main` @ `6b02173`: website redesign, recorded coach voice). No other branch had unmerged work; no stashes; main checkout was clean.
-- Baseline checks before any change: backend 119/119, frontend 167/167, build OK, lint 0 errors (warnings only).
+- Baseline checks before any change: backend 167/167, frontend 119/119, build OK, lint 0 errors (warnings only).
 - `.env` files were deliberately NOT copied: the existing one may point at live services.
 
 ## Route and data map (before this work)

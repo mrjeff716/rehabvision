@@ -21,7 +21,7 @@ const STEP = 20
 const START = { query: '', filter: 'all', sort: 'review', count: STEP, scroll: 0 }
 let kept = { user: null, ...START }
 
-export default function PatientList({ canInvite, go, onCounts }) {
+export default function PatientList({ canInvite, go, onCounts, demo = false }) {
   const { user, logout } = useAuth()
   const { t, tr, locale } = useLang()
   const c = t.care
@@ -67,7 +67,7 @@ export default function PatientList({ canInvite, go, onCounts }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-semibold sm:text-3xl">{c.patients}</h2>
         <div className="flex flex-wrap gap-2">
-          <button className="btn-ghost" onClick={() => go('billing')} data-tour="public-id"><CreditCard aria-hidden /> {c.payHelp}</button>
+          {!demo && <button className="btn-ghost" onClick={() => go('billing')} data-tour="public-id"><CreditCard aria-hidden /> {c.payHelp}</button>}
           {canInvite && <button className="btn-primary" aria-expanded={showInvite} onClick={() => setInviting(!inviting)} data-tour="invite"><UserPlus aria-hidden /> {c.invite}</button>}
         </div>
       </div>
@@ -76,9 +76,9 @@ export default function PatientList({ canInvite, go, onCounts }) {
 
       <section aria-label={c.glance} data-tour="flags">
         {glance ? (
-          <ul className="grid gap-3 sm:grid-cols-3">{glance.map(([label, n, act], i) => (
-            <li key={label}><button className={`card card-hover flex w-full items-center justify-between gap-3 p-4 text-start ${i === 0 && n ? 'ring-2 ring-accent' : ''}`} onClick={act}>
-              <span><span className="block text-3xl font-bold tabular-nums text-ink">{n}</span><span className="text-sm font-medium text-muted">{label}</span></span><ChevronRight aria-hidden className="h-5 w-5 text-muted rtl:-scale-x-100" />
+          <ul className="grid grid-cols-3 gap-2 sm:gap-3">{glance.map(([label, n, act], i) => (
+            <li key={label}><button className={`card card-hover flex w-full h-full items-center justify-between gap-3 p-3 text-start sm:p-4 ${i === 0 && n ? 'ring-2 ring-accent' : ''}`} onClick={act}>
+              <span><span className="block text-3xl font-bold tabular-nums text-ink">{n}</span><span className="text-xs font-medium text-muted sm:text-sm">{label}</span></span><ChevronRight aria-hidden className="hidden h-5 w-5 text-muted sm:block rtl:-scale-x-100" />
             </button></li>
           ))}</ul>
         ) : !error && <div className="skeleton h-20" aria-busy="true" aria-label={t.loading} />}
@@ -120,7 +120,7 @@ export default function PatientList({ canInvite, go, onCounts }) {
               </>
             )}
       </section>
-      <DemoCta />
+      {!demo && <DemoCta />}
       {confirmDialog}
     </div>
   )
