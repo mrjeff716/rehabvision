@@ -68,10 +68,10 @@ const PHYSIO = [
 ]
 const PATIENT = [
   { t: ['[data-tour="guide"]'] },
-  { t: ['[data-tour="physio"]'] },
-  { t: ['[data-tour="exercises"]'] },
+  { t: ['[data-tour="physio"]', '[data-tour="nav-care"]'] },
+  { t: ['[data-tour="exercises"]', '[data-tour="nav-today"]'] },
   { t: [] }, // "stop if it hurts": no single place, bubble in the middle
-  { t: ['[data-tour="physios"]'] },
+  { t: ['[data-tour="physios"]', '[data-tour="nav-care"]'] },
 ]
 
 const PAD = 8      // space around the highlighted element
@@ -138,14 +138,16 @@ export default function Tour({ open, onClose }) {
   // Each step: show its dashboard tab, then (once its target is there) bring it into view
   const scrolled = useRef({ step: -1, at: 0, tries: 0 })
   const doneAtStart = useRef(false)
-  const stepAt = useRef(0)
+  const [late, setLate] = useState(false) // the target had its time to load: show the bubble without it
   useEffect(() => {
     if (!open || !cfg) return
     scrolled.current = { step: -1, at: 0, tries: 0 }
-    stepAt.current = Date.now()
+    setLate(false)
+    const timer = setTimeout(() => setLate(true), 800)
     doneAtStart.current = !!cfg.until?.() // already done (e.g. came back to it): don't skip ahead
     if (cfg.tab && currentTab() !== cfg.tab) navigate(cfg.tab === 'patients' ? '/' : `/?tab=${cfg.tab}`, { replace: true })
     if (!cfg.hands) primaryRef.current?.focus({ preventScroll: true })
+    return () => clearTimeout(timer)
   }, [open, cfg, navigate])
 
   // Find the target and keep the ring on it if the page changes (loads, resizes)
@@ -218,7 +220,7 @@ export default function Tour({ open, onClose }) {
     }
   }
   // while a step's target is still loading, wait a moment rather than flash the bubble in the middle
-  const waiting = cfg?.t.length > 0 && !box && Date.now() - stepAt.current < 800
+  const waiting = cfg?.t.length > 0 && !box && !late
 
   const sectionName = (c) => {
     if (!isPhysio || c.section === 'none') return null

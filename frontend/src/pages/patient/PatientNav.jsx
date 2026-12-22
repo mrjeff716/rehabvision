@@ -15,7 +15,7 @@ export default function PatientNav({ view }) {
   return (
     <nav aria-label={t.patientNav} className="app-nav app-nav-top">
       <ul>{items.map(([k, label, Icon, badge]) => (
-        <li key={k}><Link to={k === 'today' ? home : `${home}?view=${k}`} className="app-nav-link" aria-current={current === k ? 'page' : undefined}>
+        <li key={k}><Link to={k === 'today' ? home : `${home}?view=${k}`} className="app-nav-link" data-tour={`nav-${k}`} aria-current={current === k ? 'page' : undefined}>
           <Icon aria-hidden /> <span>{label}</span>{badge > 0 && <span className="nav-badge">{badge}<span className="sr-only"> {c.unread(badge)}</span></span>}
         </Link></li>
       ))}</ul>

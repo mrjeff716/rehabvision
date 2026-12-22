@@ -70,7 +70,7 @@
 
   /* Disclosure ("How to do it"): a chevron that turns as it opens */
   details > summary {
-    @apply cursor-pointer select-none list-none font-semibold text-accent transition-colors hover:text-accent-hover;
+    @apply min-h-[2.75rem] cursor-pointer select-none list-none content-center font-semibold text-accent transition-colors hover:text-accent-hover;
   }
   details > summary::-webkit-details-marker {
     display: none;
@@ -151,7 +151,7 @@
 
   /* ---------- Buttons ---------- */
   .btn {
-    @apply relative inline-flex min-h-[2.75rem] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-2 text-sm font-semibold
+    @apply relative inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center gap-2 rounded-xl px-5 py-2 text-center text-sm font-semibold sm:whitespace-nowrap
       transition duration-200 ease-out active:scale-[0.96] disabled:opacity-45 disabled:active:scale-100;
   }
   .btn svg {
@@ -613,6 +613,13 @@
   .data-table td {
     @apply border-b border-rule px-3 py-2.5 text-ink;
   }
+  @media (max-width: 639px) { /* long words must not push the table off a phone */
+    .data-table :is(th, td) {
+      @apply px-2;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+  }
   .data-table tbody tr:last-child td {
     @apply border-b-0;
   }
@@ -722,7 +729,7 @@
     @apply flex items-baseline py-4 text-ink hover:text-accent-hover;
   }
   .site-foot-link {
-    @apply inline-block py-1.5 text-sm text-white/80 underline-offset-4 hover:text-white hover:underline;
+    @apply inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center text-sm text-white/80 underline-offset-4 hover:text-white hover:underline;
   }
   .site :is(.btn-primary, .btn-secondary, .btn-ghost, .btn-dark) {
     @apply rounded-xl hover:translate-y-0;
@@ -1200,6 +1207,8 @@
     @apply relative flex min-h-[3.5rem] w-full flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-center text-[0.7rem] font-semibold leading-tight text-muted transition-colors hover:text-ink
       focus-visible:outline-offset-[-3px] aria-[current=page]:text-accent-hover;
   }
+  @media (max-width: 767px) { :lang(hyw) .app-nav-link { @apply px-0 text-[0.62rem]; } } /* long words */
+  .app-nav-link > span { @apply max-w-full; overflow-wrap: anywhere; }
   .app-nav-link svg { @apply h-5 w-5 shrink-0; }
   .app-nav-link[aria-current="page"]::before { content: ""; @apply absolute inset-x-4 top-0 h-[3px] rounded-b bg-accent; }
   .nav-badge { @apply grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-danger px-1 text-[0.7rem] font-bold leading-none text-white; }

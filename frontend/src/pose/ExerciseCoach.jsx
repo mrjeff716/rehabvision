@@ -266,6 +266,7 @@ export default function ExerciseCoach({ assignment: given, name, lang = DEFAULT_
   }
 
   const list = (keys) => keys.map((k) => c.joints[k]).join(", ");
+  const shownAngle = flow.seen ? angle : null; // never an old number as if it were live
 
   return (
     // dir="rtl" makes Arabic text read right-to-left
@@ -315,7 +316,7 @@ export default function ExerciseCoach({ assignment: given, name, lang = DEFAULT_
         <div className="flex min-w-0 flex-col gap-3">
           <dl className="readout">
             <div><dt>{t.ui.reps}</dt><dd><bdi dir="ltr">{flow.phase === "rest" ? 0 : flow.inSet}<span className="text-2xl text-muted">/{flow.perSet}</span></bdi></dd></div>
-            <div><dt>{t.ui.angle}</dt><dd className="text-accent"><bdi dir="ltr">{angle ?? "–"}°</bdi></dd></div>
+            <div><dt>{t.ui.angle}</dt><dd className="text-accent"><bdi dir="ltr">{shownAngle ?? "–"}°</bdi></dd></div>
             <div><dt>{t.ui.target}</dt><dd><bdi dir="ltr">{assignment.targetAngle}°</bdi></dd></div>
           </dl>
           <div className="progress" role="progressbar" aria-label={t.ui.reps} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
@@ -324,7 +325,7 @@ export default function ExerciseCoach({ assignment: given, name, lang = DEFAULT_
           <p className="flex flex-wrap justify-between gap-x-4 text-sm font-semibold text-muted">
             {flow.sets > 1 && <span>{c.set(flow.set, flow.sets)}</span>}<span>{c.left(total - done)}</span>
           </p>
-          <RangeBar angle={angle} plan={assignment} t={t} />
+          <RangeBar angle={shownAngle} plan={assignment} t={t} />
           {(running || flow.phase === "setup") && flow.phase !== "active" && (
             <button className="btn-secondary" onClick={() => send("stop")}><Square aria-hidden /> {c.stop}</button>
           )}

@@ -89,7 +89,7 @@ export default function Routine({ start, onClose }) {
     try {
       const saved = await saveSession(user._id, summary)
       patchLast({ save: saved.state, saved, error: null })
-      if (summary.source === 'camera') milestone('first_setup')
+      if (summary.source === 'camera' && summary.endReason !== 'stopped') milestone('first_setup')
     } catch (e) {
       if (e.status === 401) logout()
       patchLast({ save: 'failed', error: e.message })
@@ -119,7 +119,7 @@ export default function Routine({ start, onClose }) {
     try {
       const state = await addSessionReport(user._id, last.saved ?? { clientId: last.summary.clientId }, last.summary, answers)
       patchLast({ report: state, summary: { ...last.summary, ...answers } })
-      if (Object.keys(answers).length) milestone('first_checkin')
+      if (Object.keys(answers).length && last.summary.endReason !== 'stopped') milestone('first_checkin')
     } catch (e) { patchLast({ report: 'failed', error: e.message }) }
     refreshWaiting()
     reload()
@@ -187,10 +187,11 @@ export default function Routine({ start, onClose }) {
           : last.save !== 'failed' && <FeelForm key={s.clientId} stopped={early} onSave={report} />}
         {last.report === 'failed' && <p role="alert" className="alert-error">{tr(last.error)}</p>}
         <div className="flex flex-wrap gap-3">
-          {nextIndex !== undefined && !stopped ? (
+          {/* After an early stop nothing invites to more: the list on Today stays there */}
+          {nextIndex !== undefined && !stopped && !early ? (
             <>
-              <button className={early ? 'btn-secondary btn-lg order-1' : 'btn-primary btn-lg'} onClick={goNext} disabled={last.save === 'saving'}>{c.next} <ArrowRight aria-hidden className="rtl:-scale-x-100" /></button>
-              <button className={early ? 'btn-primary btn-lg' : 'btn-secondary btn-lg'} onClick={() => setPhase('summary')}>{c.endHere}</button>
+              <button className="btn-primary btn-lg" onClick={goNext} disabled={last.save === 'saving'}>{c.next} <ArrowRight aria-hidden className="rtl:-scale-x-100" /></button>
+              <button className="btn-secondary btn-lg" onClick={() => setPhase('summary')}>{c.endHere}</button>
             </>
           ) : <button className="btn-primary btn-lg" onClick={() => setPhase('summary')}>{c.finishRoutine}</button>}
         </div>

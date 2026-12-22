@@ -7,7 +7,7 @@ export default {
   customExercise: 'Յատուկ վարժութիւն',
   exerciseGone: 'Վարժութիւնը հասանելի չէ',
 
-  navToday: 'Այսօր', navProgress: 'Յառաջդիմութիւն', navMessages: 'Նամակներ', navCare: 'Իմ խնամքս', navSettings: 'Կարգաւորումներ',
+  navToday: 'Այսօր', navProgress: 'Ընթացք', navMessages: 'Նամակներ', navCare: 'Իմ խնամքս', navSettings: 'Կարգաւորում',
   navReview: 'Քննելիք', navTemplates: 'Ծրագիրներ', navMore: 'Աւելին', navWork: 'Ձեր աշխատանքը', navAccount: 'Հաշիւ',
   back: 'Ետ', retry: 'Կրկին փորձել', close: 'Փակել', save: 'Պահել', edit: 'Խմբագրել', remove: 'Ջնջել', undo: 'Ետ առնել', send: 'Ղրկել', on: 'Միացած', off: 'Անջատուած',
   loadFailed: 'Կարելի չեղաւ բեռնել։', stale: (time) => `Թարմ չէ. վերջին բեռնումը՝ ${time}։`,
