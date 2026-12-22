@@ -335,3 +335,25 @@ test('30 patients: one request each for the dashboard and the list', async () =>
   assert.deepEqual([o.patients.length, o.counts.patients, o.counts.reviews, o.counts.recentSessions], [30, 30, 1, 1])
   assert.deepEqual(o.patients[0].reasons, ['pain'])
 })
+
+test('older results: all of the patient’s time with this physio, but from before only what is in the 50 newest', async () => {
+  const { default: Session } = await import('../src/models/Session.js')
+  const { physio, patient, ex } = await pair()
+  const at = (n) => new Date(Date.now() - n * 3600 * 1000) // n hours ago
+  const add = (n, owner) => ({ patient: patient.id, physio: owner, exerciseId: ex().exerciseId, side: 'left', reps: [], plan: planOf(ex()), performedAt: at(n) })
+  const count = async () => {
+    let page = (await physio.api('GET', `/physio/patients/${patient.id}/workspace`)).body
+    const all = [...page.sessions]
+    while (page.more) {
+      page = (await physio.api('GET', `/physio/patients/${patient.id}/results?before=${page.sessions.at(-1).performedAt}`)).body
+      all.push(...page.sessions)
+    }
+    return all.length
+  }
+  await Session.create(Array.from({ length: 60 }, (_, i) => add(500 + i, null))) // before they were connected
+  assert.equal(await count(), 50)
+  await Session.create(Array.from({ length: 30 }, (_, i) => add(100 + i, physio.id)))
+  assert.equal(await count(), 50) // 30 with this physio + the 20 newest from before
+  await Session.create(Array.from({ length: 110 }, (_, i) => add(200 + i, physio.id)))
+  assert.equal(await count(), 140) // only their own time together
+})

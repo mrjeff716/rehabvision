@@ -137,8 +137,13 @@ router.post('/review/:id', wrap(async (req, res) => {
 }))
 
 // ---- One patient ---------------------------------------------------------------
-const results = async (patient, before, limit = PAGE) => {
-  const found = await Session.find({ patient: patient._id, ...(before ? { performedAt: { $lt: before } } : {}) }).sort({ performedAt: -1 }).limit(limit + 1).lean()
+// What a physio may read (privacy policy, "Who can see your data"): every result
+// recorded while the patient was with them, and of the rest only the 50 newest.
+const RECENT = 50
+const results = async (physio, patient, before, limit = PAGE) => {
+  const edge = await Session.find({ patient: patient._id }).sort({ performedAt: -1 }).skip(RECENT - 1).limit(1).select('performedAt').lean()
+  const allowed = edge.length ? { $or: [{ physio: physio._id }, { performedAt: { $gte: edge[0].performedAt } }] } : {}
+  const found = await Session.find({ patient: patient._id, ...allowed, ...(before ? { performedAt: { $lt: before } } : {}) }).sort({ performedAt: -1 }).limit(limit + 1).lean()
   return { sessions: await addNames(found.slice(0, limit)), more: found.length > limit }
 }
 
@@ -147,7 +152,7 @@ router.get('/patients/:patientId/workspace', wrap(async (req, res) => {
   const mine = { physio: req.user._id, patient: p._id }
   await syncReviews(req.user, { patientIds: [p._id] })
   const [programs, page, skips, messages, notes, review] = await Promise.all([
-    loadPrograms(p), results(p, null, 100),
+    loadPrograms(p), results(req.user, p, null, 100),
     RoutineSkip.find(mine).sort({ date: -1 }).limit(60).select('date barrier at').lean(),
     Message.find(mine).sort({ sentAt: -1 }).limit(200).lean(),
     PrivateNote.find(mine).sort({ createdAt: -1 }).limit(200).lean(),
@@ -164,7 +169,7 @@ router.get('/patients/:patientId/workspace', wrap(async (req, res) => {
 router.get('/patients/:patientId/results', wrap(async (req, res) => {
   const before = new Date(String(req.query.before))
   if (Number.isNaN(before.getTime())) return res.status(400).json({ error: 'Invalid history page' })
-  res.json(await results(req.patient, before))
+  res.json(await results(req.user, req.patient, before))
 }))
 
 // ---- Program -------------------------------------------------------------------

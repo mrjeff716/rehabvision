@@ -117,7 +117,6 @@ export const ui = {
 
   // Physio home
   yourPublicId: 'Ձեր հանրային թիւը',
-  copyId: 'Պատճէնել թիւը',
   copied: 'Պատճէնուեցաւ',
   copyFailed: 'Չկրցանք պատճէնել։ Ընտրեցէք թիւը եւ ձեռքով պատճէնեցէք։',
   myPatients: 'Հիւանդներս',
@@ -125,12 +124,9 @@ export const ui = {
   searchPatients: 'Փնտռել անունով կամ ել. հասցէով',
   noPatientMatch: (q) => `«${q}»-ին համապատասխանող հիւանդ չկայ։`,
   loadingPatients: 'Հիւանդները կը բեռնուին',
-  flagFewSessions: (n) => `այս շաբաթ միայն ${n} նիստ`,
   flagLowQuality: (pct) => `կրկնութիւններու միայն ${pct}%-ը հասաւ նպատակին`,
   safety: 'Ապահովութիւն՝',
   measurement: 'Չափում՝',
-  exerciseLine: (name, side, reps, from, to, min, max) =>
-    `${name} (${side})՝ ${reps} կրկնութիւն, ${from}° → ${to}°, ապահով սահման ${min}°–${max}°`,
   editExercises: 'Խմբագրել վարժութիւնները',
   showSessions: 'Ցուցնել նիստերը',
   removePatient: 'Հեռացնել հիւանդը',

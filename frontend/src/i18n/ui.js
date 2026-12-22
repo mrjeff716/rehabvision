@@ -119,7 +119,6 @@ const en = {
 
   // Physio home
   yourPublicId: 'Your public ID',
-  copyId: 'Copy ID',
   copied: 'Copied',
   copyFailed: 'Could not copy. Select the ID and copy it by hand.',
   myPatients: 'My patients',
@@ -127,12 +126,9 @@ const en = {
   searchPatients: 'Search by name or email',
   noPatientMatch: (q) => `No patients match “${q}”.`,
   loadingPatients: 'Loading patients',
-  flagFewSessions: (n) => `only ${n} session(s) this week`,
   flagLowQuality: (pct) => `only ${pct}% of reps reached the target`,
   safety: 'Safety:',
   measurement: 'Measurement:',
-  exerciseLine: (name, side, reps, from, to, min, max) =>
-    `${name} (${side}): ${reps} reps, ${from}° → ${to}°, safe range ${min}°–${max}°`,
   editExercises: 'Edit exercises',
   showSessions: 'Show sessions',
   removePatient: 'Remove patient',
@@ -318,7 +314,6 @@ const fr = {
   measurementNote: 'MediaPipe estime des repères externes ; les angles obtenus sont des approximations, et non une goniométrie cliniquement validée ni un mouvement articulaire interne. Calibrez les caméras, alignez-les sur le plan de mouvement concerné, vérifiez la cohérence 3D ou multi-vues lorsque c’est possible, et validez l’erreur en degrés par rapport à une référence clinique avant tout usage clinique.',
 
   yourPublicId: 'Votre identifiant public',
-  copyId: 'Copier l’identifiant',
   copied: 'Copié',
   copyFailed: 'Copie impossible. Sélectionnez l’identifiant et copiez-le à la main.',
   myPatients: 'Mes patients',
@@ -326,12 +321,9 @@ const fr = {
   searchPatients: 'Rechercher par nom ou e-mail',
   noPatientMatch: (q) => `Aucun patient ne correspond à « ${q} ».`,
   loadingPatients: 'Chargement des patients',
-  flagFewSessions: (n) => `seulement ${n} séance(s) cette semaine`,
   flagLowQuality: (pct) => `seulement ${pct} % des répétitions ont atteint l’objectif`,
   safety: 'Sécurité :',
   measurement: 'Mesure :',
-  exerciseLine: (name, side, reps, from, to, min, max) =>
-    `${name} (${side}) : ${reps} répétitions, ${from}° → ${to}°, amplitude sûre ${min}°–${max}°`,
   editExercises: 'Modifier les exercices',
   showSessions: 'Afficher les séances',
   removePatient: 'Retirer le patient',
@@ -515,7 +507,6 @@ const ar = {
   measurementNote: 'يقدّر MediaPipe نقاطاً مرجعية خارجية على الجسم؛ والزوايا الناتجة تقريبية، وليست قياساً للزوايا (goniometry) معتمداً سريرياً ولا حركة داخل المفصل. يجب معايرة الكاميرات، ومحاذاتها مع مستوى الحركة المعني، والتحقق من الاتساق ثلاثي الأبعاد أو متعدد الزوايا حيثما أمكن، والتحقق من هامش الخطأ بالدرجات مقارنةً بمرجع سريري قبل أي استخدام سريري.',
 
   yourPublicId: 'رمزك التعريفي العام',
-  copyId: 'نسخ الرمز',
   copied: 'تم النسخ',
   copyFailed: 'تعذّر النسخ. حدّد الرمز وانسخه يدوياً.',
   myPatients: 'مرضاي',
@@ -523,12 +514,9 @@ const ar = {
   searchPatients: 'ابحث بالاسم أو البريد الإلكتروني',
   noPatientMatch: (q) => `لا يوجد مريض يطابق «${q}».`,
   loadingPatients: 'جارٍ تحميل المرضى',
-  flagFewSessions: (n) => `عدد الجلسات هذا الأسبوع: ${n} فقط`,
   flagLowQuality: (pct) => `${pct}% فقط من التكرارات بلغت الهدف`,
   safety: 'السلامة:',
   measurement: 'القياس:',
-  exerciseLine: (name, side, reps, from, to, min, max) =>
-    `${name} (${side}): التكرارات ${reps}، من ${from}° إلى ${to}°، المدى الآمن ${min}°–${max}°`,
   editExercises: 'تعديل التمارين',
   showSessions: 'عرض الجلسات',
   removePatient: 'إزالة المريض',

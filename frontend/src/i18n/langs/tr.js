@@ -116,7 +116,6 @@ export const ui = {
 
   // Physio home
   yourPublicId: 'Herkese açık kimliğiniz',
-  copyId: 'Kimliği kopyala',
   copied: 'Kopyalandı',
   copyFailed: 'Kopyalanamadı. Kimliği seçip elle kopyalayın.',
   myPatients: 'Hastalarım',
@@ -124,12 +123,9 @@ export const ui = {
   searchPatients: 'Ad veya e-postaya göre ara',
   noPatientMatch: (q) => `“${q}” ile eşleşen hasta yok.`,
   loadingPatients: 'Hastalar yükleniyor',
-  flagFewSessions: (n) => `bu hafta yalnızca ${n} seans`,
   flagLowQuality: (pct) => `tekrarların yalnızca %${pct}’i hedefe ulaştı`,
   safety: 'Güvenlik:',
   measurement: 'Ölçüm:',
-  exerciseLine: (name, side, reps, from, to, min, max) =>
-    `${name} (${side}): ${reps} tekrar, ${from}° → ${to}°, güvenli aralık ${min}°–${max}°`,
   editExercises: 'Egzersizleri düzenle',
   showSessions: 'Seansları göster',
   removePatient: 'Hastayı kaldır',

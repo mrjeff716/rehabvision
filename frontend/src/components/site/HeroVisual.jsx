@@ -2,14 +2,13 @@
 // HeroVisual.jsx — the coach's screen as a still: a photo with body points, the
 // knee it is measuring, and the same readout patients see. It is a labelled
 // sample and does not move: a still photo must not look like live tracking.
-// The 80° is worked out from the hip, knee and ankle points in the picture.
+// The 80° is worked out from the hip, knee and ankle points in the picture. It is
+// short of the 90° target, so no praise is shown next to it: only what it is.
 // =============================================================================
 
 import { Link } from 'react-router'
-import { Play, Volume2 } from 'lucide-react'
-import { useLang } from '../../i18n/AppLanguage'
+import { Camera, Play } from 'lucide-react'
 import { useSite } from '../../i18n/site'
-import { getStrings } from '../../i18n/messages'
 
 // Photo with the knee marked. The drawing uses the photo's own pixels, so it
 // stays on the knee however the picture is cropped.
@@ -34,9 +33,7 @@ export function SquatPhoto({ alt = '', eager = false, className = '', mark = tru
 }
 
 export default function HeroVisual() {
-  const { lang } = useLang()
   const s = useSite().hero
-  const cue = getStrings(lang).speech.good
   return (
     <figure className="overflow-hidden rounded-2xl bg-ink text-white shadow-lift">
       <div className="relative">
@@ -53,7 +50,7 @@ export default function HeroVisual() {
           ))}
         </dl>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-white/15 px-3 py-3 sm:px-5">
-          <p className="flex items-center gap-2 text-sm"><Volume2 aria-hidden className="h-4 w-4 shrink-0 text-amber" /> <span className="sr-only">{s.coach}: </span>“{cue}”</p>
+          <p className="flex items-center gap-2 text-sm"><Camera aria-hidden className="h-4 w-4 shrink-0 text-amber" /> {s.estimate}</p>
           <Link to="/try?mode=sample" className="inline-flex min-h-[2.75rem] items-center gap-2 text-sm font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white">
             <Play aria-hidden className="h-4 w-4 fill-current" /> {s.watch}
           </Link>

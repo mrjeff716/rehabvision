@@ -116,7 +116,6 @@ export const ui = {
 
   // Physio home
   yourPublicId: 'Deine öffentliche ID',
-  copyId: 'ID kopieren',
   copied: 'Kopiert',
   copyFailed: 'Kopieren fehlgeschlagen. Markiere die ID und kopiere sie von Hand.',
   myPatients: 'Meine Patienten',
@@ -124,12 +123,9 @@ export const ui = {
   searchPatients: 'Nach Name oder E-Mail suchen',
   noPatientMatch: (q) => `Keine Patienten passen zu „${q}“.`,
   loadingPatients: 'Patienten werden geladen',
-  flagFewSessions: (n) => `nur ${n} Einheit(en) diese Woche`,
   flagLowQuality: (pct) => `nur ${pct} % der Wiederholungen erreichten das Ziel`,
   safety: 'Sicherheit:',
   measurement: 'Messung:',
-  exerciseLine: (name, side, reps, from, to, min, max) =>
-    `${name} (${side}): ${reps} Wdh., ${from}° → ${to}°, sicherer Bereich ${min}°–${max}°`,
   editExercises: 'Übungen bearbeiten',
   showSessions: 'Einheiten anzeigen',
   removePatient: 'Patient/in entfernen',
