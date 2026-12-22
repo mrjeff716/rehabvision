@@ -22,6 +22,7 @@ import { sendPasswordResetEmail } from '../config/mailer.js'
 import { sendVerifyEmail } from '../config/verifyMail.js'
 import { clientUrl } from '../config/deploy.js'
 import { REGIONS } from '../data/pricing.js'
+import { currentProgram, loadPrograms } from '../data/programs.js'
 
 const router = Router()
 
@@ -59,6 +60,7 @@ function makePublicId() {
 // physio's name and public ID (not the physio's email or other details).
 export async function publicUser(user) {
   if (user.role === 'patient' && user.physio) {
+    await currentProgram(user, await loadPrograms(user)) // a version may start today
     await user.populate('physio', 'name publicId')
   }
   return { ...user.toJSON(), isAdmin: isAdmin(user) }
