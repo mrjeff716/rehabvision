@@ -5,6 +5,7 @@
 // =============================================================================
 
 import { tabToken } from "./auth/tabToken.js";
+import { makeSessionQueue } from "./sessionQueue.js";
 
 const TOKEN_KEY = "authToken";
 const PENDING_KEY = "pendingSessions";
@@ -100,72 +101,24 @@ export async function networkApi(path, { method = "GET", body } = {}) {
 }
 
 // ---- Sessions, with an offline queue ----------------------------------------
-
-function readQueue() {
-  try { return JSON.parse(storageGet(PENDING_KEY) || "[]"); } catch { return []; }
-}
-function writeQueue(queue) {
-  storageSet(PENDING_KEY, queue.length ? JSON.stringify(queue) : null);
-}
-
-// Saves a finished session. If the server can't be reached (or has a
-// temporary problem), the session is kept on this device and sent later.
-// Returns the saved session's id, or null if it was queued.
-export async function saveSession(userId, summary) {
-  // never queue a demo session for the real server
+// Every result gets an id on this device (clientId) before it is sent. The server
+// stores one record per id, so a lost reply, a double tap or two open tabs can
+// never create a second one. The rules are in sessionQueue.js.
+const queue = makeSessionQueue({
+  read: () => storageGet(PENDING_KEY),
+  write: (v) => storageSet(PENDING_KEY, v),
+  send: (path, options) => api(path, options),
+});
+// never queue a demo session for the real server
+const real = (fn) => (...args) => {
   if (demoHandler) throw new ApiError("Not available in the demo", 403);
-  try {
-    const data = await api("/sessions", { method: "POST", body: summary });
-    return data.session._id;
-  } catch (e) {
-    // 400 = the server says the data is invalid; retrying won't help
-    if (e.status === 400) throw e;
-    writeQueue([...readQueue(), { userId, summary }]);
-    return null;
-  }
-}
-
-// Adds the pain score / incident note to a session saved by saveSession:
-// on the server if it was saved, else to the copy still queued on this device.
-export async function addSessionReport(userId, sessionId, report) {
-  if (sessionId) return api(`/sessions/${sessionId}/report`, { method: "PATCH", body: report });
-  const queue = readQueue();
-  for (let i = queue.length - 1; i >= 0; i--) {
-    if (queue[i].userId === userId) {
-      queue[i].summary = { ...queue[i].summary, ...report };
-      break;
-    }
-  }
-  writeQueue(queue);
-}
-
-// Tries to send this user's queued sessions. Others' sessions on a shared
-// device are left alone. Returns how many were sent.
-// If a send is already running, callers share it, so nothing is sent twice.
-let flushing = null;
-export function flushPendingSessions(userId) {
-  if (!flushing) {
-    flushing = doFlush(userId).finally(() => { flushing = null; });
-  }
-  return flushing;
-}
-
-async function doFlush(userId) {
-  const queue = readQueue();
-  const keep = [];
-  let sent = 0;
-  for (const item of queue) {
-    if (item.userId !== userId) { keep.push(item); continue; }
-    try {
-      await api("/sessions", { method: "POST", body: item.summary });
-      sent += 1;
-    } catch (e) {
-      if (e.status !== 400) keep.push(item); // invalid ones are dropped
-    }
-  }
-  writeQueue(keep);
-  return sent;
-}
+  return fn(...args);
+};
+export const saveSession = real(queue.save);
+export const addSessionReport = real(queue.report);
+export const flushPendingSessions = queue.flush;
+export const pendingSessions = queue.list;
+export const forgetFailedSession = queue.forget;
 
 // A physio's profile photo (served without a login token: <img> can't send one;
 // the key is random and changes with every new photo)

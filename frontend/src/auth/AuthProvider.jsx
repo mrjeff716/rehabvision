@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, getToken, setToken } from "../api";
 import { AuthContext } from "./authContext";
+import { turnOff } from "../care/push";
 import { useLang } from "../i18n/AppLanguage";
 
 export default function AuthProvider({ children }) {
@@ -53,9 +54,10 @@ export default function AuthProvider({ children }) {
     return data.user;
   }, []);
 
+  // This browser stops getting the account's reminders first (that needs the token)
   const logout = useCallback(() => {
-    setToken(null);
-    setUser(null);
+    const leave = () => { setToken(null); setUser(null); };
+    Promise.race([turnOff().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(leave);
   }, []);
 
   // Reload the user from the server (e.g. after the physio changed their plan)

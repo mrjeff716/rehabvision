@@ -696,6 +696,7 @@ import { DEMO } from './demo'           // demo (/demo), its tips, demo access, 
 import { ONBOARDING } from './onboarding' // first-login guide + email check, all 8 languages
 import { PUBLIC } from './public'         // public website: menu, footer, page titles, sign-up panels, all 8 languages
 import { SEO } from './seo' // home page search description + general questions, all 8 languages
+import { CARE } from './care' // programs, routine, reminders, messages, review list, reports, all 8 languages
 import * as hyw from './langs/hyw'
 import * as es from './langs/es'
 import * as de from './langs/de'
@@ -722,9 +723,10 @@ export const uiStrings = (lang) => {
   const onb = ONBOARDING[lang] ?? ONBOARDING.en
   const pub = PUBLIC[lang] ?? PUBLIC.en
   const seo = SEO[lang] ?? SEO.en
+  const care = CARE[lang] ?? CARE.en
   return {
-    ...en, ...PRO.en, ...SEO.en, ...CUSTOM.en, ...ADMIN.en, ...DIRECTORY.en, ...SUPPORT.en, ...HISTORY.en, ...DEMO.en, ...ONBOARDING.en, ...chosen, ...pro, ...cx, ...ad, ...dir, ...sup, ...his, ...dm, ...onb, ...seo, pub: pub.pub,
+    ...en, ...PRO.en, ...SEO.en, ...CUSTOM.en, ...ADMIN.en, ...DIRECTORY.en, ...SUPPORT.en, ...HISTORY.en, ...DEMO.en, ...ONBOARDING.en, ...chosen, ...pro, ...cx, ...ad, ...dir, ...sup, ...his, ...dm, ...onb, ...seo, pub: pub.pub, care,
     titles: { ...en.titles, ...PRO.en.titlesPro, ...ADMIN.en.titles, ...DIRECTORY.en.titles, ...DEMO.en.titles, ...chosen.titles, ...pro.titlesPro, ...ad.titles, ...dir.titles, ...dm.titles, ...pub.titles },
-    err: { ...en.err, ...PRO.en.errPro, ...CUSTOM.en.err, ...ADMIN.en.err, ...DIRECTORY.en.err, ...SUPPORT.en.err, ...HISTORY.en.err, ...DEMO.en.err, ...ONBOARDING.en.err, ...chosen.err, ...pro.errPro, ...cx.err, ...ad.err, ...dir.err, ...sup.err, ...his.err, ...dm.err, ...onb.err },
+    err: { ...en.err, ...PRO.en.errPro, ...CUSTOM.en.err, ...ADMIN.en.err, ...DIRECTORY.en.err, ...SUPPORT.en.err, ...HISTORY.en.err, ...DEMO.en.err, ...ONBOARDING.en.err, ...chosen.err, ...pro.errPro, ...cx.err, ...ad.err, ...dir.err, ...sup.err, ...his.err, ...dm.err, ...onb.err, ...care.err },
   }
 }

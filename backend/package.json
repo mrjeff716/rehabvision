@@ -8,6 +8,7 @@
     "start": "node src/server.js",
     "test": "node --test",
     "test:integration": "node --test --test-force-exit integration/care.itest.js",
+    "test:server": "node integration/testServer.js",
     "move-docs-to-r2": "node src/scripts/moveDocsToR2.js"
   },
   "type": "module",
