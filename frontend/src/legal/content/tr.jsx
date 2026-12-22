@@ -91,7 +91,7 @@ export default {
         <p>Sunucularımız ve veritabanımız ülkenizin dışında olabilir. Yasanın gerektirdiği durumlarda bu aktarımlar için uygun güvenceler kullanırız.</p>
 
         <h2>Sesli geri bildirim</h2>
-        <p>Egzersiz koçu, tarayıcınızın yerleşik metin okuma özelliğini kullanarak kısa ifadeler (“Çok iyi” gibi) söyler. Bazı tarayıcılar bunun için tarayıcı üreticisinin çevrimiçi ses hizmetini kullanır. İfadeler herkes için aynıdır ve kişisel veri içermez.</p>
+        <p>Egzersiz koçu kısa ifadeler (“Çok iyi” gibi) söyler. İngilizce, Fransızca, İspanyolca ve İtalyancada bunlar, web sitemizde saklanan ve bilgisayarla oluşturulmuş ses kayıtlarıdır. Diğer dillerde veya bir kayıt çalınamadığında koç, tarayıcınızın yerleşik metin okuma özelliğini kullanır. Bazı tarayıcılar bunun için tarayıcı üreticisinin çevrimiçi ses hizmetini kullanır. İfadeler herkes için aynıdır ve kişisel veri içermez.</p>
 
         <h2>Ne kadar süre saklıyoruz</h2>
         <p>Hesabınızı ve sonuçlarınızı hesabınız açık olduğu sürece saklarız. Hesabınızı silmemizi istediğinizde, yasanın saklamamızı gerektirdiği kayıtlar (faturalar gibi) dışında, hesabı ve sonuçlarını {P.deletionDays} gün içinde sileriz.</p>

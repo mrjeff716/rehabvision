@@ -91,7 +91,7 @@ export default {
         <p>I nostri server e il nostro database possono trovarsi fuori dal tuo paese. Dove la legge lo richiede, applichiamo garanzie adeguate a questi trasferimenti.</p>
 
         <h2>Indicazioni vocali</h2>
-        <p>Il coach degli esercizi pronuncia frasi brevi (come «Molto bene») usando la sintesi vocale integrata del tuo browser. Alcuni browser usano per questo un servizio vocale online del produttore del browser. Le frasi sono uguali per tutti e non contengono dati personali.</p>
+        <p>Il coach degli esercizi pronuncia frasi brevi (come «Molto bene»). In italiano, inglese, francese e spagnolo sono registrazioni generate al computer e conservate sul nostro sito. Nelle altre lingue, o se una registrazione non può essere riprodotta, il coach usa la sintesi vocale integrata del tuo browser. Alcuni browser usano per questo un servizio vocale online del produttore del browser. Le frasi sono uguali per tutti e non contengono dati personali.</p>
 
         <h2>Per quanto tempo li conserviamo</h2>
         <p>Conserviamo il tuo account e i tuoi risultati finché l’account è aperto. Quando ci chiedi di cancellarlo, lo cancelliamo insieme ai risultati entro {P.deletionDays} giorni, salvo i documenti che la legge ci impone di conservare (come le fatture).</p>

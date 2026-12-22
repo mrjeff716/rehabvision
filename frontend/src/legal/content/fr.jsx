@@ -91,7 +91,7 @@ export default {
         <p>Nos serveurs et notre base de données peuvent se trouver hors de votre pays. Lorsque la loi l’exige, nous mettons en place des garanties appropriées pour ces transferts.</p>
 
         <h2>Retour vocal</h2>
-        <p>Le coach prononce de courtes phrases (comme « Bien ») grâce à la synthèse vocale intégrée à votre navigateur. Certains navigateurs utilisent pour cela un service vocal en ligne de leur éditeur. Ces phrases sont les mêmes pour tous et ne contiennent aucune donnée personnelle.</p>
+        <p>Le coach prononce de courtes phrases (comme « Bien »). En français, anglais, espagnol et italien, ce sont des enregistrements générés par ordinateur et hébergés sur notre site. Dans les autres langues, ou si un enregistrement ne peut pas être lu, le coach utilise la synthèse vocale intégrée à votre navigateur. Certains navigateurs utilisent pour cela un service vocal en ligne de leur éditeur. Ces phrases sont les mêmes pour tous et ne contiennent aucune donnée personnelle.</p>
 
         <h2>Durée de conservation</h2>
         <p>Nous conservons votre compte et vos résultats tant que votre compte est ouvert. Lorsque vous nous demandez de supprimer votre compte, nous le supprimons avec ses résultats dans un délai de {P.deletionDays} jours, sauf les documents que la loi nous oblige à garder (comme les factures).</p>

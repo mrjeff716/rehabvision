@@ -91,7 +91,7 @@ export default {
         <p>Nuestros servidores y nuestra base de datos pueden estar fuera de tu país. Cuando la ley lo exige, aplicamos las garantías adecuadas a estas transferencias.</p>
 
         <h2>Mensajes hablados</h2>
-        <p>El entrenador de ejercicios dice frases cortas (como «Muy bien») usando la síntesis de voz integrada de tu navegador. Algunos navegadores usan para ello un servicio de voz en línea de su fabricante. Las frases son las mismas para todos y no contienen datos personales.</p>
+        <p>El entrenador de ejercicios dice frases cortas (como «Muy bien»). En español, inglés, francés e italiano son grabaciones generadas por ordenador y alojadas en nuestro sitio web. En los demás idiomas, o si una grabación no se puede reproducir, el entrenador usa la síntesis de voz integrada de tu navegador. Algunos navegadores usan para ello un servicio de voz en línea de su fabricante. Las frases son las mismas para todos y no contienen datos personales.</p>
 
         <h2>Cuánto tiempo los conservamos</h2>
         <p>Conservamos tu cuenta y tus resultados mientras tu cuenta esté abierta. Cuando nos pidas borrar tu cuenta, la borraremos junto con sus resultados en un plazo de {P.deletionDays} días, salvo los registros que la ley nos obligue a conservar (como las facturas).</p>

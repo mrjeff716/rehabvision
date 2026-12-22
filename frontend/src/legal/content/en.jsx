@@ -95,7 +95,7 @@ export default {
         <p>Our servers and database may be located outside your country. Where the law requires it, we use appropriate safeguards for these transfers.</p>
 
         <h2>Spoken feedback</h2>
-        <p>The exercise coach speaks short phrases (such as &ldquo;Good&rdquo;) using your browser&rsquo;s built-in text-to-speech. Some browsers use an online voice service from the browser maker for this. The phrases are the same for everyone and contain no personal data.</p>
+        <p>The exercise coach speaks short phrases (such as &ldquo;Good&rdquo;). In English, French, Spanish and Italian these are computer-generated recordings stored on our website. In the other languages, or if a recording cannot play, the coach uses your browser&rsquo;s built-in text-to-speech. Some browsers use an online voice service from the browser maker for this. The phrases are the same for everyone and contain no personal data.</p>
 
         <h2>How long we keep it</h2>
         <p>We keep your account and results while your account is open. When you ask us to delete your account, we delete it and its results within {P.deletionDays} days, except records the law requires us to keep (such as invoices).</p>

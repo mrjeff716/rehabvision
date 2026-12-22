@@ -91,7 +91,7 @@ export default {
         <p>Unsere Server und unsere Datenbank können sich außerhalb deines Landes befinden. Wo das Gesetz es verlangt, sichern wir diese Übermittlungen mit geeigneten Garantien ab.</p>
 
         <h2>Gesprochene Rückmeldungen</h2>
-        <p>Der Übungscoach spricht kurze Sätze (etwa „Sehr gut“) mit der eingebauten Sprachausgabe deines Browsers. Manche Browser nutzen dafür einen Online-Sprachdienst des Browserherstellers. Die Sätze sind für alle gleich und enthalten keine personenbezogenen Daten.</p>
+        <p>Der Übungscoach spricht kurze Sätze (etwa „Sehr gut“). Auf Englisch, Französisch, Spanisch und Italienisch sind das computergenerierte Aufnahmen, die auf unserer Website gespeichert sind. In den anderen Sprachen, oder wenn eine Aufnahme nicht abgespielt werden kann, nutzt der Coach die eingebaute Sprachausgabe deines Browsers. Manche Browser nutzen dafür einen Online-Sprachdienst des Browserherstellers. Die Sätze sind für alle gleich und enthalten keine personenbezogenen Daten.</p>
 
         <h2>Wie lange wir sie aufbewahren</h2>
         <p>Wir bewahren dein Konto und deine Ergebnisse auf, solange dein Konto besteht. Wenn du uns bittest, dein Konto zu löschen, löschen wir es samt Ergebnissen innerhalb von {P.deletionDays} Tagen, außer Unterlagen, die wir gesetzlich aufbewahren müssen (etwa Rechnungen).</p>
