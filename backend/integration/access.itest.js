@@ -112,3 +112,26 @@ test('financial aid: the clinic location is confirmed there, and no longer chang
   assert.equal((await apply(beirut)).status, 400) // nothing to ask aid for
   assert.equal((await apply(await from(undefined), { tracks: { D: true } })).status, 400) // no region to confirm
 })
+
+test('the physiotherapists page counts the listed physios of every region', async () => {
+  const listed = (name, region, extra = {}) => t.person('physio', name, { region, listed: true, languages: ['ar'], profile: { years: 5 }, ...extra })
+  await Promise.all([
+    listed('Rima Beirut', 'beirut'), listed('Karim Beirut', 'beirut', { languages: ['ar', 'fr'] }), listed('Hadi Akkar', 'akkar'),
+    listed('Hidden Bekaa', 'bekaa', { listed: false }), listed('Banned Bekaa', 'bekaa', { banned: { at: ago(1) } }),
+  ])
+  const patient = await t.person('patient', 'Looking Patient')
+  const get = async (query) => (await patient.api('GET', `/directory/physios${query}`)).body
+  const some = (counts) => Object.fromEntries(Object.entries(counts).filter(([, n]) => n))
+
+  const all = await get('')
+  assert.equal(all.physios.length, 3)
+  assert.equal(Object.keys(all.regionCounts).length, 10)
+  assert.deepEqual(some(all.regionCounts), { beirut: 2, akkar: 1 })
+
+  const akkar = await get('?region=akkar') // the list is one region, the numbers stay for all
+  assert.deepEqual(akkar.physios.map((p) => p.name), ['Hadi Akkar'])
+  assert.deepEqual(some(akkar.regionCounts), { beirut: 2, akkar: 1 })
+
+  assert.deepEqual(some((await get('?region=akkar&lang=fr')).regionCounts), { beirut: 1 }) // the other filters count
+  assert.deepEqual(some((await get('?q=hadi')).regionCounts), { akkar: 1 })
+})

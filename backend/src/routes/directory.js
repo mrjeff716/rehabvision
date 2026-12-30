@@ -37,6 +37,7 @@ const APP_LANGS = ['en', 'fr', 'ar', 'hyw', 'es', 'de', 'it', 'tr'] // languages
 const PUBLIC_ID_RE = /^PT-[A-HJ-NP-Z2-9]{6}$/
 const NOTES_PER_PAGE = 10
 const MAX_RESULTS = 300
+const MAX_COUNTED = 5000
 
 // Database filter for listed physios with the profile basics (verification is re-checked in JS)
 export function directoryFilter(query = {}) {
@@ -76,9 +77,13 @@ router.get('/physios', async (req, res, next) => {
     const sort = SORTS.includes(req.query.sort) ? req.query.sort : 'best'
     const q = typeof req.query.q === 'string' ? fold(req.query.q).slice(0, 60) : ''
 
-    let list = (await User.find(directoryFilter(req.query)).select(PUBLIC_FIELDS).limit(MAX_RESULTS).lean())
+    // Every region at once: the map shows how many match the other filters in each one
+    const everywhere = (await User.find(directoryFilter({ ...req.query, region: undefined })).select(PUBLIC_FIELDS).limit(MAX_COUNTED).lean())
       .filter((p) => isPublic(p, now))
-    if (q) list = list.filter((p) => [p.name, p.clinic, p.profile?.area, p.profile?.title].some((s) => fold(s).includes(q)))
+      .filter((p) => !q || [p.name, p.clinic, p.profile?.area, p.profile?.title].some((s) => fold(s).includes(q)))
+    const regionCounts = Object.fromEntries(Object.keys(REGIONS).map((r) => [r, 0]))
+    for (const p of everywhere) regionCounts[p.region] += 1
+    const list = (region ? everywhere.filter((p) => p.region === region) : everywhere).slice(0, MAX_RESULTS)
 
     // Featured first (a paid placement in the physio's own region, always labelled):
     // with a region chosen, that region's featured physios; with "All regions", every
@@ -88,7 +93,7 @@ router.get('/physios', async (req, res, next) => {
       list.map((p) => ({ p, featured: featured.has(`${p._id}:${p.region}`), rating: p.rating, years: p.profile?.years, name: p.name })),
       { sort },
     )
-    res.json({ physios: sorted.map((x) => toCard(x.p, { featured: x.featured })), featuredRegion: region })
+    res.json({ physios: sorted.map((x) => toCard(x.p, { featured: x.featured })), featuredRegion: region, regionCounts })
   } catch (e) {
     next(e)
   }
