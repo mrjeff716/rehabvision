@@ -189,7 +189,7 @@ function Tracker({ stream, onDone, onModelError }) {
 
       if (lastTracked) activeMs.current += time - lastTracked
       lastTracked = time
-      const value = smooth(measureAngle(move.exerciseId, side, world))
+      const value = smooth(measureAngle(move.exerciseId, side, world, { points, width: canvas.width, height: canvas.height }))
       if (value == null) return
       setAngle(Math.round(value))
       const { reps: total, completed } = count(value)

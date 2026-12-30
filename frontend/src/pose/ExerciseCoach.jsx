@@ -18,17 +18,13 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "r
 import { DrawingUtils, HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
 import { ArrowLeft, Camera, Check, CircleHelp, Eye, EyeOff, Pause, Play, Square, Volume2, VolumeX } from "lucide-react";
 import { usePoseLandmarker } from "./usePoseLandmarker";
-import { landmarksFor, measureAngle, modelFor, visibleEnough, makeSmoother, makeRepCounter, outsideSafeRange } from "./angles";
+import { landmarksFor, measureAngle, methodFor, modelFor, visibleEnough, makeSmoother, makeRepCounter, outsideSafeRange } from "./angles";
 import { cameraProblem, coachFlow, doneTotal, partsOf, plannedTotal, restLeft, startFlow } from "./coachFlow";
 import { makeSpeechGate } from "./speechGate";
 import { prepareVoice, speak, stopSpeaking } from "./speak";
 import { getStrings, DEFAULT_LANG } from "../i18n/messages";
 import { CARE } from "../i18n/care";
 import { newId } from "../sessionQueue";
-
-// Version of the way angles are measured and repetitions counted (angles.js). Saved
-// with each result, so results measured differently are never compared as if equal.
-export const METHOD = "mediapipe-1";
 
 /**
  * assignment = one exercise the physio prescribed, e.g.
@@ -169,7 +165,7 @@ export default function ExerciseCoach({ assignment: given, name, lang = DEFAULT_
         if (active()) say("notVisible");
         return;
       }
-      const ang = smooth(measureAngle(assignment.exerciseId, assignment.side, world));
+      const ang = smooth(measureAngle(assignment.exerciseId, assignment.side, world, { points: lms, width: canvas.width, height: canvas.height }));
       if (ang == null) return;
       setAngle(Math.round(ang));
       if (!active()) return;
@@ -202,7 +198,7 @@ export default function ExerciseCoach({ assignment: given, name, lang = DEFAULT_
     },
     reps: [...repLog.current],
     startedAt: record.current?.startedAt ?? new Date().toISOString(), performedAt: new Date().toISOString(),
-    source: "camera", endReason, method: METHOD, trackingGaps: flow.gaps, lostMs: Math.round(flow.lostMs),
+    source: "camera", endReason, method: methodFor(assignment.exerciseId), trackingGaps: flow.gaps, lostMs: Math.round(flow.lostMs),
   });
   const finished = useRef(false);
   const finish = (endReason) => {

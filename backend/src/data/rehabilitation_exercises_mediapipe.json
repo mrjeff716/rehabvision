@@ -432,7 +432,7 @@
         "start": 20,
         "target": 130,
         "permitted_min": 0,
-        "permitted_max": 130,
+        "permitted_max": 150,
         "included_angle_deg": {
           "start": 160,
           "target": 50
