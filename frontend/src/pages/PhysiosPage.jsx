@@ -33,6 +33,7 @@ export default function PhysiosPage() {
   const [params, setParams] = useSearchParams()
   const [list, setList] = useState(null)
   const [counts, setCounts] = useState(null) // physios per region, for the map
+  const [everywhere, setEverywhere] = useState(null) // physios of all regions who match, for the map's pins
   const [error, setError] = useState('')
   const [shown, setShown] = useState(PAGE)
   const [typed, setTyped] = useState(params.get('q') ?? '')
@@ -83,6 +84,16 @@ export default function PhysiosPage() {
     return () => { alive = false }
   }, [filters, logout])
 
+  // The map shows every region, also while the list below is about one of them
+  const elsewhere = new URLSearchParams(Object.entries(filters).filter(([k, v]) => v && k !== 'region' && k !== 'sort')).toString()
+  useEffect(() => {
+    let alive = true
+    api(`/directory/physios?${elsewhere}`)
+      .then((d) => { if (alive) setEverywhere(d.physios) })
+      .catch(() => { if (alive) setEverywhere([]) }) // the page's own request shows the error; the map keeps its numbers
+    return () => { alive = false }
+  }, [elsewhere])
+
   const anyFilter = filters.region || filters.lang || filters.specialty || filters.minRating || filters.homeVisits || filters.q
   // The page shown so far, split: featured physios (always first, from the server) and the rest
   const visible = list?.slice(0, shown) ?? []
@@ -111,7 +122,7 @@ export default function PhysiosPage() {
         <p className="max-w-2xl text-muted">{t.physiosIntro}</p>
       </header>
 
-      <RegionMap region={filters.region} counts={counts} onPick={(r) => set('region', r)} />
+      <RegionMap region={filters.region} counts={counts} physios={everywhere} onPick={(r) => set('region', r)} />
 
       <section aria-label={t.dirFilters} className="panel flex flex-col gap-4">
         <label className="relative block">

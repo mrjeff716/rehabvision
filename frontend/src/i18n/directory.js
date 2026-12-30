@@ -13,6 +13,8 @@ const plural = (n, one, many) => (n === 1 ? one : many)
 export const DIRECTORY = {
   en: {
     dirMapTitle: 'Find a physiotherapist on the map',
+    dirMapZoom: 'Map zoom', dirZoomIn: 'Zoom in', dirZoomOut: 'Zoom out', dirZoomAll: 'Whole map',
+    dirMapNote: 'Zoom in to see each physiotherapist. Pins show the region, not the exact address.',
     dirPickRegion: "Choose your region to see the physiotherapists near you, with the ones featured in your region first.",
     navExercises: 'My exercises',
     navPhysios: 'Physiotherapists',
@@ -269,6 +271,8 @@ export const DIRECTORY = {
 
   fr: {
     dirMapTitle: 'Trouvez un kinésithérapeute sur la carte',
+    dirMapZoom: 'Zoom de la carte', dirZoomIn: 'Zoomer', dirZoomOut: 'Dézoomer', dirZoomAll: 'Toute la carte',
+    dirMapNote: 'Zoomez pour voir chaque kinésithérapeute. Les repères indiquent la région, pas l’adresse exacte.',
     dirPickRegion: "Choisissez votre région pour voir les kinésithérapeutes proches de vous, avec en premier ceux mis en avant dans votre région.",
     navExercises: 'Mes exercices',
     navPhysios: 'Kinésithérapeutes',
@@ -521,6 +525,8 @@ export const DIRECTORY = {
 
   ar: {
     dirMapTitle: 'ابحث عن معالج فيزيائي على الخريطة',
+    dirMapZoom: 'تكبير الخريطة', dirZoomIn: 'تكبير', dirZoomOut: 'تصغير', dirZoomAll: 'الخريطة كاملة',
+    dirMapNote: 'كبّر الخريطة لترى كل معالج. تدل العلامات على المنطقة وليس على العنوان الدقيق.',
     dirPickRegion: "اختر منطقتك لترى المعالجين الفيزيائيين القريبين منك، مع المعالجين المميّزين في منطقتك أولاً.",
     navExercises: 'تماريني',
     navPhysios: 'المعالجون الفيزيائيون',
@@ -773,6 +779,8 @@ export const DIRECTORY = {
 
   hyw: {
     dirMapTitle: 'Գտէք ֆիզիոթերապիստ մը քարտէսին վրայ',
+    dirMapZoom: 'Քարտէսի մեծացում', dirZoomIn: 'Մեծցնել', dirZoomOut: 'Փոքրացնել', dirZoomAll: 'Ամբողջ քարտէսը',
+    dirMapNote: 'Մեծցուցէք՝ իւրաքանչիւր ֆիզիոթերապիստը տեսնելու համար։ Նշանները կը ցուցնեն շրջանը, ոչ թէ ճշգրիտ հասցէն։',
     dirPickRegion: "Ընտրեցէք ձեր շրջանը՝ տեսնելու ձեզի մօտիկ ֆիզիոթերապիստները, առաջինը՝ ձեր շրջանին մէջ առանձնացուածները։",
     navExercises: 'Իմ վարժութիւնները',
     navPhysios: 'Ֆիզիոթերապիստներ',
@@ -1024,6 +1032,8 @@ export const DIRECTORY = {
   },
   es: {
     dirMapTitle: 'Encuentra un fisioterapeuta en el mapa',
+    dirMapZoom: 'Zoom del mapa', dirZoomIn: 'Acercar', dirZoomOut: 'Alejar', dirZoomAll: 'Todo el mapa',
+    dirMapNote: 'Acerca el mapa para ver a cada fisioterapeuta. Las marcas indican la región, no la dirección exacta.',
     dirPickRegion: "Elige tu región para ver los fisioterapeutas cerca de ti, con los destacados en tu región primero.",
     navExercises: 'Mis ejercicios',
     navPhysios: 'Fisioterapeutas',
@@ -1276,6 +1286,8 @@ export const DIRECTORY = {
 
   de: {
     dirMapTitle: 'Finde Physiotherapeuten auf der Karte',
+    dirMapZoom: 'Kartenzoom', dirZoomIn: 'Vergrößern', dirZoomOut: 'Verkleinern', dirZoomAll: 'Ganze Karte',
+    dirMapNote: 'Zoome hinein, um einzelne Physiotherapeuten zu sehen. Die Markierungen zeigen die Region, nicht die genaue Adresse.',
     dirPickRegion: "Wähle deine Region, um Physiotherapeuten in deiner Nähe zu sehen, die in deiner Region hervorgehobenen zuerst.",
     navExercises: 'Meine Übungen',
     navPhysios: 'Physiotherapeuten',
@@ -1528,6 +1540,8 @@ export const DIRECTORY = {
 
   it: {
     dirMapTitle: 'Trova un fisioterapista sulla mappa',
+    dirMapZoom: 'Zoom della mappa', dirZoomIn: 'Ingrandisci', dirZoomOut: 'Riduci', dirZoomAll: 'Tutta la mappa',
+    dirMapNote: 'Ingrandisci per vedere ogni fisioterapista. I segnaposto indicano la regione, non l’indirizzo esatto.',
     dirPickRegion: "Scegli la tua regione per vedere i fisioterapisti vicino a te, con quelli in evidenza nella tua regione per primi.",
     navExercises: 'I miei esercizi',
     navPhysios: 'Fisioterapisti',
@@ -1780,6 +1794,8 @@ export const DIRECTORY = {
 
   tr: {
     dirMapTitle: 'Haritada fizyoterapist bulun',
+    dirMapZoom: 'Harita yakınlığı', dirZoomIn: 'Yakınlaştır', dirZoomOut: 'Uzaklaştır', dirZoomAll: 'Tüm harita',
+    dirMapNote: 'Her fizyoterapisti görmek için yakınlaştırın. İşaretler tam adresi değil, bölgeyi gösterir.',
     dirPickRegion: "Yakınınızdaki fizyoterapistleri, bölgenizde öne çıkarılanlar en başta olacak şekilde görmek için bölgenizi seçin.",
     navExercises: 'Egzersizlerim',
     navPhysios: 'Fizyoterapistler',
