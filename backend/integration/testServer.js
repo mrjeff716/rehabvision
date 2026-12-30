@@ -43,6 +43,12 @@ await Promise.all([
   person('physio', 'Week Demo', { publicId: 'PT-TEST33', region: 'beirut', createdAt: ago(40), verification: okd(2) }),
   person('physio', 'Over Demo', { publicId: 'PT-TEST34', region: 'beirut', createdAt: ago(40), verification: okd(9) }),
 ])
+// Listed on the patients' Physiotherapists page, for its map (none in some regions)
+const LISTED = { beirut: 4, keserwan_jbeil: 2, mount_lebanon: 3, north_koura: 1, bekaa: 2, north_tripoli: 1, south: 2, baalbek_hermel: 1 }
+await Promise.all(Object.entries(LISTED).flatMap(([region, n]) => Array.from({ length: n }, (_, i) => person('physio', `${region.replace('_', '-')}-${i + 1} Listed`, {
+  publicId: `PT-${region.replace(/[^a-hj-np-z]/g, '').slice(0, 5).toUpperCase().padEnd(5, 'X')}${i + 2}`, region, listed: true, languages: i % 2 ? ['ar', 'fr'] : ['ar', 'en'],
+  createdAt: ago(40), verification: okd(20), billing: { plan: 'starter', paidUntil: ago(-60) }, profile: { years: 4 + i, specialties: ['sports'] },
+}))))
 const today = localDate(new Date(), TZ)
 const ex = (exerciseId, side, startAngle, targetAngle, permittedMin, permittedMax, reps, o = {}) => ({ exerciseId, side, startAngle, targetAngle, permittedMin, permittedMax, reps, stopCriteria: 'Sharp pain, new swelling, or the leg gives way', clinicalClearance: true, ...o })
 const slide = ex('supine_heel_slide', 'right', 15, 90, 0, 95, 6, { sets: 2, restSec: 30, instructions: 'Slowly, over about three seconds.' })

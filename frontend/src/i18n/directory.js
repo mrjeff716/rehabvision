@@ -12,6 +12,7 @@ const plural = (n, one, many) => (n === 1 ? one : many)
 
 export const DIRECTORY = {
   en: {
+    dirMapTitle: 'Find a physiotherapist on the map',
     dirPickRegion: "Choose your region to see the physiotherapists near you, with the ones featured in your region first.",
     navExercises: 'My exercises',
     navPhysios: 'Physiotherapists',
@@ -267,6 +268,7 @@ export const DIRECTORY = {
   },
 
   fr: {
+    dirMapTitle: 'Trouvez un kinésithérapeute sur la carte',
     dirPickRegion: "Choisissez votre région pour voir les kinésithérapeutes proches de vous, avec en premier ceux mis en avant dans votre région.",
     navExercises: 'Mes exercices',
     navPhysios: 'Kinésithérapeutes',
@@ -518,6 +520,7 @@ export const DIRECTORY = {
   },
 
   ar: {
+    dirMapTitle: 'ابحث عن معالج فيزيائي على الخريطة',
     dirPickRegion: "اختر منطقتك لترى المعالجين الفيزيائيين القريبين منك، مع المعالجين المميّزين في منطقتك أولاً.",
     navExercises: 'تماريني',
     navPhysios: 'المعالجون الفيزيائيون',
@@ -769,6 +772,7 @@ export const DIRECTORY = {
   },
 
   hyw: {
+    dirMapTitle: 'Գտէք ֆիզիոթերապիստ մը քարտէսին վրայ',
     dirPickRegion: "Ընտրեցէք ձեր շրջանը՝ տեսնելու ձեզի մօտիկ ֆիզիոթերապիստները, առաջինը՝ ձեր շրջանին մէջ առանձնացուածները։",
     navExercises: 'Իմ վարժութիւնները',
     navPhysios: 'Ֆիզիոթերապիստներ',
@@ -1019,6 +1023,7 @@ export const DIRECTORY = {
     },
   },
   es: {
+    dirMapTitle: 'Encuentra un fisioterapeuta en el mapa',
     dirPickRegion: "Elige tu región para ver los fisioterapeutas cerca de ti, con los destacados en tu región primero.",
     navExercises: 'Mis ejercicios',
     navPhysios: 'Fisioterapeutas',
@@ -1270,6 +1275,7 @@ export const DIRECTORY = {
   },
 
   de: {
+    dirMapTitle: 'Finde Physiotherapeuten auf der Karte',
     dirPickRegion: "Wähle deine Region, um Physiotherapeuten in deiner Nähe zu sehen, die in deiner Region hervorgehobenen zuerst.",
     navExercises: 'Meine Übungen',
     navPhysios: 'Physiotherapeuten',
@@ -1521,6 +1527,7 @@ export const DIRECTORY = {
   },
 
   it: {
+    dirMapTitle: 'Trova un fisioterapista sulla mappa',
     dirPickRegion: "Scegli la tua regione per vedere i fisioterapisti vicino a te, con quelli in evidenza nella tua regione per primi.",
     navExercises: 'I miei esercizi',
     navPhysios: 'Fisioterapisti',
@@ -1772,6 +1779,7 @@ export const DIRECTORY = {
   },
 
   tr: {
+    dirMapTitle: 'Haritada fizyoterapist bulun',
     dirPickRegion: "Yakınınızdaki fizyoterapistleri, bölgenizde öne çıkarılanlar en başta olacak şekilde görmek için bölgenizi seçin.",
     navExercises: 'Egzersizlerim',
     navPhysios: 'Fizyoterapistler',

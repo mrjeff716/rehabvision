@@ -1,7 +1,7 @@
 // =============================================================================
 // PhysiosPage.jsx — /physios: the patients' "Physiotherapists" page.
 // Verified, listed physios only (the server decides). Search by name/clinic,
-// filter by region (remembered on this device), language, specialty, minimum
+// filter by region on the map (remembered on this device), language, specialty, minimum
 // rating and home visits; sort by best match, rating or experience.
 // Featured physios come first, always labelled: those of the chosen region, or
 // of every region when "All regions" is chosen.
@@ -10,8 +10,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { Award, MapPin, Search, SearchX } from 'lucide-react'
+import { Award, Search, SearchX } from 'lucide-react'
 import PhysioCard from '../components/physios/PhysioCard'
+import RegionMap from '../components/physios/RegionMap'
 import { api } from '../api'
 import { useAuth } from '../auth/authContext'
 import { useLang } from '../i18n/AppLanguage'
@@ -31,12 +32,14 @@ export default function PhysiosPage() {
   const { logout, user } = useAuth()
   const [params, setParams] = useSearchParams()
   const [list, setList] = useState(null)
+  const [counts, setCounts] = useState(null) // physios per region, for the map
   const [error, setError] = useState('')
   const [shown, setShown] = useState(PAGE)
   const [typed, setTyped] = useState(params.get('q') ?? '')
 
   // First visit: start from the region chosen last time on this device
-  const region = params.has('region') ? params.get('region') : savedRegion() || (Object.hasOwn(REGIONS, user?.region ?? '') ? user.region : '')
+  const inUrl = params.get('region') ?? ''
+  const region = params.has('region') ? (Object.hasOwn(REGIONS, inUrl) ? inUrl : '') : savedRegion() || (Object.hasOwn(REGIONS, user?.region ?? '') ? user.region : '')
   const filters = useMemo(() => ({
     region,
     lang: params.get('lang') ?? '',
@@ -75,7 +78,7 @@ export default function PhysiosPage() {
     setShown(PAGE)
     const q = new URLSearchParams(Object.entries(filters).filter(([, v]) => v))
     api(`/directory/physios?${q}`)
-      .then((d) => { if (alive) { setList(d.physios); setError('') } })
+      .then((d) => { if (alive) { setList(d.physios); setCounts(d.regionCounts ?? null); setError('') } })
       .catch((e) => { if (!alive) return; if (e.status === 401) logout(); else { setError(e.message); setList([]) } })
     return () => { alive = false }
   }, [filters, logout])
@@ -108,6 +111,8 @@ export default function PhysiosPage() {
         <p className="max-w-2xl text-muted">{t.physiosIntro}</p>
       </header>
 
+      <RegionMap region={filters.region} counts={counts} onPick={(r) => set('region', r)} />
+
       <section aria-label={t.dirFilters} className="panel flex flex-col gap-4">
         <label className="relative block">
           <span className="sr-only">{t.searchLabel}</span>
@@ -115,8 +120,7 @@ export default function PhysiosPage() {
           <input type="search" className="field ps-12" placeholder={t.searchPlaceholder} value={typed} maxLength={60}
             onChange={(e) => setTyped(e.target.value)} />
         </label>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {select('region', t.dirRegion, Object.keys(REGIONS).map((r) => <option key={r} value={r}>{t.regions[r]}</option>), t.dirAnyRegion)}
+        <div className="grid gap-3 sm:grid-cols-3">
           {select('lang', t.dirLanguage, LANGS.map((l) => <option key={l} value={l}>{t.langNames[l]}</option>), t.dirAnyLanguage)}
           {select('specialty', t.dirSpecialty, SPECIALTIES.map((s) => <option key={s} value={s}>{t.specialtyNames[s]}</option>), t.dirAnySpecialty)}
           {select('minRating', t.dirMinRating, [4, 3].map((n) => <option key={n} value={n}>{t.dirStarsUp(n)}</option>), t.dirAnyRating)}
@@ -137,7 +141,6 @@ export default function PhysiosPage() {
         </div>
       </section>
 
-      {!filters.region && <p className="notice bg-accent-tint text-sm text-accent-hover"><MapPin aria-hidden /> {t.dirPickRegion}</p>}
       {error && <p role="alert" className="alert-error">{tr(error)}</p>}
 
       <section aria-busy={list === null} aria-live="polite" className="flex flex-col gap-4">
