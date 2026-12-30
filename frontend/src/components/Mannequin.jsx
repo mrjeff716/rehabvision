@@ -7,14 +7,14 @@
 // leg around the body (e.g. arm at shoulder height from the side to the front).
 // Right side teal, left side amber. The parent gets { view, side, frames };
 // mannequin.js detectMovement() turns it into an exercise.
-// The 3D view (Body3D.jsx, loaded only when shown) uses the same pose: tap a
-// joint, then the sliders; it also shows wrists, fingers and feet, with
+// The 3D view (Body3D.jsx, loaded only when shown) uses the same pose: pull a
+// limb, or tap a joint and use the sliders; it also shows wrists, fingers and feet, with
 // cameras that zoom on a hand or foot. Presets, mirror and undo work in both.
 // It isn't saved as a view: the saved recording keeps the last flat view.
 // =============================================================================
 
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
-import { ArrowLeftRight, Flag, FlagTriangleRight, Pause, Play, Plus, Redo2, RotateCcw, Save, Trash2, Undo2 } from 'lucide-react'
+import { ArrowLeftRight, Flag, FlagTriangleRight, Lock, LockOpen, Pause, Play, Plus, Redo2, RotateCcw, Save, Trash2, Undo2 } from 'lucide-react'
 import { FLOOR_Y, MAX_FRAMES, NEUTRAL, PRESETS, POSE_KEYS, VIEW, along, copySide, dragPatch, figure, handles, nudge, setJoint, sliders } from '../pose/mannequin'
 import { useLang } from '../i18n/AppLanguage'
 
@@ -88,6 +88,7 @@ export default function Mannequin({ recording, onChange }) {
   const dragRef = useRef(null)
   const [is3d, setIs3d] = useState(webgl)
   const [cam, setCam] = useState('front')
+  const [freeCam, setFreeCam] = useState(false)
   // undo / redo of the pose being edited
   const undo = useRef([]), redo = useRef([])
   const [, setHistory] = useState(0)
@@ -194,6 +195,9 @@ export default function Mannequin({ recording, onChange }) {
           <p className="well text-sm">{t.cx3dHelp}</p>
           <div className="flex flex-wrap items-center gap-2">
             <Chips label={t.cx3dHelp} value={cam} options={[['front', t.cxViewFront], ['side', t.cxViewSide], ['top', t.cxViewTop], ['hand', t.cxCamHand], ['foot', t.cxCamFoot]]} onChange={setCam} />
+            <button type="button" className="btn-ghost" aria-pressed={freeCam} onClick={() => setFreeCam((f) => !f)}>
+              {freeCam ? <LockOpen aria-hidden /> : <Lock aria-hidden />} {freeCam ? t.cxCamLock : t.cxCamFree}
+            </button>
             {['hand', 'foot'].includes(cam) && (
               <Toggle name="mq-cam-side" value={side} options={[['r', t.right], ['l', t.left]]} onChange={(s) => onChange({ ...recording, side: s })} />
             )}
@@ -201,12 +205,13 @@ export default function Mannequin({ recording, onChange }) {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
         <div className="flex flex-col gap-3">
           {is3d ? (
             <>
-              <Suspense fallback={<div className="skeleton mx-auto aspect-[4/5] w-full max-w-[22rem]" aria-busy="true" aria-label={t.loading} />}>
-                <Body3D pose={pose} active={active} cam={cam} side={side} label={t.cxRecTitle} onPick={(k) => { setPlaying(false); setActive(k) }} />
+              <Suspense fallback={<div className="skeleton mx-auto aspect-[4/5] w-full max-w-[26rem]" aria-busy="true" aria-label={t.loading} />}>
+                <Body3D pose={pose} active={active} cam={cam} side={side} free={freeCam} label={t.cxRecTitle}
+                  onPick={(k) => { setPlaying(false); setActive(k) }} onGrab={() => { remember(); setPlaying(false) }} onPose={setPose} onFail={() => setIs3d(false)} />
               </Suspense>
               <label className="field-label text-xs">
                 {t.cxJointPick}

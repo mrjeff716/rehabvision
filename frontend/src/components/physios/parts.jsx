@@ -15,7 +15,7 @@ export const reducedMotion = () => {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
 }
 
-const initialsOf = (name = '') => name.split(/\s+/).filter(Boolean).map((w) => [...w][0]).slice(0, 2).join('').toUpperCase()
+export const initialsOf = (name = '') => name.split(/\s+/).filter(Boolean).map((w) => [...w][0]).slice(0, 2).join('').toUpperCase()
 
 export function Avatar({ name, photoKey, size = 'h-14 w-14 text-lg', className = '' }) {
   const { t } = useLang()
